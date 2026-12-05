@@ -213,8 +213,8 @@ def _past(conn, types=("past_exam",)):
 def test_past_papers_are_labelled_and_consensus_backed(client):
     _, conn = client
     from hub.ingestion import pipeline
-    for r in _past(conn, ("past_exam", "video_practice")):     # video papers (ADR-034): same key = A = B rule
-        assert r["is_official"] == 0 and r["source_type"] in ("COMMUNITY_KEY", "AI_ANSWERED", "VIDEO_KEY")
+    for r in _past(conn, ("past_exam", "video_practice", "publisher_mock")):   # video (ADR-034), Dungmori (ADR-036): key = A = B
+        assert r["is_official"] == 0 and r["source_type"] in ("COMMUNITY_KEY", "AI_ANSWERED", "VIDEO_KEY", "PUBLISHER_KEY")
         src = pipeline.EXAM_JSON.parent / f"{r['exam_id']}.json"
         data = json.loads(src.read_text(encoding="utf-8"))
         review = json.loads(src.with_name(f"{r['exam_id']}.ai_review.json").read_text(encoding="utf-8"))

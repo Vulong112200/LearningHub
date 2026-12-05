@@ -1,6 +1,6 @@
 # PROGRESS — Japanese N5 Learning Hub
 
-Cập nhật: 2026-11-24, kết thúc phiên 17. Trạng thái dựa trên kết quả kiểm thử: **119/119 test pass**, frontend build sạch.
+Cập nhật: 2026-12-05, kết thúc phiên 18. Trạng thái dựa trên kết quả kiểm thử: **122/122 test pass**, frontend build sạch.
 
 ## Tóm tắt các phiên
 | Phiên | Nội dung | Kết quả |
@@ -32,6 +32,7 @@ Cập nhật: 2026-11-24, kết thúc phiên 17. Trạng thái dựa trên kết
 | 17c | **Bộ ôn 02/12 + khung "Bộ ôn ngữ pháp đã soạn"**: đề thật 2021-12 đạt 53/67 (từ vựng 21/21, ngữ pháp+đọc 14/22, nghe 18/24); lỗi 文法: 先生に会う, いそがしい日は (đối lập), ひまなとき, 2 câu ★. 14 câu `sets/weak_20261202.json` (`SET_N5_GRAMMAR_WEAK_20261202`, điểm GRA_030/047/123/110/042/027/005); luật sạch, 2 AI giải mù khớp 14/14 (cả seq ★). Các điểm này chưa từng sai trong app nên bài ôn điểm yếu không lấy tới → `exam_overview` thêm `sets` (study_set) và trang Thi thử có khung riêng để luyện từng bộ (không đưa vào danh sách Đề thi) | 119 test |
 | 17d | **Ôn ngữ pháp chọn bài bất kỳ** (ADR-028b): trang Ngữ pháp thay "Từ bài–Đến bài" bằng các nút chọn bài (vd 13, 17, 20, 23, 24), mỗi nút hiện câu chưa làm hoặc đang sai / tổng và ✗ đang sai; số câu chia đều cho các bài đã chọn, câu đang sai và câu chưa làm ra trước. `AttemptStart.lessons`, `GET /api/stats/grammar-lessons` | 120 test |
 | 17e | **Trang Kế hoạch** (ADR-035): kế hoạch 4 ngày cuối trước kỳ thi 06/12 (nghe ① YT 2025-07, ② 2013-07, ③ cả đề 2018, ④ YT 2025-12, 問題例, ôn câu sai; ngữ pháp bài 13/17/20/23/24 + bộ 02/12) có ô tích và link tới đúng trang; khung "Kế hoạch hôm nay" ở Tổng quan. Nội dung lưu trong `settings` (`PUT /api/plan`) | 121 test |
+| 18 | **Đề thi thử Dungmori MJT** (ADR-036): `scripts/dungmori_exam.py` chuyển trang kết quả Dungmori của người học thành bản chép + `mondai.pdf` + đáp án + bài làm; nghe = Whisper + agent chép; 2 AI giải mù khớp đáp án Dungmori 67/67 → đề `EXAM_N5_DM_1271` (`exam_type=publisher_mock`, nhãn "Đề thi thử Dungmori" ở Thi thử/Luyện nghe), 23/24 câu nghe có mốc. Lệnh `attempt` phát lại bài làm thành lượt thi đã nộp (51/67: 18/21, 15/22, 18/24, khớp Dungmori 134/180). `source_id_for` nhận thư mục `SRC_DM_` | 122 test |
 
 ## Độ phủ kiến thức N5: ĐÃ ĐỦ, không cần thu thập thêm tài liệu
 | Mảng | Độ phủ | Trạng thái xác minh |

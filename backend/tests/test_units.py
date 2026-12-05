@@ -269,3 +269,15 @@ def test_weak_points_recency_and_recovery():
     assert w["C"]["status"] == "improving" and w["C"]["need"] == 1 and w["C"]["streak"] == 1
     assert w["D"]["status"] == "resolved" and w["D"]["need"] == 0
     assert [p["grammar_id"] for p in analytics.weak_points([ev("A", False, 0), ev("B", False, 30)], now)] == ["A", "B"]
+
+
+# ---------- Dungmori mock exam transcription (ADR-036) ----------
+def test_dungmori_html_and_star_notation():
+    import sys
+    from pathlib import Path
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+    from dungmori_exam import star, strip_no, text
+    assert text("<p>14. <ruby>忙<rt>いそが</rt></ruby>しい&nbsp;</p><p>B「はい」​</p>") == "14. 忙しい\nB「はい」"
+    assert strip_no("10. 山田「チョコ") == "山田「チョコ"
+    assert star("りょこう____　_____　__★__　_____します。") == ("りょこう＿＿　＿＿　★　＿＿します。", 3)
+    assert star("__★__　____　____　____ある") == ("★　＿＿　＿＿　＿＿ある", 1)

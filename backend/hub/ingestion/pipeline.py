@@ -56,7 +56,7 @@ def source_id_for(path: Path) -> str:
         return "SRC_LOCAL_FC_KAIWA"
     if "Số Đếm" in stem or "So Dem" in stem:
         return "SRC_LOCAL_FC_SODEM"
-    if path.parent.parent == RAW_DIR and path.parent.name.startswith(("SRC_DRIVE_EXAM_", "SRC_YT_")):  # paper folder
+    if path.parent.parent == RAW_DIR and path.parent.name.startswith(("SRC_DRIVE_EXAM_", "SRC_YT_", "SRC_DM_")):  # paper folder
         return path.parent.name + {"mondai": "", "seikai": "_KEY", "script": "_SCRIPT", "audio": "_AUDIO"}.get(
             path.stem, "_" + path.stem.upper())
     if path.parent == DRIVE_DIR:                      # PDFs downloaded from the public Drive folder

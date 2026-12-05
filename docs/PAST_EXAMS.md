@@ -74,3 +74,20 @@ Quy trình: `backend/scripts/youtube_listening.py download|frames|pdf` → `asr/
 | YT_2017_12 L2_3 | 1 | 2 / 2 (medium) | 1, **chờ duyệt** | Tranh 1/2 lật gương; 720p không phân biệt quay mặt/quay lưng → không đủ căn cứ để bác key |
 | YT_2025_07 L3_1 | 2 | 1 → 2 / 2 | 2 | A giải lần đầu không mở tranh 問題3 (người mũi tên ngồi ở bàn → お帰りなさい); được yêu cầu mở tranh và giải lại (vẫn mù đáp án) |
 | YT_2015_12 L2_5 | 2 | 4 / 4 | 4 | 「車を洗っているのはお父さん」「お母さんは…洗濯」⇒ mẹ ở máy giặt; script video gán ngược vai (B đo cao độ giọng) |
+
+## Đề thi thử Dungmori MJT (phiên 18, ADR-036)
+Người học làm đề trên mjt.dungmori.com rồi đưa vào Hub để xem câu sai + giải thích. Chỉ lấy từ **trang kết quả của chính người học** (iframe `https://mjt.dungmori.com/rs/<base64>/<base64 user>` sau khi nộp; trang nhúng `var qs` có `is_true` và `var rs` có lựa chọn `data_1..3`). Không gọi `/init-data` hay API làm bài. Mọi file chỉ trên máy (`data/raw/SRC_DM_N5_<id>/`, `EXAM_N5_DM_*` trong `.gitignore`).
+
+| Đề | Câu | Người học | Ghi chú |
+|---|---|---|---|
+| DM_1271 (MJT N5 đợt 7, 30/11/2026) | 67 (21 + 22 + 24) | 51/67 (Dungmori: 90/120 + 44/60 = 134/180, 合格) | key Dungmori = A = B 67/67; 23/24 câu nghe có mốc (L4_4: ASR gộp 3番/4番) |
+
+Quy trình:
+1. Lưu trang kết quả: `curl -sL -A "Mozilla/5.0" -o data/raw/SRC_DM_N5_<id>/rs.html "<link iframe>"`. Audio: `https://mp3-vn.dungmori.com/<mp3>` (biến `mp3` trong trang phòng thi) → `data/raw/SRC_DM_N5_<id>/audio.mp3`.
+2. `cd backend && .venv/Scripts/python -X utf8 scripts/dungmori_exam.py build <id>` → bản chép, `mondai.pdf`, `keys.json`, `user_answers.json` (tải luôn ảnh của đề).
+3. Whisper: `uv run --python 3.13 --with faster-whisper --with numpy python data/raw/PAST_EXAM_WORK/asr/run_asr.py data/raw data/raw/PAST_EXAM_WORK/asr SRC_DM_N5_<id>`.
+4. Agent chép phần nghe (câu hỏi, script, lựa chọn 問題3/4) từ ASR vào `EXAM_N5_DM_<id>.json`, không mở file có đáp án (thư mục `SRC_DM_N5_<id>/` ngoài `img/`, `keys.json`). Chạy lại `build` vẫn giữ các trường nghe này.
+5. 2 AI giải mù (`SOLVE_BRIEF.md`) → `merge_past_exams.py DM_<id>` → `hub import` → `listening_timestamps.py` → `hub import`.
+6. Khởi động lại server, rồi `scripts/dungmori_exam.py attempt <id>` để phát lại bài làm thành 1 lượt thi đã nộp.
+
+Nhật ký: DM_1271 L1_4: AI B thấy biển tầng trong tranh là 1/2 trong khi ASR nghe 「3階」 hai lần → giữ 3階 (ASR nhất quán; tranh 1/2 là phương án nhiễu), đáp án không đổi (3). Bản nhập đầu trước khi `source_id_for` nhận tiền tố `SRC_DM_` để lại 6 nguồn `SRC_LOCAL_*` (đã đánh dấu `registered`, ghi chú thay thế; raw_records bất biến nên không xoá).

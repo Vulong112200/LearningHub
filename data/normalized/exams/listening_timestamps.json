@@ -865,6 +865,144 @@
    "score": 0.99,
    "coverage": 1.0
   },
+  "Q_DM_1271_L1_1": {
+   "start": 54.5,
+   "end": 115.5,
+   "score": 0.99,
+   "coverage": 1.0
+  },
+  "Q_DM_1271_L1_2": {
+   "start": 115.5,
+   "end": 173.3,
+   "score": 0.99,
+   "coverage": 1.0
+  },
+  "Q_DM_1271_L1_3": {
+   "start": 173.3,
+   "end": 215.0,
+   "score": 0.99,
+   "coverage": 0.99
+  },
+  "Q_DM_1271_L1_4": {
+   "start": 215.0,
+   "end": 267.6,
+   "score": 0.99,
+   "coverage": 1.0
+  },
+  "Q_DM_1271_L1_5": {
+   "start": 267.6,
+   "end": 319.7,
+   "score": 0.89,
+   "coverage": 1.0
+  },
+  "Q_DM_1271_L1_6": {
+   "start": 319.7,
+   "end": 392.2,
+   "score": 0.99,
+   "coverage": 1.0
+  },
+  "Q_DM_1271_L1_7": {
+   "start": 392.2,
+   "end": 432.4,
+   "score": 0.94,
+   "coverage": 0.88
+  },
+  "Q_DM_1271_L2_1": {
+   "start": 475.4,
+   "end": 562.4,
+   "score": 0.99,
+   "coverage": 1.0
+  },
+  "Q_DM_1271_L2_2": {
+   "start": 562.4,
+   "end": 617.0,
+   "score": 0.96,
+   "coverage": 0.98
+  },
+  "Q_DM_1271_L2_3": {
+   "start": 617.0,
+   "end": 701.1,
+   "score": 0.99,
+   "coverage": 1.0
+  },
+  "Q_DM_1271_L2_4": {
+   "start": 701.1,
+   "end": 774.7,
+   "score": 0.99,
+   "coverage": 1.0
+  },
+  "Q_DM_1271_L2_5": {
+   "start": 774.7,
+   "end": 838.1,
+   "score": 0.99,
+   "coverage": 1.0
+  },
+  "Q_DM_1271_L2_6": {
+   "start": 838.1,
+   "end": 889.7,
+   "score": 0.99,
+   "coverage": 0.92
+  },
+  "Q_DM_1271_L3_1": {
+   "start": 938.7,
+   "end": 964.0,
+   "score": 0.9,
+   "coverage": 1.0
+  },
+  "Q_DM_1271_L3_2": {
+   "start": 964.0,
+   "end": 995.6,
+   "score": 0.92,
+   "coverage": 1.0
+  },
+  "Q_DM_1271_L3_3": {
+   "start": 995.6,
+   "end": 1028.4,
+   "score": 0.91,
+   "coverage": 1.0
+  },
+  "Q_DM_1271_L3_4": {
+   "start": 1028.4,
+   "end": 1066.3,
+   "score": 0.99,
+   "coverage": 1.0
+  },
+  "Q_DM_1271_L3_5": {
+   "start": 1066.3,
+   "end": 1102.8,
+   "score": 0.99,
+   "coverage": 1.0
+  },
+  "Q_DM_1271_L4_1": {
+   "start": 1135.7,
+   "end": 1160.6,
+   "score": 0.98,
+   "coverage": 1.0
+  },
+  "Q_DM_1271_L4_2": {
+   "start": 1160.6,
+   "end": 1191.3,
+   "score": 0.99,
+   "coverage": 1.0
+  },
+  "Q_DM_1271_L4_3": {
+   "start": 1191.3,
+   "end": 1248.3,
+   "score": 0.98,
+   "coverage": 1.0
+  },
+  "Q_DM_1271_L4_5": {
+   "start": 1248.3,
+   "end": 1277.5,
+   "score": 0.86,
+   "coverage": 1.0
+  },
+  "Q_DM_1271_L4_6": {
+   "start": 1277.5,
+   "end": 1308.1,
+   "score": 0.88,
+   "coverage": 1.0
+  },
   "Q_N5S_L1_1": {
    "start": 35.9,
    "end": 82.3,

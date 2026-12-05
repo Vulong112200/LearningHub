@@ -34,6 +34,12 @@ YT_TITLES = {   # the year is what the video says; content is not verifiable aga
     "YT_2015_07": "Đề nghe N5 · video ghi JLPT 2015年7月 (dựng lại từ YouTube)",
 }
 EX.update({k: dict(YT, title=t, sid=f"SRC_YT_N5_{k[3:]}") for k, t in YT_TITLES.items()})
+# Dungmori MJT mock exams (ADR-036), transcribed by scripts/dungmori_exam.py from the learner's own result page.
+DM = dict(audio="audio.mp3", timing=(25, 40, 25), exam_type="publisher_mock", source_type="PUBLISHER_KEY",
+          key_origin="publisher_key", key_note="Đáp án Dungmori, đối chiếu 2 AI giải độc lập (ADR-036)")
+EX.update({p.stem[8:]: dict(DM, sid=f"SRC_DM_N5_{p.stem[11:]}",
+                            title=json.loads(p.read_text(encoding="utf-8"))["title"] + " (Dungmori MJT)")
+           for p in S.glob("EXAM_N5_DM_*.json")})
 # Final reviewer decisions: {qid: {"seikai": n, "note": "...", "patch": {field: value}}}
 REVIEW = json.loads((S / "review.json").read_text(encoding="utf-8")) if (S / "review.json").exists() else {}
 

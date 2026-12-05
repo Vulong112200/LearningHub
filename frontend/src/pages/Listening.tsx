@@ -6,7 +6,7 @@ import { MONDAI_LABEL } from './Exam'
 // Listening hub: launches the existing attempt engine (Exam.tsx) filtered to 聴解, plus exam strategy notes.
 const TYPES = ['task_based', 'point_comprehension', 'verbal_expression', 'quick_response'] as const
 const SOURCE_EXAM_TYPE: Record<string, string> = { official: 'official_sample', past: 'past_exam', video: 'video_practice' }
-const PAPER_TYPES = Object.values(SOURCE_EXAM_TYPE)
+const PAPER_TYPES = [...Object.values(SOURCE_EXAM_TYPE), 'publisher_mock']   // Dungmori mock exams (ADR-036)
 const INPUT = 'rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-sm dark:border-slate-700 dark:bg-slate-800'
 
 type Tip = { title: string; body: ReactNode[] }
@@ -138,6 +138,7 @@ export default function Listening() {
                 <div className="jp font-medium">{e.title}</div>
                 <div className="mt-1 flex flex-wrap gap-1.5 text-xs">
                   {e.exam_type === 'video_practice' ? <Tag tone="amber">Đề luyện từ video YouTube · đáp án video + 2 AI đối chiếu</Tag>
+                    : e.exam_type === 'publisher_mock' ? <Tag tone="amber">Đề thi thử Dungmori</Tag>
                     : e.is_official ? <Tag tone="emerald">Đề mẫu chính thức</Tag> : <Tag tone="indigo">Đề thật</Tag>}
                 </div>
               </div>

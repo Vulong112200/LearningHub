@@ -113,6 +113,7 @@ function ExamHome() {
               <div className="jp font-medium">{e.title}</div>
               <div className="mt-1 flex flex-wrap gap-1.5 text-xs">
                 {e.exam_type === 'video_practice' ? <Tag tone="amber">Đề nghe luyện từ video YouTube · đáp án video + 2 AI đối chiếu</Tag>
+                  : e.exam_type === 'publisher_mock' ? <Tag tone="amber">Đề thi thử Dungmori · đáp án Dungmori + 2 AI đối chiếu</Tag>
                   : e.is_official ? <Tag tone="emerald">OFFICIAL · đáp án theo 正解</Tag>
                   : e.source_type === 'COMMUNITY_KEY' ? <Tag tone="indigo">Đề thật · đáp án cộng đồng + AI đối chiếu</Tag>
                   : e.source_type === 'AI_ANSWERED' ? <Tag tone="indigo">Đề thật · đáp án do 2 AI giải độc lập</Tag>
