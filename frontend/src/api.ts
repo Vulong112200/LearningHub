@@ -215,7 +215,11 @@ export interface ExamQuestion {
     grammar_id?: string; grammar_pattern?: string
     audio_start?: number; audio_end?: number; passage_translation_vi?: string
     transcript_gloss?: { kana: string; romaji: string; vi: string }[]
+    select_count?: number          // multiple_choice: how many options to pick ("Choose TWO")
+    task_id?: string               // certification exam-guide task statement, e.g. "1.2"
+    references?: { title: string; url: string }[]   // official docs, revealed with the answer
   }
+  source?: QuestionSource | null   // provenance of the exam/bank the question belongs to (ADR-037)
   // only after submission (exam) or after answering (practice)
   correct_answer?: string[]
   explanation_vi?: string | null
@@ -224,15 +228,23 @@ export interface ExamQuestion {
 
 export interface Bucket { total: number; correct: number; incorrect: number; unanswered: number; accuracy: number | null }
 
-export interface Readiness {
-  label: string
-  language_knowledge_reading: number | null
-  listening: number | null
-  total: number | null
-  likely_pass: boolean | null
-  thresholds: { total: number; language_knowledge_reading: number; listening: number }
-  notes: string[]
-  disclaimer: string
+export interface QuestionSource { source_type: string; is_official: boolean; exam_type: string }
+
+interface ReadinessBase { label: string; total: number | null; likely_pass: boolean | null; notes: string[]; disclaimer: string }
+/** Estimate shape depends on the track's exam profile (backend learning/profiles.py, ADR-037). */
+export type Readiness =
+  | (ReadinessBase & { kind?: 'jlpt'; language_knowledge_reading: number | null; listening: number | null
+      thresholds: { total: number; language_knowledge_reading: number; listening: number } })
+  | (ReadinessBase & { kind: 'scaled'; scale: [number, number]; thresholds: { total: number } })
+  | (ReadinessBase & { kind: 'band10'; skills: Record<string, number>; band: string | null; thresholds: { target: string } })
+
+export type TrackId = 'JLPT_N5' | 'JLPT_N4' | 'VSTEP_B1' | 'AWS_DVA_C03'
+export interface Track {
+  track: TrackId; subject: 'ja' | 'en' | 'cert'; title_vi: string; level: string; position: number; active: number
+  exam_date: string | null; weekly_target_hours: number | null
+  sections: { key: string; name: string; minutes?: number; weight?: number }[]
+  single_block: { key: string; name: string; minutes: number; questions: number } | null
+  lessons: [number, number] | null; readiness_kind: 'jlpt' | 'scaled' | 'band10'; sources: string[]; notes: string[]
 }
 
 export interface ExamResult extends Bucket {
@@ -247,6 +259,7 @@ export interface ExamResult extends Bucket {
 
 export interface Attempt {
   attempt_id: string
+  track: TrackId
   exam_id: string | null
   title: string
   mode: 'exam' | 'practice'
@@ -290,6 +303,7 @@ export interface WeakPoints {
 
 export interface AttemptStart {
   mode: 'exam' | 'practice'
+  track?: TrackId          // default JLPT_N5; a stored exam uses its own track
   exam_id?: string
   section?: Section
   mondai_type?: string
@@ -425,8 +439,11 @@ export const api = {
   backupUrl: '/api/backup',
   restore: (file: File) => req<{ restored: boolean; pre_restore_backup: string | null; counts: Record<string, number> }>(
     '/restore', { method: 'POST', body: file }),
-  exams: () => req<ExamOverview>('/exams'),
-  attempts: () => req<AttemptSummary[]>('/attempts'),
+  tracks: () => req<Track[]>('/tracks'),
+  saveTrack: (track: TrackId, body: Partial<Pick<Track, 'exam_date' | 'weekly_target_hours'>> & { active?: boolean }) =>
+    req<Track>(`/tracks/${track}`, { method: 'PATCH', body: JSON.stringify(body) }),
+  exams: (track?: TrackId) => req<ExamOverview>(`/exams?${qs({ track })}`),
+  attempts: (track?: TrackId) => req<AttemptSummary[]>(`/attempts?${qs({ track })}`),
   attempt: (id: string) => req<Attempt>(`/attempts/${id}`),
   startAttempt: (body: AttemptStart) => req<Attempt>('/attempts', { method: 'POST', body: JSON.stringify(body) }),
   saveAnswer: (id: string, qid: string, answer: string[] | null, flagged: boolean) =>

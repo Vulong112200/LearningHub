@@ -183,15 +183,17 @@ SRS_ENTITIES = {   # entity -> (columns, table alias + join, active filter, new-
 
 
 def ensure_cards(conn) -> int:
+    """Japanese cards; the track follows the item's JLPT level (ADR-037). Numbers have no level: N5 topic."""
     n = conn.execute(
-        "INSERT OR IGNORE INTO srs_cards (entity_type, entity_id, direction) "
-        "SELECT 'vocabulary', id, d.direction FROM vocabulary, "
+        "INSERT OR IGNORE INTO srs_cards (entity_type, entity_id, direction, track) "
+        "SELECT 'vocabulary', id, d.direction, 'JLPT_' || level FROM vocabulary, "
         "(SELECT 'jp_vi' AS direction UNION ALL SELECT 'vi_jp') d "
         "WHERE archived=0 AND verification_status!='rejected'").rowcount
-    for entity, table, extra in (("grammar", "grammar", ""), ("kanji", "kanji", ""),
-                                 ("number", "numbers", " AND irregular=1")):   # numbers: only forms to memorise
-        n += conn.execute(f"INSERT OR IGNORE INTO srs_cards (entity_type, entity_id, direction) "
-                          f"SELECT '{entity}', id, 'jp_vi' FROM {table} "
+    for entity, table, track, extra in (("grammar", "grammar", "'JLPT_' || level", ""),
+                                        ("kanji", "kanji", "'JLPT_' || level", ""),
+                                        ("number", "numbers", "'JLPT_N5'", " AND irregular=1")):   # numbers: only forms to memorise
+        n += conn.execute(f"INSERT OR IGNORE INTO srs_cards (entity_type, entity_id, direction, track) "
+                          f"SELECT '{entity}', id, 'jp_vi', {track} FROM {table} "
                           f"WHERE verification_status!='rejected'{extra}").rowcount
     return n
 
@@ -282,19 +284,27 @@ def save_card(conn, card_id: int, card, due_at: datetime, rating: str, prev_inte
                  (card_id, rating, t, prev_interval, card.interval_days))
 
 
-# Study activity = SRS reviews + answered exam/practice questions (ADR-022).
-ACTIVITY_SQL = ("SELECT reviewed_at AS t, 'review' AS kind, rating!='again' AS ok FROM review_log "
-                "UNION ALL SELECT answered_at, 'answer', is_correct FROM attempt_answers "
-                "WHERE answer IS NOT NULL AND answered_at IS NOT NULL")
+# Study activity = SRS reviews + answered exam/practice questions (ADR-022), each tagged with its track (ADR-037).
+ACTIVITY_SQL = ("SELECT l.reviewed_at AS t, 'review' AS kind, l.rating!='again' AS ok, c.track FROM review_log l "
+                "JOIN srs_cards c USING (card_id) "
+                "UNION ALL SELECT a.answered_at, 'answer', a.is_correct, t.track FROM attempt_answers a "
+                "JOIN exam_attempts t USING (attempt_id) WHERE a.answer IS NOT NULL AND a.answered_at IS NOT NULL")
 
 
-def activity(conn, since: str = "") -> list[dict]:
-    """[{t, kind, ok}] since an ISO date/time; is_correct stays NULL until the attempt is submitted."""
-    return rows(conn.execute(f"SELECT * FROM ({ACTIVITY_SQL}) WHERE t>=? ORDER BY t", (since,)))
+def _track_sql(track: str | None, col: str = "track") -> tuple[str, list]:
+    """SQL fragment ' AND <col>=?' for a track filter; None = all tracks."""
+    return (f" AND {col}=?", [track]) if track else ("", [])
 
 
-def study_streak(conn) -> int:
-    days = {r[0] for r in conn.execute(f"SELECT DISTINCT SUBSTR(t,1,10) FROM ({ACTIVITY_SQL})")}
+def activity(conn, since: str = "", track: str | None = None) -> list[dict]:
+    """[{t, kind, ok, track}] since an ISO date/time; is_correct stays NULL until the attempt is submitted."""
+    w, a = _track_sql(track)
+    return rows(conn.execute(f"SELECT * FROM ({ACTIVITY_SQL}) WHERE t>=?{w} ORDER BY t", (since, *a)))
+
+
+def study_streak(conn, track: str | None = None) -> int:
+    w, a = _track_sql(track)
+    days = {r[0] for r in conn.execute(f"SELECT DISTINCT SUBSTR(t,1,10) FROM ({ACTIVITY_SQL}) WHERE 1=1{w}", a)}
     d, streak = now().date(), 0
     if d.isoformat() not in days:
         d -= timedelta(days=1)       # streak survives until the end of today
@@ -307,12 +317,13 @@ def study_streak(conn) -> int:
 VOC = "entity_type='vocabulary'"
 
 
-def dashboard(conn) -> dict:
+def dashboard(conn, track: str = "JLPT_N5") -> dict:
     def kv(sql, *a):
         return {r[0]: r[1] for r in conn.execute(sql, a)}
     today = now().date().isoformat()
     return {
-        "level": "N5",
+        "level": track.removeprefix("JLPT_"),
+        "track": track,
         "vocabulary_by_status": kv("SELECT verification_status, COUNT(*) FROM vocabulary WHERE archived=0 GROUP BY 1"),
         "vocabulary_verified_by": kv("SELECT COALESCE(verified_by,'none'), COUNT(*) FROM vocabulary "
                                      "WHERE archived=0 AND verification_status='verified' GROUP BY 1"),
@@ -324,12 +335,14 @@ def dashboard(conn) -> dict:
                                   "GROUP BY 1", e) for e in SRS_ENTITIES},
         "due_by_entity": kv("SELECT entity_type, COUNT(*) FROM srs_cards WHERE due_at IS NOT NULL AND due_at<=? "
                             "GROUP BY 1", iso()),
-        "reviews_today": conn.execute("SELECT COUNT(*) FROM review_log WHERE reviewed_at>=?", (today,)).fetchone()[0],
-        "correct_today": conn.execute("SELECT COUNT(*) FROM review_log WHERE reviewed_at>=? AND rating!='again'",
-                                      (today,)).fetchone()[0],
-        "streak_days": study_streak(conn),
-        "questions_by_status": kv("SELECT verification_status, COUNT(*) FROM questions GROUP BY 1"),
-        "exam": exam_stats(conn),
+        "reviews_today": conn.execute("SELECT COUNT(*) FROM review_log JOIN srs_cards USING (card_id) "
+                                      "WHERE reviewed_at>=? AND track=?", (today, track)).fetchone()[0],
+        "correct_today": conn.execute("SELECT COUNT(*) FROM review_log JOIN srs_cards USING (card_id) "
+                                      "WHERE reviewed_at>=? AND rating!='again' AND track=?", (today, track)).fetchone()[0],
+        "streak_days": study_streak(conn, track),
+        "questions_by_status": kv("SELECT q.verification_status, COUNT(*) FROM questions q JOIN exams e USING (exam_id) "
+                                  "WHERE e.track=? GROUP BY 1", track),
+        "exam": exam_stats(conn, track),
         "grammar_by_status": kv("SELECT verification_status, COUNT(*) FROM grammar GROUP BY 1"),
         "kanji_by_status": kv("SELECT verification_status, COUNT(*) FROM kanji GROUP BY 1"),
         "sources_by_access": kv("SELECT COALESCE(access_status,'unchecked'), COUNT(*) FROM sources GROUP BY 1"),
@@ -374,29 +387,31 @@ def review_queue(conn, entity: str, status: str | None = None, limit: int = 50, 
 LIVE_Q = "verification_status != 'rejected'"
 
 
-def exam_overview(conn) -> dict:
+def exam_overview(conn, track: str = "JLPT_N5") -> dict:
     exams = rows(conn.execute(
         f"SELECT e.exam_id, e.title, e.exam_type, e.source_type, e.is_official, e.duration_minutes, e.verification_status, "
         f"(SELECT COUNT(*) FROM questions q WHERE q.exam_id=e.exam_id AND q.{LIVE_Q}) AS question_count "
-        f"FROM exams e WHERE e.exam_type NOT IN ('question_bank','study_set') ORDER BY e.exam_id"))
+        f"FROM exams e WHERE e.exam_type NOT IN ('question_bank','study_set') AND e.track=? ORDER BY e.exam_id", (track,)))
     bank = rows(conn.execute(
         f"SELECT q.section, q.mondai_no, q.mondai_type, e.exam_type, COUNT(*) AS n FROM questions q "
-        f"JOIN exams e ON e.exam_id=q.exam_id WHERE q.{LIVE_Q} GROUP BY 1,2,3,4 ORDER BY 1,2"))
+        f"JOIN exams e ON e.exam_id=q.exam_id WHERE q.{LIVE_Q} AND e.track=? GROUP BY 1,2,3,4 ORDER BY 1,2", (track,)))
     sets = rows(conn.execute(        # authored drill sets (study_set): practice only, newest first
         f"SELECT e.exam_id, e.title, (SELECT COUNT(*) FROM questions q WHERE q.exam_id=e.exam_id AND q.{LIVE_Q}) "
-        f"AS question_count FROM exams e WHERE e.exam_type='study_set' ORDER BY e.exam_id DESC"))
-    return {"exams": exams, "sets": sets, "bank": bank, "mistakes": len(mistake_question_ids(conn))}
+        f"AS question_count FROM exams e WHERE e.exam_type='study_set' AND e.track=? ORDER BY e.exam_id DESC", (track,)))
+    return {"track": track, "exams": exams, "sets": sets, "bank": bank,
+            "mistakes": len(mistake_question_ids(conn, track))}
 
 
 def questions_where(conn, exam_id=None, section=None, mondai_type=None, exam_type=None, ids=None,
-                    grammar_id=None, grammar_lessons=None, categories=None) -> list[dict]:
+                    grammar_id=None, grammar_lessons=None, categories=None, track=None) -> list[dict]:
     sql, args = f"SELECT q.* FROM questions q JOIN exams e ON e.exam_id=q.exam_id WHERE q.{LIVE_Q}", []
     if grammar_lessons:     # lesson numbers; points with no lesson count as 26. Passages excluded: never split a passage
         sql += (" AND q.passage_id IS NULL AND json_extract(q.extra_json,'$.grammar_id') IN "
                 f"(SELECT id FROM grammar WHERE COALESCE(lesson_number, 26) IN ({','.join('?' * len(grammar_lessons))}))")
         args += list(grammar_lessons)
     for col, val in (("q.exam_id", exam_id), ("q.section", section), ("q.mondai_type", mondai_type),
-                     ("e.exam_type", exam_type), ("json_extract(q.extra_json,'$.grammar_id')", grammar_id)):
+                     ("e.exam_type", exam_type), ("json_extract(q.extra_json,'$.grammar_id')", grammar_id),
+                     ("e.track", track)):
         if val is not None:
             sql += f" AND {col}=?"
             args.append(val)
@@ -409,36 +424,39 @@ def questions_where(conn, exam_id=None, section=None, mondai_type=None, exam_typ
     return rows(conn.execute(sql + " ORDER BY q.section_id, q.mondai_no, q.number, q.question_id", args))
 
 
-def latest_answers(conn) -> dict[str, dict]:
-    """Most recent answer of each question across submitted attempts: qid -> {answer, is_correct}."""
+def latest_answers(conn, track: str | None = None) -> dict[str, dict]:
+    """Most recent answer of each question across submitted attempts (of one track): qid -> {answer, is_correct}."""
+    w, a = _track_sql(track, "t.track")
     return {r["question_id"]: {"answer": json.loads(r["answer"]), "is_correct": r["is_correct"]}
             for r in conn.execute(
                 "SELECT a.question_id, a.answer, a.is_correct FROM attempt_answers a JOIN exam_attempts t "
-                "USING (attempt_id) WHERE t.submitted_at IS NOT NULL AND a.answer IS NOT NULL "
-                "ORDER BY t.submitted_at, a.answered_at, a.rowid")}   # rowid: same-second ties
+                f"USING (attempt_id) WHERE t.submitted_at IS NOT NULL AND a.answer IS NOT NULL{w} "
+                "ORDER BY t.submitted_at, a.answered_at, a.rowid", a)}   # rowid: same-second ties
 
 
-def grammar_answer_history(conn) -> list[dict]:
+def grammar_answer_history(conn, track: str | None = None) -> list[dict]:
     """Final answers to grammar-point questions, oldest first (ADR-033): submitted attempts, plus practice answers,
     which are graded and locked as soon as they are given."""
+    w, a = _track_sql(track, "t.track")
     return rows(conn.execute(
         "SELECT json_extract(q.extra_json,'$.grammar_id') AS grammar_id, g.pattern, g.lesson_number, a.question_id, "
         "a.is_correct AS correct, a.answered_at AS t FROM attempt_answers a JOIN exam_attempts t USING (attempt_id) "
         "JOIN questions q USING (question_id) LEFT JOIN grammar g ON g.id=json_extract(q.extra_json,'$.grammar_id') "
         "WHERE a.answer IS NOT NULL AND a.is_correct IS NOT NULL AND (t.submitted_at IS NOT NULL OR t.mode='practice') "
-        "AND json_extract(q.extra_json,'$.grammar_id') IS NOT NULL ORDER BY a.answered_at, a.rowid"))
+        f"AND json_extract(q.extra_json,'$.grammar_id') IS NOT NULL{w} ORDER BY a.answered_at, a.rowid", a))
 
 
-def mistake_question_ids(conn) -> list[str]:
+def mistake_question_ids(conn, track: str | None = None) -> list[str]:
     """Questions whose most recent answer in a submitted attempt was wrong (spec §9.1 Mode E)."""
-    return [q for q, a in latest_answers(conn).items() if a["is_correct"] == 0]
+    return [q for q, a in latest_answers(conn, track).items() if a["is_correct"] == 0]
 
 
-def create_attempt(conn, attempt_id: str, exam_id, title: str, mode: str, config: dict) -> None:
+def create_attempt(conn, attempt_id: str, exam_id, title: str, mode: str, config: dict,
+                   track: str = "JLPT_N5") -> None:
     ts = iso()
     conn.execute("INSERT INTO exam_attempts (attempt_id, exam_id, title, mode, config_json, current_section, "
-                 "section_started_at, started_at) VALUES (?,?,?,?,?,0,?,?)",
-                 (attempt_id, exam_id, title, mode, json.dumps(config, ensure_ascii=False), ts, ts))
+                 "section_started_at, started_at, track) VALUES (?,?,?,?,?,0,?,?,?)",
+                 (attempt_id, exam_id, title, mode, json.dumps(config, ensure_ascii=False), ts, ts, track))
 
 
 def get_attempt(conn, attempt_id: str) -> dict | None:
@@ -451,9 +469,11 @@ def get_attempt(conn, attempt_id: str) -> dict | None:
     return a
 
 
-def list_attempts(conn, limit: int = 50) -> list[dict]:
+def list_attempts(conn, limit: int = 50, track: str | None = None) -> list[dict]:
     out = []
-    for r in rows(conn.execute("SELECT * FROM exam_attempts ORDER BY started_at DESC, rowid DESC LIMIT ?", (limit,))):
+    w, a = _track_sql(track)
+    for r in rows(conn.execute(f"SELECT * FROM exam_attempts WHERE 1=1{w} ORDER BY started_at DESC, rowid DESC LIMIT ?",
+                               (*a, limit))):
         res = json.loads(r.pop("result_json")) if r["result_json"] else None
         cfg = json.loads(r.pop("config_json"))
         r["question_count"] = sum(len(s["question_ids"]) for s in cfg["sections"])
@@ -487,18 +507,32 @@ def finish_attempt(conn, attempt_id: str, result: dict) -> None:
                  (iso(), json.dumps(result, ensure_ascii=False), attempt_id))
 
 
-def exam_stats(conn) -> dict:
+def exam_stats(conn, track: str | None = None) -> dict:
+    w, a = _track_sql(track)
     last = conn.execute("SELECT attempt_id, title, mode, submitted_at, result_json FROM exam_attempts "
-                        "WHERE submitted_at IS NOT NULL ORDER BY submitted_at DESC, rowid DESC LIMIT 1").fetchone()
+                        f"WHERE submitted_at IS NOT NULL{w} ORDER BY submitted_at DESC, rowid DESC LIMIT 1", a).fetchone()
     res = json.loads(last["result_json"]) if last else None
     return {
-        "attempts_submitted": conn.execute("SELECT COUNT(*) FROM exam_attempts WHERE submitted_at IS NOT NULL").fetchone()[0],
+        "attempts_submitted": conn.execute(f"SELECT COUNT(*) FROM exam_attempts WHERE submitted_at IS NOT NULL{w}",
+                                           a).fetchone()[0],
         "last": {"attempt_id": last["attempt_id"], "title": last["title"], "mode": last["mode"],
                  "submitted_at": last["submitted_at"], "accuracy": res["accuracy"], "correct": res["correct"],
                  "total": res["total"]} if last else None,
-        "mistakes_pending": len(mistake_question_ids(conn)),
-        "bank_questions": conn.execute(f"SELECT COUNT(*) FROM questions WHERE {LIVE_Q}").fetchone()[0],
+        "mistakes_pending": len(mistake_question_ids(conn, track)),
+        "bank_questions": conn.execute(f"SELECT COUNT(*) FROM questions q JOIN exams e USING (exam_id) "
+                                       f"WHERE q.{LIVE_Q}{_track_sql(track, 'e.track')[0]}",
+                                       _track_sql(track, 'e.track')[1]).fetchone()[0],
     }
+
+
+# ---------- learning tracks (ADR-037) ----------
+def list_tracks(conn) -> list[dict]:
+    return rows(conn.execute("SELECT * FROM tracks ORDER BY position"))
+
+
+def update_track(conn, track: str, **fields) -> None:
+    if fields:
+        conn.execute(f"UPDATE tracks SET {','.join(f'{k}=?' for k in fields)} WHERE track=?", [*fields.values(), track])
 
 
 # ---------- settings ----------
@@ -513,12 +547,12 @@ def set_setting(conn, key: str, value: str) -> None:
 
 
 # ---------- analytics (spec §14) ----------
-def daily_activity(conn, days: int = 30) -> list[dict]:
+def daily_activity(conn, days: int = 30, track: str | None = None) -> list[dict]:
     """One row per local day (oldest first): reviews/answers with correct counts and estimated active seconds."""
     start = now().date() - timedelta(days=days - 1)
     out = {(start + timedelta(days=i)).isoformat(): {"reviews": 0, "reviews_correct": 0, "answers": 0,
                                                     "answers_correct": 0, "ts": []} for i in range(days)}
-    for e in activity(conn, start.isoformat()):
+    for e in activity(conn, start.isoformat(), track):
         d = out.get(e["t"][:10])
         if d is None:
             continue
@@ -530,33 +564,37 @@ def daily_activity(conn, days: int = 30) -> list[dict]:
             for k, d in out.items()]
 
 
-def srs_retention(conn, since: str) -> dict:
+def srs_retention(conn, since: str, track: str | None = None) -> dict:
     """entity_type -> {reviews, remembered, retention%} over review_log since a date (rating != again)."""
     out = {}
+    w, a = _track_sql(track, "c.track")
     for r in conn.execute("SELECT c.entity_type, COUNT(*), SUM(l.rating!='again') FROM review_log l "
-                          "JOIN srs_cards c USING (card_id) WHERE l.reviewed_at>=? GROUP BY 1", (since,)):
+                          f"JOIN srs_cards c USING (card_id) WHERE l.reviewed_at>=?{w} GROUP BY 1", (since, *a)):
         out[r[0]] = {"reviews": r[1], "remembered": r[2], "retention": round(100 * r[2] / r[1], 1)}
     return out
 
 
-def attempt_trend(conn, limit: int = 30) -> list[dict]:
+def attempt_trend(conn, limit: int = 30, track: str | None = None) -> list[dict]:
     """Submitted attempts oldest first with accuracy per section (exam history over time)."""
     out = []
-    for r in conn.execute("SELECT attempt_id, title, mode, submitted_at, result_json FROM exam_attempts "
-                          "WHERE submitted_at IS NOT NULL ORDER BY submitted_at DESC, rowid DESC LIMIT ?", (limit,)):
+    w, a = _track_sql(track)
+    for r in conn.execute("SELECT attempt_id, title, mode, submitted_at, result_json, track FROM exam_attempts "
+                          f"WHERE submitted_at IS NOT NULL{w} ORDER BY submitted_at DESC, rowid DESC LIMIT ?", (*a, limit)):
         res = json.loads(r["result_json"])
-        out.append({"attempt_id": r["attempt_id"], "title": r["title"], "mode": r["mode"],
+        out.append({"attempt_id": r["attempt_id"], "title": r["title"], "mode": r["mode"], "track": r["track"],
                     "submitted_at": r["submitted_at"], "accuracy": res["accuracy"], "total": res["total"],
-                    "by_section": {k: v["accuracy"] for k, v in res["by_section"].items()}})
+                    "by_section": {k: v["accuracy"] for k, v in res["by_section"].items()},
+                    "readiness": res.get("readiness")})
     return out[::-1]
 
 
-def repeated_mistakes(conn, min_wrong: int = 2, limit: int = 20) -> list[dict]:
+def repeated_mistakes(conn, min_wrong: int = 2, limit: int = 20, track: str | None = None) -> list[dict]:
     """Questions answered wrong at least min_wrong times across submitted attempts."""
     return rows(conn.execute(
         "SELECT a.question_id, COUNT(*) AS wrong, q.section, q.mondai_type, q.question_text, "
         "json_extract(q.extra_json,'$.grammar_id') AS grammar_id, "
         "json_extract(q.extra_json,'$.grammar_pattern') AS grammar_pattern FROM attempt_answers a "
         "JOIN exam_attempts t USING (attempt_id) JOIN questions q USING (question_id) "
-        "WHERE t.submitted_at IS NOT NULL AND a.is_correct=0 GROUP BY a.question_id HAVING wrong>=? "
-        "ORDER BY wrong DESC, a.question_id LIMIT ?", (min_wrong, limit)))
+        f"WHERE t.submitted_at IS NOT NULL AND a.is_correct=0{_track_sql(track, 't.track')[0]} "
+        "GROUP BY a.question_id HAVING wrong>=? ORDER BY wrong DESC, a.question_id LIMIT ?",
+        (*_track_sql(track, 't.track')[1], min_wrong, limit)))

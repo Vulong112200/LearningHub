@@ -104,7 +104,8 @@ CREATE TABLE IF NOT EXISTS srs_cards (
   card_id INTEGER PRIMARY KEY,
   entity_type TEXT NOT NULL,
   entity_id TEXT NOT NULL,
-  direction TEXT NOT NULL CHECK (direction IN ('jp_vi','vi_jp')),
+  direction TEXT NOT NULL CHECK (direction IN ('jp_vi','vi_jp','front_back')),   -- front_back: cert/English cards
+  track TEXT NOT NULL DEFAULT 'JLPT_N5',
   status TEXT NOT NULL DEFAULT 'new',
   ease REAL NOT NULL DEFAULT 2.5,
   interval_days REAL NOT NULL DEFAULT 0,
@@ -148,6 +149,7 @@ CREATE TABLE IF NOT EXISTS exams (
   source_type TEXT NOT NULL,
   is_official INTEGER NOT NULL,
   duration_minutes INTEGER,
+  track TEXT NOT NULL DEFAULT 'JLPT_N5',  -- learning track (ADR-037); questions inherit it through exam_id
   data_json TEXT NOT NULL,                -- sections, mondai, timing notes, as transcribed
   source_ids TEXT NOT NULL DEFAULT '[]',
   verification_status TEXT NOT NULL DEFAULT 'needs_review'
@@ -275,7 +277,8 @@ CREATE TABLE IF NOT EXISTS exam_attempts (
   section_started_at TEXT,
   started_at TEXT NOT NULL,
   submitted_at TEXT,
-  result_json TEXT
+  result_json TEXT,
+  track TEXT NOT NULL DEFAULT 'JLPT_N5'
 );
 CREATE TABLE IF NOT EXISTS attempt_answers (
   attempt_id TEXT NOT NULL REFERENCES exam_attempts(attempt_id),
@@ -285,6 +288,17 @@ CREATE TABLE IF NOT EXISTS attempt_answers (
   is_correct INTEGER,
   answered_at TEXT,
   PRIMARY KEY (attempt_id, question_id)
+);
+-- Learning tracks (ADR-037): one row per exam the learner prepares for. Exam structure lives in learning/profiles.py;
+-- this table keeps what the learner sets (exam date, weekly hours target) and whether the track is in use.
+CREATE TABLE IF NOT EXISTS tracks (
+  track TEXT PRIMARY KEY,                 -- JLPT_N5 | JLPT_N4 | VSTEP_B1 | AWS_DVA_C03
+  subject TEXT NOT NULL,                  -- ja | en | cert
+  title_vi TEXT NOT NULL,
+  position INTEGER NOT NULL,
+  exam_date TEXT,                         -- planned/registered exam date (YYYY-MM-DD), NULL = not set
+  weekly_target_hours REAL,               -- NULL = not set (never treated as 0)
+  active INTEGER NOT NULL DEFAULT 1
 );
 CREATE TABLE IF NOT EXISTS settings (     -- learner preferences, e.g. daily_goal (ADR-022)
   key TEXT PRIMARY KEY,
@@ -303,14 +317,48 @@ def connect(path: Path | str = DEFAULT_DB) -> sqlite3.Connection:
     return conn
 
 
+SRS_DIRECTIONS = "'jp_vi','vi_jp','front_back'"
+
+
+def _widen_srs_directions(conn: sqlite3.Connection) -> None:
+    """Databases from before ADR-037 have CHECK (direction IN ('jp_vi','vi_jp')). SQLite cannot alter a CHECK, so
+    the table is rebuilt once with the same rows and card ids (review_log keeps pointing at them)."""
+    sql = conn.execute("SELECT sql FROM sqlite_master WHERE type='table' AND name='srs_cards'").fetchone()[0]
+    if "'front_back'" in sql:
+        return
+    new_sql = sql.replace("CREATE TABLE srs_cards", "CREATE TABLE srs_cards_new", 1).replace(
+        "'jp_vi','vi_jp')", SRS_DIRECTIONS + ")", 1)
+    cols = ",".join(r[1] for r in conn.execute("PRAGMA table_info(srs_cards)"))
+    conn.commit()
+    conn.execute("PRAGMA foreign_keys = OFF")          # cannot change inside a transaction; review_log -> srs_cards
+    try:
+        conn.executescript(f"BEGIN; {new_sql}; INSERT INTO srs_cards_new ({cols}) SELECT {cols} FROM srs_cards; "
+                           f"DROP TABLE srs_cards; ALTER TABLE srs_cards_new RENAME TO srs_cards; COMMIT;")
+    finally:
+        conn.execute("PRAGMA foreign_keys = ON")
+
+
+TRACKS = (   # track, subject, title, position (see learning/profiles.py for the exam structure)
+    ("JLPT_N5", "ja", "Tiếng Nhật · JLPT N5", 1), ("JLPT_N4", "ja", "Tiếng Nhật · JLPT N4", 2),
+    ("VSTEP_B1", "en", "Tiếng Anh · VSTEP B1", 3), ("AWS_DVA_C03", "cert", "AWS Developer Associate (DVA-C03)", 4))
+
+
 def migrate(conn: sqlite3.Connection) -> None:
     """Create missing tables/columns; safe on any older database (also run after a restore)."""
     conn.executescript(SCHEMA)
     for table, column in (("vocabulary", "dictionary_form TEXT"), ("vocabulary", "verified_by TEXT"),
                           ("questions", "verified_by TEXT"),
-                          ("srs_cards", "weak_cleared_at TEXT")):   # cram "Nhớ" after the last miss (ADR-027)       # databases created before these columns
+                          ("srs_cards", "weak_cleared_at TEXT"),   # cram "Nhớ" after the last miss (ADR-027)
+                          # learning tracks (ADR-037): every row from before belongs to JLPT N5
+                          ("exams", "track TEXT NOT NULL DEFAULT 'JLPT_N5'"),
+                          ("exam_attempts", "track TEXT NOT NULL DEFAULT 'JLPT_N5'"),
+                          ("srs_cards", "track TEXT NOT NULL DEFAULT 'JLPT_N5'")):   # databases created before these columns
         if column.split()[0] not in {r[1] for r in conn.execute(f"PRAGMA table_info({table})")}:
             conn.execute(f"ALTER TABLE {table} ADD COLUMN {column}")
     # 5 correct in a row = mastered in every mode (ADR-030); fixes cards classified by the mode of their last review
     conn.execute("UPDATE srs_cards SET status='mastered' WHERE reps>=5 AND status='reviewing'")
+    conn.executemany("INSERT OR IGNORE INTO tracks (track, subject, title_vi, position) VALUES (?,?,?,?)", TRACKS)
+    conn.execute("CREATE INDEX IF NOT EXISTS exams_track ON exams(track)")
+    conn.execute("CREATE INDEX IF NOT EXISTS attempts_track ON exam_attempts(track)")
     conn.commit()
+    _widen_srs_directions(conn)

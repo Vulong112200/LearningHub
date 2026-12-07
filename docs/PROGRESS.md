@@ -1,6 +1,12 @@
-# PROGRESS — Japanese N5 Learning Hub
+# PROGRESS — Learning Hub (Tiếng Nhật · Tiếng Anh · Chứng chỉ · Tiến độ)
 
-Cập nhật: 2026-12-05, kết thúc phiên 18. Trạng thái dựa trên kết quả kiểm thử: **122/122 test pass**, frontend build sạch.
+Cập nhật: 2026-12-07, kết thúc phiên 19. Từ phiên 19, dự án mở rộng từ "N5 Learning Hub" thành **Learning Hub** đa môn. Thiết kế + các phase tiếp theo: [ROADMAP_LEARNING_HUB.md](ROADMAP_LEARNING_HUB.md), ADR-037.
+
+Trạng thái kiểm thử phiên 19 (máy hiện tại thiếu `data/raw/` và bản chép đề, vì các thư mục này bị gitignore):
+- **72 test pass** = 60 test chạy độc lập dữ liệu + 12 test mới `test_tracks.py`. 61 test cần import đầy đủ báo lỗi môi trường, không phải lỗi code; bảng baseline trước khi sửa cho kết quả y hệt.
+- Chạy toàn bộ test API/dữ liệu trên **bản sao `hub.sqlite` thật** (plugin tạm thay bước import): code mới và code cũ cho **cùng kết quả 95 pass / 23 fail**. 23 fail có sẵn do thiếu file audio/ảnh/đề gốc trên máy này.
+- Frontend build sạch.
+- Trên máy có đủ dữ liệu: 122 test cũ + 12 test mới.
 
 ## Tóm tắt các phiên
 | Phiên | Nội dung | Kết quả |
@@ -32,6 +38,7 @@ Cập nhật: 2026-12-05, kết thúc phiên 18. Trạng thái dựa trên kết
 | 17c | **Bộ ôn 02/12 + khung "Bộ ôn ngữ pháp đã soạn"**: đề thật 2021-12 đạt 53/67 (từ vựng 21/21, ngữ pháp+đọc 14/22, nghe 18/24); lỗi 文法: 先生に会う, いそがしい日は (đối lập), ひまなとき, 2 câu ★. 14 câu `sets/weak_20261202.json` (`SET_N5_GRAMMAR_WEAK_20261202`, điểm GRA_030/047/123/110/042/027/005); luật sạch, 2 AI giải mù khớp 14/14 (cả seq ★). Các điểm này chưa từng sai trong app nên bài ôn điểm yếu không lấy tới → `exam_overview` thêm `sets` (study_set) và trang Thi thử có khung riêng để luyện từng bộ (không đưa vào danh sách Đề thi) | 119 test |
 | 17d | **Ôn ngữ pháp chọn bài bất kỳ** (ADR-028b): trang Ngữ pháp thay "Từ bài–Đến bài" bằng các nút chọn bài (vd 13, 17, 20, 23, 24), mỗi nút hiện câu chưa làm hoặc đang sai / tổng và ✗ đang sai; số câu chia đều cho các bài đã chọn, câu đang sai và câu chưa làm ra trước. `AttemptStart.lessons`, `GET /api/stats/grammar-lessons` | 120 test |
 | 17e | **Trang Kế hoạch** (ADR-035): kế hoạch 4 ngày cuối trước kỳ thi 06/12 (nghe ① YT 2025-07, ② 2013-07, ③ cả đề 2018, ④ YT 2025-12, 問題例, ôn câu sai; ngữ pháp bài 13/17/20/23/24 + bộ 02/12) có ô tích và link tới đúng trang; khung "Kế hoạch hôm nay" ở Tổng quan. Nội dung lưu trong `settings` (`PUT /api/plan`) | 121 test |
+| 19 | **Nền tảng Learning Hub đa môn** (ADR-037, Phase 0 của [ROADMAP](ROADMAP_LEARNING_HUB.md)):<br>- **Track**: bảng `tracks` (JLPT_N5, JLPT_N4, VSTEP_B1, AWS_DVA_C03) và cột `track` ở `exams` / `exam_attempts` / `srs_cards`; dữ liệu cũ = JLPT_N5.<br>- **Exam profile** `learning/profiles.py`: phần thi, thời gian, thang điểm, mốc đỗ, trọng số domain, URL nguồn chính thức. Đã kiểm chứng 07/12: AWS DVA-C02 ngừng 30/11/2026 → dùng **DVA-C03**.<br>- Mọi truy vấn thi/thống kê/câu sai/hoạt động lọc theo track.<br>- Câu **multiple response** (chọn đủ mới đúng; luyện tập có nút "Chốt đáp án").<br>- Đề một khối giờ (AWS 130 phút / 65 câu, chia tỉ lệ).<br>- Ước lượng 3 loại (`jlpt`, `scaled` 100–1000, `band10` VSTEP).<br>- Nhãn nguồn câu hỏi lấy từ `source_type` / `is_official` thật (trước đây đoán theo tiền tố `BANK_`, gắn sai nhãn cho bộ `SET_`).<br>- API `GET/PATCH /api/tracks`.<br>- Giao diện: tiêu đề "Learning Hub", thanh module chia nhóm Ngôn ngữ / Chứng chỉ / Tiến độ.<br>- Người dùng chốt: 1 hub gồm lõi chung + module; đổi tên thư mục `D:\Japanese` → `D:\LearningHub` và repo → `learning-hub`. | 72 test chạy được trên máy này (+12) |
 | 18 | **Đề thi thử Dungmori MJT** (ADR-036): `scripts/dungmori_exam.py` chuyển trang kết quả Dungmori của người học thành bản chép + `mondai.pdf` + đáp án + bài làm; nghe = Whisper + agent chép; 2 AI giải mù khớp đáp án Dungmori 67/67 → đề `EXAM_N5_DM_1271` (`exam_type=publisher_mock`, nhãn "Đề thi thử Dungmori" ở Thi thử/Luyện nghe), 23/24 câu nghe có mốc. Lệnh `attempt` phát lại bài làm thành lượt thi đã nộp (51/67: 18/21, 15/22, 18/24, khớp Dungmori 134/180). `source_id_for` nhận thư mục `SRC_DM_` | 122 test |
 
 ## Độ phủ kiến thức N5: ĐÃ ĐỦ, không cần thu thập thêm tài liệu
@@ -73,6 +80,11 @@ Ký hiệu trạng thái:
 | Analytics §14 | ✅ | Trang Thống kê: thời gian học (ước tính), hoạt động 30 ngày, tỉ lệ nhớ SRS theo loại, lịch sử thi theo phần, mondai yếu, điểm ngữ pháp yếu, câu sai lặp lại. Đọc/nghe tính theo phần thi (chưa tách kỹ năng con). |
 | Backup/restore | ✅ | Dashboard: tải bản sao lưu / khôi phục từ file (ADR-024); bản trước khi khôi phục lưu ở `data/database/backups/`. |
 | Offline | ✅ | |
+| **Learning Hub — nền tảng track/profile** (ADR-037) | ✅ | `test_tracks.py`: lọc theo track, timing/chấm theo profile, multi-select, migration DB cũ + bản sao DB thật chấm lại ra cùng kết quả. |
+| Learning Hub — Tiến độ (Phase 1) | ⬜ | `study_sessions`, `weekly_reviews`, `lab_evidence`, trang `#/progress`, export JSON/CSV. |
+| Learning Hub — Chứng chỉ AWS DVA-C03 (Phase 2) | ⬜ | Profile + chấm điểm đã sẵn; còn thiếu nội dung, kiểm chứng, UI `#/cert`. |
+| Learning Hub — JLPT N4 (Phase 3) | ⬜ | Profile đã sẵn (25/55/35 phút). Mốc đỗ 90 (38/19) cần đối chiếu lại jlpt.jp. |
+| Learning Hub — Tiếng Anh VSTEP B1 (Phase 4) | ⬜ | Profile L/R đã sẵn; Writing/Speaking chấm theo rubric chưa làm. |
 
 ## Đánh giá các nguồn không tải được / không nên tải
 | Nguồn | Có cần không? | Lý do |
@@ -99,8 +111,20 @@ Ký hiệu trạng thái:
 - Hội thoại do AI soạn: đã qua luật + 2 vòng rà soát, nhưng có thể còn câu hơi "sách vở". Sửa trong `data/normalized/kaiwa/kaiwa.json` (ghi `review_log`) rồi `import`; loại: `excluded: true`. Một số từ đời thường ngoài kho từ vựng (サラダ, ラーメン, しゅっちょう…) có trong câu nhưng không gắn tham chiếu.
 - Khôi phục thay **toàn bộ** DB (cả nội dung học); bản sao lưu cũ cần chạy `hub import` để lấy nội dung mới. Không hợp nhất 2 bản.
 - Vài câu dùng mẫu mà một số danh sách xếp N4 (～ないと, いくら～ても, ～たことがある): đúng theo 135 điểm của dự án (Minna 1–25).
+- (Phiên 19) **Máy hiện tại thiếu `data/raw/` và bản chép đề `data/normalized/exams/EXAM_N5_*.json`**, vì cả hai bị gitignore. Hệ quả: `hub import` và fixture `imported` lỗi (`SRC_DRIVE_TONG_HOP_TU_VUNG_N5` chưa đăng ký) → 61 test báo lỗi môi trường. **Không chạy `hub import` trên DB thật ở máy này** cho đến khi chép đủ dữ liệu (xem README "Chuyển sang máy khác").
+- (Phiên 19) `test_generated_ids_are_stable` không ổn định: kết quả phụ thuộc `PYTHONHASHSEED` (seed 0 pass, 1–4 fail, cả với code trước phiên 19). Bộ sinh câu 表記 (`learning/question_gen.py`) duyệt `set` chuỗi nên phương án nhiễu có thể đổi giữa các lần `import`. Chưa sửa: sửa sẽ đổi phương án của các câu đã có trong lịch sử làm bài; cần quyết định riêng.
+- (Phiên 19) Profile N4: mốc đỗ 90/180 và sàn 38/19 lấy từ trích dẫn tìm kiếm vì jlpt.jp bảo trì ngày 07/12/2026; phải đối chiếu lại trước Phase 3. Lịch JLPT 2027 chưa công bố.
+- (Phiên 19) Câu đã trả lời trong lượt luyện tập rồi bị đổi track không xảy ra; câu hỏi lấy track qua `exam_id`, nên một đề không được chuyển sang track khác sau khi đã có lượt làm.
 
 ## Việc tiếp theo (theo thứ tự)
-1. Upload tệp / ZIP qua UI cho Thư viện nguồn (M01) — người dùng hoãn lại (phiên 10).
-2. (Tuỳ chọn) Chiều Việt→Nhật cho thẻ ngữ pháp/kanji.
-3. (Tuỳ chọn) Nút "Nghe câu này" ở màn Duyệt dữ liệu (hiện chỉ ở Thi thử).
+Chi tiết từng phase: [ROADMAP_LEARNING_HUB.md](ROADMAP_LEARNING_HUB.md).
+1. Người dùng đổi tên repo GitHub `Japanese` → `learning-hub` (Settings → General). Máy chưa có `gh` CLI. Sau đó cập nhật `git remote set-url origin https://github.com/Vulong112200/learning-hub.git`.
+2. **Phase 1 — Tiến độ**: trước 01/2027, để ghi giờ học ngay từ đầu năm.
+3. **Phase 2 — AWS DVA-C03**: thi cuối 05/2027.
+4. **Phase 3 — JLPT N4** (Minna 26–50): thi 07/2027.
+5. **Phase 4 — Tiếng Anh VSTEP B1.**
+6. **Phase 5 — nhập bài Udemy** (cuối tháng) + skill vận hành.
+7. Việc cũ của N5 (hoãn):
+   - upload tệp / ZIP qua UI (M01);
+   - chiều Việt→Nhật cho thẻ ngữ pháp/kanji;
+   - nút "Nghe câu này" ở màn Duyệt.

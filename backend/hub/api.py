@@ -19,6 +19,7 @@ from .ingestion import flashcards_csv as fc
 from .ingestion import pipeline
 from .learning import analytics
 from .learning import exam as examlib
+from .learning import profiles
 from .learning import srs
 from .validation import reference as ref
 
@@ -424,20 +425,49 @@ def srs_recalled(card_id: int, conn=Depends(get_conn)):
     return {"ok": True}
 
 
-def _latest_score(conn) -> dict:
-    """examlib.score over the latest answer of each question in submitted attempts (ADR-021)."""
-    latest = repo.latest_answers(conn)
-    return examlib.score(_scoring_questions(conn, list(latest)), {k: v["answer"] for k, v in latest.items()})
+# ---------- learning tracks (ADR-037) ----------
+TrackId = Literal[tuple(profiles.PROFILES)]   # JLPT_N5 | JLPT_N4 | VSTEP_B1 | AWS_DVA_C03
+
+
+@router.get("/tracks")
+def tracks(conn=Depends(get_conn)):
+    """Every track with what the learner set (exam date, weekly target) and its exam profile."""
+    return [{**t, **profiles.summary(t["track"])} for t in repo.list_tracks(conn) if t["track"] in profiles.PROFILES]
+
+
+class TrackEdit(BaseModel):   # partial update: only the fields sent are saved; null clears a value
+    exam_date: date | None = None
+    weekly_target_hours: float | None = Field(None, ge=0, le=80)
+    active: bool | None = None
+
+
+@router.patch("/tracks/{track}")
+def edit_track(track: TrackId, body: TrackEdit, conn=Depends(get_conn)):
+    fields = body.model_dump(exclude_unset=True)
+    if "exam_date" in fields and fields["exam_date"] is not None:
+        fields["exam_date"] = fields["exam_date"].isoformat()
+    if "active" in fields:
+        fields["active"] = int(bool(fields["active"]))
+    repo.update_track(conn, track, **fields)
+    conn.commit()
+    return next(t for t in tracks(conn) if t["track"] == track)
+
+
+def _latest_score(conn, track: str = profiles.DEFAULT_TRACK) -> dict:
+    """examlib.score over the latest answer of each question in submitted attempts of one track (ADR-021)."""
+    latest = repo.latest_answers(conn, track)
+    return examlib.score(_scoring_questions(conn, list(latest)), {k: v["answer"] for k, v in latest.items()},
+                         profiles.section_order(track))
 
 
 DEFAULT_GOAL = 30
 
 
 @router.get("/stats/dashboard")
-def stats(conn=Depends(get_conn)):
-    d = repo.dashboard(conn)
-    d["weak_grammar_points"] = _latest_score(conn)["weak_grammar_points"]
-    today = repo.activity(conn, repo.now().date().isoformat())
+def stats(track: TrackId = profiles.DEFAULT_TRACK, conn=Depends(get_conn)):
+    d = repo.dashboard(conn, track)
+    d["weak_grammar_points"] = _latest_score(conn, track)["weak_grammar_points"]
+    today = repo.activity(conn, repo.now().date().isoformat(), track)
     d["daily_goal"] = int(repo.get_setting(conn, "daily_goal", str(DEFAULT_GOAL)))
     d["done_today"] = len(today)
     d["study_seconds_today"] = analytics.active_seconds([e["t"] for e in today])
@@ -454,19 +484,21 @@ def stats(conn=Depends(get_conn)):
 
 
 @router.get("/stats/analytics")
-def analytics_view(days: int = Query(30, ge=7, le=365), conn=Depends(get_conn)):
-    daily = repo.daily_activity(conn, days)
-    s = _latest_score(conn)
+def analytics_view(days: int = Query(30, ge=7, le=365), track: TrackId = profiles.DEFAULT_TRACK,
+                   conn=Depends(get_conn)):
+    daily = repo.daily_activity(conn, days, track)
+    s = _latest_score(conn, track)
     return {
+        "track": track,
         "daily": daily,
-        "study_seconds_total": analytics.active_seconds([e["t"] for e in repo.activity(conn)]),
+        "study_seconds_total": analytics.active_seconds([e["t"] for e in repo.activity(conn, track=track)]),
         "study_seconds_period": sum(x["seconds"] for x in daily),
-        "srs_retention": repo.srs_retention(conn, daily[0]["date"]),
-        "attempts": repo.attempt_trend(conn),
+        "srs_retention": repo.srs_retention(conn, daily[0]["date"], track),
+        "attempts": repo.attempt_trend(conn, track=track),
         "by_section": s["by_section"],
         "by_mondai": s["by_mondai"],
         "weak_grammar_points": s["weak_grammar_points"],
-        "repeated_mistakes": repo.repeated_mistakes(conn),
+        "repeated_mistakes": repo.repeated_mistakes(conn, track=track),
     }
 
 
@@ -555,9 +587,10 @@ def tick_plan_task(tid: str, body: PlanTaskDone, conn=Depends(get_conn)):
 
 # ---------- mock exam (spec Part 9, 10) ----------
 PUBLIC_EXTRA = ("target", "star_position", "options_are_glyph_images", "options_are_pictures", "options_audio_only",
-                "has_illustration", "audio_start", "audio_end")
+                "has_illustration", "audio_start", "audio_end",
+                "select_count", "task_id")   # "Choose TWO" is printed on the real paper; task_id = exam-guide topic
 REVEAL_EXTRA = ("option_explanations", "expected_sequence", "expected_sequence_note", "grammar_id", "grammar_pattern",
-                "passage_translation_vi", "transcript_gloss")
+                "passage_translation_vi", "transcript_gloss", "references")   # references: official docs [{title,url}]
 
 
 TOPIC_EXAMS = {"numbers": "BANK_N5_NUMBERS"}
@@ -567,16 +600,17 @@ SOURCE_EXAM_TYPE = {"official": "official_sample", "past": "past_exam", "generat
 
 class AttemptStart(BaseModel):
     mode: Literal["exam", "practice"] = "exam"
+    track: TrackId = profiles.DEFAULT_TRACK          # ADR-037; a stored exam (exam_id) uses its own track
     exam_id: str | None = None                       # Mode A/B: a stored exam, original order
-    section: Literal["vocabulary", "grammar_reading", "listening"] | None = None   # Mode C
+    section: str | None = Field(None, pattern=r"^[a-z_]{1,40}$")   # Mode C; must be a section of the track
     mondai_type: str | None = Field(None, max_length=50)                              # Mode D
     source: Literal["all", "official", "past", "generated", "video"] = "all"
     mistakes_only: bool = False                      # Mode E
     from_attempt: str | None = Field(None, pattern=r"^ATT_\w+$")   # redo the not-correct questions of one attempt
     grammar_id: str | None = Field(None, pattern=r"^GRA_\d{6}$")   # questions of one grammar point
-    lesson_from: int | None = Field(None, ge=1, le=26)   # grammar questions of lessons from..to; 26 = N5 bổ sung
-    lesson_to: int | None = Field(None, ge=1, le=26)
-    lessons: list[Annotated[int, Field(ge=1, le=26)]] | None = Field(None, max_length=26)   # any set of lessons
+    lesson_from: int | None = Field(None, ge=1, le=60)   # grammar questions of lessons from..to (range: profile)
+    lesson_to: int | None = Field(None, ge=1, le=60)
+    lessons: list[Annotated[int, Field(ge=1, le=60)]] | None = Field(None, max_length=30)   # any set of lessons
     topic: Literal["numbers"] | None = None           # numbers/counters/dates reading questions (ADR-029)
     number_categories: list[str] | None = Field(None, max_length=50)   # numbers groups to practise (ADR-031)
     weak_points: bool = False                        # recency-aware weak-point drill (ADR-033); ignores limit
@@ -586,32 +620,44 @@ class AttemptStart(BaseModel):
 
 
 class AnswerSave(BaseModel):
-    answer: list[str] | None = Field(None, max_length=4)
+    answer: list[str] | None = Field(None, max_length=6)   # multiple_choice ("Choose TWO/THREE") sends several
     flagged: bool = False
 
 
-def _sections_for(questions: list[dict], body: AttemptStart, exam: dict | None) -> list[dict]:
-    """Group questions by section (exam order) and freeze each section's time limit."""
+def _sections_for(questions: list[dict], body: AttemptStart, exam: dict | None, track: str) -> list[dict]:
+    """Group questions by section (exam order) and freeze each section's time limit. A track whose paper is one timed
+    block (profile single_block, e.g. AWS) gets one section; 'current' timing is then pro rata of the full paper."""
+    block = profiles.get(track).get("single_block")
+    untimed = body.mode == "practice" or body.timing == "none"
+    if block:
+        if untimed:
+            dur = None
+        elif body.timing == "custom":
+            dur = body.time_limit_min * 60
+        else:      # original/current: the official time for a full paper, pro rata for a shorter set
+            dur = round(block["minutes"] * 60 * min(1, len(questions) / block["questions"]))
+        return [{"section_id": block["key"], "section": block["key"], "name": block["name"], "duration_sec": dur,
+                 "question_ids": [q["question_id"] for q in questions]}]
     meta = {s["section_id"]: s for s in (exam or {}).get("sections", [])}
     groups: dict[str, list[dict]] = {}
     for q in questions:
         groups.setdefault(q["section"], []).append(q)
-    order = sorted(groups, key=lambda s: examlib.SECTION_ORDER.index(s) if s in examlib.SECTION_ORDER else 9)
+    order = profiles.section_order(track)
     total = len(questions)
     out = []
-    for s in order:
+    for s in sorted(groups, key=lambda s: order.index(s) if s in order else 9):
         qs = groups[s]
         m = meta.get(qs[0]["section_id"], {})
-        if body.mode == "practice" or body.timing == "none":
+        if untimed:
             dur = None
         elif body.timing == "original":
             dur = m["duration_minutes"] * 60 if m.get("duration_minutes") else None   # historical paper: as recorded
         elif body.timing == "current":
-            dur = examlib.CURRENT_TIMING_MIN.get(s, 30) * 60
+            dur = (profiles.current_minutes(track, s) or 30) * 60
         else:
             dur = round(body.time_limit_min * 60 * len(qs) / total)
         out.append({"section_id": qs[0]["section_id"] or s, "section": s,
-                    "name": m.get("name") or examlib.SECTION_NAMES.get(s, s), "duration_sec": dur,
+                    "name": m.get("name") or profiles.section_name(track, s), "duration_sec": dur,
                     "question_ids": [q["question_id"] for q in qs]})
     return out
 
@@ -659,7 +705,7 @@ def _lessons_label(ls: list[int]) -> str:
 
 
 @router.get("/stats/grammar-lessons")
-def grammar_lesson_stats(conn=Depends(get_conn)):
+def grammar_lesson_stats(conn=Depends(get_conn)):   # JLPT N5 only until N4 grammar exists (ADR-037)
     """Per lesson (26 = N5 bổ sung): grammar questions in the bank, and how many are still to do (never answered or
     last answer wrong) / wrong, so weak lessons can be picked for practice."""
     last = {h["question_id"]: h for h in repo.grammar_answer_history(conn)}
@@ -704,18 +750,33 @@ def weak_points_view(conn=Depends(get_conn)):
 
 
 @router.get("/exams")
-def exams(conn=Depends(get_conn)):
-    return repo.exam_overview(conn)
+def exams(track: TrackId = profiles.DEFAULT_TRACK, conn=Depends(get_conn)):
+    return repo.exam_overview(conn, track)
 
 
 @router.post("/attempts", status_code=201)
 def start_attempt(body: AttemptStart, conn=Depends(get_conn)):
     if body.timing == "custom" and not body.time_limit_min:
         raise HTTPException(422, "timing=custom cần time_limit_min")
+    track = body.track
+    if body.exam_id:
+        row = conn.execute("SELECT track FROM exams WHERE exam_id=?", (body.exam_id,)).fetchone()
+        if not row:
+            raise HTTPException(404, "Không có đề này")
+        track = row["track"]
+    sections = profiles.section_order(track)
+    if body.section and body.section not in sections:
+        raise HTTPException(422, f"Phần '{body.section}' không thuộc {profiles.get(track)['title_vi']}")
+    japanese_only = body.weak_points or body.grammar_id or body.lesson_from or body.lessons or body.topic
+    if japanese_only and track != profiles.DEFAULT_TRACK:
+        raise HTTPException(422, "Bộ lọc ngữ pháp/số đếm hiện chỉ có cho JLPT N5")
     rng = (body.lesson_from, body.lesson_to) if body.lesson_from or body.lesson_to else None
     if rng and (None in rng or rng[0] > rng[1]):
         raise HTTPException(422, "Cần cả lesson_from và lesson_to, với from ≤ to")
     lessons = sorted(set(body.lessons or (range(rng[0], rng[1] + 1) if rng else []))) or None
+    allowed = profiles.lesson_range(body.track)
+    if lessons and (not allowed or lessons[0] < allowed[0] or lessons[-1] > allowed[1]):
+        raise HTTPException(422, f"Bài ngoài phạm vi {allowed[0]}–{allowed[1]}" if allowed else "Track này không chia bài")
     exam = None
     if body.exam_id:
         row = conn.execute("SELECT * FROM exams WHERE exam_id=?", (body.exam_id,)).fetchone()
@@ -723,9 +784,9 @@ def start_attempt(body: AttemptStart, conn=Depends(get_conn)):
             raise HTTPException(404, "Không có đề này")
         exam = json.loads(row["data_json"])
         qs = repo.questions_where(conn, exam_id=body.exam_id, section=body.section)
-        title = row["title"] + (f" · {examlib.SECTION_NAMES.get(body.section, body.section)}" if body.section else "")
+        title = row["title"] + (f" · {profiles.section_name(track, body.section)}" if body.section else "")
     else:
-        ids = repo.mistake_question_ids(conn) if body.mistakes_only else None
+        ids = repo.mistake_question_ids(conn, track) if body.mistakes_only else None
         if body.weak_points:
             ids = _weak_drill(conn)["question_ids"]
         src = None
@@ -733,12 +794,14 @@ def start_attempt(body: AttemptStart, conn=Depends(get_conn)):
             src = repo.get_attempt(conn, body.from_attempt)
             if not src:
                 raise HTTPException(404, "Không có lần làm bài này")
+            track = src["track"]
             if not src["result"]:
                 raise HTTPException(409, "Lần làm bài này chưa nộp")
             ids = [q for q, s in src["result"]["per_question"].items() if s != "correct"]
         qs = repo.questions_where(conn, exam_id=TOPIC_EXAMS.get(body.topic or ""), section=body.section, mondai_type=body.mondai_type, ids=ids,
                                   exam_type=SOURCE_EXAM_TYPE.get(body.source), grammar_id=body.grammar_id,
-                                  grammar_lessons=lessons, categories=body.number_categories or None)
+                                  grammar_lessons=lessons, categories=body.number_categories or None,
+                                  track=None if src else track)   # a redo keeps exactly that attempt's questions
         groups: dict[str, list[dict]] = {}      # a passage's questions are drawn together, never split
         for q in qs:
             groups.setdefault(q["passage_id"] or q["question_id"], []).append(q)
@@ -751,12 +814,14 @@ def start_attempt(body: AttemptStart, conn=Depends(get_conn)):
                     break
                 picked += g
         qs = sorted(picked, key=lambda q: (
-            examlib.SECTION_ORDER.index(q["section"]) if q["section"] in examlib.SECTION_ORDER else 9,
+            sections.index(q["section"]) if q["section"] in sections else 9,
             q["mondai_no"] or 0, q["exam_id"], q["passage_id"] or "", q["number"] or 0))
+        if profiles.get(track).get("single_block"):     # domains are mixed in the real paper, so mix them here
+            qs = random.sample(qs, len(qs))
         parts = ["Ôn điểm yếu ngữ pháp" if body.weak_points else "Ôn câu sai" if body.mistakes_only or src
                  else "Luyện tập", src["title"] if src else "",
                  "Số đếm & ngày tháng" if body.topic == "numbers" else "",
-                 examlib.SECTION_NAMES.get(body.section or "", ""),
+                 profiles.section_name(track, body.section) if body.section else "",
                  {"kanji_reading": "漢字読み", "orthography": "表記"}.get(body.mondai_type or "", body.mondai_type or ""),
                  (json.loads(qs[0]["extra_json"]).get("grammar_pattern") or body.grammar_id)
                  if body.grammar_id and qs else "",
@@ -765,15 +830,15 @@ def start_attempt(body: AttemptStart, conn=Depends(get_conn)):
     if not qs:
         raise HTTPException(404, "Không có câu hỏi phù hợp")
     attempt_id = f"ATT_{repo.now():%Y%m%d_%H%M%S}_{os.urandom(2).hex()}"
-    config = {"filter": body.model_dump(), "sections": _sections_for(qs, body, exam)}
-    repo.create_attempt(conn, attempt_id, body.exam_id, title, body.mode, config)
+    config = {"filter": {**body.model_dump(), "track": track}, "sections": _sections_for(qs, body, exam, track)}
+    repo.create_attempt(conn, attempt_id, body.exam_id, title, body.mode, config, track)
     conn.commit()
     return attempt_view(conn, attempt_id)
 
 
 @router.get("/attempts")
-def attempts(conn=Depends(get_conn)):
-    return repo.list_attempts(conn)
+def attempts(track: TrackId | None = profiles.DEFAULT_TRACK, conn=Depends(get_conn)):
+    return repo.list_attempts(conn, track=track)
 
 
 def _section_of(a: dict, qid: str) -> int:
@@ -817,6 +882,13 @@ def attempt_view(conn, attempt_id: str) -> dict:
     def reveal(qid):
         return done or (a["mode"] == "practice" and bool((answers.get(qid) or {}).get("answer")))
     questions = [public_question(dict(by_id[q]), reveal(q)) for q in ids if q in by_id]
+    eids = sorted({q["exam_id"] for q in questions if q["exam_id"]})
+    meta = {r["exam_id"]: {"source_type": r["source_type"], "is_official": bool(r["is_official"]),
+                           "exam_type": r["exam_type"]} for r in conn.execute(      # real provenance label (ADR-037)
+        f"SELECT exam_id, source_type, is_official, exam_type FROM exams WHERE exam_id IN ({','.join('?' * len(eids)) or 'NULL'})",
+        eids)}
+    for q in questions:
+        q["source"] = meta.get(q["exam_id"])
     if not done and a["mode"] == "exam":
         answers = {k: {**v, "is_correct": None} for k, v in answers.items()}
     pids = {q["passage_id"] for q in questions if q["passage_id"]}
@@ -828,7 +900,7 @@ def attempt_view(conn, attempt_id: str) -> dict:
                  "current" if a["mode"] == "practice" or i == cur else "upcoming"}
                 for i, s in enumerate(a["config"]["sections"])]
     return {**{k: a[k] for k in ("attempt_id", "exam_id", "title", "mode", "started_at", "submitted_at",
-                                 "current_section", "result")},
+                                 "current_section", "result", "track")},
             "filter": a["config"]["filter"], "sections": sections, "remaining_sec": _remaining(a),
             "questions": questions, "passages": passages, "answers": answers}
 
@@ -903,8 +975,8 @@ def submit(attempt_id: str, conn=Depends(get_conn)):
     ids = [qid for s in a["config"]["sections"] for qid in s["question_ids"]]
     qs = _scoring_questions(conn, ids)
     answers = {k: v["answer"] for k, v in repo.attempt_answers(conn, attempt_id).items()}
-    result = examlib.score(qs, answers)
-    result["readiness"] = examlib.readiness(result["by_section"])
+    result = examlib.score(qs, answers, profiles.section_order(a["track"]))
+    result["readiness"] = examlib.readiness(result["by_section"], a["track"])
     repo.finish_attempt(conn, attempt_id, result)
     conn.commit()
     return attempt_view(conn, attempt_id)
@@ -980,7 +1052,7 @@ async def restore(request: Request, conn=Depends(get_conn)):
 
 
 def create_app() -> FastAPI:
-    app = FastAPI(title="Japanese N5 Learning Hub")
+    app = FastAPI(title="Learning Hub")
     app.include_router(router)
     dist = ROOT / "frontend" / "dist"
     if dist.exists():

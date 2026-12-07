@@ -1,10 +1,15 @@
-# Japanese N5 Learning Hub
+# Learning Hub
 
-Ứng dụng ôn tập JLPT N5 local-first, chạy offline. Mọi dữ liệu đều truy được nguồn gốc; chỉ người dùng mới xác minh được dữ liệu.
+Ứng dụng học và thi thử local-first, chạy offline, cho một người học. Gồm nhiều môn trong một app:
+- **Ngôn ngữ**: Tiếng Nhật JLPT N5 (đầy đủ), N4 (đang làm); Tiếng Anh VSTEP B1 (dự kiến).
+- **Chứng chỉ**: AWS Certified Developer – Associate DVA-C03 (dự kiến).
+- **Tiến độ**: gộp mọi môn (dự kiến).
+
+Lộ trình và thiết kế: `docs/ROADMAP_LEARNING_HUB.md`. Dự án bắt đầu là "Japanese N5 Learning Hub"; hướng dẫn sử dụng bên dưới hiện mô tả phần Tiếng Nhật. Mọi dữ liệu đều truy được nguồn gốc; chỉ người dùng mới xác minh được dữ liệu.
 
 ## Cài đặt (Windows)
 ```powershell
-cd D:\Japanese
+cd D:\LearningHub
 python -m venv backend\.venv
 backend\.venv\Scripts\python -m pip install -r backend\requirements.txt
 cd frontend; npm ci; npm run build; cd ..
@@ -17,7 +22,7 @@ Tuỳ chọn:
 
 ## Chạy
 ```powershell
-cd D:\Japanese\backend
+cd D:\LearningHub\backend
 .venv\Scripts\python -m hub build-reference   # lần đầu: tải + dựng từ điển JMdict/KANJIDIC2 (~60 MB)
 .venv\Scripts\python -m hub import        # nhập/cập nhật dữ liệu từ docs/N5 + áp bản sửa đã duyệt (an toàn khi chạy lại)
 .venv\Scripts\python -m hub serve         # mở http://127.0.0.1:8000
@@ -36,12 +41,12 @@ Phát triển giao diện: chạy `npm run dev` trong `frontend/`. Lệnh này p
 
 ## Kiểm thử
 ```powershell
-cd D:\Japanese\backend; .venv\Scripts\python -m pytest tests -q
-cd D:\Japanese\frontend; npm run build    # gồm kiểm tra kiểu TypeScript
+cd D:\LearningHub\backend; .venv\Scripts\python -m pytest tests -q
+cd D:\LearningHub\frontend; npm run build    # gồm kiểm tra kiểu TypeScript
 ```
 
 ## Hướng dẫn sử dụng
-Mở http://127.0.0.1:8000 sau khi chạy `hub serve`. Thanh menu trên cùng có các trang dưới đây.
+Mở http://127.0.0.1:8000 sau khi chạy `hub serve`. Thanh trên cùng chọn môn (nhóm Ngôn ngữ / Chứng chỉ / Tiến độ; môn chỉ hiện khi đã có màn hình). Hàng dưới là các trang của môn đang chọn. Phần dưới đây là các trang của **Tiếng Nhật**.
 
 **1. Bắt đầu mỗi ngày ở Tổng quan**
 - Khung **"Học gì tiếp"** gợi ý việc nên làm dựa trên dữ liệu học thật của bạn, theo thứ tự ưu tiên: thẻ đến hạn → câu từng làm sai → điểm ngữ pháp yếu → thi thử → thẻ mới.
@@ -124,5 +129,6 @@ JMdict và KANJIDIC2 thuộc © Electronic Dictionary Research and Development G
 - `CLAUDE.md`: hướng dẫn cho các session Claude Code (cấu trúc, lệnh, quy tắc dữ liệu, quy trình rà soát).
 - `docs/PROGRESS.md`: tiến độ và trạng thái module.
 - `docs/ARCHITECTURE.md`: sơ đồ và các ADR.
+- `docs/ROADMAP_LEARNING_HUB.md`: thiết kế đa môn và các phase (Tiến độ, AWS, N4, VSTEP, Udemy).
 - `docs/DATA_DICTIONARY.md`: định nghĩa dữ liệu.
 - `docs/IMPORT_REPORT.md`, `docs/SOURCE_CATALOG.md`, `docs/DATA_QUALITY_REPORT.md`: báo cáo được sinh từ DB.

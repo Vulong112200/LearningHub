@@ -13,6 +13,17 @@ export const MONDAI_LABEL: Record<string, string> = {
   task_based: '課題理解', point_comprehension: 'ポイント理解', verbal_expression: '発話表現', quick_response: '即時応答',
 }
 
+/** Provenance label from the exam's real source_type/is_official (never guessed from the id, ADR-037). */
+export function SourceTag({ s }: { s: { source_type: string; is_official: boolean | number; exam_type: string } | null | undefined }) {
+  if (!s) return null
+  return s.exam_type === 'video_practice' ? <Tag tone="amber">Đề nghe luyện từ video YouTube · đáp án video + 2 AI đối chiếu</Tag>
+    : s.exam_type === 'publisher_mock' ? <Tag tone="amber">Đề thi thử Dungmori · đáp án Dungmori + 2 AI đối chiếu</Tag>
+    : s.is_official ? <Tag tone="emerald">OFFICIAL · đáp án theo 正解</Tag>
+    : s.source_type === 'COMMUNITY_KEY' ? <Tag tone="indigo">Đề thật · đáp án cộng đồng + AI đối chiếu</Tag>
+    : s.source_type === 'AI_ANSWERED' ? <Tag tone="indigo">Đề thật · đáp án do 2 AI giải độc lập</Tag>
+    : <Tag tone="amber">AI_GENERATED · không phải đề chính thức</Tag>
+}
+
 // ?id=ATT_... in the hash keeps an attempt open across reloads (answers are auto-saved on the server).
 const SOURCE_EXAM_TYPE: Record<string, string> = { official: 'official_sample', past: 'past_exam', generated: 'question_bank', video: 'video_practice' }
 const hashId = () => new URLSearchParams(location.hash.split('?')[1] ?? '').get('id')
@@ -112,12 +123,7 @@ function ExamHome() {
             <div className="min-w-0 flex-1">
               <div className="jp font-medium">{e.title}</div>
               <div className="mt-1 flex flex-wrap gap-1.5 text-xs">
-                {e.exam_type === 'video_practice' ? <Tag tone="amber">Đề nghe luyện từ video YouTube · đáp án video + 2 AI đối chiếu</Tag>
-                  : e.exam_type === 'publisher_mock' ? <Tag tone="amber">Đề thi thử Dungmori · đáp án Dungmori + 2 AI đối chiếu</Tag>
-                  : e.is_official ? <Tag tone="emerald">OFFICIAL · đáp án theo 正解</Tag>
-                  : e.source_type === 'COMMUNITY_KEY' ? <Tag tone="indigo">Đề thật · đáp án cộng đồng + AI đối chiếu</Tag>
-                  : e.source_type === 'AI_ANSWERED' ? <Tag tone="indigo">Đề thật · đáp án do 2 AI giải độc lập</Tag>
-                  : <Tag tone="amber">AI_GENERATED</Tag>}
+                <SourceTag s={e} />
                 <Tag>{e.question_count} câu</Tag>
                 <Tag>{e.duration_minutes ? `${e.duration_minutes} phút` : 'Đề gốc không ghi thời gian'}</Tag>
                 {e.verification_status !== 'verified' && <Tag tone="amber">Bản chép chờ đối chiếu ảnh gốc</Tag>}
@@ -286,16 +292,17 @@ function Runner({ a, setA }: { a: Attempt; setA: (a: Attempt) => void }) {
     }
   }, [left, last, submit, advance, a.attempt_id, a.current_section])
 
-  const choose = async (qq: ExamQuestion, option: string | null, flagged = !!a.answers[qq.question_id]?.flagged) => {
+  /** answer: the full selection to save (null = keep the current one, e.g. when only the flag changes). */
+  const choose = async (qq: ExamQuestion, picked: string[] | null, flagged = !!a.answers[qq.question_id]?.flagged) => {
     const prev = a.answers[qq.question_id]
-    if (!exam && prev?.answer?.length && option !== null) return            // practice: one try per question
-    const answer = option === null ? prev?.answer ?? null : [option]
+    if (!exam && prev?.answer?.length && picked !== null) return            // practice: one try per question
+    const answer = picked === null ? prev?.answer ?? null : picked.length ? picked : null
     setA({ ...a, answers: { ...a.answers, [qq.question_id]: { answer, flagged, is_correct: prev?.is_correct ?? null } } })
     try {
       const r = await api.saveAnswer(a.attempt_id, qq.question_id, answer, flagged)
       if (r.question) {
         const revealed = r.question
-        setA({ ...a, questions: a.questions.map(x => x.question_id === qq.question_id ? revealed : x),
+        setA({ ...a, questions: a.questions.map(x => x.question_id === qq.question_id ? { ...revealed, source: x.source } : x),
           answers: { ...a.answers, [qq.question_id]: { answer, flagged, is_correct: r.is_correct ?? null } } })
       }
       setErr(null)
@@ -332,7 +339,7 @@ function Runner({ a, setA }: { a: Attempt; setA: (a: Attempt) => void }) {
       {err != null && <ErrorBox error={err} />}
 
       <div className="grid gap-4 lg:grid-cols-[1fr_260px]">
-        <QuestionCard key={q.question_id} q={q} a={a} pos={`${qIndex + 1}/${visible.length}`} onChoose={o => choose(q, o)}
+        <QuestionCard key={q.question_id} q={q} a={a} pos={`${qIndex + 1}/${visible.length}`} onChoose={sel => choose(q, sel)}
           onFlag={() => choose(q, null, !a.answers[q.question_id]?.flagged)} practice={!exam} />
         <aside className="space-y-3">
           <Panel title={`Đã làm ${visible.length - visible.filter(x => !answered(x.question_id)).length}/${visible.length}`}>
@@ -370,11 +377,22 @@ function Underline({ text, target }: { text: string; target?: string }) {
 }
 
 function QuestionCard({ q, a, pos, onChoose, onFlag, practice, review }: {
-  q: ExamQuestion; a: Attempt; pos: string; onChoose?: (o: string) => void; onFlag?: () => void; practice?: boolean; review?: boolean
+  q: ExamQuestion; a: Attempt; pos: string; onChoose?: (selection: string[]) => void; onFlag?: () => void; practice?: boolean; review?: boolean
 }) {
   const st = a.answers[q.question_id]
-  const picked = st?.answer ?? []
   const revealed = !!q.correct_answer
+  // multiple response ("Choose TWO"): exam mode saves every toggle; practice keeps a draft until "Chốt đáp án",
+  // because practice grades on the first answer sent
+  const multi = q.answer_type === 'multiple_choice'
+  const [draft, setDraft] = useState<string[]>([])
+  const drafting = multi && practice && !st?.answer?.length
+  const picked = drafting ? draft : st?.answer ?? []
+  const toggle = (o: string) => {
+    if (!multi) return onChoose?.([o])
+    const next = picked.includes(o) ? picked.filter(x => x !== o) : [...picked, o].sort()
+    if (drafting) setDraft(next)
+    else onChoose?.(next)
+  }
   const passage = q.passage_id ? a.passages[q.passage_id] : null
   const showPage = q.image_asset_id && (q.extra.options_are_pictures || q.extra.options_are_glyph_images || q.extra.has_illustration || q.section === 'listening')
   const [rate, setRate] = useState(1)
@@ -396,9 +414,9 @@ function QuestionCard({ q, a, pos, onChoose, onFlag, practice, review }: {
         <Tag tone="indigo">Câu {pos}</Tag>
         <Tag>{SECTION_LABEL[q.section] ?? q.section}{q.mondai_no ? ` · もんだい${q.mondai_no}` : ''}</Tag>
         {q.mondai_type && <Tag>{MONDAI_LABEL[q.mondai_type] ?? q.mondai_type}</Tag>}
-        {q.exam_id.startsWith('BANK_')
-          ? <Tag tone="amber">AI_GENERATED · không phải đề chính thức</Tag>
-          : <Tag tone="emerald">Đề chính thức</Tag>}
+        <SourceTag s={q.source} />
+        {q.extra.task_id && <Tag>Task {q.extra.task_id}</Tag>}
+        {multi && <Tag tone="indigo">Chọn {q.extra.select_count ?? 'nhiều'} đáp án</Tag>}
         {q.verification_status === 'needs_review' && <Tag tone="amber">Bản chép chờ đối chiếu ảnh gốc</Tag>}
         {onFlag && <button onClick={onFlag} className="ml-auto rounded px-2 py-0.5 text-xs hover:bg-slate-100 dark:hover:bg-slate-800"
           aria-pressed={!!st?.flagged}>{st?.flagged ? '🚩 Bỏ cờ' : '⚑ Gắn cờ xem lại'}</button>}
@@ -435,7 +453,7 @@ function QuestionCard({ q, a, pos, onChoose, onFlag, practice, review }: {
       {q.question_text && <p className="jp text-lg leading-relaxed"><Underline text={q.question_text} target={q.extra.target} /></p>}
       {q.extra.options_audio_only && !revealed && <p className="text-xs text-slate-500">Các lựa chọn chỉ có trong audio. Nghe rồi chọn số.</p>}
 
-      <div className="grid gap-2 sm:grid-cols-2" role="radiogroup" aria-label="Lựa chọn">
+      <div className={`grid gap-2 ${multi ? '' : 'sm:grid-cols-2'}`} role={multi ? 'group' : 'radiogroup'} aria-label="Lựa chọn">
         {q.options.map(o => {
           const mine = picked.includes(o.option_id)
           const right = revealed && q.correct_answer!.includes(o.option_id)
@@ -443,10 +461,10 @@ function QuestionCard({ q, a, pos, onChoose, onFlag, practice, review }: {
             ? right ? 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/40' : mine ? 'border-rose-500 bg-rose-50 dark:bg-rose-950/40' : 'border-slate-200 dark:border-slate-700'
             : mine ? 'border-indigo-500 bg-indigo-50 dark:bg-indigo-950/40' : 'border-slate-200 hover:border-indigo-300 dark:border-slate-700'
           return (
-            <button key={o.option_id} role="radio" aria-checked={mine} disabled={!onChoose || (revealed && !review && practice)}
-              onClick={() => onChoose?.(o.option_id)}
+            <button key={o.option_id} role={multi ? 'checkbox' : 'radio'} aria-checked={mine} disabled={!onChoose || (revealed && !review && practice)}
+              onClick={() => toggle(o.option_id)}
               className={`flex items-start gap-2 rounded-lg border-2 p-2.5 text-left transition-colors disabled:cursor-default ${tone}`}>
-              <span className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-slate-200 text-xs font-semibold dark:bg-slate-700">{o.option_id}</span>
+              <span className={`mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center bg-slate-200 text-xs font-semibold dark:bg-slate-700 ${multi ? 'rounded' : 'rounded-full'}`}>{multi && mine ? '✓' : o.option_id}</span>
               <span className="min-w-0">
                 <span className="jp block text-[17px]">{o.text || (q.extra.options_audio_only ? '(trong audio)' : q.extra.options_are_pictures || q.extra.options_are_glyph_images ? '(xem ảnh)' : '')}</span>
                 {revealed && q.extra.option_explanations?.[o.option_id] &&
@@ -457,6 +475,12 @@ function QuestionCard({ q, a, pos, onChoose, onFlag, practice, review }: {
         })}
       </div>
 
+      {drafting && onChoose && (
+        <div className="flex items-center gap-2 text-sm">
+          <Button kind="primary" disabled={!draft.length} onClick={() => onChoose(draft)}>Chốt đáp án ({draft.length}/{q.extra.select_count ?? '?'})</Button>
+          <span className="text-xs text-slate-500">Phải chọn đủ và đúng tất cả đáp án mới tính điểm.</span>
+        </div>
+      )}
       {revealed && (
         <div className="space-y-2 rounded-lg bg-slate-50 p-3 text-sm dark:bg-slate-800/60">
           <p><b>{!picked.length ? 'Chưa trả lời.' : st?.is_correct ? '✓ Đúng.' : '✗ Sai.'}</b> Đáp án: <b>{q.correct_answer!.join(', ')}</b></p>
@@ -465,6 +489,8 @@ function QuestionCard({ q, a, pos, onChoose, onFlag, practice, review }: {
           {q.extra.grammar_id && <GrammarHint id={q.extra.grammar_id} pattern={q.extra.grammar_pattern} />}
           {q.explanation_vi && <p>{q.explanation_vi}{q.explanation_origin === 'AI_GENERATED' &&
             <span className="ml-1 text-xs text-slate-500">(giải thích do AI soạn)</span>}</p>}
+          {q.extra.references?.length ? <p className="text-xs">Tài liệu chính thức: {q.extra.references.map((r, i) =>
+            <a key={r.url} href={r.url} target="_blank" rel="noreferrer" className="text-indigo-600 hover:underline dark:text-indigo-300">{i ? ' · ' : ''}{r.title}</a>)}</p> : null}
           {q.extra.passage_translation_vi && <details><summary className="cursor-pointer text-slate-500">Dịch bài đọc</summary>
             <p className="mt-1 whitespace-pre-wrap">{q.extra.passage_translation_vi}</p></details>}
           {q.transcript && <details><summary className="cursor-pointer text-slate-500">
@@ -531,9 +557,16 @@ function Result({ a }: { a: Attempt }) {
       <section className="rounded-xl border-2 border-dashed border-amber-300 bg-amber-50/60 p-4 dark:border-amber-800 dark:bg-amber-950/20" aria-label="Ước lượng mức sẵn sàng">
         <h2 className="text-sm font-semibold">{rd.label}</h2>
         <div className="mt-2 flex flex-wrap gap-6 text-sm tabular-nums">
-          <span>Kiến thức + Đọc: <b>{rd.language_knowledge_reading ?? '—'}</b>/120 <span className="text-xs text-slate-500">(sàn {rd.thresholds.language_knowledge_reading})</span></span>
-          <span>Nghe: <b>{rd.listening ?? '—'}</b>/60 <span className="text-xs text-slate-500">(sàn {rd.thresholds.listening})</span></span>
-          <span>Tổng: <b>{rd.total ?? '—'}</b>/180 <span className="text-xs text-slate-500">(đỗ từ {rd.thresholds.total})</span></span>
+          {rd.kind === 'scaled' ? <>
+            <span>Điểm quy đổi: <b>{rd.total ?? '—'}</b>/{rd.scale[1]} <span className="text-xs text-slate-500">(đỗ từ {rd.thresholds.total})</span></span>
+          </> : rd.kind === 'band10' ? <>
+            {Object.entries(rd.skills).map(([k, v]) => <span key={k}>{SECTION_LABEL[k] ?? k}: <b>{v}</b>/10</span>)}
+            <span>Trung bình: <b>{rd.total ?? '—'}</b> {rd.band && <Tag tone="indigo">{rd.band}</Tag>} <span className="text-xs text-slate-500">(mục tiêu {rd.thresholds.target})</span></span>
+          </> : <>
+            <span>Kiến thức + Đọc: <b>{rd.language_knowledge_reading ?? '—'}</b>/120 <span className="text-xs text-slate-500">(sàn {rd.thresholds.language_knowledge_reading})</span></span>
+            <span>Nghe: <b>{rd.listening ?? '—'}</b>/60 <span className="text-xs text-slate-500">(sàn {rd.thresholds.listening})</span></span>
+            <span>Tổng: <b>{rd.total ?? '—'}</b>/180 <span className="text-xs text-slate-500">(đỗ từ {rd.thresholds.total})</span></span>
+          </>}
           {rd.likely_pass != null && <Tag tone={rd.likely_pass ? 'emerald' : 'rose'}>{rd.likely_pass ? 'Có khả năng đạt' : 'Chưa đạt ngưỡng'}</Tag>}
         </div>
         {rd.notes.map(n => <p key={n} className="mt-1 text-xs text-slate-600 dark:text-slate-300">• {n}</p>)}

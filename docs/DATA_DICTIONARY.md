@@ -69,7 +69,14 @@ Các mã chính:
 ### review_actions
 Nhật ký: `ai_correction` (bản sửa đã duyệt, kèm `basis`), approve, reject, edit, ambiguous, reextract, archive. Mỗi dòng lưu `before_json` và `after_json`.
 
+### tracks (ADR-037)
+- Mỗi dòng là một kỳ thi người học chuẩn bị: `track` (`JLPT_N5` | `JLPT_N4` | `VSTEP_B1` | `AWS_DVA_C03`), `subject` (`ja` | `en` | `cert`), `title_vi`, `position`, `exam_date` (YYYY-MM-DD, NULL = chưa đặt), `weekly_target_hours` (NULL = chưa đặt, không coi là 0), `active`.
+- Cấu trúc bài thi không nằm trong DB mà ở `backend/hub/learning/profiles.py`.
+- API: `GET /api/tracks` (kèm profile), `PATCH /api/tracks/{track}`.
+
 ### srs_cards, review_log
+- `track`: kỳ thi của thẻ. Thẻ Nhật = `'JLPT_' || level` của mục.
+- `direction`: `jp_vi` | `vi_jp` | `front_back` (thẻ chứng chỉ/tiếng Anh, một chiều mặt trước → mặt sau).
 - Mỗi từ vựng có 2 thẻ: `jp_vi` và `vi_jp`.
 - Mỗi thẻ có các trường: `ease` (≥ 1.3), `interval_days`, `reps` (số lần nhớ liên tiếp), `lapses`, `review_count`, `correct_count`, `incorrect_count`, `first_studied`, `last_studied`, `due_at`.
 - `status` là một trong: new, learning, reviewing, mastered, needs_attention.
@@ -119,12 +126,20 @@ Nhật ký: `ai_correction` (bản sửa đã duyệt, kèm `basis`), approve, r
 | verification_status, verified_by | `verified`/`ai` chỉ khi `audited` và `check_number_item` không ra lỗi/cảnh báo (luật biến âm `validation/numbers.py`, JMdict, ví dụ chứa từ, có ghi chú) |
 
 ### exams, passages, questions
-- **exams**: `data_json` giữ nguyên cấu trúc section và mondai như đã chép.
+- **exams**: `data_json` giữ nguyên cấu trúc section và mondai như đã chép. `track` (ADR-037, mặc định `JLPT_N5`): mọi câu của đề thuộc track này.
 - **passages**: đoạn văn dùng chung cho nhiều câu.
 - **questions**:
   - `options`: JSON `[{option_id, text, image_asset_id?}]`. Khi lựa chọn là tranh hoặc glyph thì `text` = null.
   - `correct_answer`: JSON `["4"]`.
-  - `answer_type`: `single_choice` hoặc `sentence_ordering`.
+  - `section`: key phần thi theo profile của track.
+    - JLPT: `vocabulary` | `grammar_reading` | `listening`.
+    - VSTEP: `listening` | `reading`.
+    - AWS DVA-C03: domain `development` | `security` | `testing_deployment` | `troubleshooting`.
+  - `answer_type`: `single_choice`, `sentence_ordering`, hoặc `multiple_choice` (chọn nhiều, ADR-037; đúng khi tập chọn = tập `correct_answer`).
+  - `extra_json` cho câu chứng chỉ:
+    - `select_count`: số đáp án cần chọn, công khai;
+    - `task_id`: task statement của exam guide, ví dụ `1.2`;
+    - `references` `[{title, url}]`: tài liệu chính thức, chỉ trả về sau khi trả lời/nộp.
   - `extra_json` chứa các cờ: `options_audio_only`, `options_are_pictures`, `options_are_glyph_images`, `star_position`, `expected_sequence` (do AI suy luận, có ghi chú), `raw_id`, `audio_start`/`audio_end` (giây, câu nghe có mốc thời gian, ADR-025; nguồn `data/normalized/exams/listening_timestamps.json`).
   - `explanation_vi` kèm `explanation_origin = AI_GENERATED`.
   - `transcript`: script nghe.
@@ -132,7 +147,7 @@ Nhật ký: `ai_correction` (bản sửa đã duyệt, kèm `basis`), approve, r
   - Câu sinh tự động (`exam_id='BANK_N5_GENERATED'`): `extraction_method='rule_generated'`, `verified_by='generator'`, `explanation_origin='AI_GENERATED'`; `extra_json` có `target` (chữ được gạch chân), `target_entity` (VOC id), `lesson_number`, `option_explanations` {option_id: lý do}, `generator`.
 
 ### exam_attempts, attempt_answers (thi thử)
-- **exam_attempts**: `attempt_id` (`ATT_<thời gian>_<ngẫu nhiên>`), `exam_id` (NULL nếu tổ hợp từ ngân hàng), `title`, `mode` (`exam` | `practice`), `config_json` = `{filter, sections:[{section_id, section, name, duration_sec|null, question_ids}]}` đóng băng lúc bắt đầu, `current_section`, `section_started_at`, `started_at`, `submitted_at`, `result_json` (kết quả `score()` + `readiness`).
+- **exam_attempts**: `track` (ADR-037; đề lưu sẵn dùng track của đề), `attempt_id` (`ATT_<thời gian>_<ngẫu nhiên>`), `exam_id` (NULL nếu tổ hợp từ ngân hàng), `title`, `mode` (`exam` | `practice`), `config_json` = `{filter, sections:[{section_id, section, name, duration_sec|null, question_ids}]}` đóng băng lúc bắt đầu, `current_section`, `section_started_at`, `started_at`, `submitted_at`, `result_json` (kết quả `score()` + `readiness`; `readiness.kind` ∈ `jlpt|scaled|band10` theo profile).
 - **attempt_answers**: khoá (`attempt_id`, `question_id`); `answer` JSON danh sách option_id (NULL = chưa làm), `flagged`, `is_correct` (tính lúc lưu, chỉ trả về sau khi nộp ở chế độ thi), `answered_at`.
 
 ### settings

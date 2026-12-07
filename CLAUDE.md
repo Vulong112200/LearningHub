@@ -1,10 +1,16 @@
-# CLAUDE.md — Japanese N5 Learning Hub
+# CLAUDE.md — Learning Hub (Tiếng Nhật · Tiếng Anh · Chứng chỉ · Tiến độ)
 
-Hướng dẫn cho mọi session Claude Code làm việc trên repo này. Đọc file này trước, rồi đọc `docs/PROGRESS.md` để biết đang ở giai đoạn nào.
+Hướng dẫn cho mọi session Claude Code làm việc trên repo này. Đọc file này trước, rồi đọc `docs/PROGRESS.md` để biết đang ở giai đoạn nào, và `docs/ROADMAP_LEARNING_HUB.md` cho các phase mở rộng.
 
 ## 1. Dự án là gì
-- Ứng dụng ôn tập và thi thử **JLPT N5** cho người Việt. Local-first, chạy offline trên `http://127.0.0.1:8000`.
-- Đặc tả gốc: `docs/PROJECT_MASTER_SPECIFICATION.md`. Đây là nguồn yêu cầu, không sửa.
+- **Learning Hub**: ứng dụng học và thi thử cho người Việt, một người học. Local-first, chạy offline trên `http://127.0.0.1:8000`.
+- Bắt đầu là "N5 Learning Hub" (phiên 1–18). Từ phiên 19 (ADR-037), mở rộng thành nhiều môn trong 1 app, gồm lõi chung và module:
+  - Ngôn ngữ: Tiếng Nhật JLPT N5 (đã đủ), N4 (Minna 26–50); Tiếng Anh VSTEP B1.
+  - Chứng chỉ: AWS DVA-C03.
+  - Tiến độ: gộp mọi môn.
+  - Mỗi kỳ thi là một **track** (bảng `tracks` + profile trong `backend/hub/learning/profiles.py`).
+- Thư mục dự án: `D:\LearningHub` (trước đây `D:\Japanese`). Lộ trình học của người dùng nằm ở `D:\Personal Development System\Personal_Development_System\`, gồm `03_learning_and_certifications.md` và `04_annual_roadmap.md`.
+- Đặc tả gốc của phần N5: `docs/PROJECT_MASTER_SPECIFICATION.md`. Đây là nguồn yêu cầu, không sửa. Thiết kế đa môn: `docs/ROADMAP_LEARNING_HUB.md`.
 - Người dùng giao tiếp bằng tiếng Việt. Báo cáo cuối phiên theo mẫu: Files created / modified, Features, Tests, Results, Known issues, Data import status, Remaining tasks, Next step.
 
 ## 2. Cách làm việc người dùng muốn
@@ -27,8 +33,9 @@ backend/hub/                FastAPI + SQLite (sqlite3 chuẩn, SQL tập trung �
   validation/vocabulary.py  luật kiểm tra từ vựng (hàm thuần)
   validation/reference.py   tra JMdict/KANJIDIC2 (data/reference/reference.sqlite), nhóm động từ, Hán-Việt
   validation/numbers.py     luật biến âm số đếm/trợ số từ/ngày tháng (expected_readings, naive_readings) (ADR-029)
+  learning/profiles.py      exam profile theo track: phần thi, giờ, thang điểm, mốc đỗ, domain, URL nguồn (ADR-037)
   learning/srs.py           SM-2 (hàm thuần)
-  learning/exam.py          chấm điểm thi, ước lượng sẵn sàng, đồng hồ (hàm thuần)
+  learning/exam.py          chấm điểm thi, ước lượng sẵn sàng theo profile (jlpt/scaled/band10), đồng hồ (hàm thuần)
   learning/analytics.py     thời gian học ước tính + gợi ý hoạt động tiếp theo (hàm thuần)
   learning/question_gen.py  sinh câu 漢字読み/表記 bằng luật từ dữ liệu đã verified (hàm thuần)
   reports.py                sinh docs/IMPORT_REPORT.md, SOURCE_CATALOG.md, DATA_QUALITY_REPORT.md
@@ -37,8 +44,9 @@ backend/scripts/merge_past_exams.py  gộp bản chép + key cộng đồng + 2 
 backend/scripts/listening_timestamps.py  căn ASR Whisper với script (và kana của gloss) → mốc thời gian từng câu nghe (ADR-025)
 backend/scripts/youtube_listening.py  tải video YouTube / lấy khung hình / gom khung thành mondai.pdf cho đề nghe từ video (ADR-034, chỉ trên máy)
 backend/scripts/dungmori_exam.py  trang kết quả Dungmori MJT của người học → bản chép + mondai.pdf + đáp án + bài làm; `attempt` phát lại bài làm vào app (ADR-036, chỉ trên máy)
-backend/tests/              pytest: test_units (thuần), test_data (dữ liệu thật), test_api (end-to-end), test_knowledge, test_exam
-frontend/src/               React + TS + Tailwind; pages/: Dashboard (có sao lưu/khôi phục, khung kế hoạch hôm nay), Plan (kế hoạch học theo ngày, ADR-035), Listening (luyện nghe + mẹo), Vocabulary, Grammar, Kanji, Numbers (số đếm), Kaiwa (hội thoại), Flashcards, Exam (thi thử), Analytics (thống kê), Review, Library
+backend/hub/modules/<môn>/  module mới (cert, english, progress): router riêng gắn trong create_app (ADR-037)
+backend/tests/              pytest: test_units (thuần), test_data (dữ liệu thật), test_api (end-to-end), test_knowledge, test_exam, test_tracks (đa môn; DB tự dựng + bản sao DB thật)
+frontend/src/               React + TS + Tailwind; App.tsx = thanh module (Ngôn ngữ / Chứng chỉ / Tiến độ), module chỉ hiện khi có màn hình chạy được; trang Tiếng Nhật giữ route không tiền tố, module khác dùng #/cert/…, #/en/…, #/progress; pages/: Dashboard (có sao lưu/khôi phục, khung kế hoạch hôm nay), Plan (kế hoạch học theo ngày, ADR-035), Listening (luyện nghe + mẹo), Vocabulary, Grammar, Kanji, Numbers (số đếm), Kaiwa (hội thoại), Flashcards, Exam (thi thử), Analytics (thống kê), Review, Library
 schemas/*.schema.json       định dạng trao đổi JSON (được test kiểm)
 data/
   sources_online.json       registry nguồn trực tuyến
@@ -100,6 +108,15 @@ cd ../frontend && npm run build               # tsc + vite build → frontend/di
   - Đề nghe từ video YouTube (ADR-034): `exam_type=video_practice`, `source_type=VIDEO_KEY`, chỉ phần nghe; cùng quy tắc ADR-019 (đáp án video = 2 AI giải mù mới `verified`). Mọi file video/audio/khung hình/bản chép chỉ trên máy (`EXAM_N5_YT_*` trong `.gitignore`). Quy trình + briefs (`YT_BRIEF.md`, `SOLVE_BRIEF.md`, `GLOSS_BRIEF.md` trong `data/raw/PAST_EXAM_WORK/`) và nhật ký: `docs/PAST_EXAMS.md`. Khung đưa vào `pages` không được lộ đáp án; năm trong tiêu đề là năm video ghi.
   - Đề thi thử Dungmori (ADR-036): `exam_type=publisher_mock`, `source_type=PUBLISHER_KEY`; chỉ lấy từ trang kết quả của chính người học (không gọi API làm bài); `verified` khi đáp án Dungmori = A = B. File đề/ảnh/audio/bài làm chỉ trên máy (`data/raw/SRC_DM_N5_*`, `EXAM_N5_DM_*`). Quy trình: `docs/PAST_EXAMS.md`.
 - **Bản quyền**: không commit đề JLPT (PDF/MP3), ảnh trang, bản chép đề, hay PDF tải từ Drive (`.gitignore` đã chặn). Kiểm `git diff --cached --name-only` trước khi push.
+- **Đa môn (ADR-037)**:
+  - Mọi đề/lượt thi/thẻ SRS phải có `track` đúng; thống kê, câu sai và điểm yếu luôn lọc theo track.
+  - Thêm môn = thêm profile + `db.TRACKS` + nội dung, không làm app riêng.
+  - Số liệu profile (thời gian, mốc đỗ, trọng số, phiên bản kỳ thi) phải có URL nguồn chính thức và ngày đọc. Kiểm lại khi kỳ thi đổi phiên bản: DVA-C02 đã ngừng 30/11/2026, nên track là `AWS_DVA_C03`.
+- **Nội dung chứng chỉ/tiếng Anh** (ROADMAP §4):
+  - Mỗi mục kiến thức có `references` tới tài liệu chính thức (AWS docs, văn bản VSTEP).
+  - Câu do AI soạn là `AI_GENERATED`, `is_official=0`, chỉ `verified` khi qua luật + 2 AI giải mù khớp đáp án.
+  - Không chép câu hỏi từ Udemy, bộ đề thương mại hay trang đề bên thứ ba. Bài học Udemy người dùng đưa vào chỉ dùng làm gợi ý chủ đề, phải đối chiếu lại docs chính thức; file đặt ở `data/raw/udemy/` (không commit).
+- **Máy không có `data/raw/` + bản chép đề** (gitignore): `hub import` sẽ lỗi. Không chạy import lên DB thật khi thiếu dữ liệu. Để kiểm hồi quy, chạy test trên bản sao `hub.sqlite` (xem `test_tracks.py::test_real_database_copy_migrates_without_changing_n5_results`).
 
 - **Từ vựng bổ sung / ngữ pháp / kanji**: nguồn chuẩn là các file trong `data/normalized/` ở trên.
   - Sửa nội dung bằng cách sửa file: đổi trường cần sửa, ghi `review_log`, giữ `audited: true`. Sau đó chạy `import`.
@@ -117,5 +134,5 @@ cd ../frontend && npm run build               # tsc + vite build → frontend/di
 4. Ghi các đề xuất đã chấp nhận vào file corrections, chạy `import`, rồi chạy `pytest`. Sinh lại báo cáo bằng `report`.
 
 ## 7. Git
-- Remote: `https://github.com/Vulong112200/Japanese.git`, nhánh `main`. Commit message viết tiếng Việt, kết bằng dòng attribution được cung cấp trong phiên.
+- Remote: `https://github.com/Vulong112200/learning-hub.git` (đổi tên từ `Japanese` ngày 07/12/2026; GitHub tự chuyển hướng URL cũ), nhánh `main`. Commit message viết tiếng Việt, kết bằng dòng attribution được cung cấp trong phiên.
 - Trước khi commit: chạy pytest + `npm run build` đều xanh, rồi kiểm tra không có file bản quyền hoặc file DB lọt vào commit.
