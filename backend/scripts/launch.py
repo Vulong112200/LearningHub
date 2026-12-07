@@ -1,4 +1,4 @@
-"""Mở N5 Hub bằng 1 click: chạy server nền nếu chưa chạy, rồi mở trình duyệt.
+"""Mở Learning Hub bằng 1 click: chạy server nền nếu chưa chạy, rồi mở trình duyệt.
 
 Shortcut Desktop/taskbar gọi: .venv/Scripts/pythonw.exe scripts/launch.py (không hiện console).
 """
