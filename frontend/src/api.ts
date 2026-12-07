@@ -188,7 +188,7 @@ export interface Analytics {
 }
 
 // ---------- mock exam ----------
-export type Section = 'vocabulary' | 'grammar_reading' | 'listening'
+export type Section = 'vocabulary' | 'grammar_reading' | 'listening' | 'reading'
 
 export interface ExamQuestion {
   question_id: string
@@ -219,6 +219,8 @@ export interface ExamQuestion {
     transcript_gloss?: { kana: string; romaji: string; vi: string }[]
     select_count?: number          // multiple_choice: how many options to pick ("Choose TWO")
     task_id?: string               // certification exam-guide task statement, e.g. "1.2"
+    part?: number                  // VSTEP Listening (1..3) / Reading (1..4)
+    has_tts?: boolean              // VSTEP Listening TTS script available via /api/en/tts/{qid}
     references?: { title: string; url: string }[]   // official docs, revealed with the answer
   }
   source?: QuestionSource | null   // provenance of the exam/bank the question belongs to (ADR-037)
@@ -337,6 +339,45 @@ export interface CertCard {
 }
 export interface CertAttemptStart {
   mode: 'exam' | 'practice'; weighted_mock?: boolean; section?: string; task_id?: string
+  mistakes_only?: boolean; limit?: number; timing?: 'none' | 'current' | 'custom'; time_limit_min?: number
+}
+
+// ---------- english module (VSTEP B1, ADR-040) ----------
+export interface EnCard extends CertCard {
+  pos?: string | null; ipa?: string | null; example_en?: string | null; example_vi?: string | null; source?: string | null
+}
+export interface EnTask {
+  id: string; track: TrackId; skill: 'writing' | 'speaking'; part: string; title: string
+  prompt_en: string; prompt_vi: string; min_words?: number | null; target_minutes?: number | null
+  prep_seconds?: number | null; speak_seconds?: number | null; weight?: string | null
+  cues?: string[]; outline_tips?: string[]; work_context?: boolean; verification_status: Status
+}
+export interface EnSubmission {
+  id: number; track: TrackId; task_id: string | null; task_title?: string | null; task_part?: string | null
+  skill: 'writing' | 'speaking'; content_text: string | null; word_count: number | null
+  duration_seconds: number | null; audio_path: string | null; has_audio: boolean
+  rubric_scores: Record<string, number> | null; overall_score: number | null
+  feedback_vi: string | null; graded_by: 'self' | 'claude' | null; created_at: string; updated_at: string
+}
+export interface EnErrorRow {
+  id: number; submission_id?: number | null; skill: 'writing' | 'speaking' | 'listening' | 'reading'
+  category: string; pattern: string; correction: string | null; note_vi: string | null; count: number; created_at: string
+}
+export interface EnGuide {
+  track: string; title: string; retrieved_at?: string; sources: string[]; note_vi?: string
+  bands?: { level: string; range: string; note_vi: string }[]
+  skills?: { key: string; name_vi?: string; parts: number; questions?: number; minutes: number; detail_vi?: string }[]
+  writing_criteria: string[]; speaking_criteria: string[]
+}
+export interface EnOverview {
+  track: Track; guide: EnGuide | null
+  srs: { total: number; new: number; learning: number; reviewing: number; mastered: number; due_now: number }
+  questions: Record<string, { total: number; verified: number }>
+  submissions: Record<string, { count: number; latest_score: number | null }>
+  latest_lr: Record<string, Bucket>; attempts: AttemptSummary[]; errors: EnErrorRow[]; exam: Dashboard['exam']
+}
+export interface EnAttemptStart {
+  mode: 'exam' | 'practice'; section?: 'listening' | 'reading'; part?: number
   mistakes_only?: boolean; limit?: number; timing?: 'none' | 'current' | 'custom'; time_limit_min?: number
 }
 
@@ -476,7 +517,7 @@ export interface KaiwaDetail extends KaiwaItem {
 async function req<T>(path: string, init?: RequestInit): Promise<T> {
   const r = await fetch(`/api${path}`, {
     ...init,
-    headers: init?.body ? { 'Content-Type': 'application/json' } : undefined,
+    headers: init?.headers ?? (init?.body && !(init.body instanceof Blob) ? { 'Content-Type': 'application/json' } : undefined),
   })
   if (!r.ok) {
     let msg = `${r.status}`
@@ -495,13 +536,13 @@ const qs = (p: Record<string, string | number | undefined | null>) =>
 export type Settings = { daily_goal: number; exam_date: string | null }
 
 export const api = {
-  dashboard: () => req<Dashboard>('/stats/dashboard'),
-  analytics: () => req<Analytics>('/stats/analytics'),
-  weakPoints: () => req<WeakPoints>('/stats/weak-points'),
+  dashboard: (track?: TrackId) => req<Dashboard>(`/stats/dashboard?${qs({ track })}`),
+  analytics: (track?: TrackId) => req<Analytics>(`/stats/analytics?${qs({ track })}`),
+  weakPoints: (track?: TrackId) => req<WeakPoints>(`/stats/weak-points?${qs({ track })}`),
   settings: () => req<Settings>('/settings'),
   saveSettings: (s: Partial<Settings>) => req<Settings>('/settings', { method: 'PUT', body: JSON.stringify(s) }),
   vocab: (p: Record<string, string | number | undefined>) => req<{ total: number; items: Vocab[] }>(`/vocabulary?${qs(p)}`),
-  decks: () => req<{ deck: string; lesson_number: number | null; n: number }[]>('/vocabulary/decks'),
+  decks: (level?: string) => req<{ deck: string; lesson_number: number | null; n: number }[]>(`/vocabulary/decks?${qs({ level })}`),
   vocabItem: (id: string) => req<VocabDetail>(`/vocabulary/${id}`),
   archive: (id: string) => req<{ archived: boolean }>(`/vocabulary/${id}/archive`, { method: 'POST' }),
   due: (p: Record<string, string | number | undefined | null>) => req<Card[]>(`/srs/due?${qs(p)}`),
@@ -520,13 +561,13 @@ export const api = {
   checkOnline: () => req<unknown[]>('/sources/check-online', { method: 'POST' }),
   reprocess: (id: string) => req<unknown>(`/sources/${id}/reprocess`, { method: 'POST' }),
   assetUrl: (id: string) => `/api/assets/${id}`,
-  grammar: (q?: string, lesson?: number) => req<GrammarItem[]>(`/grammar?${qs({ q, lesson })}`),
+  grammar: (q?: string, lesson?: number, level?: string) => req<GrammarItem[]>(`/grammar?${qs({ q, lesson, level })}`),
   grammarItem: (id: string) => req<GrammarDetail>(`/grammar/${id}`),
   plan: () => req<Plan | null>('/plan'),
   tickPlanTask: (id: string, done: boolean) => req<Plan>(`/plan/tasks/${id}`, { method: 'PATCH', body: JSON.stringify({ done }) }),
-  grammarLessons: () => req<GrammarLessonStat[]>('/stats/grammar-lessons'),
+  grammarLessons: (track?: TrackId) => req<GrammarLessonStat[]>(`/stats/grammar-lessons?${qs({ track })}`),
   numbers: () => req<NumberCategory[]>('/numbers'),
-  kanji: () => req<KanjiItem[]>('/kanji'),
+  kanji: (level?: string) => req<KanjiItem[]>(`/kanji?${qs({ level })}`),
   kaiwa: (topic?: string) => req<KaiwaItem[]>(`/kaiwa?${qs({ topic })}`),
   kaiwaItem: (id: string) => req<KaiwaDetail>(`/kaiwa/${id}`),
   backupUrl: '/api/backup',
@@ -573,6 +614,34 @@ export const api = {
     req<CertCard[]>(`/cert/${track}/cards/cram?${qs(p ?? {})}`),
   startCertAttempt: (track: TrackId, body: CertAttemptStart) =>
     req<Attempt>(`/cert/${track}/attempts`, { method: 'POST', body: JSON.stringify(body) }),
+  // english module (VSTEP B1, ADR-040)
+  enOverview: () => req<EnOverview>('/en/overview'),
+  enCardsDue: (p?: { topic?: string; new_limit?: number; shuffle?: string; intensive?: string }) =>
+    req<EnCard[]>(`/en/cards/due?${qs(p ?? {})}`),
+  enCardsCram: (p?: { source?: string; n?: number; topic?: string }) =>
+    req<EnCard[]>(`/en/cards/cram?${qs(p ?? {})}`),
+  startEnAttempt: (body: EnAttemptStart) =>
+    req<Attempt>('/en/attempts', { method: 'POST', body: JSON.stringify(body) }),
+  enTts: (qid: string) => req<{ question_id: string; text: string; lang: string; label: string }>(`/en/tts/${qid}`),
+  enTasks: (skill?: 'writing' | 'speaking') => req<EnTask[]>(`/en/tasks?${qs({ skill })}`),
+  enSubmissions: (skill?: 'writing' | 'speaking', limit = 50) =>
+    req<EnSubmission[]>(`/en/submissions?${qs({ skill, limit })}`),
+  createEnSubmission: (body: {
+    task_id?: string | null; skill: 'writing' | 'speaking'; content_text?: string | null
+    duration_seconds?: number | null; rubric_scores?: Record<string, number> | null
+    overall_score?: number | null; feedback_vi?: string | null; graded_by?: 'self' | 'claude' | null
+  }) => req<EnSubmission>('/en/submissions', { method: 'POST', body: JSON.stringify(body) }),
+  patchEnSubmission: (id: number, body: {
+    content_text?: string | null; rubric_scores?: Record<string, number> | null
+    overall_score?: number | null; feedback_vi?: string | null; graded_by?: 'self' | 'claude' | null
+  }) => req<EnSubmission>(`/en/submissions/${id}`, { method: 'PATCH', body: JSON.stringify(body) }),
+  uploadEnAudio: (id: number, blob: Blob) =>
+    req<{ id: number; audio_path: string; size_bytes: number }>(`/en/submissions/${id}/audio`, { method: 'POST', body: blob }),
+  enAudioUrl: (id: number) => `/api/en/submissions/${id}/audio`,
+  enErrors: (skill?: string) => req<EnErrorRow[]>(`/en/errors?${qs({ skill })}`),
+  addEnError: (body: { submission_id?: number | null; skill: EnErrorRow['skill']; category: string; pattern: string; correction?: string | null; note_vi?: string | null }) =>
+    req<EnErrorRow>('/en/errors', { method: 'POST', body: JSON.stringify(body) }),
+  deleteEnError: (id: number) => req<{ ok: boolean }>(`/en/errors/${id}`, { method: 'DELETE' }),
 }
 
 export interface NumberItem {

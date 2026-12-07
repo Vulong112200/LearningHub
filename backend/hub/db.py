@@ -378,6 +378,48 @@ CREATE TABLE IF NOT EXISTS external_scores (  -- scores from outside the app: of
   note TEXT,
   created_at TEXT NOT NULL
 );
+
+-- English module (VSTEP B1, ADR-040)
+CREATE TABLE IF NOT EXISTS en_tasks (
+  id TEXT PRIMARY KEY,                    -- EN_W_T1_01, EN_S_P2_01
+  track TEXT NOT NULL REFERENCES tracks(track),
+  skill TEXT NOT NULL CHECK (skill IN ('writing','speaking')),
+  part TEXT NOT NULL,                     -- task1 | task2 | work | part1 | part2 | part3
+  title TEXT NOT NULL,
+  prompt_en TEXT NOT NULL,
+  prompt_vi TEXT NOT NULL,
+  data_json TEXT NOT NULL,                -- min_words, target_minutes, rubric_points, sample_outline, cues, ...
+  verification_status TEXT NOT NULL DEFAULT 'verified',
+  updated_at TEXT
+);
+CREATE TABLE IF NOT EXISTS en_submissions (
+  id INTEGER PRIMARY KEY,
+  track TEXT NOT NULL REFERENCES tracks(track),
+  task_id TEXT REFERENCES en_tasks(id),
+  skill TEXT NOT NULL CHECK (skill IN ('writing','speaking')),
+  content_text TEXT,                      -- essay / transcript / notes
+  word_count INTEGER,
+  duration_seconds INTEGER,
+  audio_path TEXT,                        -- relative path under data/user_audio/ (gitignored)
+  rubric_scores_json TEXT,                -- {criterion: 0..10}
+  overall_score REAL,                     -- 0..10 rounded to 0.5
+  feedback_vi TEXT,                       -- learner self-notes or Claude feedback (/cham-viet-vstep)
+  graded_by TEXT,                         -- 'self' | 'claude' | NULL
+  created_at TEXT NOT NULL,
+  updated_at TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS en_error_log (
+  id INTEGER PRIMARY KEY,
+  track TEXT NOT NULL REFERENCES tracks(track),
+  submission_id INTEGER REFERENCES en_submissions(id),
+  skill TEXT NOT NULL CHECK (skill IN ('writing','speaking','listening','reading')),
+  category TEXT NOT NULL,                 -- grammar | vocabulary | coherence | task_response | pronunciation | fluency
+  pattern TEXT NOT NULL,
+  correction TEXT,
+  note_vi TEXT,
+  count INTEGER NOT NULL DEFAULT 1,
+  created_at TEXT NOT NULL
+);
 """
 
 

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { api, type GrammarDetail, type GrammarItem, type GrammarLessonStat } from '../api'
-import { ErrorBox, IssueList, Loading, Panel, SpeakButton, StartButton, StatusBadge, Tag, readPref, writePref } from '../ui'
+import { ErrorBox, IssueList, Loading, Panel, SpeakButton, StartButton, StatusBadge, Tag, jaTrack, readPref, useJaLevel, writePref, type JaLevel } from '../ui'
 
 const ORIGIN: Record<string, string> = {
   handbook: 'Cẩm nang của bạn',
@@ -9,39 +9,44 @@ const ORIGIN: Record<string, string> = {
 }
 
 export default function Grammar() {
+  const [jaLevel] = useJaLevel()
   const [items, setItems] = useState<GrammarItem[] | null>(null)
   const [q, setQ] = useState('')
   const [lesson, setLesson] = useState('')
   const [sel, setSel] = useState<string | null>(() => new URLSearchParams(location.hash.split('?')[1] ?? '').get('id'))
   const [err, setErr] = useState<unknown>(null)
 
+  useEffect(() => { setLesson('') }, [jaLevel])
   useEffect(() => {
     const t = setTimeout(() => {
-      api.grammar(q, lesson ? Number(lesson) : undefined).then(setItems).catch(setErr)
+      api.grammar(q, lesson ? Number(lesson) : undefined, jaLevel).then(setItems).catch(setErr)
     }, 200)
     return () => clearTimeout(t)
-  }, [q, lesson])
+  }, [q, lesson, jaLevel])
 
   if (err) return <ErrorBox error={err} />
   const input = 'rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm dark:border-slate-700 dark:bg-slate-900'
   const groups = new Map<string, GrammarItem[]>()
   for (const g of items ?? []) {
-    const k = g.lesson_number ? `Bài ${g.lesson_number}` : 'N5 bổ sung / đối chiếu'
+    const k = g.lesson_number ? `Bài ${g.lesson_number}` : `${jaLevel} bổ sung / đối chiếu`
     groups.set(k, [...(groups.get(k) ?? []), g])
   }
+  const baseLesson = jaLevel === 'N4' ? 26 : 1
 
   return (
     <div className="space-y-4">
       <div>
-        <h1 className="text-xl font-semibold">Ngữ pháp N5</h1>
-        <p className="text-sm text-slate-500">Theo Minna no Nihongo bài 1–25, cộng các điểm N5 thường gặp. Mỗi mục ghi rõ nguồn: cẩm nang của bạn hay AI bổ sung.</p>
+        <h1 className="text-xl font-semibold">Ngữ pháp {jaLevel}</h1>
+        <p className="text-sm text-slate-500">{jaLevel === 'N4'
+          ? 'Theo Minna no Nihongo bài 26–50, cộng các điểm N4 thường gặp.'
+          : 'Theo Minna no Nihongo bài 1–25, cộng các điểm N5 thường gặp. Mỗi mục ghi rõ nguồn: cẩm nang của bạn hay AI bổ sung.'}</p>
       </div>
-      <QuickReview />
+      <QuickReview level={jaLevel} />
       <div className="flex flex-wrap gap-2">
         <input aria-label="Tìm ngữ pháp" className={`${input} min-w-0 flex-1`} placeholder="Tìm: mẫu câu, nghĩa…" value={q} onChange={e => setQ(e.target.value)} />
         <select aria-label="Bài" className={input} value={lesson} onChange={e => setLesson(e.target.value)}>
           <option value="">Tất cả bài</option>
-          {Array.from({ length: 25 }, (_, i) => <option key={i + 1} value={i + 1}>Bài {i + 1}</option>)}
+          {Array.from({ length: 25 }, (_, i) => <option key={baseLesson + i} value={baseLesson + i}>Bài {baseLesson + i}</option>)}
         </select>
       </div>
       <div className="grid gap-4 lg:grid-cols-[340px_1fr]">
@@ -63,36 +68,47 @@ export default function Grammar() {
             </div>
           ))}
         </div>
-        <div>{sel ? <GrammarView id={sel} /> : <Panel><p className="text-sm text-slate-500">Chọn một mẫu ngữ pháp.</p></Panel>}</div>
+        <div>{sel ? <GrammarView id={sel} track={jaTrack(jaLevel)} /> : <Panel><p className="text-sm text-slate-500">Chọn một mẫu ngữ pháp.</p></Panel>}</div>
       </div>
     </div>
   )
 }
 
-const LESSONS = [...Array.from({ length: 25 }, (_, i) => i + 1), 26]   // 26 = N5 bổ sung
 const ALL = 500
 
-function QuickReview() {
+function QuickReview({ level }: { level: JaLevel }) {
+  const track = jaTrack(level)
+  const supLesson = level === 'N4' ? 51 : 26
+  const startLesson = level === 'N4' ? 26 : 1
+  const lessons = [...Array.from({ length: 25 }, (_, i) => startLesson + i), supLesson]
+  const prefKey = `grammar.quick.${level}.lessons`
   const [stats, setStats] = useState<Record<number, GrammarLessonStat>>({})
-  const [picked, setPicked] = useState<number[]>(() => readPref('grammar.quick.lessons', [] as number[]))
+  const [picked, setPicked] = useState<number[]>(() => readPref(level === 'N5' ? 'grammar.quick.lessons' : prefKey, [] as number[]))
   const [limit, setLimit] = useState<number>(() => readPref('grammar.quick.limit', 20))
-  useEffect(() => { api.grammarLessons().then(xs => setStats(Object.fromEntries(xs.map(x => [x.lesson, x])))).catch(() => {}) }, [])
-  const choose = (ls: number[]) => { const v = [...new Set(ls)].sort((a, b) => a - b); setPicked(v); writePref('grammar.quick.lessons', v) }
+  useEffect(() => {
+    setPicked(readPref(level === 'N5' ? 'grammar.quick.lessons' : prefKey, [] as number[]))
+    api.grammarLessons(track).then(xs => setStats(Object.fromEntries(xs.map(x => [x.lesson, x])))).catch(() => {})
+  }, [level, track, prefKey])
+  const choose = (ls: number[]) => {
+    const v = [...new Set(ls)].sort((a, b) => a - b)
+    setPicked(v)
+    writePref(level === 'N5' ? 'grammar.quick.lessons' : prefKey, v)
+  }
   const toggle = (n: number) => choose(picked.includes(n) ? picked.filter(x => x !== n) : [...picked, n])
-  const wrongLessons = LESSONS.filter(n => stats[n]?.wrong)
+  const wrongLessons = lessons.filter(n => stats[n]?.wrong)
   const total = picked.reduce((a, n) => a + (stats[n]?.total ?? 0), 0)
   const sel = 'rounded-lg border border-slate-300 bg-white px-2 py-1 dark:border-slate-700 dark:bg-slate-900'
   return (
     <Panel title="Ôn nhiều bài (chọn bài bất kỳ)">
       <div className="flex flex-wrap gap-1.5" role="group" aria-label="Chọn bài">
-        {LESSONS.map(n => {
+        {lessons.map(n => {
           const s = stats[n], on = picked.includes(n)
           return (
             <button key={n} type="button" aria-pressed={on} onClick={() => toggle(n)}
               title={s ? `${s.total} câu · ${s.todo} chưa làm hoặc đang sai · ${s.wrong} đang sai` : undefined}
               className={`rounded-lg border px-2 py-1 text-xs ${on ? 'border-indigo-500 bg-indigo-600 text-white'
                 : 'border-slate-300 bg-white hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:hover:bg-slate-800'}`}>
-              {n === 26 ? 'N5 bổ sung' : `Bài ${n}`}
+              {n === supLesson ? `${level} bổ sung` : `Bài ${n}`}
               {s ? <span className={on ? 'text-indigo-100' : 'text-slate-500'}> · {s.todo}/{s.total}</span> : null}
               {s?.wrong ? <span className={on ? 'text-rose-200' : 'text-rose-600'}> ✗{s.wrong}</span> : null}
             </button>
@@ -107,7 +123,7 @@ function QuickReview() {
           <option value={ALL}>Tất cả câu</option>
         </select>
         {picked.length > 0
-          ? <StartButton kind="primary" body={{ mode: 'practice', lessons: picked, limit }}>
+          ? <StartButton kind="primary" body={{ mode: 'practice', track, lessons: picked, limit }}>
               Bắt đầu ({picked.length} bài · {Math.min(limit, total) || limit} câu)</StartButton>
           : <span className="text-slate-500">Chọn ít nhất 1 bài.</span>}
       </div>
@@ -116,7 +132,7 @@ function QuickReview() {
   )
 }
 
-function GrammarView({ id }: { id: string }) {
+function GrammarView({ id, track }: { id: string; track: ReturnType<typeof jaTrack> }) {
   const [g, setG] = useState<GrammarDetail | null>(null)
   const [err, setErr] = useState<unknown>(null)
   useEffect(() => { setG(null); api.grammarItem(id).then(setG).catch(setErr) }, [id])
@@ -131,7 +147,7 @@ function GrammarView({ id }: { id: string }) {
           <StatusBadge status={g.verification_status} by={g.verified_by} />
           <Tag tone={g.origin === 'ai' ? 'indigo' : 'slate'}>{ORIGIN[g.origin] ?? g.origin}</Tag>
           {g.lesson_number && <Tag>Bài {g.lesson_number}</Tag>}
-          <span className="ml-auto"><StartButton body={{ mode: 'practice', grammar_id: g.id, limit: 10 }}>Luyện câu điểm này</StartButton></span>
+          <span className="ml-auto"><StartButton body={{ mode: 'practice', track, grammar_id: g.id, limit: 10 }}>Luyện câu điểm này</StartButton></span>
         </div>
         {g.grammar_name_vi && <p className="mt-1 font-medium">{g.grammar_name_vi}</p>}
         <p className="mt-2"><b>Ý nghĩa:</b> {g.meaning_vi}</p>

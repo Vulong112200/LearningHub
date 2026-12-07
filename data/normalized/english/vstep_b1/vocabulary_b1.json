@@ -1,0 +1,2882 @@
+[
+  {
+    "id": "EN_C_B1_001",
+    "topic": "work",
+    "pos": "noun",
+    "ipa": "/ˈded.laɪn/",
+    "front": {
+      "en": "deadline",
+      "vi": "hạn chót"
+    },
+    "back": {
+      "en": "A specific time or date by which a task must be completed.",
+      "vi": "Thời điểm hoặc ngày cụ thể phải hoàn thành một công việc."
+    },
+    "example_en": "Our team worked together to meet the project deadline.",
+    "example_vi": "Nhóm chúng tôi đã phối hợp cùng nhau để kịp hạn chót dự án.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_002",
+    "topic": "work",
+    "pos": "noun",
+    "ipa": "/ˈkɒl.iːɡ/",
+    "front": {
+      "en": "colleague",
+      "vi": "đồng nghiệp"
+    },
+    "back": {
+      "en": "A person that you work with, especially in a profession or business.",
+      "vi": "Người làm việc cùng bạn, đặc biệt là trong cùng cơ quan hoặc nghề nghiệp."
+    },
+    "example_en": "I asked my colleague to review the report before sending it.",
+    "example_vi": "Tôi đã nhờ đồng nghiệp xem lại bản báo cáo trước khi gửi đi.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_003",
+    "topic": "work",
+    "pos": "noun",
+    "ipa": "/ˈʃed.juːl/",
+    "front": {
+      "en": "schedule",
+      "vi": "lịch trình, thời gian biểu"
+    },
+    "back": {
+      "en": "A plan of activities or events and the times when they will happen.",
+      "vi": "Kế hoạch các hoạt động hoặc sự kiện cùng thời gian diễn ra chúng."
+    },
+    "example_en": "Because of the tight schedule, we had to start the meeting on time.",
+    "example_vi": "Vì lịch trình gấp gáp, chúng tôi phải bắt đầu cuộc họp đúng giờ.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_004",
+    "topic": "work",
+    "pos": "verb",
+    "ipa": "/pəʊstˈpəʊn/",
+    "front": {
+      "en": "postpone",
+      "vi": "trì hoãn"
+    },
+    "back": {
+      "en": "To arrange for an event or activity to happen at a later time or date.",
+      "vi": "Sắp xếp để một sự kiện hoặc hoạt động diễn ra vào thời điểm muộn hơn."
+    },
+    "example_en": "The manager decided to postpone the workshop until next Monday.",
+    "example_vi": "Người quản lý đã quyết định hoãn buổi hội thảo sang thứ Hai tuần sau.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_005",
+    "topic": "work",
+    "pos": "noun",
+    "ipa": "/rɪˈkwaɪə.mənt/",
+    "front": {
+      "en": "requirement",
+      "vi": "yêu cầu, điều kiện cần thiết"
+    },
+    "back": {
+      "en": "Something that is needed or demanded in order to do or achieve something.",
+      "vi": "Điều cần thiết hoặc bắt buộc phải có để thực hiện hoặc đạt được việc gì đó."
+    },
+    "example_en": "Please read every client requirement carefully before designing the page.",
+    "example_vi": "Vui lòng đọc kỹ mọi yêu cầu của khách hàng trước khi thiết kế trang.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_006",
+    "topic": "work",
+    "pos": "noun",
+    "ipa": "/ˈfiːd.bæk/",
+    "front": {
+      "en": "feedback",
+      "vi": "phản hồi, nhận xét"
+    },
+    "back": {
+      "en": "Information or opinions about how good or useful something is.",
+      "vi": "Thông tin hoặc ý kiến đánh giá về mức độ tốt hay hữu ích của việc gì đó."
+    },
+    "example_en": "Constructive feedback from customers helps us improve our service.",
+    "example_vi": "Phản hồi mang tính xây dựng từ khách hàng giúp chúng tôi cải thiện dịch vụ.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_007",
+    "topic": "work",
+    "pos": "noun",
+    "ipa": "/praɪˈɒr.ə.ti/",
+    "front": {
+      "en": "priority",
+      "vi": "sự ưu tiên"
+    },
+    "back": {
+      "en": "Something that is considered more important than other things and needs attention first.",
+      "vi": "Việc được coi là quan trọng hơn những việc khác và cần được xử lý trước."
+    },
+    "example_en": "Fixing the login bug is our top priority this week.",
+    "example_vi": "Sửa lỗi đăng nhập là ưu tiên hàng đầu của chúng tôi trong tuần này.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_008",
+    "topic": "work",
+    "pos": "adjective",
+    "ipa": "/ɪˈfɪʃ.ənt/",
+    "front": {
+      "en": "efficient",
+      "vi": "hiệu quả, năng suất"
+    },
+    "back": {
+      "en": "Working well and producing good results without wasting time or energy.",
+      "vi": "Làm việc tốt và đạt kết quả cao mà không lãng phí thời gian hay công sức."
+    },
+    "example_en": "Using shared checklists is an efficient way to track daily tasks.",
+    "example_vi": "Sử dụng danh sách kiểm tra dùng chung là cách hiệu quả để theo dõi công việc hằng ngày.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_009",
+    "topic": "work",
+    "pos": "verb",
+    "ipa": "/kəˈlæb.ə.reɪt/",
+    "front": {
+      "en": "collaborate",
+      "vi": "hợp tác, cộng tác"
+    },
+    "back": {
+      "en": "To work together with other people or groups to achieve a shared goal.",
+      "vi": "Làm việc cùng với người khác hoặc nhóm khác để đạt mục tiêu chung."
+    },
+    "example_en": "Developers and designers collaborate closely during each sprint.",
+    "example_vi": "Lập trình viên và nhà thiết kế hợp tác chặt chẽ trong mỗi giai đoạn phát triển.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_010",
+    "topic": "work",
+    "pos": "verb",
+    "ipa": "/rɪˈzɒlv/",
+    "front": {
+      "en": "resolve",
+      "vi": "giải quyết, khắc phục"
+    },
+    "back": {
+      "en": "To find a satisfactory solution to a problem, disagreement, or difficulty.",
+      "vi": "Tìm ra giải pháp thỏa đáng cho một vấn đề, bất đồng hoặc khó khăn."
+    },
+    "example_en": "We held a short call to resolve the misunderstanding quickly.",
+    "example_vi": "Chúng tôi đã gọi điện nhanh để giải quyết hiểu lầm kịp thời.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_011",
+    "topic": "work",
+    "pos": "noun",
+    "ipa": "/rɪˌspɒn.sɪˈbɪl.ə.ti/",
+    "front": {
+      "en": "responsibility",
+      "vi": "trách nhiệm"
+    },
+    "back": {
+      "en": "A duty to deal with or take care of something or someone.",
+      "vi": "Nghĩa vụ phải xử lý hoặc đảm nhận một công việc hay vai trò nào đó."
+    },
+    "example_en": "It is my responsibility to check the weekly attendance records.",
+    "example_vi": "Trách nhiệm của tôi là kiểm tra bảng chấm công hằng tuần.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_012",
+    "topic": "work",
+    "pos": "verb",
+    "ipa": "/əˈpruːv/",
+    "front": {
+      "en": "approve",
+      "vi": "phê duyệt, chấp thuận"
+    },
+    "back": {
+      "en": "To officially agree to a plan, request, or budget.",
+      "vi": "Chính thức đồng ý với một kế hoạch, đề xuất hoặc ngân sách."
+    },
+    "example_en": "The director needs to approve the budget before we buy new equipment.",
+    "example_vi": "Giám đốc cần phê duyệt ngân sách trước khi chúng tôi mua thiết bị mới.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_013",
+    "topic": "work",
+    "pos": "noun",
+    "ipa": "/prəˈpəʊ.zəl/",
+    "front": {
+      "en": "proposal",
+      "vi": "bản đề xuất"
+    },
+    "back": {
+      "en": "A formal suggestion or plan presented for other people to consider.",
+      "vi": "Ý kiến hoặc kế hoạch chính thức được đưa ra để mọi người xem xét."
+    },
+    "example_en": "She wrote a clear proposal for expanding the online training program.",
+    "example_vi": "Cô ấy đã viết một bản đề xuất rõ ràng nhằm mở rộng chương trình đào tạo trực tuyến.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_014",
+    "topic": "work",
+    "pos": "noun",
+    "ipa": "/ˈprəʊ.ɡres/",
+    "front": {
+      "en": "progress",
+      "vi": "tiến độ, sự tiến bộ"
+    },
+    "back": {
+      "en": "Forward movement toward completing a task or improving a situation.",
+      "vi": "Sự tiến triển hướng tới việc hoàn thành nhiệm vụ hoặc cải thiện tình hình."
+    },
+    "example_en": "Every Friday we share our weekly progress in a short team update.",
+    "example_vi": "Thứ Sáu hằng tuần, chúng tôi chia sẻ tiến độ công việc trong bản cập nhật ngắn của nhóm.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_015",
+    "topic": "work",
+    "pos": "adjective",
+    "ipa": "/ˈflek.sə.bəl/",
+    "front": {
+      "en": "flexible",
+      "vi": "linh hoạt"
+    },
+    "back": {
+      "en": "Able to change or adapt easily to different situations or schedules.",
+      "vi": "Có thể thay đổi hoặc thích nghi dễ dàng với các tình huống hay lịch trình khác nhau."
+    },
+    "example_en": "Flexible working hours help employees balance their job and family life.",
+    "example_vi": "Giờ làm việc linh hoạt giúp nhân viên cân bằng giữa công việc và cuộc sống gia đình.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_016",
+    "topic": "work",
+    "pos": "noun",
+    "ipa": "/ˈwɜːk.ləʊd/",
+    "front": {
+      "en": "workload",
+      "vi": "khối lượng công việc"
+    },
+    "back": {
+      "en": "The amount of work that a person or organization has to do.",
+      "vi": "Lượng công việc mà một người hoặc tổ chức phải hoàn thành."
+    },
+    "example_en": "Hiring a new assistant reduced the team's heavy workload.",
+    "example_vi": "Việc tuyển thêm trợ lý đã giúp giảm bớt khối lượng công việc nặng nề của nhóm.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_017",
+    "topic": "work",
+    "pos": "verb",
+    "ipa": "/nəˈɡəʊ.ʃi.eɪt/",
+    "front": {
+      "en": "negotiate",
+      "vi": "đàm phán, thương lượng"
+    },
+    "back": {
+      "en": "To discuss something formally in order to reach an agreement.",
+      "vi": "Thảo luận chính thức nhằm đi đến một thỏa thuận chung."
+    },
+    "example_en": "Both companies met to negotiate the terms of the new contract.",
+    "example_vi": "Hai công ty đã gặp nhau để thương lượng các điều khoản của hợp đồng mới.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_018",
+    "topic": "work",
+    "pos": "adjective",
+    "ipa": "/rɪˈlaɪ.ə.bəl/",
+    "front": {
+      "en": "reliable",
+      "vi": "đáng tin cậy"
+    },
+    "back": {
+      "en": "Consistently good in quality or performance; able to be trusted.",
+      "vi": "Luôn giữ chất lượng hoặc hiệu suất ổn định; có thể tin tưởng được."
+    },
+    "example_en": "Nam is a reliable teammate who always finishes his tasks on schedule.",
+    "example_vi": "Nam là một đồng đội đáng tin cậy, luôn hoàn thành nhiệm vụ đúng tiến độ.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_019",
+    "topic": "work",
+    "pos": "noun",
+    "ipa": "/prəˈməʊ.ʃən/",
+    "front": {
+      "en": "promotion",
+      "vi": "sự thăng chức"
+    },
+    "back": {
+      "en": "A move to a more important job or higher position in a company.",
+      "vi": "Việc được chuyển lên một vị trí công việc quan trọng hơn hoặc cấp bậc cao hơn."
+    },
+    "example_en": "After three years of hard work, Linh received a promotion to team leader.",
+    "example_vi": "Sau ba năm làm việc chăm chỉ, Linh được thăng chức lên trưởng nhóm.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_020",
+    "topic": "work",
+    "pos": "verb",
+    "ipa": "/ˈɪm.plɪ.ment/",
+    "front": {
+      "en": "implement",
+      "vi": "triển khai, thực hiện"
+    },
+    "back": {
+      "en": "To put a plan, system, or decision into action.",
+      "vi": "Đưa một kế hoạch, hệ thống hoặc quyết định vào thực tế."
+    },
+    "example_en": "The office will implement a new file-sharing policy next month.",
+    "example_vi": "Văn phòng sẽ triển khai chính sách chia sẻ tệp mới vào tháng tới.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_021",
+    "topic": "technology",
+    "pos": "noun",
+    "ipa": "/dɪˈvaɪs/",
+    "front": {
+      "en": "device",
+      "vi": "thiết bị"
+    },
+    "back": {
+      "en": "A piece of electronic or mechanical equipment made for a particular purpose.",
+      "vi": "Một thiết bị điện tử hoặc cơ khí được chế tạo cho một mục đích cụ thể."
+    },
+    "example_en": "Students can study English vocabulary on any mobile device.",
+    "example_vi": "Học viên có thể học từ vựng tiếng Anh trên bất kỳ thiết bị di động nào.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_022",
+    "topic": "technology",
+    "pos": "noun",
+    "ipa": "/ˈprɪv.ə.si/",
+    "front": {
+      "en": "privacy",
+      "vi": "quyền riêng tư"
+    },
+    "back": {
+      "en": "The right to keep your personal information and activities private.",
+      "vi": "Quyền giữ bí mật thông tin cá nhân và các hoạt động riêng của bản thân."
+    },
+    "example_en": "You should check your account privacy settings before posting photos.",
+    "example_vi": "Bạn nên kiểm tra cài đặt quyền riêng tư của tài khoản trước khi đăng ảnh.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_023",
+    "topic": "technology",
+    "pos": "verb",
+    "ipa": "/ʌpˈɡreɪd/",
+    "front": {
+      "en": "upgrade",
+      "vi": "nâng cấp"
+    },
+    "back": {
+      "en": "To replace hardware or software with a newer, better version.",
+      "vi": "Thay thế phần cứng hoặc phần mềm bằng phiên bản mới hơn, tốt hơn."
+    },
+    "example_en": "We plan to upgrade our office computers to run faster.",
+    "example_vi": "Chúng tôi dự định nâng cấp máy tính văn phòng để máy chạy nhanh hơn.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_024",
+    "topic": "technology",
+    "pos": "noun",
+    "ipa": "/ˈstɔː.rɪdʒ/",
+    "front": {
+      "en": "storage",
+      "vi": "bộ nhớ, dung lượng lưu trữ"
+    },
+    "back": {
+      "en": "Space on a computer or cloud service where digital data is kept.",
+      "vi": "Không gian trên máy tính hoặc dịch vụ đám mây dùng để lưu giữ dữ liệu số."
+    },
+    "example_en": "My phone ran out of storage after I recorded several long videos.",
+    "example_vi": "Điện thoại của tôi đã hết dung lượng lưu trữ sau khi tôi quay vài video dài.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_025",
+    "topic": "technology",
+    "pos": "adjective",
+    "ipa": "/sɪˈkjʊər/",
+    "front": {
+      "en": "secure",
+      "vi": "an toàn, bảo mật"
+    },
+    "back": {
+      "en": "Protected against unauthorized access, damage, or loss.",
+      "vi": "Được bảo vệ khỏi truy cập trái phép, hư hại hoặc mất mát dữ liệu."
+    },
+    "example_en": "Always choose a strong password to keep your online banking secure.",
+    "example_vi": "Hãy luôn chọn mật khẩu mạnh để giữ tài khoản ngân hàng trực tuyến an toàn.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_026",
+    "topic": "technology",
+    "pos": "noun",
+    "ipa": "/ˈæk.ses/",
+    "front": {
+      "en": "access",
+      "vi": "quyền truy cập, sự tiếp cận"
+    },
+    "back": {
+      "en": "The ability or permission to enter, use, or view a system or information.",
+      "vi": "Khả năng hoặc quyền được vào, sử dụng hay xem một hệ thống hoặc thông tin."
+    },
+    "example_en": "Only authorized staff have access to the customer database.",
+    "example_vi": "Chỉ những nhân viên được cấp quyền mới có thể truy cập cơ sở dữ liệu khách hàng.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_027",
+    "topic": "technology",
+    "pos": "noun",
+    "ipa": "/ˈfiː.tʃər/",
+    "front": {
+      "en": "feature",
+      "vi": "tính năng"
+    },
+    "back": {
+      "en": "A specific function or capability included in an app or device.",
+      "vi": "Một chức năng hoặc khả năng cụ thể có trong ứng dụng hoặc thiết bị."
+    },
+    "example_en": "The newest version includes an audio feature for pronunciation practice.",
+    "example_vi": "Phiên bản mới nhất có thêm tính năng âm thanh để luyện phát âm.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_028",
+    "topic": "technology",
+    "pos": "verb",
+    "ipa": "/ˈɔː.tə.meɪt/",
+    "front": {
+      "en": "automate",
+      "vi": "tự động hóa"
+    },
+    "back": {
+      "en": "To use machines or software to perform a process with little human effort.",
+      "vi": "Sử dụng máy móc hoặc phần mềm để thực hiện quy trình mà ít cần thao tác thủ công."
+    },
+    "example_en": "We wrote a small script to automate daily data backups.",
+    "example_vi": "Chúng tôi đã viết một đoạn mã nhỏ để tự động hóa việc sao lưu dữ liệu hằng ngày.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_029",
+    "topic": "technology",
+    "pos": "noun",
+    "ipa": "/kəˈnek.ʃən/",
+    "front": {
+      "en": "connection",
+      "vi": "kết nối"
+    },
+    "back": {
+      "en": "A link between devices or networks that allows data to be shared.",
+      "vi": "Sự liên kết giữa các thiết bị hoặc mạng cho phép truyền và chia sẻ dữ liệu."
+    },
+    "example_en": "A stable internet connection is necessary for joining the video lesson.",
+    "example_vi": "Kết nối internet ổn định là điều cần thiết để tham gia buổi học qua video.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_030",
+    "topic": "technology",
+    "pos": "noun",
+    "ipa": "/ˈbæk.ʌp/",
+    "front": {
+      "en": "backup",
+      "vi": "bản sao lưu"
+    },
+    "back": {
+      "en": "An extra copy of computer files kept safe in case the originals are lost.",
+      "vi": "Bản sao dự phòng của các tệp tin được lưu giữ đề phòng bản gốc bị mất."
+    },
+    "example_en": "Make a backup of your thesis before updating the operating system.",
+    "example_vi": "Hãy tạo bản sao lưu luận văn của bạn trước khi cập nhật hệ điều hành.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_031",
+    "topic": "technology",
+    "pos": "noun",
+    "ipa": "/ˈɪn.tə.feɪs/",
+    "front": {
+      "en": "interface",
+      "vi": "giao diện"
+    },
+    "back": {
+      "en": "The screen layout and controls through which a user interacts with software.",
+      "vi": "Bố cục màn hình và các nút điều khiển giúp người dùng tương tác với phần mềm."
+    },
+    "example_en": "The app has a clean interface that beginners can learn in minutes.",
+    "example_vi": "Ứng dụng có giao diện gọn gàng mà người mới dùng có thể làm quen chỉ trong vài phút.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_032",
+    "topic": "technology",
+    "pos": "adjective",
+    "ipa": "/ˈæk.jə.rət/",
+    "front": {
+      "en": "accurate",
+      "vi": "chính xác"
+    },
+    "back": {
+      "en": "Correct and free from mistakes or errors.",
+      "vi": "Đúng đắn và không có sai sót."
+    },
+    "example_en": "Voice recognition software is much more accurate now than it was ten years ago.",
+    "example_vi": "Phần mềm nhận dạng giọng nói hiện nay chính xác hơn nhiều so với mười năm trước.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_033",
+    "topic": "technology",
+    "pos": "verb",
+    "ipa": "/kənˈfɪɡ.ər/",
+    "front": {
+      "en": "configure",
+      "vi": "cấu hình, thiết lập"
+    },
+    "back": {
+      "en": "To adjust the settings of a computer program or device so it works as wanted.",
+      "vi": "Điều chỉnh các thiết lập của phần mềm hoặc thiết bị để hoạt động theo ý muốn."
+    },
+    "example_en": "It took five minutes to configure the printer on our Wi-Fi network.",
+    "example_vi": "Chỉ mất năm phút để cấu hình máy in trên mạng Wi-Fi của chúng tôi.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_034",
+    "topic": "technology",
+    "pos": "verb",
+    "ipa": "/meɪnˈteɪn/",
+    "front": {
+      "en": "maintain",
+      "vi": "duy trì, bảo trì"
+    },
+    "back": {
+      "en": "To keep a system, machine, or service working smoothly in good condition.",
+      "vi": "Giữ cho hệ thống, máy móc hoặc dịch vụ hoạt động ổn định trong tình trạng tốt."
+    },
+    "example_en": "The IT team regularly checks the servers to maintain high performance.",
+    "example_vi": "Đội ngũ IT kiểm tra máy chủ định kỳ để duy trì hiệu suất cao.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_035",
+    "topic": "technology",
+    "pos": "noun",
+    "ipa": "/ˈɪʃ.uː/",
+    "front": {
+      "en": "issue",
+      "vi": "sự cố, vấn đề"
+    },
+    "back": {
+      "en": "A problem or technical difficulty that needs to be fixed or discussed.",
+      "vi": "Một lỗi hoặc trục trặc kỹ thuật cần được sửa chữa hoặc xem xét."
+    },
+    "example_en": "Please report any technical issue to the help desk right away.",
+    "example_vi": "Vui lòng báo ngay mọi sự cố kỹ thuật cho bộ phận hỗ trợ.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_036",
+    "topic": "technology",
+    "pos": "noun",
+    "ipa": "/ˌnəʊ.tɪ.fɪˈkeɪ.ʃən/",
+    "front": {
+      "en": "notification",
+      "vi": "thông báo"
+    },
+    "back": {
+      "en": "An alert or short message sent by an app or device to inform you of something.",
+      "vi": "Cảnh báo hoặc tin nhắn ngắn do ứng dụng hay thiết bị gửi để báo tin cho bạn."
+    },
+    "example_en": "I turn off social media notifications when I need to focus on studying.",
+    "example_vi": "Tôi tắt thông báo mạng xã hội khi cần tập trung học tập.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_037",
+    "topic": "technology",
+    "pos": "adjective",
+    "ipa": "/kəmˈpæt.ə.bəl/",
+    "front": {
+      "en": "compatible",
+      "vi": "tương thích"
+    },
+    "back": {
+      "en": "Able to work together smoothly without conflicts or errors.",
+      "vi": "Có thể hoạt động cùng nhau trơn tru mà không gặp xung đột hay lỗi."
+    },
+    "example_en": "Check whether the new keyboard is compatible with your laptop.",
+    "example_vi": "Hãy kiểm tra xem bàn phím mới có tương thích với máy tính xách tay của bạn không.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_038",
+    "topic": "technology",
+    "pos": "noun",
+    "ipa": "/ˈsɒft.weər/",
+    "front": {
+      "en": "software",
+      "vi": "phần mềm"
+    },
+    "back": {
+      "en": "The programs and operating instructions used by a computer or device.",
+      "vi": "Các chương trình và bộ lệnh điều hành được máy tính hoặc thiết bị sử dụng."
+    },
+    "example_en": "Free editing software allows learners to practice audio recording at home.",
+    "example_vi": "Phần mềm chỉnh sửa miễn phí cho phép người học luyện ghi âm tại nhà.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_039",
+    "topic": "technology",
+    "pos": "noun",
+    "ipa": "/ˈplæt.fɔːm/",
+    "front": {
+      "en": "platform",
+      "vi": "nền tảng (trực tuyến)"
+    },
+    "back": {
+      "en": "A website, app, or digital system that provides services or tools to users.",
+      "vi": "Trang web, ứng dụng hoặc hệ thống số cung cấp dịch vụ hay công cụ cho người dùng."
+    },
+    "example_en": "Many teachers use an online learning platform to share homework.",
+    "example_vi": "Nhiều giáo viên sử dụng nền tảng học trực tuyến để giao bài tập về nhà.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_040",
+    "topic": "technology",
+    "pos": "noun",
+    "ipa": "/ˈdeɪ.tə.beɪs/",
+    "front": {
+      "en": "database",
+      "vi": "cơ sở dữ liệu"
+    },
+    "back": {
+      "en": "An organized collection of information stored electronically for easy searching.",
+      "vi": "Tập hợp thông tin được sắp xếp có hệ thống và lưu trữ điện tử để dễ tra cứu."
+    },
+    "example_en": "The library database contains thousands of academic articles.",
+    "example_vi": "Cơ sở dữ liệu của thư viện chứa hàng nghìn bài báo học thuật.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_041",
+    "topic": "education",
+    "pos": "noun",
+    "ipa": "/kəˈrɪk.jə.ləm/",
+    "front": {
+      "en": "curriculum",
+      "vi": "chương trình giảng dạy"
+    },
+    "back": {
+      "en": "The subjects and courses taught in a school, college, or training program.",
+      "vi": "Toàn bộ các môn học và khóa học được giảng dạy trong một trường học hoặc chương trình đào tạo."
+    },
+    "example_en": "Practical communication skills have been added to the university curriculum.",
+    "example_vi": "Kỹ năng giao tiếp thực tế đã được bổ sung vào chương trình giảng dạy của trường đại học.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_042",
+    "topic": "education",
+    "pos": "verb",
+    "ipa": "/ˈkɒn.sən.treɪt/",
+    "front": {
+      "en": "concentrate",
+      "vi": "tập trung"
+    },
+    "back": {
+      "en": "To direct all your attention and mental effort toward a single task.",
+      "vi": "Hướng toàn bộ sự chú ý và trí lực vào một việc duy nhất."
+    },
+    "example_en": "Studying in a quiet room helps me concentrate better on reading passages.",
+    "example_vi": "Học trong phòng yên tĩnh giúp tôi tập trung tốt hơn vào các bài đọc.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_043",
+    "topic": "education",
+    "pos": "noun",
+    "ipa": "/əˈsaɪn.mənt/",
+    "front": {
+      "en": "assignment",
+      "vi": "bài tập được giao, nhiệm vụ học tập"
+    },
+    "back": {
+      "en": "A piece of schoolwork or task given to a student to complete.",
+      "vi": "Bài tập hoặc nhiệm vụ học tập mà giáo viên giao cho học viên hoàn thành."
+    },
+    "example_en": "We must submit the writing assignment online by Friday evening.",
+    "example_vi": "Chúng tôi phải nộp bài tập viết trực tuyến trước tối thứ Sáu.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_044",
+    "topic": "education",
+    "pos": "adjective",
+    "ipa": "/ˈpræk.tɪ.kəl/",
+    "front": {
+      "en": "practical",
+      "vi": "thực tế, thiết thực"
+    },
+    "back": {
+      "en": "Useful and effective in real situations rather than just theory.",
+      "vi": "Hữu ích và hiệu quả trong tình huống đời thực thay vì chỉ mang tính lý thuyết."
+    },
+    "example_en": "Role-play exercises give learners practical experience for real conversations.",
+    "example_vi": "Bài tập đóng vai mang lại cho người học kinh nghiệm thực tế cho các cuộc hội thoại thật.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_045",
+    "topic": "education",
+    "pos": "noun",
+    "ipa": "/ˈnɒl.ɪdʒ/",
+    "front": {
+      "en": "knowledge",
+      "vi": "kiến thức, sự hiểu biết"
+    },
+    "back": {
+      "en": "Facts, information, and understanding gained through learning or experience.",
+      "vi": "Thông tin, sự thật và sự am hiểu thu được qua quá trình học tập hoặc trải nghiệm."
+    },
+    "example_en": "Reading newspapers regularly expands your knowledge of world events.",
+    "example_vi": "Đọc báo thường xuyên giúp mở rộng kiến thức của bạn về các sự kiện thế giới.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_046",
+    "topic": "education",
+    "pos": "noun",
+    "ipa": "/ˌkwɒl.ɪ.fɪˈkeɪ.ʃən/",
+    "front": {
+      "en": "qualification",
+      "vi": "bằng cấp, chứng chỉ chuyên môn"
+    },
+    "back": {
+      "en": "An official certificate, degree, or skill showing you passed an exam or training.",
+      "vi": "Chứng chỉ, bằng cấp chính thức chứng minh bạn đã vượt qua kỳ thi hoặc khóa đào tạo."
+    },
+    "example_en": "A B1 English qualification is required for graduation at many universities.",
+    "example_vi": "Chứng chỉ tiếng Anh bậc B1 là điều kiện tốt nghiệp tại nhiều trường đại học.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_047",
+    "topic": "education",
+    "pos": "verb",
+    "ipa": "/rɪˈvaɪz/",
+    "front": {
+      "en": "revise",
+      "vi": "ôn tập, xem lại"
+    },
+    "back": {
+      "en": "To study material again to prepare for a test, or to improve a piece of writing.",
+      "vi": "Học lại kiến thức để chuẩn bị cho kỳ thi hoặc chỉnh sửa bài viết cho tốt hơn."
+    },
+    "example_en": "She spent an hour every evening to revise new flashcards before the exam.",
+    "example_vi": "Cô ấy dành một giờ mỗi tối để ôn tập thẻ từ vựng mới trước kỳ thi.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_048",
+    "topic": "education",
+    "pos": "verb",
+    "ipa": "/ˈməʊ.tɪ.veɪt/",
+    "front": {
+      "en": "motivate",
+      "vi": "tạo động lực, khích lệ"
+    },
+    "back": {
+      "en": "To make someone enthusiastic and willing to work hard toward a goal.",
+      "vi": "Làm cho ai đó hào hứng và sẵn sàng nỗ lực để đạt được mục tiêu."
+    },
+    "example_en": "Setting clear weekly goals can motivate students to keep practicing.",
+    "example_vi": "Đặt mục tiêu rõ ràng hằng tuần có thể tạo động lực cho học sinh tiếp tục luyện tập.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_049",
+    "topic": "education",
+    "pos": "adjective",
+    "ipa": "/ˈfluː.ənt/",
+    "front": {
+      "en": "fluent",
+      "vi": "trôi chảy, lưu loát"
+    },
+    "back": {
+      "en": "Able to speak or write a language easily, smoothly, and accurately.",
+      "vi": "Có khả năng nói hoặc viết một ngôn ngữ dễ dàng, mạch lạc và tự nhiên."
+    },
+    "example_en": "With daily speaking practice, he became much more fluent in English.",
+    "example_vi": "Nhờ luyện nói hằng ngày, anh ấy đã nói tiếng Anh trôi chảy hơn nhiều.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_050",
+    "topic": "education",
+    "pos": "adverb",
+    "ipa": "/ˈɡrædʒ.u.ə.li/",
+    "front": {
+      "en": "gradually",
+      "vi": "dần dần, từng bước"
+    },
+    "back": {
+      "en": "Happening slowly over a period of time rather than suddenly.",
+      "vi": "Diễn ra từ từ qua một khoảng thời gian chứ không đột ngột."
+    },
+    "example_en": "Your listening speed will gradually improve if you listen to short talks daily.",
+    "example_vi": "Tốc độ nghe của bạn sẽ cải thiện dần dần nếu bạn nghe các bài nói ngắn mỗi ngày.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_051",
+    "topic": "education",
+    "pos": "noun",
+    "ipa": "/əˈprəʊtʃ/",
+    "front": {
+      "en": "approach",
+      "vi": "phương pháp, cách tiếp cận"
+    },
+    "back": {
+      "en": "A particular way of dealing with a problem or learning a subject.",
+      "vi": "Một cách thức cụ thể để giải quyết vấn đề hoặc học một môn học."
+    },
+    "example_en": "Spaced repetition is a smart approach to memorizing vocabulary.",
+    "example_vi": "Lặp lại ngắt quãng là một cách tiếp cận thông minh để ghi nhớ từ vựng.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_052",
+    "topic": "education",
+    "pos": "verb",
+    "ipa": "/pɑːˈtɪs.ɪ.peɪt/",
+    "front": {
+      "en": "participate",
+      "vi": "tham gia"
+    },
+    "back": {
+      "en": "To take part in an activity, discussion, or event.",
+      "vi": "Cùng góp mặt hoặc thực hiện trong một hoạt động, cuộc thảo luận hay sự kiện."
+    },
+    "example_en": "Every learner is encouraged to participate actively in group discussions.",
+    "example_vi": "Mỗi học viên được khuyến khích tham gia tích cực vào các buổi thảo luận nhóm.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_053",
+    "topic": "education",
+    "pos": "verb",
+    "ipa": "/ɪˈvæl.ju.eɪt/",
+    "front": {
+      "en": "evaluate",
+      "vi": "đánh giá"
+    },
+    "back": {
+      "en": "To judge or measure the quality, value, or progress of something.",
+      "vi": "Xem xét và nhận định chất lượng, giá trị hoặc mức độ tiến bộ của việc gì đó."
+    },
+    "example_en": "Mock tests help learners evaluate their readiness before the real exam.",
+    "example_vi": "Các bài thi thử giúp người học đánh giá mức độ sẵn sàng trước kỳ thi thật.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_054",
+    "topic": "education",
+    "pos": "noun",
+    "ipa": "/əˈtʃiːv.mənt/",
+    "front": {
+      "en": "achievement",
+      "vi": "thành tích, thành tựu"
+    },
+    "back": {
+      "en": "Something important that you succeed in doing through effort and skill.",
+      "vi": "Điều đáng kể mà bạn đạt được nhờ sự cố gắng và kỹ năng."
+    },
+    "example_en": "Passing the VSTEP B1 test on the first try was a proud achievement.",
+    "example_vi": "Đạt chứng chỉ VSTEP B1 ngay lần thi đầu tiên là một thành tựu đáng tự hào.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_055",
+    "topic": "education",
+    "pos": "noun",
+    "ipa": "/ˈdɪs.ə.plɪn/",
+    "front": {
+      "en": "discipline",
+      "vi": "tính kỷ luật"
+    },
+    "back": {
+      "en": "The ability to control yourself and stick to a regular study or work routine.",
+      "vi": "Khả năng tự kiểm soát bản thân và duy trì đều đặn thói quen học tập hay làm việc."
+    },
+    "example_en": "Self-study requires strong discipline, especially when no teacher is watching.",
+    "example_vi": "Tự học đòi hỏi tính kỷ luật cao, nhất là khi không có giáo viên giám sát.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_056",
+    "topic": "education",
+    "pos": "adjective",
+    "ipa": "/kənˈsɪs.tənt/",
+    "front": {
+      "en": "consistent",
+      "vi": "kiên trì, đều đặn, nhất quán"
+    },
+    "back": {
+      "en": "Always behaving, performing, or happening in the same steady way over time.",
+      "vi": "Luôn duy trì cách làm, phong độ hoặc tần suất ổn định theo thời gian."
+    },
+    "example_en": "Consistent practice of twenty minutes a day brings better results than cramming.",
+    "example_vi": "Luyện tập đều đặn hai mươi phút mỗi ngày mang lại kết quả tốt hơn học nhồi nhét.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_057",
+    "topic": "education",
+    "pos": "verb",
+    "ipa": "/ɪkˈspleɪn/",
+    "front": {
+      "en": "explain",
+      "vi": "giải thích"
+    },
+    "back": {
+      "en": "To make an idea or situation clear to someone by describing it in detail.",
+      "vi": "Làm rõ một ý tưởng hoặc vấn đề cho người khác hiểu bằng cách trình bày chi tiết."
+    },
+    "example_en": "Could you explain the difference between these two grammar structures?",
+    "example_vi": "Bạn có thể giải thích sự khác nhau giữa hai cấu trúc ngữ pháp này không?",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_058",
+    "topic": "education",
+    "pos": "verb",
+    "ipa": "/ˈsʌm.ə.raɪz/",
+    "front": {
+      "en": "summarize",
+      "vi": "tóm tắt"
+    },
+    "back": {
+      "en": "To give a short statement of the main points of a text, speech, or event.",
+      "vi": "Trình bày ngắn gọn những ý chính của một văn bản, bài nói hoặc sự kiện."
+    },
+    "example_en": "In the final paragraph, summarize your main arguments clearly.",
+    "example_vi": "Trong đoạn văn cuối, hãy tóm tắt rõ ràng các luận điểm chính của bạn.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_059",
+    "topic": "education",
+    "pos": "noun",
+    "ipa": "/rɪˈsɜːtʃ/",
+    "front": {
+      "en": "research",
+      "vi": "nghiên cứu"
+    },
+    "back": {
+      "en": "Careful study of a subject to discover new facts or test ideas.",
+      "vi": "Quá trình tìm hiểu kỹ lưỡng về một chủ đề để khám phá thông tin mới hoặc kiểm chứng ý tưởng."
+    },
+    "example_en": "Recent research shows that sleep plays a key role in memory.",
+    "example_vi": "Nghiên cứu gần đây cho thấy giấc ngủ đóng vai trò then chốt đối với trí nhớ.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_060",
+    "topic": "education",
+    "pos": "noun",
+    "ipa": "/skɪl/",
+    "front": {
+      "en": "skill",
+      "vi": "kỹ năng"
+    },
+    "back": {
+      "en": "The ability to do an activity or job well, especially because you practiced it.",
+      "vi": "Khả năng thực hiện tốt một hoạt động hay công việc nhờ được rèn luyện."
+    },
+    "example_en": "Note-taking is a useful skill for the VSTEP listening section.",
+    "example_vi": "Ghi chú nhanh là một kỹ năng hữu ích cho phần thi nghe VSTEP.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_061",
+    "topic": "communication",
+    "pos": "adverb",
+    "ipa": "/ˌfɜː.ðəˈmɔːr/",
+    "front": {
+      "en": "furthermore",
+      "vi": "hơn nữa, ngoài ra"
+    },
+    "back": {
+      "en": "Used to add an extra supporting point or piece of information in formal writing.",
+      "vi": "Dùng để bổ sung thêm một luận điểm hoặc thông tin hỗ trợ trong văn viết trang trọng."
+    },
+    "example_en": "Online courses save travel time; furthermore, they are often more affordable.",
+    "example_vi": "Các khóa học trực tuyến tiết kiệm thời gian đi lại; hơn nữa, chúng thường có chi phí hợp lý hơn.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_062",
+    "topic": "communication",
+    "pos": "adverb",
+    "ipa": "/haʊˈev.ər/",
+    "front": {
+      "en": "however",
+      "vi": "tuy nhiên"
+    },
+    "back": {
+      "en": "Used to introduce a statement that contrasts with what was just said.",
+      "vi": "Dùng để mở đầu một ý kiến đối lập hoặc tương phản với điều vừa nêu."
+    },
+    "example_en": "Remote work offers comfort; however, it can make team bonding harder.",
+    "example_vi": "Làm việc từ xa mang lại sự thoải mái; tuy nhiên, nó có thể khiến việc gắn kết nhóm khó hơn.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_063",
+    "topic": "communication",
+    "pos": "adverb",
+    "ipa": "/ˈðeə.fɔːr/",
+    "front": {
+      "en": "therefore",
+      "vi": "do đó, vì vậy"
+    },
+    "back": {
+      "en": "Used to show the logical result or consequence of the previous point.",
+      "vi": "Dùng để chỉ kết quả hoặc hệ quả hợp lý từ ý đã nêu trước đó."
+    },
+    "example_en": "Public transport reduces traffic; therefore, cities should invest more in buses.",
+    "example_vi": "Giao thông công cộng giúp giảm ùn tắc; do đó, các thành phố nên đầu tư nhiều hơn vào xe buýt.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_064",
+    "topic": "communication",
+    "pos": "conjunction",
+    "ipa": "/ɔːlˈðəʊ/",
+    "front": {
+      "en": "although",
+      "vi": "mặc dù"
+    },
+    "back": {
+      "en": "Used to introduce a contrasting clause meaning despite the fact that.",
+      "vi": "Dùng để nối một mệnh đề tương phản mang nghĩa dù cho sự việc đó có thật."
+    },
+    "example_en": "Although he felt nervous at first, he spoke clearly during the interview.",
+    "example_vi": "Mặc dù ban đầu cảm thấy hồi hộp, anh ấy vẫn nói rất rõ ràng trong buổi phỏng vấn.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_065",
+    "topic": "communication",
+    "pos": "verb",
+    "ipa": "/pəˈsweɪd/",
+    "front": {
+      "en": "persuade",
+      "vi": "thuyết phục"
+    },
+    "back": {
+      "en": "To make someone agree to do or believe something by giving good reasons.",
+      "vi": "Làm cho ai đó đồng ý làm hoặc tin vào điều gì đó bằng lý lẽ hợp lý."
+    },
+    "example_en": "She tried to persuade her classmates to join the recycling club.",
+    "example_vi": "Cô ấy cố gắng thuyết phục các bạn cùng lớp tham gia câu lạc bộ tái chế.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_066",
+    "topic": "communication",
+    "pos": "verb",
+    "ipa": "/ˈklær.ɪ.faɪ/",
+    "front": {
+      "en": "clarify",
+      "vi": "làm rõ"
+    },
+    "back": {
+      "en": "To explain something more clearly so that it is easier to understand.",
+      "vi": "Giải thích kỹ và rõ hơn để người nghe hoặc người đọc dễ hiểu."
+    },
+    "example_en": "I am writing to clarify the check-in time for our hotel reservation.",
+    "example_vi": "Tôi viết thư này để làm rõ thời gian nhận phòng cho đặt phòng khách sạn của chúng tôi.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_067",
+    "topic": "communication",
+    "pos": "verb",
+    "ipa": "/əˈpɒl.ə.dʒaɪz/",
+    "front": {
+      "en": "apologize",
+      "vi": "xin lỗi"
+    },
+    "back": {
+      "en": "To tell someone that you are sorry for doing something wrong or causing trouble.",
+      "vi": "Bày tỏ sự hối tiếc với ai đó vì đã làm sai hoặc gây phiền phức."
+    },
+    "example_en": "I would like to apologize for the delay in replying to your email.",
+    "example_vi": "Tôi xin lỗi vì đã chậm trễ trong việc phản hồi email của bạn.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_068",
+    "topic": "communication",
+    "pos": "verb",
+    "ipa": "/ˌrek.əˈmend/",
+    "front": {
+      "en": "recommend",
+      "vi": "gợi ý, khuyên nên"
+    },
+    "back": {
+      "en": "To suggest that someone or something is good or suitable for a purpose.",
+      "vi": "Đề xuất hoặc khuyên ai đó chọn một phương án, sản phẩm hay cách làm phù hợp."
+    },
+    "example_en": "I strongly recommend visiting the museum on a weekday morning.",
+    "example_vi": "Tôi rất khuyên bạn nên đến thăm bảo tàng vào buổi sáng ngày trong tuần.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_069",
+    "topic": "communication",
+    "pos": "verb",
+    "ipa": "/kəmˈpleɪn/",
+    "front": {
+      "en": "complain",
+      "vi": "phàn nàn, khiếu nại"
+    },
+    "back": {
+      "en": "To say that you are unhappy or dissatisfied with something.",
+      "vi": "Nói hoặc viết ra rằng bạn không hài lòng về một dịch vụ hay sự việc nào đó."
+    },
+    "example_en": "Several guests called to complain about the noisy air conditioner.",
+    "example_vi": "Một vài khách hàng đã gọi điện phàn nàn về chiếc điều hòa kêu to.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_070",
+    "topic": "communication",
+    "pos": "verb",
+    "ipa": "/ɪnˈkwaɪər/",
+    "front": {
+      "en": "inquire",
+      "vi": "hỏi thông tin, tìm hiểu"
+    },
+    "back": {
+      "en": "To ask formally for information about something.",
+      "vi": "Đặt câu hỏi một cách lịch sự, trang trọng để biết thêm thông tin."
+    },
+    "example_en": "I am writing to inquire about the schedule for the weekend English course.",
+    "example_vi": "Tôi viết thư để hỏi thông tin về lịch học của khóa tiếng Anh cuối tuần.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_071",
+    "topic": "communication",
+    "pos": "noun",
+    "ipa": "/ədˈvɑːn.tɪdʒ/",
+    "front": {
+      "en": "advantage",
+      "vi": "lợi thế, ưu điểm"
+    },
+    "back": {
+      "en": "A positive point or condition that helps something succeed or feel better.",
+      "vi": "Điểm tích cực hoặc điều kiện thuận lợi giúp việc gì đó tốt hơn hay dễ thành công hơn."
+    },
+    "example_en": "One major advantage of bicycles is that they do not pollute the air.",
+    "example_vi": "Một ưu điểm lớn của xe đạp là chúng không gây ô nhiễm không khí.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_072",
+    "topic": "communication",
+    "pos": "noun",
+    "ipa": "/ˈdrɔː.bæk/",
+    "front": {
+      "en": "drawback",
+      "vi": "nhược điểm, hạn chế"
+    },
+    "back": {
+      "en": "A disadvantage or negative aspect of a plan, product, or situation.",
+      "vi": "Điểm bất lợi hoặc mặt hạn chế của một kế hoạch, sản phẩm hay tình huống."
+    },
+    "example_en": "The only drawback of living downtown is the high cost of rent.",
+    "example_vi": "Nhược điểm duy nhất của việc sống ở trung tâm thành phố là tiền thuê nhà cao.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_073",
+    "topic": "communication",
+    "pos": "noun",
+    "ipa": "/ˈkɒn.sɪ.kwəns/",
+    "front": {
+      "en": "consequence",
+      "vi": "hậu quả, hệ quả"
+    },
+    "back": {
+      "en": "A result or effect of an action or situation, often unpleasant.",
+      "vi": "Kết quả hoặc tác động của một hành động hay tình huống, thường theo hướng không mong muốn."
+    },
+    "example_en": "Skipping breakfast every day can have negative consequences for your health.",
+    "example_vi": "Bỏ bữa sáng mỗi ngày có thể gây ra những hậu quả xấu cho sức khỏe của bạn.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_074",
+    "topic": "communication",
+    "pos": "noun",
+    "ipa": "/səˈluː.ʃən/",
+    "front": {
+      "en": "solution",
+      "vi": "giải pháp"
+    },
+    "back": {
+      "en": "A way of solving a problem or dealing with a difficult situation.",
+      "vi": "Cách thức giải quyết một vấn đề hoặc xử lý tình huống khó khăn."
+    },
+    "example_en": "Planting more trees is a practical solution to reduce heat in cities.",
+    "example_vi": "Trồng thêm cây xanh là một giải pháp thiết thực để giảm nắng nóng ở các đô thị.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_075",
+    "topic": "communication",
+    "pos": "adjective",
+    "ipa": "/sɪɡˈnɪf.ɪ.kənt/",
+    "front": {
+      "en": "significant",
+      "vi": "đáng kể, quan trọng"
+    },
+    "back": {
+      "en": "Large or important enough to have a noticeable effect or deserve attention.",
+      "vi": "Đủ lớn hoặc quan trọng để tạo ra ảnh hưởng rõ rệt hoặc đáng chú ý."
+    },
+    "example_en": "Technology has made a significant impact on how young people communicate.",
+    "example_vi": "Công nghệ đã tạo ra tác động đáng kể đến cách giới trẻ giao tiếp.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_076",
+    "topic": "communication",
+    "pos": "noun",
+    "ipa": "/ˈkɒn.trɑːst/",
+    "front": {
+      "en": "contrast",
+      "vi": "sự tương phản, khác biệt rõ rệt"
+    },
+    "back": {
+      "en": "A clear difference between two or more things when compared.",
+      "vi": "Sự khác nhau rõ rệt giữa hai hay nhiều đối tượng khi đem ra so sánh."
+    },
+    "example_en": "In contrast to rural areas, big cities offer more entertainment options.",
+    "example_vi": "Trái ngược với vùng nông thôn, các thành phố lớn có nhiều lựa chọn giải trí hơn.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_077",
+    "topic": "communication",
+    "pos": "verb",
+    "ipa": "/ˈem.fə.saɪz/",
+    "front": {
+      "en": "emphasize",
+      "vi": "nhấn mạnh"
+    },
+    "back": {
+      "en": "To give special importance or attention to something when speaking or writing.",
+      "vi": "Làm nổi bật tầm quan trọng hoặc thu hút sự chú ý vào một điểm khi nói hoặc viết."
+    },
+    "example_en": "The speaker used clear examples to emphasize the value of teamwork.",
+    "example_vi": "Diễn giả đã dùng các ví dụ rõ ràng để nhấn mạnh giá trị của làm việc nhóm.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_078",
+    "topic": "communication",
+    "pos": "verb",
+    "ipa": "/kənˈkluːd/",
+    "front": {
+      "en": "conclude",
+      "vi": "kết luận, kết thúc"
+    },
+    "back": {
+      "en": "To finish a speech or piece of writing, or to form an opinion after thinking.",
+      "vi": "Kết thúc bài nói hoặc bài viết, hoặc rút ra nhận định sau khi cân nhắc."
+    },
+    "example_en": "To conclude, regular exercise benefits both physical and mental health.",
+    "example_vi": "Tóm lại, tập thể dục thường xuyên mang lại lợi ích cho cả sức khỏe thể chất và tinh thần.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_079",
+    "topic": "communication",
+    "pos": "phrase",
+    "ipa": "/fɔːr ˈɪn.stəns/",
+    "front": {
+      "en": "for instance",
+      "vi": "ví dụ như"
+    },
+    "back": {
+      "en": "Used to introduce a specific example that supports a general statement.",
+      "vi": "Dùng để đưa ra một ví dụ cụ thể minh họa cho nhận định chung."
+    },
+    "example_en": "Simple habits help save energy; for instance, turning off unused lights.",
+    "example_vi": "Những thói quen đơn giản giúp tiết kiệm điện; ví dụ như tắt đèn khi không sử dụng.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_080",
+    "topic": "communication",
+    "pos": "phrase",
+    "ipa": "/ɒn ði ˈʌð.ər hænd/",
+    "front": {
+      "en": "on the other hand",
+      "vi": "mặt khác"
+    },
+    "back": {
+      "en": "Used to introduce an opposite point of view or another side of an argument.",
+      "vi": "Dùng để trình bày một quan điểm đối lập hoặc khía cạnh khác của vấn đề."
+    },
+    "example_en": "Studying abroad is expensive; on the other hand, it brings great life experience.",
+    "example_vi": "Du học khá tốn kém; mặt khác, nó mang lại trải nghiệm sống tuyệt vời.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_081",
+    "topic": "environment",
+    "pos": "noun",
+    "ipa": "/pəˈluː.ʃən/",
+    "front": {
+      "en": "pollution",
+      "vi": "sự ô nhiễm"
+    },
+    "back": {
+      "en": "Damage caused to water, air, or land by harmful substances or waste.",
+      "vi": "Sự gây hại cho nguồn nước, không khí hoặc đất do chất độc hại hoặc rác thải."
+    },
+    "example_en": "Using public transport helps reduce air pollution in big cities.",
+    "example_vi": "Sử dụng giao thông công cộng giúp giảm ô nhiễm không khí ở các thành phố lớn.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_082",
+    "topic": "environment",
+    "pos": "adjective",
+    "ipa": "/rɪˈnjuː.ə.bəl/",
+    "front": {
+      "en": "renewable",
+      "vi": "có thể tái tạo"
+    },
+    "back": {
+      "en": "Able to be replaced naturally and never used up, such as solar or wind energy.",
+      "vi": "Có thể được thay thế tự nhiên và không bao giờ cạn kiệt, như năng lượng mặt trời hoặc gió."
+    },
+    "example_en": "Many countries are investing more money in renewable energy sources.",
+    "example_vi": "Nhiều quốc gia đang đầu tư nhiều tiền hơn vào các nguồn năng lượng tái tạo.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_083",
+    "topic": "environment",
+    "pos": "verb",
+    "ipa": "/ˌriːˈsaɪ.kəl/",
+    "front": {
+      "en": "recycle",
+      "vi": "tái chế"
+    },
+    "back": {
+      "en": "To process used materials like paper, glass, or plastic so they can be used again.",
+      "vi": "Xử lý các vật liệu đã qua sử dụng như giấy, thủy tinh hoặc nhựa để có thể dùng lại."
+    },
+    "example_en": "We should separate plastic bottles so they can be recycled properly.",
+    "example_vi": "Chúng ta nên phân loại chai nhựa để chúng có thể được tái chế đúng cách.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_084",
+    "topic": "environment",
+    "pos": "noun",
+    "ipa": "/ˌkɒn.səˈveɪ.ʃən/",
+    "front": {
+      "en": "conservation",
+      "vi": "sự bảo tồn"
+    },
+    "back": {
+      "en": "The protection of nature, wildlife, and natural resources from harm or destruction.",
+      "vi": "Sự bảo vệ thiên nhiên, động vật hoang dã và tài nguyên thiên nhiên khỏi sự hủy hoại."
+    },
+    "example_en": "Forest conservation is essential for protecting endangered animal species.",
+    "example_vi": "Bảo tồn rừng rất cần thiết để bảo vệ các loài động vật có nguy cơ tuyệt chủng.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_085",
+    "topic": "environment",
+    "pos": "noun",
+    "ipa": "/ˈklaɪ.mət/",
+    "front": {
+      "en": "climate",
+      "vi": "khí hậu"
+    },
+    "back": {
+      "en": "The general weather conditions usually found in a particular region over a long period.",
+      "vi": "Điều kiện thời tiết chung thường thấy ở một khu vực cụ thể trong thời gian dài."
+    },
+    "example_en": "Climate change is causing more extreme weather events around the world.",
+    "example_vi": "Biến đổi khí hậu đang gây ra nhiều hiện tượng thời tiết cực đoan hơn trên toàn thế giới.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_086",
+    "topic": "environment",
+    "pos": "adjective",
+    "ipa": "/səˈsteɪ.nə.bəl/",
+    "front": {
+      "en": "sustainable",
+      "vi": "bền vững"
+    },
+    "back": {
+      "en": "Able to continue over a long time without harming the environment or using up resources.",
+      "vi": "Có thể duy trì lâu dài mà không gây hại cho môi trường hoặc làm cạn kiệt tài nguyên."
+    },
+    "example_en": "Cycling to work is a sustainable way to travel in crowded cities.",
+    "example_vi": "Đi xe đạp đi làm là một cách di chuyển bền vững ở các thành phố đông đúc.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_087",
+    "topic": "environment",
+    "pos": "noun",
+    "ipa": "/ˈɪm.pækt/",
+    "front": {
+      "en": "impact",
+      "vi": "tác động, ảnh hưởng"
+    },
+    "back": {
+      "en": "A strong effect or influence that something has on a situation or person.",
+      "vi": "Ảnh hưởng hoặc tác động mạnh mẽ mà một sự vật gây ra cho tình huống hoặc con người."
+    },
+    "example_en": "Single-use plastic bags have a negative impact on ocean life.",
+    "example_vi": "Túi ni-lông dùng một lần có tác động tiêu cực đến sinh vật biển.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_088",
+    "topic": "environment",
+    "pos": "noun",
+    "ipa": "/ˌpʌb.lɪk ˈtræn.spɔːt/",
+    "front": {
+      "en": "public transport",
+      "vi": "giao thông công cộng"
+    },
+    "back": {
+      "en": "Buses, trains, and other shared vehicles available for everyone to travel on.",
+      "vi": "Xe buýt, tàu hỏa và các phương tiện chung khác phục vụ mọi người đi lại."
+    },
+    "example_en": "Improving public transport encourages people to leave their cars at home.",
+    "example_vi": "Cải thiện giao thông công cộng khuyến khích mọi người để ô tô ở nhà.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_089",
+    "topic": "environment",
+    "pos": "noun",
+    "ipa": "/ɪˈmɪʃ.ən/",
+    "front": {
+      "en": "emission",
+      "vi": "khí thải, sự phát thải"
+    },
+    "back": {
+      "en": "Gas, heat, or light that is sent out into the air, especially from vehicles or factories.",
+      "vi": "Khí, nhiệt hoặc ánh sáng được thải ra không khí, đặc biệt từ xe cộ hoặc nhà máy."
+    },
+    "example_en": "Electric buses produce far fewer carbon emissions than diesel ones.",
+    "example_vi": "Xe buýt điện tạo ra ít khí thải carbon hơn nhiều so với xe chạy dầu diesel.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_090",
+    "topic": "environment",
+    "pos": "noun",
+    "ipa": "/əˈweə.nəs/",
+    "front": {
+      "en": "awareness",
+      "vi": "nhận thức"
+    },
+    "back": {
+      "en": "Knowledge and understanding that something exists or is important.",
+      "vi": "Sự hiểu biết và ý thức rằng một vấn đề nào đó đang tồn tại hoặc rất quan trọng."
+    },
+    "example_en": "The campaign aims to raise public awareness about water conservation.",
+    "example_vi": "Chiến dịch nhằm nâng cao nhận thức cộng đồng về việc tiết kiệm nước.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_091",
+    "topic": "environment",
+    "pos": "noun",
+    "ipa": "/kəˈmjuː.nə.ti/",
+    "front": {
+      "en": "community",
+      "vi": "cộng đồng"
+    },
+    "back": {
+      "en": "A group of people living in the same area or sharing common interests.",
+      "vi": "Một nhóm người sống trong cùng một khu vực hoặc có chung mối quan tâm."
+    },
+    "example_en": "Our local community organizes a street clean-up every Sunday morning.",
+    "example_vi": "Cộng đồng địa phương của chúng tôi tổ chức dọn dẹp đường phố vào mỗi sáng Chủ nhật.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_092",
+    "topic": "environment",
+    "pos": "adjective",
+    "ipa": "/ˈɜː.bən/",
+    "front": {
+      "en": "urban",
+      "vi": "thuộc đô thị"
+    },
+    "back": {
+      "en": "Relating to a town or city rather than the countryside.",
+      "vi": "Liên quan đến thị trấn hoặc thành phố, trái ngược với vùng nông thôn."
+    },
+    "example_en": "More green parks are needed in crowded urban areas.",
+    "example_vi": "Cần có thêm nhiều công viên xanh tại các khu vực đô thị đông đúc.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_093",
+    "topic": "environment",
+    "pos": "noun",
+    "ipa": "/ˈtræf.ɪk ˌdʒæm/",
+    "front": {
+      "en": "traffic jam",
+      "vi": "tắc đường, kẹt xe"
+    },
+    "back": {
+      "en": "A long line of vehicles on a road that cannot move or can only move very slowly.",
+      "vi": "Một hàng dài xe cộ trên đường không thể di chuyển hoặc chỉ nhích rất chậm."
+    },
+    "example_en": "I got stuck in a heavy traffic jam on my way home yesterday.",
+    "example_vi": "Hôm qua tôi bị kẹt trong một vụ tắc đường nghiêm trọng trên đường về nhà.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_094",
+    "topic": "environment",
+    "pos": "verb",
+    "ipa": "/rɪˈdʒuːs/",
+    "front": {
+      "en": "reduce",
+      "vi": "giảm bớt"
+    },
+    "back": {
+      "en": "To make something smaller in size, amount, degree, or price.",
+      "vi": "Làm cho thứ gì đó nhỏ hơn về kích thước, số lượng, mức độ hoặc giá cả."
+    },
+    "example_en": "Turning off unused lights is a simple way to reduce electricity use.",
+    "example_vi": "Tắt đèn khi không sử dụng là một cách đơn giản để giảm lượng điện tiêu thụ.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_095",
+    "topic": "environment",
+    "pos": "verb",
+    "ipa": "/prəˈtekt/",
+    "front": {
+      "en": "protect",
+      "vi": "bảo vệ"
+    },
+    "back": {
+      "en": "To keep someone or something safe from harm, damage, or danger.",
+      "vi": "Giữ cho ai đó hoặc thứ gì đó an toàn khỏi tổn hại, hư hỏng hoặc nguy hiểm."
+    },
+    "example_en": "Everyone has a responsibility to protect the environment for future generations.",
+    "example_vi": "Mọi người đều có trách nhiệm bảo vệ môi trường cho các thế hệ tương lai.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_096",
+    "topic": "environment",
+    "pos": "noun",
+    "ipa": "/rɪˈzɔːs/",
+    "front": {
+      "en": "resource",
+      "vi": "tài nguyên, nguồn lực"
+    },
+    "back": {
+      "en": "A useful supply of materials, money, or energy that people or countries can use.",
+      "vi": "Nguồn cung cấp hữu ích về vật chất, tiền bạc hoặc năng lượng mà con người hay quốc gia có thể sử dụng."
+    },
+    "example_en": "Fresh water is a precious natural resource that we must not waste.",
+    "example_vi": "Nước ngọt là một tài nguyên thiên nhiên quý giá mà chúng ta không được lãng phí.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_097",
+    "topic": "environment",
+    "pos": "noun",
+    "ipa": "/weɪst/",
+    "front": {
+      "en": "waste",
+      "vi": "rác thải, sự lãng phí"
+    },
+    "back": {
+      "en": "Unwanted materials that are thrown away, or unnecessary use of something valuable.",
+      "vi": "Những vật liệu không còn dùng bị vứt bỏ, hoặc việc sử dụng phung phí thứ có giá trị."
+    },
+    "example_en": "Factories must treat industrial waste before releasing it into rivers.",
+    "example_vi": "Các nhà máy phải xử lý chất thải công nghiệp trước khi xả ra sông.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_098",
+    "topic": "environment",
+    "pos": "noun",
+    "ipa": "/ˌvɒl.ənˈtɪər/",
+    "front": {
+      "en": "volunteer",
+      "vi": "tình nguyện viên"
+    },
+    "back": {
+      "en": "A person who freely offers to do a task or help others without being paid.",
+      "vi": "Người tự nguyện làm một công việc hoặc giúp đỡ người khác mà không nhận tiền công."
+    },
+    "example_en": "Over fifty volunteers joined the tree-planting event in the park.",
+    "example_vi": "Hơn năm mươi tình nguyện viên đã tham gia sự kiện trồng cây trong công viên.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_099",
+    "topic": "environment",
+    "pos": "noun",
+    "ipa": "/ˈpɒl.ə.si/",
+    "front": {
+      "en": "policy",
+      "vi": "chính sách"
+    },
+    "back": {
+      "en": "A set of official rules or plans agreed on by a government or organization.",
+      "vi": "Một tập hợp các quy định hoặc kế hoạch chính thức được chính phủ hoặc tổ chức thông qua."
+    },
+    "example_en": "The city introduced a new policy to ban single-use plastics in markets.",
+    "example_vi": "Thành phố đã ban hành chính sách mới nhằm cấm đồ nhựa dùng một lần tại các chợ.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_100",
+    "topic": "environment",
+    "pos": "noun",
+    "ipa": "/ˈrez.ɪ.dənt/",
+    "front": {
+      "en": "resident",
+      "vi": "cư dân"
+    },
+    "back": {
+      "en": "A person who lives in a particular house, building, town, or area.",
+      "vi": "Người sinh sống tại một ngôi nhà, tòa nhà, thị trấn hoặc khu vực cụ thể."
+    },
+    "example_en": "Local residents complained about the loud noise from the nearby construction site.",
+    "example_vi": "Cư dân địa phương đã phàn nàn về tiếng ồn lớn từ công trường xây dựng gần đó.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_101",
+    "topic": "health",
+    "pos": "noun",
+    "ipa": "/ˌbæl.ənst ˈdaɪ.ət/",
+    "front": {
+      "en": "balanced diet",
+      "vi": "chế độ ăn cân bằng"
+    },
+    "back": {
+      "en": "Eating the right variety and amount of different foods to stay healthy.",
+      "vi": "Việc ăn uống đa dạng và đủ lượng các nhóm thực phẩm khác nhau để giữ gìn sức khỏe."
+    },
+    "example_en": "A balanced diet with plenty of vegetables gives you energy all day.",
+    "example_vi": "Một chế độ ăn cân bằng với nhiều rau xanh giúp bạn có năng lượng cả ngày.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_102",
+    "topic": "health",
+    "pos": "adjective",
+    "ipa": "/ɪɡˈzɔː.stɪd/",
+    "front": {
+      "en": "exhausted",
+      "vi": "kiệt sức"
+    },
+    "back": {
+      "en": "Extremely tired and having very little physical or mental energy left.",
+      "vi": "Vô cùng mệt mỏi và gần như không còn chút năng lượng thể chất hay tinh thần nào."
+    },
+    "example_en": "She felt completely exhausted after running ten kilometers in the heat.",
+    "example_vi": "Cô ấy cảm thấy hoàn toàn kiệt sức sau khi chạy mười ki-lô-mét dưới trời nắng nóng.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_103",
+    "topic": "health",
+    "pos": "noun",
+    "ipa": "/ˌmen.təl ˈhelθ/",
+    "front": {
+      "en": "mental health",
+      "vi": "sức khỏe tâm thần"
+    },
+    "back": {
+      "en": "A person's emotional, psychological, and social well-being.",
+      "vi": "Trạng thái khỏe mạnh về mặt cảm xúc, tâm lý và xã hội của một người."
+    },
+    "example_en": "Talking to friends and getting enough sleep are good for your mental health.",
+    "example_vi": "Trò chuyện với bạn bè và ngủ đủ giấc rất tốt cho sức khỏe tâm thần của bạn.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_104",
+    "topic": "health",
+    "pos": "noun",
+    "ipa": "/ˈsɪmp.təm/",
+    "front": {
+      "en": "symptom",
+      "vi": "triệu chứng"
+    },
+    "back": {
+      "en": "A physical or mental sign showing that someone has an illness or medical condition.",
+      "vi": "Dấu hiệu về thể chất hoặc tinh thần cho thấy ai đó đang mắc bệnh."
+    },
+    "example_en": "A high fever and a sore throat are common symptoms of the flu.",
+    "example_vi": "Sốt cao và đau họng là những triệu chứng phổ biến của bệnh cúm.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_105",
+    "topic": "health",
+    "pos": "verb",
+    "ipa": "/rɪˈkʌv.ər/",
+    "front": {
+      "en": "recover",
+      "vi": "hồi phục, bình phục"
+    },
+    "back": {
+      "en": "To become healthy and strong again after an illness, injury, or hard experience.",
+      "vi": "Trở lại khỏe mạnh như trước sau khi ốm, bị thương hoặc trải qua khó khăn."
+    },
+    "example_en": "It took my grandfather two weeks to recover from his cold.",
+    "example_vi": "Ông tôi mất hai tuần để bình phục sau cơn cảm lạnh.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_106",
+    "topic": "health",
+    "pos": "verb",
+    "ipa": "/prɪˈvent/",
+    "front": {
+      "en": "prevent",
+      "vi": "ngăn ngừa, phòng tránh"
+    },
+    "back": {
+      "en": "To stop something bad from happening or stop someone from doing something.",
+      "vi": "Ngăn không cho điều xấu xảy ra hoặc cản trở ai đó làm việc gì."
+    },
+    "example_en": "Washing your hands regularly helps prevent the spread of viruses.",
+    "example_vi": "Rửa tay thường xuyên giúp ngăn ngừa sự lây lan của vi-rút.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_107",
+    "topic": "health",
+    "pos": "adjective",
+    "ipa": "/ˈreɡ.jə.lər/",
+    "front": {
+      "en": "regular",
+      "vi": "đều đặn, thường xuyên"
+    },
+    "back": {
+      "en": "Happening or done repeatedly at fixed times or with the same interval.",
+      "vi": "Xảy ra hoặc được thực hiện lặp đi lặp lại theo lịch cố định hoặc đều đặn."
+    },
+    "example_en": "Doctors recommend doing regular exercise at least three times a week.",
+    "example_vi": "Bác sĩ khuyên nên tập thể dục đều đặn ít nhất ba lần một tuần.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_108",
+    "topic": "health",
+    "pos": "adjective",
+    "ipa": "/ˈstres.fəl/",
+    "front": {
+      "en": "stressful",
+      "vi": "căng thẳng, gây áp lực"
+    },
+    "back": {
+      "en": "Causing a lot of worry, anxiety, and mental pressure.",
+      "vi": "Gây ra nhiều lo lắng, bất an và áp lực tinh thần."
+    },
+    "example_en": "Moving to a new city can be a very stressful experience at first.",
+    "example_vi": "Chuyển đến một thành phố mới ban đầu có thể là một trải nghiệm rất căng thẳng.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_109",
+    "topic": "health",
+    "pos": "noun",
+    "ipa": "/ˈhæb.ɪt/",
+    "front": {
+      "en": "habit",
+      "vi": "thói quen"
+    },
+    "back": {
+      "en": "Something that you do often and almost without thinking, especially regularly.",
+      "vi": "Điều bạn làm thường xuyên và gần như thành phản xạ hằng ngày."
+    },
+    "example_en": "Drinking a glass of water every morning is a healthy habit.",
+    "example_vi": "Uống một cốc nước mỗi sáng là một thói quen tốt cho sức khỏe.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_110",
+    "topic": "health",
+    "pos": "adjective",
+    "ipa": "/ˈfɪz.ɪ.kəl/",
+    "front": {
+      "en": "physical",
+      "vi": "thuộc thể chất"
+    },
+    "back": {
+      "en": "Related to the body rather than the mind or feelings.",
+      "vi": "Liên quan đến cơ thể thay vì tâm trí hoặc cảm xúc."
+    },
+    "example_en": "Outdoor sports improve both physical strength and mood.",
+    "example_vi": "Các môn thể thao ngoài trời giúp cải thiện cả sức khỏe thể chất lẫn tâm trạng.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_111",
+    "topic": "health",
+    "pos": "noun",
+    "ipa": "/njuːˈtrɪʃ.ən/",
+    "front": {
+      "en": "nutrition",
+      "vi": "dinh dưỡng"
+    },
+    "back": {
+      "en": "The process of getting the right food and substances needed for health and growth.",
+      "vi": "Quá trình cung cấp thực phẩm và các chất cần thiết cho sức khỏe và sự phát triển."
+    },
+    "example_en": "Good nutrition is especially important for growing children.",
+    "example_vi": "Dinh dưỡng tốt đặc biệt quan trọng đối với trẻ em đang lớn.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_112",
+    "topic": "health",
+    "pos": "noun",
+    "ipa": "/ˈɪn.dʒər.i/",
+    "front": {
+      "en": "injury",
+      "vi": "chấn thương, vết thương"
+    },
+    "back": {
+      "en": "Physical harm or damage done to a person's body, especially in an accident or sport.",
+      "vi": "Tổn thương về thể chất đối với cơ thể, đặc biệt do tai nạn hoặc chơi thể thao."
+    },
+    "example_en": "Warming up before running helps avoid serious knee injuries.",
+    "example_vi": "Khởi động trước khi chạy giúp tránh các chấn thương đầu gối nghiêm trọng.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_113",
+    "topic": "health",
+    "pos": "noun",
+    "ipa": "/ˈtriːt.mənt/",
+    "front": {
+      "en": "treatment",
+      "vi": "sự điều trị, phương pháp chữa trị"
+    },
+    "back": {
+      "en": "Medical care, medicine, or therapy given to a sick or injured person.",
+      "vi": "Sự chăm sóc y tế, thuốc men hoặc liệu pháp dành cho người ốm hoặc bị thương."
+    },
+    "example_en": "Early treatment makes many illnesses much easier to cure.",
+    "example_vi": "Điều trị sớm giúp nhiều căn bệnh dễ chữa khỏi hơn rất nhiều.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_114",
+    "topic": "health",
+    "pos": "adjective",
+    "ipa": "/ˌen.əˈdʒet.ɪk/",
+    "front": {
+      "en": "energetic",
+      "vi": "tràn đầy năng lượng"
+    },
+    "back": {
+      "en": "Having a lot of energy, enthusiasm, and activity.",
+      "vi": "Có nhiều sức sống, sự nhiệt tình và năng động."
+    },
+    "example_en": "After a good night's sleep, I always feel energetic and ready for the day.",
+    "example_vi": "Sau một giấc ngủ ngon, tôi luôn cảm thấy tràn đầy năng lượng và sẵn sàng cho ngày mới.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_115",
+    "topic": "health",
+    "pos": "noun",
+    "ipa": "/ˌriː.lækˈseɪ.ʃən/",
+    "front": {
+      "en": "relaxation",
+      "vi": "sự thư giãn"
+    },
+    "back": {
+      "en": "Time spent resting and doing enjoyable things to feel less worried or tired.",
+      "vi": "Thời gian nghỉ ngơi và làm những việc thoải mái để giảm mệt mỏi hoặc lo âu."
+    },
+    "example_en": "Listening to soft music is my favorite form of relaxation after dinner.",
+    "example_vi": "Nghe nhạc nhẹ là cách thư giãn yêu thích của tôi sau bữa tối.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_116",
+    "topic": "health",
+    "pos": "noun",
+    "ipa": "/ˈpɒs.tʃər/",
+    "front": {
+      "en": "posture",
+      "vi": "tư thế"
+    },
+    "back": {
+      "en": "The position in which you hold your body when sitting, standing, or walking.",
+      "vi": "Vị trí và dáng giữ cơ thể khi ngồi, đứng hoặc đi lại."
+    },
+    "example_en": "Sitting with poor posture for hours often causes back pain.",
+    "example_vi": "Ngồi sai tư thế trong nhiều giờ thường gây đau lưng.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_117",
+    "topic": "health",
+    "pos": "adjective",
+    "ipa": "/ɪˈmjuːn/",
+    "front": {
+      "en": "immune",
+      "vi": "miễn dịch"
+    },
+    "back": {
+      "en": "Protected against a particular disease or infection by the body's natural defenses.",
+      "vi": "Được bảo vệ khỏi một bệnh hoặc nhiễm trùng nhờ hệ thống phòng vệ tự nhiên của cơ thể."
+    },
+    "example_en": "Eating fresh fruit helps keep your immune system strong.",
+    "example_vi": "Ăn trái cây tươi giúp hệ miễn dịch của bạn luôn khỏe mạnh.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_118",
+    "topic": "health",
+    "pos": "noun",
+    "ipa": "/ˈtʃek.ʌp/",
+    "front": {
+      "en": "check-up",
+      "vi": "cuộc kiểm tra sức khỏe"
+    },
+    "back": {
+      "en": "A general medical examination by a doctor or dentist to make sure you are healthy.",
+      "vi": "Cuộc khám tổng quát bởi bác sĩ hoặc nha sĩ để kiểm tra tình trạng sức khỏe."
+    },
+    "example_en": "You should visit the doctor for a routine health check-up once a year.",
+    "example_vi": "Bạn nên đi gặp bác sĩ để kiểm tra sức khỏe định kỳ mỗi năm một lần.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_119",
+    "topic": "health",
+    "pos": "noun",
+    "ipa": "/ɪnˈsɒm.ni.ə/",
+    "front": {
+      "en": "insomnia",
+      "vi": "chứng mất ngủ"
+    },
+    "back": {
+      "en": "A medical condition in which a person regularly finds it hard to fall or stay asleep.",
+      "vi": "Tình trạng một người thường xuyên khó đi vào giấc ngủ hoặc không ngủ sâu được."
+    },
+    "example_en": "Drinking coffee late in the evening can lead to insomnia.",
+    "example_vi": "Uống cà phê vào tối muộn có thể dẫn đến chứng mất ngủ.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_120",
+    "topic": "health",
+    "pos": "adjective",
+    "ipa": "/ˌəʊ.vəˈweɪt/",
+    "front": {
+      "en": "overweight",
+      "vi": "thừa cân"
+    },
+    "back": {
+      "en": "Weighing more than is considered healthy for a person's height and age.",
+      "vi": "Có cân nặng vượt quá mức lành mạnh so với chiều cao và độ tuổi."
+    },
+    "example_en": "Eating too much fast food increases the risk of becoming overweight.",
+    "example_vi": "Ăn quá nhiều đồ ăn nhanh làm tăng nguy cơ bị thừa cân.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_121",
+    "topic": "travel",
+    "pos": "noun",
+    "ipa": "/əˌkɒm.əˈdeɪ.ʃən/",
+    "front": {
+      "en": "accommodation",
+      "vi": "chỗ ở, nơi lưu trú"
+    },
+    "back": {
+      "en": "A place where travelers can stay and sleep, such as a hotel, hostel, or apartment.",
+      "vi": "Nơi khách du lịch có thể ở lại và nghỉ ngơi, như khách sạn, nhà nghỉ hoặc căn hộ."
+    },
+    "example_en": "We booked our hotel accommodation two months before our summer trip.",
+    "example_vi": "Chúng tôi đã đặt chỗ ở khách sạn hai tháng trước chuyến du lịch mùa hè.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_122",
+    "topic": "travel",
+    "pos": "noun",
+    "ipa": "/ˌdes.tɪˈneɪ.ʃən/",
+    "front": {
+      "en": "destination",
+      "vi": "điểm đến"
+    },
+    "back": {
+      "en": "The place where someone is traveling or something is being sent.",
+      "vi": "Nơi mà một người đang đi tới hoặc hàng hóa được gửi đến."
+    },
+    "example_en": "Da Nang has become a popular holiday destination for families.",
+    "example_vi": "Đà Nẵng đã trở thành một điểm đến nghỉ dưỡng phổ biến cho các gia đình.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_123",
+    "topic": "travel",
+    "pos": "noun",
+    "ipa": "/aɪˈtɪn.ər.ər.i/",
+    "front": {
+      "en": "itinerary",
+      "vi": "lịch trình chuyến đi"
+    },
+    "back": {
+      "en": "A detailed plan of a journey, including the route and places you will visit.",
+      "vi": "Kế hoạch chi tiết của một chuyến đi, bao gồm tuyến đường và các địa điểm sẽ ghé thăm."
+    },
+    "example_en": "Our travel itinerary includes three days in Hue and two days in Hoi An.",
+    "example_vi": "Lịch trình du lịch của chúng tôi gồm ba ngày ở Huế và hai ngày ở Hội An.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_124",
+    "topic": "travel",
+    "pos": "noun",
+    "ipa": "/ˌrez.əˈveɪ.ʃən/",
+    "front": {
+      "en": "reservation",
+      "vi": "sự đặt chỗ trước"
+    },
+    "back": {
+      "en": "An arrangement to keep a seat, room, or table for you at a future time.",
+      "vi": "Việc sắp xếp giữ trước chỗ ngồi, phòng hoặc bàn cho bạn vào một thời điểm sắp tới."
+    },
+    "example_en": "You should make a reservation if you want to dine at that restaurant on Friday.",
+    "example_vi": "Bạn nên đặt bàn trước nếu muốn ăn tối tại nhà hàng đó vào thứ Sáu.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_125",
+    "topic": "travel",
+    "pos": "noun",
+    "ipa": "/dɪˈpɑː.tʃər/",
+    "front": {
+      "en": "departure",
+      "vi": "sự khởi hành"
+    },
+    "back": {
+      "en": "The act of leaving a place, especially to start a journey by plane, train, or bus.",
+      "vi": "Hành động rời khỏi một nơi, đặc biệt là bắt đầu chuyến đi bằng máy bay, tàu hoặc xe buýt."
+    },
+    "example_en": "Passengers must arrive at the airport two hours before their departure time.",
+    "example_vi": "Hành khách phải có mặt tại sân bay hai giờ trước giờ khởi hành.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_126",
+    "topic": "travel",
+    "pos": "noun",
+    "ipa": "/ˈlʌɡ.ɪdʒ/",
+    "front": {
+      "en": "luggage",
+      "vi": "hành lý"
+    },
+    "back": {
+      "en": "Bags, suitcases, and cases that you carry your clothes and belongings in when traveling.",
+      "vi": "Túi xách, va-li và hộp đựng quần áo, đồ dùng cá nhân khi bạn đi du lịch."
+    },
+    "example_en": "Please check the weight limit for your luggage before packing.",
+    "example_vi": "Vui lòng kiểm tra giới hạn cân nặng hành lý trước khi xếp đồ.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_127",
+    "topic": "travel",
+    "pos": "noun",
+    "ipa": "/ˈpæs.ən.dʒər/",
+    "front": {
+      "en": "passenger",
+      "vi": "hành khách"
+    },
+    "back": {
+      "en": "A person who travels in a vehicle, train, boat, or plane but is not driving it.",
+      "vi": "Người đi trên xe, tàu, thuyền hoặc máy bay nhưng không phải là người điều khiển."
+    },
+    "example_en": "All passengers were asked to fasten their seatbelts before takeoff.",
+    "example_vi": "Tất cả hành khách được yêu cầu thắt dây an toàn trước khi cất cánh.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_128",
+    "topic": "travel",
+    "pos": "noun",
+    "ipa": "/dɪˈleɪ/",
+    "front": {
+      "en": "delay",
+      "vi": "sự chậm trễ, sự trì hoãn"
+    },
+    "back": {
+      "en": "A period of time when someone or something has to wait or happens later than planned.",
+      "vi": "Khoảng thời gian mà ai đó hoặc chuyến đi bị muộn hơn so với kế hoạch."
+    },
+    "example_en": "Bad weather caused a two-hour delay for our flight to Hanoi.",
+    "example_vi": "Thời tiết xấu đã khiến chuyến bay của chúng tôi tới Hà Nội bị hoãn hai giờ.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_129",
+    "topic": "travel",
+    "pos": "adjective",
+    "ipa": "/ˈləʊ.kəl/",
+    "front": {
+      "en": "local",
+      "vi": "thuộc địa phương"
+    },
+    "back": {
+      "en": "Belonging to or connected with the particular place or area where you are.",
+      "vi": "Thuộc về hoặc gắn liền với một địa phương hay khu vực cụ thể nơi bạn đang ở."
+    },
+    "example_en": "Trying local street food is one of the best parts of traveling.",
+    "example_vi": "Thử đồ ăn đường phố địa phương là một trong những điều tuyệt vời nhất khi đi du lịch.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_130",
+    "topic": "travel",
+    "pos": "noun",
+    "ipa": "/ˌsuː.vəˈnɪər/",
+    "front": {
+      "en": "souvenir",
+      "vi": "quà lưu niệm"
+    },
+    "back": {
+      "en": "Something you buy or keep to remind yourself of a holiday or special place.",
+      "vi": "Món đồ bạn mua hoặc giữ lại để gợi nhớ về một kỳ nghỉ hoặc địa điểm đặc biệt."
+    },
+    "example_en": "I bought handmade ceramic magnets as souvenirs for my coworkers.",
+    "example_vi": "Tôi đã mua nam châm gốm thủ công làm quà lưu niệm cho đồng nghiệp.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_131",
+    "topic": "travel",
+    "pos": "adjective",
+    "ipa": "/kənˈviː.ni.ənt/",
+    "front": {
+      "en": "convenient",
+      "vi": "thuận tiện, tiện lợi"
+    },
+    "back": {
+      "en": "Easy to use, reach, or do without causing trouble or extra effort.",
+      "vi": "Dễ sử dụng, dễ tiếp cận hoặc thực hiện mà không gây bất tiện hay tốn công sức."
+    },
+    "example_en": "Staying near the train station is very convenient for sightseeing.",
+    "example_vi": "Ở gần ga tàu rất thuận tiện cho việc đi tham quan.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_132",
+    "topic": "travel",
+    "pos": "adjective",
+    "ipa": "/əˈfɔː.də.bəl/",
+    "front": {
+      "en": "affordable",
+      "vi": "có giá cả phải chăng"
+    },
+    "back": {
+      "en": "Cheap enough for ordinary people to be able to pay for without difficulty.",
+      "vi": "Đủ rẻ để người bình thường có khả năng chi trả mà không gặp khó khăn."
+    },
+    "example_en": "Traveling during the off-season makes flights and hotels more affordable.",
+    "example_vi": "Đi du lịch vào mùa thấp điểm giúp giá vé máy bay và khách sạn phải chăng hơn.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_133",
+    "topic": "travel",
+    "pos": "verb",
+    "ipa": "/ɪkˈsplɔːr/",
+    "front": {
+      "en": "explore",
+      "vi": "khám phá"
+    },
+    "back": {
+      "en": "To travel around a new place to learn about it and see what is there.",
+      "vi": "Đi vòng quanh một nơi mới để tìm hiểu và xem có gì ở đó."
+    },
+    "example_en": "We spent the whole afternoon exploring the narrow streets of the old town.",
+    "example_vi": "Chúng tôi đã dành cả buổi chiều để khám phá những con phố nhỏ ở khu phố cổ.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_134",
+    "topic": "travel",
+    "pos": "noun",
+    "ipa": "/trəˈdɪʃ.ən/",
+    "front": {
+      "en": "tradition",
+      "vi": "truyền thống"
+    },
+    "back": {
+      "en": "A belief, custom, or way of doing things that has existed for a long time in a culture.",
+      "vi": "Niềm tin, phong tục hoặc cách làm việc đã tồn tại lâu đời trong một nền văn hóa."
+    },
+    "example_en": "Visiting temples during Tet is a meaningful tradition in Vietnam.",
+    "example_vi": "Đi lễ chùa vào dịp Tết là một truyền thống đầy ý nghĩa ở Việt Nam.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_135",
+    "topic": "travel",
+    "pos": "noun",
+    "ipa": "/ˈsiː.nər.i/",
+    "front": {
+      "en": "scenery",
+      "vi": "phong cảnh"
+    },
+    "back": {
+      "en": "The natural features of an area, such as mountains, rivers, and forests, when viewed as attractive.",
+      "vi": "Cảnh quan thiên nhiên của một khu vực như núi non, sông ngòi, rừng cây khi ngắm nhìn."
+    },
+    "example_en": "The mountain scenery along the coastal road was truly unforgettable.",
+    "example_vi": "Phong cảnh núi non dọc theo cung đường ven biển thật sự khó quên.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_136",
+    "topic": "travel",
+    "pos": "adverb",
+    "ipa": "/əˈbrɔːd/",
+    "front": {
+      "en": "abroad",
+      "vi": "ở nước ngoài, ra nước ngoài"
+    },
+    "back": {
+      "en": "In or to a foreign country outside your own country.",
+      "vi": "Ở tại hoặc đi tới một quốc gia khác bên ngoài đất nước của bạn."
+    },
+    "example_en": "She has always dreamed of traveling abroad to learn about other cultures.",
+    "example_vi": "Cô ấy luôn mơ ước được đi du lịch nước ngoài để tìm hiểu các nền văn hóa khác.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_137",
+    "topic": "travel",
+    "pos": "noun",
+    "ipa": "/ˈɡaɪd.bʊk/",
+    "front": {
+      "en": "guidebook",
+      "vi": "sách hướng dẫn du lịch"
+    },
+    "back": {
+      "en": "A book for tourists that gives information about places, hotels, and restaurants.",
+      "vi": "Cuốn sách dành cho khách du lịch cung cấp thông tin về địa điểm, khách sạn và nhà hàng."
+    },
+    "example_en": "The guidebook suggested several quiet cafes near the museum.",
+    "example_vi": "Cuốn sách hướng dẫn du lịch đã gợi ý vài quán cà phê yên tĩnh gần bảo tàng.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_138",
+    "topic": "travel",
+    "pos": "noun",
+    "ipa": "/ɪnˈʃʊə.rəns/",
+    "front": {
+      "en": "insurance",
+      "vi": "bảo hiểm"
+    },
+    "back": {
+      "en": "An agreement in which you pay a company to cover costs if something bad happens.",
+      "vi": "Hợp đồng bạn trả phí cho một công ty để họ chi trả tổn thất nếu có sự cố xảy ra."
+    },
+    "example_en": "Buying travel insurance is wise in case you lose your luggage or get sick.",
+    "example_vi": "Mua bảo hiểm du lịch là điều khôn ngoan phòng trường hợp bị mất hành lý hoặc ốm đau.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_139",
+    "topic": "travel",
+    "pos": "noun",
+    "ipa": "/əˈtræk.ʃən/",
+    "front": {
+      "en": "attraction",
+      "vi": "điểm thu hút khách du lịch"
+    },
+    "back": {
+      "en": "An interesting place or event that many tourists want to visit and see.",
+      "vi": "Một địa điểm hoặc sự kiện thú vị khiến nhiều du khách muốn đến tham quan."
+    },
+    "example_en": "The ancient bridge is the most famous tourist attraction in the town.",
+    "example_vi": "Cây cầu cổ là điểm thu hút khách du lịch nổi tiếng nhất của thị trấn.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_140",
+    "topic": "travel",
+    "pos": "noun",
+    "ipa": "/ˈkʌr.ən.si/",
+    "front": {
+      "en": "currency",
+      "vi": "tiền tệ"
+    },
+    "back": {
+      "en": "The official system of money used in a particular country.",
+      "vi": "Hệ thống tiền chính thức được sử dụng ở một quốc gia cụ thể."
+    },
+    "example_en": "You can exchange foreign currency at the bank or at the airport.",
+    "example_vi": "Bạn có thể đổi ngoại tệ tại ngân hàng hoặc ở sân bay.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_141",
+    "topic": "daily_life",
+    "pos": "noun",
+    "ipa": "/ˈriː.fʌnd/",
+    "front": {
+      "en": "refund",
+      "vi": "tiền hoàn lại"
+    },
+    "back": {
+      "en": "Money given back to a customer because they returned a product or canceled a service.",
+      "vi": "Số tiền được trả lại cho khách hàng vì họ trả lại sản phẩm hoặc hủy dịch vụ."
+    },
+    "example_en": "The shop offered a full refund when the shirt did not fit me.",
+    "example_vi": "Cửa hàng đã hoàn lại toàn bộ tiền khi chiếc áo không vừa với tôi.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_142",
+    "topic": "daily_life",
+    "pos": "noun",
+    "ipa": "/rɪˈsiːt/",
+    "front": {
+      "en": "receipt",
+      "vi": "hóa đơn, biên lai"
+    },
+    "back": {
+      "en": "A piece of paper or digital record proving that you have paid for something.",
+      "vi": "Tờ giấy hoặc chứng từ điện tử xác nhận bạn đã thanh toán cho một món đồ hay dịch vụ."
+    },
+    "example_en": "Keep your receipt in case you need to exchange the shoes later.",
+    "example_vi": "Hãy giữ lại hóa đơn phòng trường hợp bạn cần đổi giày sau này.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_143",
+    "topic": "daily_life",
+    "pos": "noun",
+    "ipa": "/ˈwɒr.ən.ti/",
+    "front": {
+      "en": "warranty",
+      "vi": "giấy bảo hành, sự bảo hành"
+    },
+    "back": {
+      "en": "A written promise by a seller to repair or replace a product free of charge within a set time.",
+      "vi": "Cam kết bằng văn bản của người bán sẽ sửa chữa hoặc thay thế miễn phí sản phẩm trong thời hạn nhất định."
+    },
+    "example_en": "This washing machine comes with a two-year manufacturer warranty.",
+    "example_vi": "Chiếc máy giặt này đi kèm với bảo hành hai năm từ nhà sản xuất.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_144",
+    "topic": "daily_life",
+    "pos": "noun",
+    "ipa": "/kəmˈpleɪnt/",
+    "front": {
+      "en": "complaint",
+      "vi": "lời phàn nàn, khiếu nại"
+    },
+    "back": {
+      "en": "A statement saying that you are unhappy or dissatisfied with a product or service.",
+      "vi": "Lời bày tỏ rằng bạn không hài lòng hoặc khiếu nại về một sản phẩm hay dịch vụ."
+    },
+    "example_en": "He wrote a polite complaint about the late delivery of his order.",
+    "example_vi": "Anh ấy đã viết một thư khiếu nại lịch sự về việc đơn hàng giao muộn.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_145",
+    "topic": "daily_life",
+    "pos": "noun",
+    "ipa": "/ˈbʌdʒ.ɪt/",
+    "front": {
+      "en": "budget",
+      "vi": "ngân sách"
+    },
+    "back": {
+      "en": "A plan of how much money you have and how you will spend it over a period.",
+      "vi": "Kế hoạch dự trù số tiền bạn có và cách chi tiêu số tiền đó trong một khoảng thời gian."
+    },
+    "example_en": "Making a monthly budget helps us save money for emergencies.",
+    "example_vi": "Lập ngân sách hằng tháng giúp chúng tôi tiết kiệm tiền cho những trường hợp khẩn cấp.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_146",
+    "topic": "daily_life",
+    "pos": "noun",
+    "ipa": "/kənˈsjuː.mər/",
+    "front": {
+      "en": "consumer",
+      "vi": "người tiêu dùng"
+    },
+    "back": {
+      "en": "A person who buys goods or uses services for their own personal needs.",
+      "vi": "Người mua hàng hóa hoặc sử dụng dịch vụ cho nhu cầu cá nhân."
+    },
+    "example_en": "Consumers are now paying more attention to product quality and safety.",
+    "example_vi": "Người tiêu dùng hiện nay quan tâm nhiều hơn đến chất lượng và độ an toàn của sản phẩm.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_147",
+    "topic": "daily_life",
+    "pos": "noun",
+    "ipa": "/əˈpɔɪnt.mənt/",
+    "front": {
+      "en": "appointment",
+      "vi": "cuộc hẹn"
+    },
+    "back": {
+      "en": "A formal arrangement to meet someone, such as a doctor or hairdresser, at a fixed time.",
+      "vi": "Lịch hẹn chính thức để gặp ai đó, chẳng hạn như bác sĩ hoặc thợ cắt tóc, vào giờ cố định."
+    },
+    "example_en": "I have a dental appointment at three o'clock this afternoon.",
+    "example_vi": "Tôi có một cuộc hẹn với nha sĩ vào lúc ba giờ chiều nay.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_148",
+    "topic": "daily_life",
+    "pos": "noun",
+    "ipa": "/dɪˈlɪv.ər.i/",
+    "front": {
+      "en": "delivery",
+      "vi": "sự giao hàng"
+    },
+    "back": {
+      "en": "The act of bringing letters, parcels, or ordered goods to someone's house or address.",
+      "vi": "Việc mang thư từ, bưu kiện hoặc hàng đặt mua đến tận nhà hay địa chỉ của người nhận."
+    },
+    "example_en": "The store provides free home delivery for orders over five hundred thousand dong.",
+    "example_vi": "Cửa hàng giao hàng tận nhà miễn phí cho các đơn hàng trên năm trăm nghìn đồng.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_149",
+    "topic": "daily_life",
+    "pos": "noun",
+    "ipa": "/ˈdɪs.kaʊnt/",
+    "front": {
+      "en": "discount",
+      "vi": "sự giảm giá, chiết khấu"
+    },
+    "back": {
+      "en": "An amount of money taken off the usual price of a product or service.",
+      "vi": "Khoản tiền được giảm bớt so với giá thông thường của một sản phẩm hoặc dịch vụ."
+    },
+    "example_en": "Students get a ten percent discount on books at this store.",
+    "example_vi": "Học sinh, sinh viên được giảm giá mười phần trăm khi mua sách tại cửa hàng này.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_150",
+    "topic": "daily_life",
+    "pos": "adjective",
+    "ipa": "/dɪˈfek.tɪv/",
+    "front": {
+      "en": "defective",
+      "vi": "bị lỗi, hỏng hóc"
+    },
+    "back": {
+      "en": "Having a fault or flaw that prevents something from working properly.",
+      "vi": "Có lỗi hoặc khuyết điểm khiến món đồ không thể hoạt động bình thường."
+    },
+    "example_en": "They immediately replaced the defective kettle with a brand-new one.",
+    "example_vi": "Họ đã lập tức đổi chiếc ấm đun nước bị lỗi lấy một chiếc mới tinh.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_151",
+    "topic": "daily_life",
+    "pos": "noun",
+    "ipa": "/ˈhaʊs.həʊld/",
+    "front": {
+      "en": "household",
+      "vi": "hộ gia đình"
+    },
+    "back": {
+      "en": "A group of people, often a family, who live together in the same home.",
+      "vi": "Nhóm người, thường là một gia đình, cùng chung sống trong một ngôi nhà."
+    },
+    "example_en": "Sharing household chores fairly makes family life much happier.",
+    "example_vi": "Chia sẻ việc nhà công bằng giúp cuộc sống gia đình hạnh phúc hơn nhiều.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_152",
+    "topic": "daily_life",
+    "pos": "noun",
+    "ipa": "/ɪkˈspens/",
+    "front": {
+      "en": "expense",
+      "vi": "chi phí, khoản tiêu"
+    },
+    "back": {
+      "en": "The money that you have to spend on something, especially regularly.",
+      "vi": "Số tiền bạn phải chi trả cho một việc gì đó, đặc biệt là các khoản chi thường xuyên."
+    },
+    "example_en": "Rent and food are our biggest monthly living expenses.",
+    "example_vi": "Tiền thuê nhà và ăn uống là những khoản chi phí sinh hoạt hằng tháng lớn nhất của chúng tôi.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_153",
+    "topic": "daily_life",
+    "pos": "verb",
+    "ipa": "/ˈpɜː.tʃəs/",
+    "front": {
+      "en": "purchase",
+      "vi": "mua, sắm"
+    },
+    "back": {
+      "en": "To buy something, especially by paying money in a shop or online.",
+      "vi": "Mua một món đồ nào đó, đặc biệt bằng cách trả tiền tại cửa hàng hoặc trực tuyến."
+    },
+    "example_en": "You can purchase tickets either at the counter or on the website.",
+    "example_vi": "Bạn có thể mua vé tại quầy hoặc trực tiếp trên trang web.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_154",
+    "topic": "daily_life",
+    "pos": "verb",
+    "ipa": "/rɪˈpeər/",
+    "front": {
+      "en": "repair",
+      "vi": "sửa chữa"
+    },
+    "back": {
+      "en": "To fix something that is broken, damaged, or not working.",
+      "vi": "Khắc phục thứ gì đó bị hỏng, hư hại hoặc không còn hoạt động."
+    },
+    "example_en": "It is cheaper to repair an old bicycle than to buy a new one.",
+    "example_vi": "Sửa một chiếc xe đạp cũ rẻ hơn so với việc mua một chiếc mới.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_155",
+    "topic": "daily_life",
+    "pos": "verb",
+    "ipa": "/rɪˈpleɪs/",
+    "front": {
+      "en": "replace",
+      "vi": "thay thế"
+    },
+    "back": {
+      "en": "To put a new thing or person in the place of an old or damaged one.",
+      "vi": "Đặt một vật hoặc người mới vào vị trí của vật cũ hoặc đã hư hỏng."
+    },
+    "example_en": "We need to replace the broken light bulb in the kitchen.",
+    "example_vi": "Chúng ta cần thay bóng đèn bị hỏng ở trong bếp.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_156",
+    "topic": "daily_life",
+    "pos": "noun",
+    "ipa": "/ˌkʌs.tə.mər ˈsɜː.vɪs/",
+    "front": {
+      "en": "customer service",
+      "vi": "dịch vụ chăm sóc khách hàng"
+    },
+    "back": {
+      "en": "The help and advice a company gives to people who buy or use its products.",
+      "vi": "Sự hỗ trợ và tư vấn mà một công ty dành cho người mua hoặc sử dụng sản phẩm của họ."
+    },
+    "example_en": "Good customer service makes shoppers want to return to the store.",
+    "example_vi": "Dịch vụ chăm sóc khách hàng tốt khiến người mua muốn quay lại cửa hàng.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_157",
+    "topic": "daily_life",
+    "pos": "adjective",
+    "ipa": "/ˈriː.zən.ə.bəl/",
+    "front": {
+      "en": "reasonable",
+      "vi": "hợp lý, phải chăng"
+    },
+    "back": {
+      "en": "Fair, practical, and not too high in price or expectation.",
+      "vi": "Công bằng, thực tế và không quá cao về giá cả hay đòi hỏi."
+    },
+    "example_en": "The neighborhood market sells fresh vegetables at very reasonable prices.",
+    "example_vi": "Chợ gần nhà bán rau củ tươi với mức giá rất hợp lý.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_158",
+    "topic": "daily_life",
+    "pos": "noun",
+    "ipa": "/ˈneɪ.bə.hʊd/",
+    "front": {
+      "en": "neighborhood",
+      "vi": "khu dân cư, hàng xóm"
+    },
+    "back": {
+      "en": "A particular area of a town or city and the people who live there.",
+      "vi": "Một khu vực cụ thể trong thị trấn hoặc thành phố cùng những người sống ở đó."
+    },
+    "example_en": "We live in a quiet neighborhood with a grocery store around the corner.",
+    "example_vi": "Chúng tôi sống trong một khu dân cư yên tĩnh có cửa hàng tạp hóa ngay góc phố.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_159",
+    "topic": "daily_life",
+    "pos": "noun",
+    "ipa": "/ruːˈtiːn/",
+    "front": {
+      "en": "routine",
+      "vi": "thói quen sinh hoạt hằng ngày"
+    },
+    "back": {
+      "en": "The usual order and way in which you regularly do your daily activities.",
+      "vi": "Trình tự và cách thức quen thuộc mà bạn thường làm các hoạt động mỗi ngày."
+    },
+    "example_en": "Cooking dinner at home is part of my evening routine.",
+    "example_vi": "Nấu bữa tối ở nhà là một phần trong thói quen sinh hoạt buổi tối của tôi.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B1_160",
+    "topic": "daily_life",
+    "pos": "noun",
+    "ipa": "/əˈplaɪ.əns/",
+    "front": {
+      "en": "appliance",
+      "vi": "thiết bị gia dụng"
+    },
+    "back": {
+      "en": "An electrical machine designed for a specific household task, such as a fridge or oven.",
+      "vi": "Máy móc chạy điện được thiết kế cho một việc nhà cụ thể, như tủ lạnh hoặc lò nướng."
+    },
+    "example_en": "Modern kitchen appliances save families a lot of time when cooking.",
+    "example_vi": "Các thiết bị nhà bếp hiện đại giúp các gia đình tiết kiệm rất nhiều thời gian nấu nướng.",
+    "source": "CEFR-B1 (CEFR-J / Oxford 3000 B1)",
+    "audited": true
+  }
+]

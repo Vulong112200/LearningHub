@@ -1,0 +1,1949 @@
+[
+  {
+    "id": "AWS_Q_2_2_001",
+    "task_id": "2.2",
+    "skill_ids": ["2.2.1"],
+    "difficulty": 1,
+    "question": {
+      "en": "A developer stores customer invoices in an Amazon S3 bucket. Compliance requires that all requests to the bucket use HTTPS (TLS) and any unencrypted HTTP request be rejected. Currently, objects are encrypted at rest with SSE-S3 by default and S3 Block Public Access is enabled, but HTTP requests still succeed. Which solution enforces encryption in transit with the LEAST operational overhead?",
+      "vi": "Một lập trình viên lưu hoá đơn khách hàng trong Amazon S3 bucket. Quy định tuân thủ yêu cầu mọi request tới bucket phải dùng HTTPS (TLS) và từ chối mọi request HTTP không mã hoá. Hiện tại, object được mã hoá at rest mặc định bằng SSE-S3 và đã bật S3 Block Public Access, nhưng request HTTP vẫn thành công. Giải pháp nào bắt buộc mã hoá khi truyền với CHI PHÍ VẬN HÀNH ÍT NHẤT?"
+    },
+    "select_count": 1,
+    "options": [
+      {
+        "id": "A",
+        "en": "Enable S3 Block Public Access and configure S3 Transfer Acceleration on the bucket.",
+        "vi": "Bật S3 Block Public Access và cấu hình S3 Transfer Acceleration trên bucket."
+      },
+      {
+        "id": "B",
+        "en": "Enable the AWS Config managed rule s3-bucket-ssl-requests-only on the AWS account.",
+        "vi": "Bật AWS Config managed rule s3-bucket-ssl-requests-only trên tài khoản AWS."
+      },
+      {
+        "id": "C",
+        "en": "Configure an S3 Lifecycle rule to transition all objects to S3 Standard-IA with SSE-S3.",
+        "vi": "Cấu hình S3 Lifecycle rule để chuyển toàn bộ object sang S3 Standard-IA với SSE-S3."
+      },
+      {
+        "id": "D",
+        "en": "Add an S3 bucket policy statement with Effect set to Deny when the aws:SecureTransport condition key is false.",
+        "vi": "Thêm một statement vào S3 bucket policy với Effect là Deny khi condition key aws:SecureTransport có giá trị false."
+      }
+    ],
+    "answer": ["D"],
+    "option_explanations": {
+      "A": {
+        "en": "Incorrect. S3 Block Public Access prevents public access and S3 Transfer Acceleration speeds up transfers, neither of which rejects plain HTTP requests.",
+        "vi": "Sai. S3 Block Public Access ngăn truy cập công khai còn S3 Transfer Acceleration tăng tốc truyền tải, không cái nào từ chối request HTTP thuần."
+      },
+      "B": {
+        "en": "Incorrect. The s3-bucket-ssl-requests-only AWS Config managed rule only detects and reports noncompliant buckets; by itself it does not block incoming HTTP requests.",
+        "vi": "Sai. AWS Config managed rule s3-bucket-ssl-requests-only chỉ phát hiện và báo cáo bucket không tuân thủ, tự nó không chặn request HTTP."
+      },
+      "C": {
+        "en": "Incorrect. S3 Lifecycle transitions and SSE-S3 govern storage class and server-side encryption at rest, not transport-layer encryption.",
+        "vi": "Sai. S3 Lifecycle và SSE-S3 điều khiển storage class và mã hoá at rest, không bắt buộc mã hoá ở tầng truyền tải."
+      },
+      "D": {
+        "en": "Correct. Denying requests when aws:SecureTransport is false in the bucket policy rejects all non-TLS (HTTP) requests directly at the bucket level with no extra infrastructure.",
+        "vi": "Đúng. Từ chối request khi aws:SecureTransport là false trong bucket policy sẽ chặn mọi request không dùng TLS (HTTP) ngay tại mức bucket mà không cần thêm hạ tầng."
+      }
+    },
+    "explanation": {
+      "en": "AWS recommends enforcing encryption in transit for Amazon S3 by adding a bucket policy statement that denies any request where the global condition key aws:SecureTransport evaluates to false. Services like AWS Config can audit this control, but the bucket policy itself is what rejects HTTP traffic.",
+      "vi": "AWS khuyến nghị bắt buộc mã hoá khi truyền cho Amazon S3 bằng cách thêm vào bucket policy một statement Deny mọi request có condition key toàn cục aws:SecureTransport bằng false. Các dịch vụ như AWS Config chỉ giúp kiểm tra tuân thủ, còn chính bucket policy mới là cơ chế từ chối lưu lượng HTTP."
+    },
+    "references": [
+      {
+        "title": "Security best practices for Amazon S3",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/security-best-practices.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+  },
+  {
+    "id": "AWS_Q_2_2_002",
+    "task_id": "2.2",
+    "skill_ids": ["2.2.1"],
+    "difficulty": 2,
+    "question": {
+      "en": "A developer changed an Amazon S3 bucket's default encryption setting from SSE-S3 to SSE-KMS using a customer managed AWS KMS key to satisfy a new audit policy. Several days later, an audit script reveals that millions of older objects uploaded prior to the change are still encrypted with SSE-S3. The developer needs all existing objects in the bucket to be encrypted with the customer managed KMS key without changing object key names and with the LEAST operational overhead. Which solution meets this requirement?",
+      "vi": "Một lập trình viên đã đổi cấu hình mã hoá mặc định của Amazon S3 bucket từ SSE-S3 sang SSE-KMS dùng customer managed AWS KMS key để đáp ứng chính sách kiểm toán mới. Vài ngày sau, script kiểm toán phát hiện hàng triệu object cũ tải lên trước khi đổi vẫn đang mã hoá bằng SSE-S3. Lập trình viên cần mã hoá lại toàn bộ object hiện có sang customer managed KMS key mà không đổi tên key của object và với CHI PHÍ VẬN HÀNH ÍT NHẤT. Giải pháp nào đáp ứng yêu cầu này?"
+    },
+    "select_count": 1,
+    "options": [
+      {
+        "id": "A",
+        "en": "Wait 7 days for Amazon S3 to automatically re-encrypt existing objects in the background after the default encryption change.",
+        "vi": "Chờ 7 ngày để Amazon S3 tự động mã hoá lại các object hiện có ở chế độ nền sau khi đổi cấu hình mã hoá mặc định."
+      },
+      {
+        "id": "B",
+        "en": "Run an S3 Batch Operations job using the Copy operation to copy existing objects in place with SSE-KMS enabled.",
+        "vi": "Chạy một job S3 Batch Operations dùng thao tác Copy để sao chép ghi đè tại chỗ các object hiện có với SSE-KMS được bật."
+      },
+      {
+        "id": "C",
+        "en": "Enable S3 Bucket Keys on the bucket and toggle the bucket default encryption off and back on.",
+        "vi": "Bật S3 Bucket Key trên bucket rồi tắt và bật lại cấu hình mã hoá mặc định của bucket."
+      },
+      {
+        "id": "D",
+        "en": "Download all existing objects to an Amazon EC2 instance and re-upload them sequentially with a custom script.",
+        "vi": "Tải toàn bộ object hiện có về một Amazon EC2 instance rồi tải lên lại tuần tự bằng script tự viết."
+      }
+    ],
+    "answer": ["B"],
+    "option_explanations": {
+      "A": {
+        "en": "Incorrect. Changing a bucket's default encryption never retroactively alters the encryption type of existing objects.",
+        "vi": "Sai. Thay đổi cấu hình mã hoá mặc định của bucket không bao giờ tự động đổi kiểu mã hoá của các object đã tồn tại."
+      },
+      "B": {
+        "en": "Correct. S3 Batch Operations with the Copy objects operation re-encrypts millions of objects in place at scale without downloading data or writing custom orchestration.",
+        "vi": "Đúng. S3 Batch Operations với thao tác Copy objects giúp mã hoá lại tại chỗ hàng triệu object ở quy mô lớn mà không phải tải dữ liệu xuống hay tự viết công cụ điều phối."
+      },
+      "C": {
+        "en": "Incorrect. S3 Bucket Keys reduce KMS API calls for SSE-KMS uploads and cannot be toggled to re-encrypt existing SSE-S3 objects; default encryption applies only to new uploads.",
+        "vi": "Sai. S3 Bucket Key giảm số lần gọi API KMS cho SSE-KMS và không thể bật/tắt để mã hoá lại object SSE-S3 cũ; cấu hình mặc định chỉ áp dụng cho object tải lên mới."
+      },
+      "D": {
+        "en": "Incorrect. Downloading and re-uploading millions of objects via an EC2 script incurs heavy network egress, compute cost, and operational overhead.",
+        "vi": "Sai. Tải về và tải lên lại hàng triệu object qua script trên EC2 tốn nhiều băng thông, chi phí tính toán và công sức vận hành."
+      }
+    },
+    "explanation": {
+      "en": "Updating an Amazon S3 bucket's default encryption applies only to newly uploaded objects and leaves existing objects unchanged. To change encryption on millions of existing objects in place with minimal effort, use S3 Batch Operations to copy the objects over themselves with the target SSE-KMS setting.",
+      "vi": "Cập nhật mã hoá mặc định của Amazon S3 bucket chỉ áp dụng cho object mới tải lên và giữ nguyên các object đã có. Để đổi mã hoá cho hàng triệu object hiện có tại chỗ với ít công sức nhất, hãy dùng S3 Batch Operations để copy đè chính các object đó với cấu hình SSE-KMS mong muốn."
+    },
+    "references": [
+      {
+        "title": "Protecting data with server-side encryption (Amazon S3)",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/serv-side-encryption.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+  },
+  {
+    "id": "AWS_Q_2_2_003",
+    "task_id": "2.2",
+    "skill_ids": ["2.2.1"],
+    "difficulty": 2,
+    "question": {
+      "en": "A payment processing service runs on Amazon EC2 instances behind an AWS load balancer. Security compliance requires strict end-to-end TLS encryption where the load balancer never decrypts client payloads and forwards raw encrypted TLS traffic directly to the EC2 backend instances on port 443. Which load balancer configuration meets this requirement?",
+      "vi": "Một dịch vụ xử lý thanh toán chạy trên các Amazon EC2 instance phía sau load balancer của AWS. Quy định bảo mật yêu cầu mã hoá TLS đầu-cuối nghiêm ngặt, trong đó load balancer không bao giờ giải mã payload từ client mà chuyển thẳng lưu lượng TLS đã mã hoá tới các EC2 backend instance ở cổng 443. Cấu hình load balancer nào đáp ứng yêu cầu này?"
+    },
+    "select_count": 1,
+    "options": [
+      {
+        "id": "A",
+        "en": "Configure a Network Load Balancer with a TCP listener on port 443 forwarding to a TCP target group on port 443.",
+        "vi": "Cấu hình Network Load Balancer với TCP listener trên cổng 443 chuyển tiếp tới TCP target group trên cổng 443."
+      },
+      {
+        "id": "B",
+        "en": "Configure an Application Load Balancer with an HTTPS listener on port 443 using an ACM certificate and forward to an HTTPS target group.",
+        "vi": "Cấu hình Application Load Balancer với HTTPS listener trên cổng 443 dùng chứng chỉ ACM và chuyển tiếp tới HTTPS target group."
+      },
+      {
+        "id": "C",
+        "en": "Configure an Application Load Balancer with an HTTP listener on port 80 that redirects to port 443 and terminates TLS at the listener.",
+        "vi": "Cấu hình Application Load Balancer với HTTP listener trên cổng 80 chuyển hướng sang cổng 443 và kết thúc TLS tại listener."
+      },
+      {
+        "id": "D",
+        "en": "Configure a Network Load Balancer with a TLS listener on port 443 using an ACM certificate to terminate connections before forwarding.",
+        "vi": "Cấu hình Network Load Balancer với TLS listener trên cổng 443 dùng chứng chỉ ACM để kết thúc kết nối trước khi chuyển tiếp."
+      }
+    ],
+    "answer": ["A"],
+    "option_explanations": {
+      "A": {
+        "en": "Correct. An NLB TCP listener on port 443 operates at Layer 4 and passes encrypted TLS traffic straight through to the targets without decrypting it.",
+        "vi": "Đúng. TCP listener trên cổng 443 của NLB hoạt động ở tầng 4 và chuyển nguyên lưu lượng TLS đã mã hoá tới target mà không giải mã."
+      },
+      "B": {
+        "en": "Incorrect. An ALB HTTPS listener always terminates the front-end TLS connection and decrypts requests before re-encrypting or forwarding them to targets.",
+        "vi": "Sai. HTTPS listener của ALB luôn kết thúc kết nối TLS ở mặt trước và giải mã request trước khi mã hoá lại hoặc chuyển tiếp tới target."
+      },
+      "C": {
+        "en": "Incorrect. Terminating TLS at the ALB listener decrypts the payload on the load balancer, violating the passthrough requirement.",
+        "vi": "Sai. Kết thúc TLS tại listener của ALB sẽ giải mã payload trên load balancer, vi phạm yêu cầu truyền thẳng không giải mã."
+      },
+      "D": {
+        "en": "Incorrect. An NLB TLS listener also terminates TLS on the load balancer using an SSL certificate instead of passing encrypted packets straight through.",
+        "vi": "Sai. TLS listener của NLB cũng kết thúc TLS trên load balancer bằng chứng chỉ SSL thay vì chuyển thẳng các gói tin đã mã hoá."
+      }
+    },
+    "explanation": {
+      "en": "An Application Load Balancer HTTPS listener and a Network Load Balancer TLS listener both terminate TLS connections and decrypt client requests on the load balancer. To ensure the load balancer never decrypts traffic and targets handle TLS end-to-end, use a Network Load Balancer with a TCP listener on port 443.",
+      "vi": "Cả HTTPS listener của Application Load Balancer lẫn TLS listener của Network Load Balancer đều kết thúc kết nối TLS và giải mã request trên load balancer. Để load balancer không giải mã và target xử lý TLS đầu-cuối, hãy dùng Network Load Balancer với TCP listener trên cổng 443."
+    },
+    "references": [
+      {
+        "title": "Create an HTTPS listener for your Application Load Balancer",
+        "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/create-https-listener.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+  },
+  {
+    "id": "AWS_Q_2_2_004",
+    "task_id": "2.2",
+    "skill_ids": ["2.2.1"],
+    "difficulty": 2,
+    "question": {
+      "en": "A developer is deploying a serverless application using AWS Lambda and Amazon DynamoDB to store and process payment metadata. Security policy requires that DynamoDB table data (including indexes and backups) and Lambda environment variables be encrypted at rest using customer managed AWS KMS keys, and that a sensitive partner API key stored in a Lambda environment variable also be encrypted in transit before the Lambda runtime receives it. Which TWO actions meet these requirements? (Choose TWO.)",
+      "vi": "Một lập trình viên đang triển khai ứng dụng serverless dùng AWS Lambda và Amazon DynamoDB để lưu và xử lý siêu dữ liệu thanh toán. Chính sách bảo mật yêu cầu dữ liệu bảng DynamoDB (gồm cả index và backup) và biến môi trường Lambda phải được mã hoá at rest bằng customer managed AWS KMS key, đồng thời một API key nhạy cảm của đối tác lưu trong biến môi trường Lambda cũng phải được mã hoá khi truyền trước khi runtime Lambda nhận được. HAI hành động nào đáp ứng các yêu cầu này? (Chọn HAI.)"
+    },
+    "select_count": 2,
+    "options": [
+      {
+        "id": "A",
+        "en": "Configure the DynamoDB table encryption setting to use a customer managed KMS key, and set the Lambda function's KMS key for environment variable encryption at rest to a customer managed KMS key.",
+        "vi": "Cấu hình thiết lập mã hoá của bảng DynamoDB sang customer managed KMS key, và đặt khoá KMS mã hoá at rest biến môi trường của hàm Lambda sang customer managed KMS key."
+      },
+      {
+        "id": "B",
+        "en": "Disable DynamoDB Streams and Global Secondary Indexes because DynamoDB does not encrypt streams or secondary indexes at rest.",
+        "vi": "Tắt DynamoDB Streams và Global Secondary Index vì DynamoDB không mã hoá stream hay secondary index at rest."
+      },
+      {
+        "id": "C",
+        "en": "Use the Lambda console encryption helpers for encryption in transit on the partner API key variable, grant kms:Decrypt to the Lambda execution role, and decrypt the variable in function code.",
+        "vi": "Dùng tính năng encryption helpers for encryption in transit trên console Lambda cho biến API key đối tác, cấp kms:Decrypt cho execution role của Lambda và giải mã biến đó trong mã hàm."
+      },
+      {
+        "id": "D",
+        "en": "Switch the DynamoDB table encryption from AWS owned keys to SSE-S3 so customer key policies can control table decryption.",
+        "vi": "Chuyển mã hoá bảng DynamoDB từ AWS owned key sang SSE-S3 để có thể dùng key policy của khách hàng kiểm soát việc giải mã bảng."
+      },
+      {
+        "id": "E",
+        "en": "Attach an AWS Certificate Manager (ACM) private certificate to the Lambda function so Lambda automatically decrypts environment variables in memory.",
+        "vi": "Gắn một chứng chỉ private của AWS Certificate Manager (ACM) vào hàm Lambda để Lambda tự động giải mã biến môi trường trong bộ nhớ."
+      }
+    ],
+    "answer": ["A", "C"],
+    "option_explanations": {
+      "A": {
+        "en": "Correct. Both DynamoDB tables (including indexes, streams, global tables, and backups) and Lambda environment variables support switching from default AWS keys to customer managed KMS keys for encryption at rest.",
+        "vi": "Đúng. Cả bảng DynamoDB (bao gồm index, stream, global table và backup) lẫn biến môi trường Lambda đều hỗ trợ chuyển từ khoá AWS mặc định sang customer managed KMS key để mã hoá at rest."
+      },
+      "B": {
+        "en": "Incorrect. DynamoDB encrypts all user data at rest automatically, including secondary indexes, streams, global tables, and backups.",
+        "vi": "Sai. DynamoDB tự động mã hoá toàn bộ dữ liệu người dùng at rest, bao gồm cả secondary index, stream, global table và backup."
+      },
+      "C": {
+        "en": "Correct. Lambda console helpers for encryption in transit encrypt chosen environment variables client-side, requiring kms:Decrypt on the execution role and decryption logic in the handler code.",
+        "vi": "Đúng. Tính năng encryption helpers for encryption in transit trên console Lambda mã hoá biến môi trường ở phía client, đòi hỏi quyền kms:Decrypt trên execution role và mã giải mã trong code hàm."
+      },
+      "D": {
+        "en": "Incorrect. SSE-S3 is an Amazon S3 encryption option and does not exist for Amazon DynamoDB.",
+        "vi": "Sai. SSE-S3 là tuỳ chọn mã hoá của Amazon S3, không tồn tại trên Amazon DynamoDB."
+      },
+      "E": {
+        "en": "Incorrect. ACM manages SSL/TLS X.509 certificates for network endpoints and cannot encrypt or decrypt Lambda environment variables.",
+        "vi": "Sai. ACM quản lý chứng chỉ SSL/TLS X.509 cho endpoint mạng và không thể mã hoá hay giải mã biến môi trường Lambda."
+      }
+    },
+    "explanation": {
+      "en": "DynamoDB encrypts all table data, indexes, streams, and backups at rest and lets you switch to a customer managed KMS key at any time. Similarly, Lambda encrypts environment variables at rest with KMS (configurable to a customer managed key) and provides encryption helpers for in-transit client-side protection that the function code decrypts using kms:Decrypt.",
+      "vi": "DynamoDB mã hoá toàn bộ dữ liệu bảng, index, stream và backup at rest và cho phép chuyển sang customer managed KMS key bất cứ lúc nào. Tương tự, Lambda mã hoá biến môi trường at rest bằng KMS (có thể chọn customer managed key) và cung cấp helper mã hoá khi truyền phía client để code hàm tự giải mã bằng quyền kms:Decrypt."
+    },
+    "references": [
+      {
+        "title": "DynamoDB encryption at rest",
+        "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/EncryptionAtRest.html"
+      },
+      {
+        "title": "Securing Lambda environment variables",
+        "url": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-envvars-encryption.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+  },
+  {
+    "id": "AWS_Q_2_2_005",
+    "task_id": "2.2",
+    "skill_ids": ["2.2.2"],
+    "difficulty": 1,
+    "question": {
+      "en": "A developer requested and validated a public SSL/TLS certificate in AWS Certificate Manager (ACM) in the eu-west-1 Region for the domain cdn.example.com. When configuring an Amazon CloudFront distribution for cdn.example.com, the certificate does not appear in the CloudFront SSL certificate selection list. How should the developer resolve this issue?",
+      "vi": "Một lập trình viên đã yêu cầu và xác minh một chứng chỉ SSL/TLS công khai trong AWS Certificate Manager (ACM) tại Region eu-west-1 cho tên miền cdn.example.com. Khi cấu hình Amazon CloudFront distribution cho cdn.example.com, chứng chỉ này không xuất hiện trong danh sách chọn chứng chỉ SSL của CloudFront. Lập trình viên nên giải quyết vấn đề này như thế nào?"
+    },
+    "select_count": 1,
+    "options": [
+      {
+        "id": "A",
+        "en": "Copy the existing ACM certificate from eu-west-1 to us-east-1 using the AWS CLI.",
+        "vi": "Sao chép chứng chỉ ACM hiện có từ eu-west-1 sang us-east-1 bằng AWS CLI."
+      },
+      {
+        "id": "B",
+        "en": "Export the public certificate and private key from ACM in eu-west-1 and upload them to CloudFront.",
+        "vi": "Export chứng chỉ công khai và private key từ ACM ở eu-west-1 rồi tải lên CloudFront."
+      },
+      {
+        "id": "C",
+        "en": "Request or import the SSL/TLS certificate in ACM in the us-east-1 (US East, N. Virginia) Region.",
+        "vi": "Yêu cầu hoặc import chứng chỉ SSL/TLS trong ACM tại Region us-east-1 (US East, N. Virginia)."
+      },
+      {
+        "id": "D",
+        "en": "Wait up to 6 hours for CloudFront to replicate regional ACM certificates globally across edge locations.",
+        "vi": "Chờ tối đa 6 giờ để CloudFront nhân bản chứng chỉ ACM theo Region ra toàn bộ edge location trên toàn cầu."
+      }
+    ],
+    "answer": ["C"],
+    "option_explanations": {
+      "A": {
+        "en": "Incorrect. ACM certificates are Regional resources and cannot be copied between AWS Regions.",
+        "vi": "Sai. Chứng chỉ ACM là tài nguyên theo Region và không thể sao chép giữa các AWS Region."
+      },
+      "B": {
+        "en": "Incorrect. Public ACM-issued certificates cannot be exported with their private keys.",
+        "vi": "Sai. Không thể export chứng chỉ công khai do ACM cấp cùng private key của nó."
+      },
+      "C": {
+        "en": "Correct. To associate an ACM SSL/TLS certificate with Amazon CloudFront, the certificate must be requested or imported in the US East (N. Virginia), us-east-1 Region.",
+        "vi": "Đúng. Để gắn chứng chỉ SSL/TLS của ACM vào Amazon CloudFront, chứng chỉ phải được yêu cầu hoặc import tại Region US East (N. Virginia), us-east-1."
+      },
+      "D": {
+        "en": "Incorrect. CloudFront never discovers ACM certificates stored in Regions other than us-east-1, regardless of wait time.",
+        "vi": "Sai. CloudFront không bao giờ hiển thị chứng chỉ ACM nằm ở Region khác ngoài us-east-1, dù chờ bao lâu."
+      }
+    },
+    "explanation": {
+      "en": "ACM certificates are Regional resources and cannot be copied across Regions. Amazon CloudFront specifically requires ACM certificates to be requested or imported in the US East (N. Virginia), us-east-1 Region.",
+      "vi": "Chứng chỉ ACM là tài nguyên theo Region và không sao chép được sang Region khác. Riêng Amazon CloudFront bắt buộc chứng chỉ ACM phải được yêu cầu hoặc import ở Region US East (N. Virginia), us-east-1."
+    },
+    "references": [
+      {
+        "title": "What is AWS Certificate Manager? (Supported Regions)",
+        "url": "https://docs.aws.amazon.com/acm/latest/userguide/acm-overview.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+  },
+  {
+    "id": "AWS_Q_2_2_006",
+    "task_id": "2.2",
+    "skill_ids": ["2.2.2"],
+    "difficulty": 2,
+    "question": {
+      "en": "A developer manages a public HTTPS web application behind an Application Load Balancer (ALB) and needs an SSL/TLS certificate that covers app.example.com, api.example.com, and future subdomains. The certificate must renew automatically without manual approval or service interruption, with the LEAST operational overhead and cost. Which solution meets these requirements?",
+      "vi": "Một lập trình viên quản lý ứng dụng web HTTPS công khai phía sau Application Load Balancer (ALB) và cần chứng chỉ SSL/TLS bảo vệ cho app.example.com, api.example.com cùng các subdomain tương lai. Chứng chỉ phải tự động gia hạn mà không cần phê duyệt thủ công hay gián đoạn dịch vụ, với CHI PHÍ VẬN HÀNH VÀ GIÁ THÀNH THẤP NHẤT. Giải pháp nào đáp ứng yêu cầu này?"
+    },
+    "select_count": 1,
+    "options": [
+      {
+        "id": "A",
+        "en": "Request a public wildcard certificate (*.example.com) in AWS Certificate Manager using DNS validation and associate it with the ALB HTTPS listener.",
+        "vi": "Yêu cầu một chứng chỉ wildcard công khai (*.example.com) trong AWS Certificate Manager dùng DNS validation và gắn vào HTTPS listener của ALB."
+      },
+      {
+        "id": "B",
+        "en": "Purchase a wildcard certificate from a third-party CA, import it into ACM, and enable ACM managed renewal on the imported certificate.",
+        "vi": "Mua chứng chỉ wildcard từ một CA bên thứ ba, import vào ACM và bật gia hạn có quản lý (managed renewal) của ACM cho chứng chỉ đã import."
+      },
+      {
+        "id": "C",
+        "en": "Request a public wildcard certificate in ACM using email validation so ACM renews it silently without DNS records or email confirmation.",
+        "vi": "Yêu cầu chứng chỉ wildcard công khai trong ACM dùng email validation để ACM tự gia hạn âm thầm mà không cần bản ghi DNS hay xác nhận email."
+      },
+      {
+        "id": "D",
+        "en": "Create a root and subordinate CA in AWS Private CA, issue a certificate for *.example.com, and associate it with the public ALB.",
+        "vi": "Tạo root CA và subordinate CA trong AWS Private CA, cấp chứng chỉ cho *.example.com và gắn vào ALB công khai."
+      }
+    ],
+    "answer": ["A"],
+    "option_explanations": {
+      "A": {
+        "en": "Correct. Public ACM certificates have no additional charge, wildcard certificates cover unlimited subdomains at that level, and DNS validation enables ACM to renew the associated certificate automatically with the same ARN.",
+        "vi": "Đúng. Chứng chỉ công khai của ACM không mất thêm phí, chứng chỉ wildcard bảo vệ không giới hạn subdomain ở cấp đó, và DNS validation giúp ACM tự động gia hạn chứng chỉ đang gắn mà giữ nguyên ARN."
+      },
+      "B": {
+        "en": "Incorrect. Imported third-party certificates are never eligible for ACM managed renewal and incur purchase costs.",
+        "vi": "Sai. Chứng chỉ bên thứ ba import vào ACM không bao giờ được gia hạn tự động và còn tốn phí mua."
+      },
+      "C": {
+        "en": "Incorrect. Email-validated ACM certificates do not renew silently; ACM sends email notices requiring manual domain owner action when expiration approaches.",
+        "vi": "Sai. Chứng chỉ ACM xác thực bằng email không tự gia hạn âm thầm; ACM gửi email thông báo đòi hỏi chủ sở hữu domain thao tác thủ công khi sắp hết hạn."
+      },
+      "D": {
+        "en": "Incorrect. AWS Private CA incurs monthly per-CA charges and issues private certificates not trusted by public browsers.",
+        "vi": "Sai. AWS Private CA tốn phí hàng tháng cho mỗi private CA và cấp chứng chỉ riêng không được trình duyệt công khai tin cậy mặc định."
+      }
+    },
+    "explanation": {
+      "en": "AWS Certificate Manager issues public wildcard certificates at no additional charge for integrated services like ALB. When validated with DNS validation and associated with an ALB, ACM automatically renews the certificate before expiration without changing its ARN or interrupting traffic.",
+      "vi": "AWS Certificate Manager cấp chứng chỉ wildcard công khai miễn phí cho các dịch vụ tích hợp như ALB. Khi dùng DNS validation và gắn với ALB, ACM tự động gia hạn chứng chỉ trước khi hết hạn mà không đổi ARN hay làm gián đoạn lưu lượng."
+    },
+    "references": [
+      {
+        "title": "What is AWS Certificate Manager?",
+        "url": "https://docs.aws.amazon.com/acm/latest/userguide/acm-overview.html"
+      },
+      {
+        "title": "Managed certificate renewal in AWS Certificate Manager",
+        "url": "https://docs.aws.amazon.com/acm/latest/userguide/managed-renewal.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+  },
+  {
+    "id": "AWS_Q_2_2_007",
+    "task_id": "2.2",
+    "skill_ids": ["2.2.2"],
+    "difficulty": 2,
+    "question": {
+      "en": "A developer imported a third-party SSL/TLS certificate into AWS Certificate Manager (ACM) and attached it to an Application Load Balancer HTTPS listener. After receiving an Amazon EventBridge expiration notification, the developer obtains a renewed certificate from the external CA and needs to update the ALB without changing the certificate ARN or causing downtime. What should the developer do?",
+      "vi": "Một lập trình viên đã import chứng chỉ SSL/TLS của bên thứ ba vào AWS Certificate Manager (ACM) và gắn vào HTTPS listener của Application Load Balancer. Sau khi nhận thông báo sắp hết hạn từ Amazon EventBridge, lập trình viên lấy được chứng chỉ gia hạn từ CA bên ngoài và cần cập nhật cho ALB mà không làm đổi ARN của chứng chỉ hay gây gián đoạn dịch vụ. Lập trình viên nên làm gì?"
+    },
+    "select_count": 1,
+    "options": [
+      {
+        "id": "A",
+        "en": "Enable DNS validation on the imported certificate in ACM so managed renewal automatically replaces it.",
+        "vi": "Bật DNS validation trên chứng chỉ đã import trong ACM để cơ chế gia hạn có quản lý tự động thay thế nó."
+      },
+      {
+        "id": "B",
+        "en": "Delete the expiring certificate from ACM, import the new certificate, and wait for ACM to assign the same ARN.",
+        "vi": "Xoá chứng chỉ sắp hết hạn khỏi ACM, import chứng chỉ mới và chờ ACM cấp lại cùng ARN cũ."
+      },
+      {
+        "id": "C",
+        "en": "Call aws acm renew-certificate on the imported certificate ARN and attach the output to a second ALB listener.",
+        "vi": "Gọi aws acm renew-certificate trên ARN của chứng chỉ đã import và gắn kết quả vào một listener thứ hai trên ALB."
+      },
+      {
+        "id": "D",
+        "en": "Reimport the renewed certificate over the existing imported certificate in ACM so its ARN and ALB associations are preserved.",
+        "vi": "Reimport chứng chỉ mới đè lên chứng chỉ đã import hiện có trong ACM để giữ nguyên ARN và các liên kết với ALB."
+      }
+    ],
+    "answer": ["D"],
+    "option_explanations": {
+      "A": {
+        "en": "Incorrect. ACM does not support DNS validation or managed renewal for imported third-party certificates.",
+        "vi": "Sai. ACM không hỗ trợ DNS validation hay gia hạn có quản lý cho chứng chỉ bên thứ ba đã import."
+      },
+      "B": {
+        "en": "Incorrect. You cannot delete a certificate while it is associated with an ALB listener, and importing as a new certificate generates a new ARN.",
+        "vi": "Sai. Không thể xoá chứng chỉ khi đang gắn với ALB listener, và import thành chứng chỉ mới sẽ tạo ra ARN mới."
+      },
+      "C": {
+        "en": "Incorrect. Renewing via ACM applies only to Amazon-issued certificates, not imported third-party certificates.",
+        "vi": "Sai. Cơ chế gia hạn qua ACM chỉ áp dụng cho chứng chỉ do Amazon cấp, không áp dụng cho chứng chỉ bên thứ ba đã import."
+      },
+      "D": {
+        "en": "Correct. Reimporting a renewed certificate over an existing imported certificate in ACM updates the certificate material in place while preserving its ARN and active AWS service associations.",
+        "vi": "Đúng. Reimport chứng chỉ mới đè lên chứng chỉ đã import hiện có trong ACM sẽ cập nhật nội dung chứng chỉ tại chỗ trong khi giữ nguyên ARN và mọi liên kết dịch vụ AWS đang hoạt động."
+      }
+    },
+    "explanation": {
+      "en": "Imported certificates in ACM are not eligible for managed renewal. When an imported certificate approaches expiration, obtaining a new one from the third-party issuer and reimporting it over the existing certificate in ACM preserves the certificate ARN and all ALB associations without downtime.",
+      "vi": "Chứng chỉ import vào ACM không được gia hạn tự động. Khi chứng chỉ import sắp hết hạn, bạn lấy chứng chỉ mới từ nhà cung cấp bên thứ ba và reimport đè lên chứng chỉ cũ trong ACM để giữ nguyên ARN và toàn bộ liên kết với ALB mà không gây gián đoạn."
+    },
+    "references": [
+      {
+        "title": "Import certificates into AWS Certificate Manager",
+        "url": "https://docs.aws.amazon.com/acm/latest/userguide/import-certificate.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+  },
+  {
+    "id": "AWS_Q_2_2_008",
+    "task_id": "2.2",
+    "skill_ids": ["2.2.2"],
+    "difficulty": 3,
+    "question": {
+      "en": "A company runs internal microservices across multiple AWS accounts and Regions as well as on-premises containers. The security team wants a private certificate authority hierarchy with root and subordinate CAs to issue X.509 certificates for internal TLS without running an on-premises CA. Some private certificates will be attached to internal Application Load Balancers, while others will be exported for on-premises containers and automatically renewed when eligible. Which TWO statements accurately describe how to implement this with AWS Private CA and ACM? (Choose TWO.)",
+      "vi": "Một công ty vận hành các microservice nội bộ trên nhiều tài khoản AWS và nhiều Region cũng như trên container tại chỗ (on-premises). Đội bảo mật muốn xây dựng hệ thống phân cấp CA riêng gồm root CA và subordinate CA để cấp chứng chỉ X.509 cho TLS nội bộ mà không phải vận hành CA tại chỗ. Một số chứng chỉ riêng sẽ gắn vào Application Load Balancer nội bộ, số khác sẽ được export cho container tại chỗ và được tự động gia hạn khi đủ điều kiện. HAI phát biểu nào mô tả chính xác cách triển khai với AWS Private CA và ACM? (Chọn HAI.)"
+    },
+    "select_count": 2,
+    "options": [
+      {
+        "id": "A",
+        "en": "Create one AWS Private CA in us-east-1 and copy it directly to every other Region where internal ALBs operate.",
+        "vi": "Tạo một AWS Private CA ở us-east-1 rồi sao chép trực tiếp sang mọi Region khác nơi các ALB nội bộ hoạt động."
+      },
+      {
+        "id": "B",
+        "en": "Create private CA hierarchies in AWS Private CA in the required Regions and share the private CA across AWS accounts so workloads can request private certificates in ACM.",
+        "vi": "Tạo hệ thống phân cấp private CA trong AWS Private CA ở các Region cần thiết và chia sẻ private CA giữa các tài khoản AWS để workload yêu cầu chứng chỉ riêng qua ACM."
+      },
+      {
+        "id": "C",
+        "en": "Issue all private certificates directly with the AWS Private CA IssueCertificate API so that ACM automatically manages their renewal.",
+        "vi": "Cấp toàn bộ chứng chỉ riêng trực tiếp bằng API IssueCertificate của AWS Private CA để ACM tự động quản lý việc gia hạn."
+      },
+      {
+        "id": "D",
+        "en": "Request public ACM certificates for internal non-routable domain names and attach them to the internal ALBs to form the private CA trust chain.",
+        "vi": "Yêu cầu chứng chỉ ACM công khai cho tên miền nội bộ không định tuyến được và gắn vào ALB nội bộ để tạo chuỗi tin cậy private CA."
+      },
+      {
+        "id": "E",
+        "en": "Request the private certificates through ACM backed by the private CA so that certificates associated with ALBs or exported remain eligible for ACM managed renewal.",
+        "vi": "Yêu cầu các chứng chỉ riêng thông qua ACM gắn với private CA đó để các chứng chỉ liên kết với ALB hoặc được export đủ điều kiện gia hạn có quản lý của ACM."
+      }
+    ],
+    "answer": ["B", "E"],
+    "option_explanations": {
+      "A": {
+        "en": "Incorrect. Private CAs in AWS Private CA are Regional resources and cannot be copied between Regions.",
+        "vi": "Sai. Private CA trong AWS Private CA là tài nguyên theo Region và không thể sao chép giữa các Region."
+      },
+      "B": {
+        "en": "Correct. AWS Private CA supports root and subordinate CA hierarchies per Region and allows sharing a private CA across AWS accounts so ACM can issue private certificates from it.",
+        "vi": "Đúng. AWS Private CA hỗ trợ hệ thống phân cấp root và subordinate CA theo từng Region và cho phép chia sẻ private CA giữa các tài khoản AWS để ACM cấp chứng chỉ riêng từ đó."
+      },
+      "C": {
+        "en": "Incorrect. Certificates issued directly via the AWS Private CA IssueCertificate API are not eligible for ACM managed renewal.",
+        "vi": "Sai. Chứng chỉ cấp trực tiếp qua API IssueCertificate của AWS Private CA không thuộc diện được gia hạn có quản lý bởi ACM."
+      },
+      "D": {
+        "en": "Incorrect. Public ACM certificates validate public domain ownership and are not issued under your private CA hierarchy.",
+        "vi": "Sai. Chứng chỉ ACM công khai xác thực quyền sở hữu tên miền công khai và không được cấp dưới chuỗi phân cấp private CA của bạn."
+      },
+      "E": {
+        "en": "Correct. Private certificates requested through ACM and either associated with an integrated AWS service (such as ELB) or exported are eligible for ACM managed renewal.",
+        "vi": "Đúng. Chứng chỉ riêng được yêu cầu qua ACM và gắn với dịch vụ tích hợp của AWS (như ELB) hoặc được export sẽ đủ điều kiện gia hạn có quản lý của ACM."
+      }
+    },
+    "explanation": {
+      "en": "AWS Private CA creates Regional root and subordinate CA hierarchies that can be shared across AWS accounts. Requesting private certificates through ACM (rather than calling the Private CA IssueCertificate API directly) makes certificates attached to AWS services or exported eligible for managed renewal.",
+      "vi": "AWS Private CA tạo hệ thống phân cấp root và subordinate CA theo từng Region và có thể chia sẻ giữa các tài khoản AWS. Việc yêu cầu chứng chỉ riêng thông qua ACM (thay vì gọi trực tiếp API IssueCertificate của Private CA) giúp chứng chỉ gắn vào dịch vụ AWS hoặc được export đủ điều kiện gia hạn có quản lý."
+    },
+    "references": [
+      {
+        "title": "What is AWS Private CA?",
+        "url": "https://docs.aws.amazon.com/privateca/latest/userguide/PcaWelcome.html"
+      },
+      {
+        "title": "Request a private certificate in AWS Certificate Manager",
+        "url": "https://docs.aws.amazon.com/acm/latest/userguide/gs-acm-request-private.html"
+      },
+      {
+        "title": "Managed certificate renewal in AWS Certificate Manager",
+        "url": "https://docs.aws.amazon.com/acm/latest/userguide/managed-renewal.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+  },
+  {
+    "id": "AWS_Q_2_2_009",
+    "task_id": "2.2",
+    "skill_ids": ["2.2.3"],
+    "difficulty": 2,
+    "question": {
+      "en": "A medical research team uploads sensitive genomics files to an Amazon S3 bucket. Strict data sovereignty rules prohibit AWS from ever seeing plaintext data or having access to the keys used to encrypt or decrypt objects, even transiently during upload or download. The development team wants a supported library that automatically generates a unique data key per object and handles encryption during PutObject and GetObject. Which solution meets these requirements?",
+      "vi": "Một nhóm nghiên cứu y tế tải các tệp dữ liệu hệ gen nhạy cảm lên Amazon S3 bucket. Quy định chủ quyền dữ liệu nghiêm ngặt nghiêm cấm AWS nhìn thấy dữ liệu dạng rõ (plaintext) hoặc tiếp cận khoá mã hoá/giải mã object, kể cả tạm thời trong lúc tải lên hay tải xuống. Nhóm phát triển muốn dùng một thư viện được hỗ trợ giúp tự động sinh data key riêng cho từng object và xử lý mã hoá trong PutObject/GetObject. Giải pháp nào đáp ứng các yêu cầu này?"
+    },
+    "select_count": 1,
+    "options": [
+      {
+        "id": "A",
+        "en": "Configure SSE-KMS on the S3 bucket using a customer managed AWS KMS key and restrict the key policy.",
+        "vi": "Cấu hình SSE-KMS trên S3 bucket bằng customer managed AWS KMS key và siết chặt key policy."
+      },
+      {
+        "id": "B",
+        "en": "Configure DSSE-KMS on the S3 bucket so every object receives two independent server-side encryption layers.",
+        "vi": "Cấu hình DSSE-KMS trên S3 bucket để mọi object được mã hoá hai lớp độc lập phía server."
+      },
+      {
+        "id": "C",
+        "en": "Use client-side encryption with the Amazon S3 Encryption Client so objects are encrypted locally before upload and S3 never handles plaintext or decryption.",
+        "vi": "Dùng mã hoá phía client với Amazon S3 Encryption Client để object được mã hoá cục bộ trước khi tải lên và S3 không bao giờ chạm tới plaintext hay tham gia giải mã."
+      },
+      {
+        "id": "D",
+        "en": "Use SSE-S3 default encryption combined with a bucket policy enforcing aws:SecureTransport equals true.",
+        "vi": "Dùng mã hoá mặc định SSE-S3 kết hợp bucket policy bắt buộc aws:SecureTransport bằng true."
+      }
+    ],
+    "answer": ["C"],
+    "option_explanations": {
+      "A": {
+        "en": "Incorrect. With SSE-KMS, S3 receives plaintext over TLS and performs encryption/decryption server-side using AWS KMS.",
+        "vi": "Sai. Với SSE-KMS, S3 nhận dữ liệu dạng rõ qua TLS rồi tự thực hiện mã hoá/giải mã ở phía server bằng AWS KMS."
+      },
+      "B": {
+        "en": "Incorrect. DSSE-KMS is still server-side encryption where S3 receives plaintext and encrypts data at the destination.",
+        "vi": "Sai. DSSE-KMS vẫn là mã hoá phía server, nơi S3 nhận dữ liệu rõ và mã hoá tại đích."
+      },
+      "C": {
+        "en": "Correct. With client-side encryption via the Amazon S3 Encryption Client, each object is encrypted locally with a unique data key before leaving the client, so S3 stores only ciphertext and plays no role in encrypting or decrypting.",
+        "vi": "Đúng. Với mã hoá phía client bằng Amazon S3 Encryption Client, mỗi object được mã hoá cục bộ bằng một data key riêng trước khi rời client, nên S3 chỉ lưu bản mã và không tham gia mã hoá hay giải mã."
+      },
+      "D": {
+        "en": "Incorrect. SSE-S3 encrypts data server-side using keys managed by Amazon S3, and aws:SecureTransport only protects data in transit.",
+        "vi": "Sai. SSE-S3 mã hoá dữ liệu phía server bằng khoá do S3 quản lý, còn aws:SecureTransport chỉ bảo vệ khi truyền."
+      }
+    },
+    "explanation": {
+      "en": "Server-side encryption options (SSE-S3, SSE-KMS, DSSE-KMS) encrypt data after S3 receives it. When compliance dictates that AWS must never see plaintext data, use client-side encryption with the Amazon S3 Encryption Client (or AWS Encryption SDK) so objects are encrypted with unique data keys locally before upload.",
+      "vi": "Các tuỳ chọn mã hoá phía server (SSE-S3, SSE-KMS, DSSE-KMS) đều mã hoá sau khi S3 nhận dữ liệu. Khi quy định yêu cầu AWS không bao giờ thấy dữ liệu rõ, hãy dùng mã hoá phía client với Amazon S3 Encryption Client (hoặc AWS Encryption SDK) để mã hoá cục bộ từng object bằng data key riêng trước khi tải lên."
+    },
+    "references": [
+      {
+        "title": "Protecting data by using client-side encryption (Amazon S3)",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingClientSideEncryption.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+  },
+  {
+    "id": "AWS_Q_2_2_010",
+    "task_id": "2.2",
+    "skill_ids": ["2.2.3"],
+    "difficulty": 2,
+    "question": {
+      "en": "A developer configures an Amazon S3 bucket to store millions of small IoT telemetry files daily using SSE-KMS with a customer managed KMS key so key usage is audited in CloudTrail and objects can be shared across AWS accounts. After launch, the team sees high AWS KMS API charges and occasional KMS throttling errors because S3 calls KMS for every object upload and download. Which change reduces KMS request traffic and costs by up to 99% while preserving SSE-KMS and cross-account sharing?",
+      "vi": "Một lập trình viên cấu hình Amazon S3 bucket để lưu hàng triệu tệp telemetry IoT nhỏ mỗi ngày bằng SSE-KMS với customer managed KMS key nhằm audit việc dùng khoá trong CloudTrail và chia sẻ object giữa các tài khoản AWS. Sau khi chạy thực tế, nhóm gặp chi phí gọi API AWS KMS cao và đôi khi bị lỗi throttling KMS vì S3 gọi KMS cho mỗi lần tải lên và tải xuống object. Thay đổi nào giảm lưu lượng request và chi phí KMS tới 99% mà vẫn giữ được SSE-KMS và khả năng chia sẻ cross-account?"
+    },
+    "select_count": 1,
+    "options": [
+      {
+        "id": "A",
+        "en": "Enable S3 Bucket Keys on the bucket so S3 uses a time-limited bucket-level key to generate object data keys instead of calling KMS for every request.",
+        "vi": "Bật S3 Bucket Key trên bucket để S3 dùng một khoá cấp bucket có thời hạn tạo data key cho object thay vì gọi KMS cho từng request."
+      },
+      {
+        "id": "B",
+        "en": "Switch the bucket encryption from SSE-KMS to DSSE-KMS and enable S3 Bucket Keys.",
+        "vi": "Chuyển mã hoá của bucket từ SSE-KMS sang DSSE-KMS và bật S3 Bucket Key."
+      },
+      {
+        "id": "C",
+        "en": "Switch from the customer managed KMS key to the AWS managed key (aws/s3) while continuing cross-account object sharing.",
+        "vi": "Chuyển từ customer managed KMS key sang AWS managed key (aws/s3) trong khi vẫn tiếp tục chia sẻ object cross-account."
+      },
+      {
+        "id": "D",
+        "en": "Switch the bucket from SSE-KMS to SSE-C so clients supply encryption keys directly without calling KMS.",
+        "vi": "Chuyển bucket từ SSE-KMS sang SSE-C để client tự gửi khoá mã hoá trực tiếp mà không gọi KMS."
+      }
+    ],
+    "answer": ["A"],
+    "option_explanations": {
+      "A": {
+        "en": "Correct. S3 Bucket Keys generate short-lived bucket-level keys from KMS to create data keys for objects locally within S3, cutting KMS request traffic and costs by up to 99% while keeping SSE-KMS and cross-account customer managed key support.",
+        "vi": "Đúng. S3 Bucket Key lấy một khoá cấp bucket ngắn hạn từ KMS để tự tạo data key cho object ngay trong S3, giảm lưu lượng và chi phí gọi KMS tới 99% mà vẫn giữ SSE-KMS và hỗ trợ customer managed key cross-account."
+      },
+      "B": {
+        "en": "Incorrect. DSSE-KMS costs more than SSE-KMS and does not support S3 Bucket Keys.",
+        "vi": "Sai. DSSE-KMS đắt hơn SSE-KMS và không hỗ trợ S3 Bucket Key."
+      },
+      "C": {
+        "en": "Incorrect. Objects encrypted with the AWS managed key (aws/s3) cannot be shared cross-account, and aws/s3 without Bucket Keys still sends requests to KMS.",
+        "vi": "Sai. Object mã hoá bằng AWS managed key (aws/s3) không chia sẻ cross-account được, và nếu không có Bucket Key thì vẫn gửi request sang KMS."
+      },
+      "D": {
+        "en": "Incorrect. SSE-C eliminates KMS entirely, breaking CloudTrail KMS key auditing and requiring clients to send the raw key on every request.",
+        "vi": "Sai. SSE-C loại bỏ hoàn toàn KMS, làm mất khả năng audit khoá KMS trên CloudTrail và buộc client gửi khoá gốc trong mọi request."
+      }
+    },
+    "explanation": {
+      "en": "Enabling S3 Bucket Keys for SSE-KMS uses a time-limited bucket-level key to mint object data keys inside Amazon S3, reducing KMS request traffic and costs by up to 99%. When S3 Bucket Keys are enabled, the encryption context changes from the object ARN to the bucket ARN.",
+      "vi": "Bật S3 Bucket Key cho SSE-KMS sử dụng một khoá cấp bucket có thời hạn để tạo data key cho object ngay bên trong S3, giúp giảm tới 99% lưu lượng và chi phí gọi KMS. Khi bật S3 Bucket Key, encryption context sẽ chuyển từ ARN của object sang ARN của bucket."
+    },
+    "references": [
+      {
+        "title": "Using server-side encryption with AWS KMS keys (SSE-KMS)",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingKMSEncryption.html"
+      },
+      {
+        "title": "Using dual-layer server-side encryption with AWS KMS keys (DSSE-KMS)",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingDSSEncryption.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+  },
+  {
+    "id": "AWS_Q_2_2_011",
+    "task_id": "2.2",
+    "skill_ids": ["2.2.3"],
+    "difficulty": 2,
+    "question": {
+      "en": "A defense contractor stores regulated artifacts in an Amazon S3 bucket under a mandate requiring two independent layers of server-side AES-256 encryption using separate keys, while allowing AWS services to read authorized objects and auditing KMS usage in AWS CloudTrail. In addition, any PutObject request that does not explicitly specify this dual-layer encryption header must be denied. Which configuration meets all requirements?",
+      "vi": "Một nhà thầu quốc phòng lưu trữ tài liệu thuộc diện quản lý nghiêm ngặt trong Amazon S3 bucket theo quy định bắt buộc phải có hai lớp mã hoá AES-256 phía server độc lập dùng các khoá riêng biệt, đồng thời vẫn cho phép dịch vụ AWS đọc object hợp lệ và ghi log kiểm toán việc dùng KMS vào AWS CloudTrail. Ngoài ra, mọi request PutObject không chỉ định rõ header mã hoá hai lớp này phải bị từ chối. Cấu hình nào đáp ứng toàn bộ yêu cầu?"
+    },
+    "select_count": 1,
+    "options": [
+      {
+        "id": "A",
+        "en": "Configure SSE-KMS with S3 Bucket Keys enabled and add a bucket policy denying s3:PutObject when x-amz-server-side-encryption is not aws:kms.",
+        "vi": "Cấu hình SSE-KMS với S3 Bucket Key được bật và thêm bucket policy từ chối s3:PutObject khi x-amz-server-side-encryption không phải là aws:kms."
+      },
+      {
+        "id": "B",
+        "en": "Apply both SSE-S3 and SSE-KMS simultaneously in the PutObject request headers to achieve two encryption layers.",
+        "vi": "Áp dụng đồng thời cả SSE-S3 và SSE-KMS trong header của request PutObject để đạt hai lớp mã hoá."
+      },
+      {
+        "id": "C",
+        "en": "Use SSE-C with two customer-provided keys in PutObject headers and deny requests where aws:SecureTransport is false.",
+        "vi": "Dùng SSE-C với hai khoá do khách hàng cung cấp trong header PutObject và từ chối các request có aws:SecureTransport là false."
+      },
+      {
+        "id": "D",
+        "en": "Configure DSSE-KMS and add a bucket policy denying s3:PutObject when s3:x-amz-server-side-encryption does not equal aws:kms:dsse.",
+        "vi": "Cấu hình DSSE-KMS và thêm bucket policy từ chối s3:PutObject khi s3:x-amz-server-side-encryption không bằng aws:kms:dsse."
+      }
+    ],
+    "answer": ["D"],
+    "option_explanations": {
+      "A": {
+        "en": "Incorrect. Standard SSE-KMS applies a single layer of server-side encryption, not two independent layers.",
+        "vi": "Sai. SSE-KMS thông thường chỉ áp dụng một lớp mã hoá phía server, không phải hai lớp độc lập."
+      },
+      "B": {
+        "en": "Incorrect. Amazon S3's four server-side encryption options (SSE-S3, SSE-KMS, DSSE-KMS, SSE-C) are mutually exclusive and cannot be combined on the same object.",
+        "vi": "Sai. Bốn tuỳ chọn mã hoá phía server của S3 (SSE-S3, SSE-KMS, DSSE-KMS, SSE-C) loại trừ lẫn nhau và không thể áp dụng cùng lúc cho một object."
+      },
+      "C": {
+        "en": "Incorrect. SSE-C applies a single customer-provided key per object, does not use KMS CloudTrail auditing, and cannot be natively decrypted by AWS managed services.",
+        "vi": "Sai. SSE-C chỉ dùng một khoá khách hàng cho mỗi object, không có log KMS trên CloudTrail và các dịch vụ AWS không tự giải mã được."
+      },
+      "D": {
+        "en": "Correct. DSSE-KMS applies two independent layers of AES-256 encryption (a KMS data key plus a separate S3-managed key), and denying PutObject unless s3:x-amz-server-side-encryption equals aws:kms:dsse enforces it on every upload.",
+        "vi": "Đúng. DSSE-KMS áp dụng hai lớp mã hoá AES-256 độc lập (một data key của KMS và một khoá riêng do S3 quản lý), và từ chối PutObject nếu s3:x-amz-server-side-encryption không bằng aws:kms:dsse sẽ ép buộc chuẩn này cho mọi lần tải lên."
+      }
+    },
+    "explanation": {
+      "en": "Dual-layer server-side encryption with AWS KMS keys (DSSE-KMS) applies two independent layers of AES-256 encryption using a KMS data key and a separate S3-managed key. Because S3 encryption types are mutually exclusive, DSSE-KMS is required for dual-layer SSE, enforced via a bucket policy checking s3:x-amz-server-side-encryption = aws:kms:dsse.",
+      "vi": "Mã hoá phía server hai lớp với khoá AWS KMS (DSSE-KMS) áp dụng hai lớp AES-256 độc lập bằng data key của KMS và một khoá riêng do S3 quản lý. Vì các kiểu SSE của S3 loại trừ nhau, cần dùng DSSE-KMS và bắt buộc qua bucket policy kiểm tra s3:x-amz-server-side-encryption = aws:kms:dsse."
+    },
+    "references": [
+      {
+        "title": "Protecting data with server-side encryption (Amazon S3)",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/serv-side-encryption.html"
+      },
+      {
+        "title": "Using dual-layer server-side encryption with AWS KMS keys (DSSE-KMS)",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingDSSEncryption.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+  },
+  {
+    "id": "AWS_Q_2_2_012",
+    "task_id": "2.2",
+    "skill_ids": ["2.2.3"],
+    "difficulty": 2,
+    "question": {
+      "en": "A developer is configuring an Amazon S3 bucket with SSE-KMS using a specific customer managed KMS key so objects can be shared with another AWS account and key usage is audited in CloudTrail. Which TWO requirements or behaviors apply to this configuration? (Choose TWO.)",
+      "vi": "Một lập trình viên đang cấu hình Amazon S3 bucket với SSE-KMS dùng một customer managed KMS key cụ thể để có thể chia sẻ object với một tài khoản AWS khác và audit việc dùng khoá trong CloudTrail. HAI yêu cầu hoặc hành vi nào đúng với cấu hình này? (Chọn HAI.)"
+    },
+    "select_count": 2,
+    "options": [
+      {
+        "id": "A",
+        "en": "Using the AWS managed key (aws/s3) instead of a customer managed key still permits cross-account decryption of S3 objects.",
+        "vi": "Dùng AWS managed key (aws/s3) thay cho customer managed key vẫn cho phép tài khoản khác giải mã object S3 cross-account."
+      },
+      {
+        "id": "B",
+        "en": "The customer managed KMS key specified for SSE-KMS must be a symmetric key created in the same AWS Region as the S3 bucket.",
+        "vi": "Customer managed KMS key dùng cho SSE-KMS phải là khoá đối xứng (symmetric) nằm trong cùng AWS Region với S3 bucket."
+      },
+      {
+        "id": "C",
+        "en": "If S3 rejects SSE-C requests over HTTP, switching to SSE-KMS allows GET and PUT requests for SSE-KMS objects to succeed over plain HTTP.",
+        "vi": "Dù S3 từ chối request SSE-C qua HTTP, việc chuyển sang SSE-KMS cho phép các lệnh GET và PUT đối với object SSE-KMS chạy thành công qua HTTP thường."
+      },
+      {
+        "id": "D",
+        "en": "A bucket policy can require the specific KMS key by denying s3:PutObject when the s3:x-amz-server-side-encryption-aws-kms-key-id condition key is missing (Null) or does not match the key ARN.",
+        "vi": "Bucket policy có thể bắt buộc đúng khoá KMS cụ thể bằng cách từ chối s3:PutObject khi condition key s3:x-amz-server-side-encryption-aws-kms-key-id bị thiếu (Null) hoặc không khớp ARN của khoá."
+      },
+      {
+        "id": "E",
+        "en": "SSE-C is enabled by default on all new general purpose S3 buckets and allows users to view and download objects directly in the S3 console.",
+        "vi": "SSE-C được bật mặc định trên mọi general purpose S3 bucket mới và cho phép người dùng xem, tải xuống object trực tiếp trên S3 console."
+      }
+    ],
+    "answer": ["B", "D"],
+    "option_explanations": {
+      "A": {
+        "en": "Incorrect. Objects encrypted with the AWS managed key (aws/s3) cannot be shared cross-account; a customer managed key is required for cross-account access.",
+        "vi": "Sai. Object mã hoá bằng AWS managed key (aws/s3) không thể chia sẻ cross-account; bắt buộc phải dùng customer managed key."
+      },
+      "B": {
+        "en": "Correct. SSE-KMS requires a symmetric AWS KMS key located in the same AWS Region as the S3 bucket.",
+        "vi": "Đúng. SSE-KMS yêu cầu khoá AWS KMS đối xứng (symmetric) ở cùng AWS Region với S3 bucket."
+      },
+      "C": {
+        "en": "Incorrect. All GET and PUT requests for SSE-KMS encrypted objects must also use SSL/TLS; S3 rejects unencrypted HTTP requests for SSE-KMS objects.",
+        "vi": "Sai. Mọi request GET và PUT tới object mã hoá SSE-KMS cũng bắt buộc phải dùng SSL/TLS."
+      },
+      "D": {
+        "en": "Correct. Denying s3:PutObject using a Null or StringNotEquals condition on s3:x-amz-server-side-encryption-aws-kms-key-id ensures uploads always specify the designated KMS key.",
+        "vi": "Đúng. Từ chối s3:PutObject bằng điều kiện Null hoặc StringNotEquals trên s3:x-amz-server-side-encryption-aws-kms-key-id đảm bảo mọi lần tải lên đều phải dùng đúng khoá KMS chỉ định."
+      },
+      "E": {
+        "en": "Incorrect. The S3 console does not support SSE-C, and since April 2026 SSE-C is disabled by default for new general purpose buckets unless explicitly enabled via PutBucketEncryption.",
+        "vi": "Sai. S3 console không hỗ trợ SSE-C, và từ tháng 04/2026 SSE-C mặc định bị tắt trên các general purpose bucket mới trừ khi bật rõ bằng PutBucketEncryption."
+      }
+    },
+    "explanation": {
+      "en": "SSE-KMS requires a symmetric KMS key in the same Region as the bucket, and a customer managed key is needed when objects must be shared across accounts. Bucket policies can enforce a specific KMS key by denying s3:PutObject when s3:x-amz-server-side-encryption-aws-kms-key-id is absent or mismatched.",
+      "vi": "SSE-KMS yêu cầu khoá KMS đối xứng cùng Region với bucket, và cần customer managed key khi phải chia sẻ object cross-account. Bucket policy có thể bắt buộc dùng một khoá KMS cụ thể bằng cách từ chối s3:PutObject khi s3:x-amz-server-side-encryption-aws-kms-key-id bị thiếu hoặc sai ARN."
+    },
+    "references": [
+      {
+        "title": "Using server-side encryption with AWS KMS keys (SSE-KMS)",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingKMSEncryption.html"
+      },
+      {
+        "title": "Using server-side encryption with customer-provided keys (SSE-C)",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/ServerSideEncryptionCustomerKeys.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+  },
+  {
+    "id": "AWS_Q_2_2_013",
+    "task_id": "2.2",
+    "skill_ids": ["2.2.4"],
+    "difficulty": 1,
+    "question": {
+      "en": "A developer is writing an AWS Lambda function that encrypts 25 MB PDF contracts before uploading them to storage. Calling the AWS KMS Encrypt API directly with the PDF bytes and a symmetric customer managed KMS key fails because the payload exceeds the 4,096-byte limit. Which approach resolves this limitation using AWS KMS?",
+      "vi": "Một lập trình viên đang viết hàm AWS Lambda để mã hoá các hợp đồng PDF dung lượng 25 MB trước khi lưu trữ. Khi gọi trực tiếp API Encrypt của AWS KMS với dữ liệu PDF và một customer managed KMS key đối xứng, lời gọi thất bại vì payload vượt quá giới hạn 4.096 byte. Cách tiếp cận nào giải quyết giới hạn này bằng AWS KMS?"
+    },
+    "select_count": 1,
+    "options": [
+      {
+        "id": "A",
+        "en": "Switch from a symmetric KMS key to an asymmetric RSA_4096 KMS key and pass the 25 MB PDF to the KMS Encrypt API.",
+        "vi": "Chuyển từ khoá KMS đối xứng sang khoá KMS bất đối xứng RSA_4096 rồi truyền file PDF 25 MB vào API Encrypt của KMS."
+      },
+      {
+        "id": "B",
+        "en": "Use envelope encryption by calling GenerateDataKey, encrypting the PDF locally with the plaintext data key, erasing the plaintext key from memory, and storing the encrypted data key with the ciphertext.",
+        "vi": "Dùng envelope encryption bằng cách gọi GenerateDataKey, mã hoá PDF cục bộ bằng data key dạng rõ, xoá data key dạng rõ khỏi bộ nhớ và lưu data key đã mã hoá cùng bản mã."
+      },
+      {
+        "id": "C",
+        "en": "Call GenerateDataKeyWithoutPlaintext once and pass the 25 MB PDF directly to the KMS Decrypt API for chunked encryption.",
+        "vi": "Gọi GenerateDataKeyWithoutPlaintext một lần rồi truyền file PDF 25 MB trực tiếp vào API Decrypt của KMS để mã hoá theo từng mảnh."
+      },
+      {
+        "id": "D",
+        "en": "Create a KMS grant with CreateGrant to raise the Encrypt API maximum payload size for the Lambda execution role.",
+        "vi": "Tạo một KMS grant bằng CreateGrant để nâng giới hạn dung lượng payload tối đa của API Encrypt cho execution role của Lambda."
+      }
+    ],
+    "answer": ["B"],
+    "option_explanations": {
+      "A": {
+        "en": "Incorrect. Asymmetric RSA KMS keys encrypt even less data per Encrypt call (for example, 446 bytes for RSA_4096 with RSAES_OAEP_SHA_256).",
+        "vi": "Sai. Khoá KMS bất đối xứng RSA còn mã hoá được ít dữ liệu hơn mỗi lần gọi Encrypt (ví dụ 446 byte với RSA_4096 và RSAES_OAEP_SHA_256)."
+      },
+      "B": {
+        "en": "Correct. Envelope encryption uses GenerateDataKey to obtain a plaintext data key for fast local encryption of arbitrarily large data and an encrypted data key (CiphertextBlob) stored alongside the encrypted file.",
+        "vi": "Đúng. Envelope encryption dùng GenerateDataKey để nhận data key dạng rõ phục vụ mã hoá cục bộ nhanh dữ liệu kích thước lớn, cùng bản data key đã mã hoá (CiphertextBlob) để lưu kèm tệp đã mã hoá."
+      },
+      "C": {
+        "en": "Incorrect. GenerateDataKeyWithoutPlaintext returns no plaintext key for local encryption, and KMS Decrypt decrypts ciphertext rather than encrypting files.",
+        "vi": "Sai. GenerateDataKeyWithoutPlaintext không trả về khoá dạng rõ để mã hoá cục bộ, còn KMS Decrypt dùng để giải mã chứ không mã hoá tệp."
+      },
+      "D": {
+        "en": "Incorrect. KMS grants delegate temporary key permissions and cannot change the 4,096-byte payload limit of the Encrypt API.",
+        "vi": "Sai. KMS grant chỉ dùng để uỷ quyền sử dụng khoá tạm thời và không thể thay đổi giới hạn payload 4.096 byte của API Encrypt."
+      }
+    },
+    "explanation": {
+      "en": "The AWS KMS Encrypt API accepts at most 4,096 bytes of plaintext and is meant for small secrets or keys. For larger payloads, use envelope encryption: call GenerateDataKey (or use the AWS Encryption SDK), encrypt the data locally with the plaintext data key, erase the plaintext key from memory, and store the encrypted data key alongside the ciphertext.",
+      "vi": "API Encrypt của AWS KMS nhận tối đa 4.096 byte plaintext và chỉ dành cho dữ liệu nhỏ. Với dữ liệu lớn hơn, hãy dùng envelope encryption: gọi GenerateDataKey (hoặc dùng AWS Encryption SDK), mã hoá dữ liệu cục bộ bằng data key dạng rõ, xoá data key dạng rõ khỏi bộ nhớ và lưu data key đã mã hoá kèm bản mã."
+    },
+    "references": [
+      {
+        "title": "Encrypt (AWS KMS API Reference)",
+        "url": "https://docs.aws.amazon.com/kms/latest/APIReference/API_Encrypt.html"
+      },
+      {
+        "title": "GenerateDataKey (AWS KMS API Reference)",
+        "url": "https://docs.aws.amazon.com/kms/latest/APIReference/API_GenerateDataKey.html"
+      },
+      {
+        "title": "AWS KMS cryptography essentials (Envelope encryption)",
+        "url": "https://docs.aws.amazon.com/kms/latest/developerguide/kms-cryptography.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+  },
+  {
+    "id": "AWS_Q_2_2_014",
+    "task_id": "2.2",
+    "skill_ids": ["2.2.4"],
+    "difficulty": 2,
+    "question": {
+      "en": "A developer attaches an IAM permissions policy to an application's IAM role allowing kms:Decrypt and kms:GenerateDataKey on a customer managed KMS key in the same AWS account. There are no explicit Deny statements in any IAM policy or SCP, yet calls to KMS Decrypt fail with AccessDeniedException. What is the most likely cause?",
+      "vi": "Một lập trình viên gắn một IAM permissions policy vào IAM role của ứng dụng để cho phép kms:Decrypt và kms:GenerateDataKey trên một customer managed KMS key trong cùng tài khoản AWS. Không có statement Deny tường minh nào trong IAM policy hay SCP, nhưng các lệnh gọi KMS Decrypt vẫn thất bại với lỗi AccessDeniedException. Nguyên nhân nhiều khả năng nhất là gì?"
+    },
+    "select_count": 1,
+    "options": [
+      {
+        "id": "A",
+        "en": "Automatic key rotation changed the KMS key ARN, invalidating the Resource ARN in the IAM role policy.",
+        "vi": "Việc xoay khoá tự động đã làm thay đổi ARN của khoá KMS, khiến Resource ARN trong IAM role policy không còn hợp lệ."
+      },
+      {
+        "id": "B",
+        "en": "The application omitted the symmetric KeyId parameter when calling the KMS Decrypt API.",
+        "vi": "Ứng dụng đã bỏ qua tham số KeyId của khoá đối xứng khi gọi API KMS Decrypt."
+      },
+      {
+        "id": "C",
+        "en": "The KMS key policy does not explicitly allow the role or include the statement enabling IAM policies for the account.",
+        "vi": "KMS key policy không cho phép trực tiếp role đó hoặc thiếu statement cho phép sử dụng IAM policy cho tài khoản."
+      },
+      {
+        "id": "D",
+        "en": "The application used the AWS Encryption SDK to decrypt ciphertext encrypted by KMS Encrypt, which requires kms:Encrypt instead.",
+        "vi": "Ứng dụng dùng AWS Encryption SDK để giải mã bản mã tạo bởi KMS Encrypt, vốn yêu cầu quyền kms:Encrypt thay thế."
+      }
+    ],
+    "answer": ["C"],
+    "option_explanations": {
+      "A": {
+        "en": "Incorrect. KMS key rotation changes only the backing key material; the key ID and key ARN remain unchanged.",
+        "vi": "Sai. Xoay khoá KMS chỉ thay đổi key material nền bên dưới; key ID và key ARN giữ nguyên không đổi."
+      },
+      "B": {
+        "en": "Incorrect. For symmetric KMS keys, KMS stores the key metadata inside the ciphertext blob, so KeyId is optional during Decrypt.",
+        "vi": "Sai. Với khoá KMS đối xứng, KMS lưu thông tin khoá ngay trong ciphertext blob nên không bắt buộc truyền KeyId khi gọi Decrypt."
+      },
+      "C": {
+        "en": "Correct. Unlike most AWS services, IAM Allow policies have no effect on a KMS key unless the KMS key policy explicitly grants access or delegates permission evaluation to IAM policies.",
+        "vi": "Đúng. Khác với đa số dịch vụ AWS, quyền Allow trong IAM policy không có hiệu lực với khoá KMS trừ khi KMS key policy cho phép trực tiếp hoặc có statement uỷ quyền cho IAM policy."
+      },
+      "D": {
+        "en": "Incorrect. A mismatch between the AWS Encryption SDK format and KMS Decrypt does not produce an AccessDeniedException caused by IAM/key policy evaluation.",
+        "vi": "Sai. Sự khác biệt định dạng giữa AWS Encryption SDK và KMS Decrypt không gây ra lỗi AccessDeniedException do kiểm tra quyền."
+      }
+    },
+    "explanation": {
+      "en": "Key policies are the primary way to control access to AWS KMS keys. Without permission in the key policy (such as the default statement that allows the account and enables IAM policies), an IAM policy Allow statement grants no access to the key.",
+      "vi": "Key policy là cơ chế chính kiểm soát quyền truy cập khoá AWS KMS. Nếu thiếu sự cho phép từ key policy (như statement mặc định cho phép tài khoản và bật IAM policy), quyền Allow trong IAM policy sẽ không có tác dụng với khoá."
+    },
+    "references": [
+      {
+        "title": "Key policies in AWS KMS",
+        "url": "https://docs.aws.amazon.com/kms/latest/developerguide/key-policies.html"
+      },
+      {
+        "title": "Rotate AWS KMS keys",
+        "url": "https://docs.aws.amazon.com/kms/latest/developerguide/rotate-keys.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+  },
+  {
+    "id": "AWS_Q_2_2_015",
+    "task_id": "2.2",
+    "skill_ids": ["2.2.4"],
+    "difficulty": 3,
+    "question": {
+      "en": "An application needs to grant a temporary worker IAM role permission to decrypt data using a customer managed KMS key without modifying the KMS key policy or any IAM policies. The developer calls CreateGrant and immediately invokes KMS Decrypt with the worker role, but requests intermittently fail with AccessDeniedException during the first few seconds before succeeding. Which change eliminates this race condition?",
+      "vi": "Một ứng dụng cần cấp cho IAM role của worker quyền tạm thời giải mã dữ liệu bằng customer managed KMS key mà không sửa KMS key policy hay IAM policy. Lập trình viên gọi CreateGrant rồi gọi ngay KMS Decrypt bằng role worker đó, nhưng các request bị lỗi AccessDeniedException chập chờn trong vài giây đầu trước khi thành công. Thay đổi nào loại bỏ được tình trạng bất đồng bộ này?"
+    },
+    "select_count": 1,
+    "options": [
+      {
+        "id": "A",
+        "en": "Capture the grant token returned by CreateGrant and pass it in the GrantTokens parameter of the immediate Decrypt call.",
+        "vi": "Lấy grant token do CreateGrant trả về và truyền vào tham số GrantTokens của lệnh gọi Decrypt ngay sau đó."
+      },
+      {
+        "id": "B",
+        "en": "Call RetireGrant immediately after CreateGrant to flush and activate the grant permissions synchronously.",
+        "vi": "Gọi RetireGrant ngay sau CreateGrant để đẩy và kích hoạt quyền của grant một cách đồng bộ."
+      },
+      {
+        "id": "C",
+        "en": "Pass an EncryptionContext pair in the Decrypt call so KMS bypasses grant propagation delays.",
+        "vi": "Truyền cặp EncryptionContext vào lệnh gọi Decrypt để KMS bỏ qua độ trễ lan truyền của grant."
+      },
+      {
+        "id": "D",
+        "en": "Replace the symmetric KMS key with an asymmetric KMS key because asymmetric grants are strongly consistent.",
+        "vi": "Thay khoá KMS đối xứng bằng khoá KMS bất đối xứng vì grant trên khoá bất đối xứng có tính nhất quán mạnh."
+      }
+    ],
+    "answer": ["A"],
+    "option_explanations": {
+      "A": {
+        "en": "Correct. KMS grants are eventually consistent and can take seconds to propagate, so passing the grant token returned by CreateGrant in the GrantTokens parameter makes the new grant permissions usable immediately.",
+        "vi": "Đúng. KMS grant có tính nhất quán cuối cùng (eventual consistency) nên có thể mất vài giây để lan truyền; truyền grant token do CreateGrant trả về vào tham số GrantTokens cho phép dùng quyền grant mới ngay lập tức."
+      },
+      "B": {
+        "en": "Incorrect. RetireGrant removes a grant rather than activating it.",
+        "vi": "Sai. RetireGrant dùng để xoá bỏ grant chứ không phải kích hoạt nó."
+      },
+      "C": {
+        "en": "Incorrect. EncryptionContext provides additional authenticated data (AAD) and constraints, not synchronous grant propagation; moreover, an unmatched EncryptionContext causes InvalidCiphertextException.",
+        "vi": "Sai. EncryptionContext cung cấp dữ liệu xác thực bổ sung (AAD), không làm grant lan truyền đồng bộ; nếu sai ngữ cảnh còn gây lỗi InvalidCiphertextException."
+      },
+      "D": {
+        "en": "Incorrect. Eventual consistency applies to KMS grants regardless of key type.",
+        "vi": "Sai. Tính nhất quán cuối cùng áp dụng cho KMS grant bất kể loại khoá."
+      }
+    },
+    "explanation": {
+      "en": "AWS KMS grants are eventually consistent and may take a few seconds to propagate across KMS. CreateGrant returns a grant token that you can pass in the GrantTokens parameter of cryptographic calls such as Decrypt to exercise the grant permissions immediately.",
+      "vi": "Grant trong AWS KMS có tính nhất quán cuối cùng và có thể mất vài giây để lan truyền. CreateGrant trả về một grant token mà bạn có thể truyền vào tham số GrantTokens của các lệnh gọi mã hoá/giải mã như Decrypt để sử dụng quyền ngay lập tức."
+    },
+    "references": [
+      {
+        "title": "Grants in AWS KMS",
+        "url": "https://docs.aws.amazon.com/kms/latest/developerguide/grants.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+  },
+  {
+    "id": "AWS_Q_2_2_016",
+    "task_id": "2.2",
+    "skill_ids": ["2.2.4"],
+    "difficulty": 3,
+    "question": {
+      "en": "An AWS Lambda function in Account A writes objects to an Amazon S3 bucket in Account B that uses SSE-KMS with a symmetric customer managed KMS key in Account B. Small 50 KB PutObject uploads from the Lambda function succeed, but 120 MB multipart uploads fail with AccessDenied. Meanwhile, Account B wants to enable automatic annual key rotation on the KMS key. Which TWO statements are true for this scenario? (Choose TWO.)",
+      "vi": "Một hàm AWS Lambda ở Tài khoản A ghi object vào Amazon S3 bucket ở Tài khoản B vốn sử dụng SSE-KMS với customer managed KMS key đối xứng của Tài khoản B. Các lần tải lên PutObject nhỏ 50 KB từ Lambda thành công, nhưng multipart upload 120 MB lại thất bại với lỗi AccessDenied. Đồng thời, Tài khoản B muốn bật xoay khoá tự động hàng năm cho khoá KMS đó. HAI phát biểu nào đúng cho tình huống này? (Chọn HAI.)"
+    },
+    "select_count": 2,
+    "options": [
+      {
+        "id": "A",
+        "en": "When specifying Account B's KMS key from Account A, passing the plain key ID or plain alias name in KeyId is sufficient.",
+        "vi": "Khi chỉ định khoá KMS của Tài khoản B từ Tài khoản A, chỉ cần truyền key ID trơn hoặc alias name trơn trong tham số KeyId là đủ."
+      },
+      {
+        "id": "B",
+        "en": "Enabling automatic key rotation on Account B's customer managed key requires re-encrypting all previously uploaded S3 objects using the new key material.",
+        "vi": "Bật xoay khoá tự động trên customer managed key của Tài khoản B đòi hỏi phải mã hoá lại toàn bộ object S3 đã tải lên trước đó bằng key material mới."
+      },
+      {
+        "id": "C",
+        "en": "S3 multipart uploads to an SSE-KMS bucket require both kms:GenerateDataKey and kms:Decrypt permissions on the KMS key, so the Lambda role or key policy is missing kms:Decrypt.",
+        "vi": "Multipart upload lên bucket S3 dùng SSE-KMS đòi hỏi cả hai quyền kms:GenerateDataKey và kms:Decrypt trên khoá KMS, nên role Lambda hoặc key policy đang thiếu kms:Decrypt."
+      },
+      {
+        "id": "D",
+        "en": "Enabling automatic key rotation on the symmetric customer managed KMS key preserves the key ID and ARN while retaining old key material so existing S3 objects remain decryptable automatically.",
+        "vi": "Bật xoay khoá tự động trên customer managed KMS key đối xứng giữ nguyên key ID và ARN, đồng thời lưu lại key material cũ để các object S3 hiện có vẫn giải mã được tự động."
+      },
+      {
+        "id": "E",
+        "en": "Switching the bucket policy to require kms:GenerateDataKeyWithoutPlaintext resolves cross-account multipart upload AccessDenied errors.",
+        "vi": "Đổi bucket policy sang yêu cầu quyền kms:GenerateDataKeyWithoutPlaintext sẽ xử lý lỗi AccessDenied khi multipart upload cross-account."
+      }
+    ],
+    "answer": ["C", "D"],
+    "option_explanations": {
+      "A": {
+        "en": "Incorrect. Plain key IDs and alias names resolve in the caller's own account; cross-account KMS usage requires the full key ARN or alias ARN.",
+        "vi": "Sai. Key ID trơn và alias name trơn được phân giải trong tài khoản của người gọi; dùng khoá cross-account bắt buộc truyền đầy đủ key ARN hoặc alias ARN."
+      },
+      "B": {
+        "en": "Incorrect. KMS key rotation has no effect on existing protected data and never re-encrypts existing objects.",
+        "vi": "Sai. Xoay khoá KMS không ảnh hưởng tới dữ liệu đã bảo vệ trước đó và không bao giờ mã hoá lại object cũ."
+      },
+      "C": {
+        "en": "Correct. Standard single-part PutObject with SSE-KMS needs kms:GenerateDataKey, whereas multipart uploads require both kms:GenerateDataKey and kms:Decrypt on the KMS key.",
+        "vi": "Đúng. PutObject đơn lẻ với SSE-KMS cần kms:GenerateDataKey, trong khi multipart upload đòi hỏi cả kms:GenerateDataKey lẫn kms:Decrypt trên khoá KMS."
+      },
+      "D": {
+        "en": "Correct. Automatic rotation of a symmetric customer managed key rotates only the backing key material, keeps the key ID and ARN unchanged, and preserves older key material to decrypt existing ciphertext.",
+        "vi": "Đúng. Xoay tự động customer managed key đối xứng chỉ đổi key material nền, giữ nguyên key ID và ARN, và giữ lại material cũ để giải mã các bản mã hiện có."
+      },
+      "E": {
+        "en": "Incorrect. GenerateDataKeyWithoutPlaintext generates an encrypted data key for later use and does not replace kms:Decrypt for S3 multipart uploads.",
+        "vi": "Sai. GenerateDataKeyWithoutPlaintext dùng để tạo data key đã mã hoá phục vụ sử dụng sau và không thay thế cho kms:Decrypt trong S3 multipart upload."
+      }
+    },
+    "explanation": {
+      "en": "When uploading to an SSE-KMS bucket, single-part PutObject needs kms:GenerateDataKey, while multipart uploads require both kms:GenerateDataKey and kms:Decrypt. Enabling automatic rotation on a symmetric customer managed KMS key leaves the key ID/ARN unchanged and keeps previous key material so older objects still decrypt seamlessly.",
+      "vi": "Khi tải lên bucket SSE-KMS, PutObject đơn chỉ cần kms:GenerateDataKey, còn multipart upload cần cả kms:GenerateDataKey và kms:Decrypt. Bật xoay tự động trên customer managed KMS key đối xứng giữ nguyên key ID/ARN và lưu key material cũ để các object trước đó vẫn giải mã bình thường."
+    },
+    "references": [
+      {
+        "title": "Using server-side encryption with AWS KMS keys (SSE-KMS)",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingKMSEncryption.html"
+      },
+      {
+        "title": "Rotate AWS KMS keys",
+        "url": "https://docs.aws.amazon.com/kms/latest/developerguide/rotate-keys.html"
+      },
+      {
+        "title": "Encrypt (AWS KMS API Reference)",
+        "url": "https://docs.aws.amazon.com/kms/latest/APIReference/API_Encrypt.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+  },
+  {
+    "id": "AWS_Q_2_2_017",
+    "task_id": "2.2",
+    "skill_ids": ["2.2.5"],
+    "difficulty": 1,
+    "question": {
+      "en": "A team of 12 developers needs SSH access to Amazon EC2 Linux instances in a development environment. Security policy prohibits sharing long-lived private key files among team members and requires that SSH access be controlled by IAM policies and every connection request be audited in AWS CloudTrail. Which solution meets these requirements with the LEAST operational overhead?",
+      "vi": "Một nhóm 12 lập trình viên cần truy cập SSH vào các Amazon EC2 Linux instance trong môi trường phát triển. Chính sách bảo mật cấm chia sẻ các tệp private key dài hạn giữa các thành viên, đồng thời yêu cầu kiểm soát truy cập SSH bằng IAM policy và ghi log mọi yêu cầu kết nối trong AWS CloudTrail. Giải pháp nào đáp ứng các yêu cầu này với CHI PHÍ VẬN HÀNH ÍT NHẤT?"
+    },
+    "select_count": 1,
+    "options": [
+      {
+        "id": "A",
+        "en": "Create 12 EC2 key pairs in the console and store all 12 private .pem files in a shared Amazon S3 bucket.",
+        "vi": "Tạo 12 EC2 key pair trên console rồi lưu cả 12 tệp private .pem trong một Amazon S3 bucket dùng chung."
+      },
+      {
+        "id": "B",
+        "en": "Use EC2 Instance Connect so IAM policies govern access, CloudTrail logs connection requests, and one-time SSH public keys are pushed to instance metadata for 60 seconds.",
+        "vi": "Dùng EC2 Instance Connect để IAM policy kiểm soát quyền truy cập, CloudTrail ghi log mọi yêu cầu kết nối và đẩy một SSH public key dùng một lần vào instance metadata trong 60 giây."
+      },
+      {
+        "id": "C",
+        "en": "Request private certificates in AWS Certificate Manager (ACM) signed by AWS Private CA and use them as OpenSSH user keys.",
+        "vi": "Yêu cầu chứng chỉ private trong AWS Certificate Manager (ACM) do AWS Private CA ký và dùng chúng làm khoá người dùng OpenSSH."
+      },
+      {
+        "id": "D",
+        "en": "Generate a single ED25519 key pair for both Linux and Windows instances and distribute it through AWS Secrets Manager.",
+        "vi": "Tạo một cặp khoá ED25519 duy nhất cho cả instance Linux lẫn Windows và phân phát qua AWS Secrets Manager."
+      }
+    ],
+    "answer": ["B"],
+    "option_explanations": {
+      "A": {
+        "en": "Incorrect. Storing long-lived .pem private keys in a shared bucket violates the security policy and creates key-rotation and revocation overhead.",
+        "vi": "Sai. Lưu trữ các tệp private .pem dài hạn trong bucket dùng chung vi phạm chính sách bảo mật và tạo gánh nặng xoay/thu hồi khoá."
+      },
+      "B": {
+        "en": "Correct. EC2 Instance Connect avoids sharing long-lived SSH keys by pushing a short-lived (60-second) public key to instance metadata after checking IAM permissions and logging the call in CloudTrail.",
+        "vi": "Đúng. EC2 Instance Connect tránh phải chia sẻ khoá SSH dài hạn bằng cách đẩy public key ngắn hạn (60 giây) vào instance metadata sau khi kiểm tra quyền IAM và ghi log vào CloudTrail."
+      },
+      "C": {
+        "en": "Incorrect. ACM issues X.509 SSL/TLS certificates, not SSH key pairs for EC2 login.",
+        "vi": "Sai. ACM cấp chứng chỉ SSL/TLS X.509, không cấp cặp khoá SSH cho đăng nhập EC2."
+      },
+      "D": {
+        "en": "Incorrect. Sharing a single long-lived private key violates policy, ED25519 is not supported on Windows instances, and AWS recommends EC2 Instance Connect over storing SSH keys in Secrets Manager.",
+        "vi": "Sai. Chia sẻ một private key dài hạn vi phạm chính sách, ED25519 không hỗ trợ Windows instance, và AWS khuyến nghị dùng EC2 Instance Connect thay vì lưu khoá SSH trong Secrets Manager."
+      }
+    },
+    "explanation": {
+      "en": "EC2 Instance Connect eliminates shared long-lived SSH keys by authenticating developers with IAM policies, logging every connection request to CloudTrail, and pushing a one-time SSH public key to instance metadata for 60 seconds. AWS Systems Manager Session Manager is another alternative when no SSH port or key pair is desired.",
+      "vi": "EC2 Instance Connect loại bỏ việc chia sẻ khoá SSH dài hạn bằng cách xác thực lập trình viên qua IAM policy, ghi mọi yêu cầu kết nối vào CloudTrail và đẩy SSH public key dùng một lần vào instance metadata trong 60 giây. AWS Systems Manager Session Manager cũng là một lựa chọn khác khi không cần mở SSH hay dùng key pair."
+    },
+    "references": [
+      {
+        "title": "Connect to your Linux instance using EC2 Instance Connect",
+        "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/connect-linux-inst-eic.html"
+      },
+      {
+        "title": "Amazon EC2 key pairs and Amazon EC2 instances",
+        "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-key-pairs.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+  },
+  {
+    "id": "AWS_Q_2_2_018",
+    "task_id": "2.2",
+    "skill_ids": ["2.2.5"],
+    "difficulty": 2,
+    "question": {
+      "en": "A developer provisions a new Amazon EC2 Linux development instance via an AWS CloudFormation template that creates a new AWS::EC2::KeyPair resource. After the stack finishes deploying, where does AWS automatically store the generated private key so an authorized developer can retrieve it?",
+      "vi": "Một lập trình viên cấp phát một Amazon EC2 Linux instance mới phục vụ phát triển thông qua template AWS CloudFormation có khai báo tài nguyên AWS::EC2::KeyPair mới. Sau khi stack triển khai xong, AWS tự động lưu private key vừa tạo ở đâu để lập trình viên có quyền có thể lấy về?"
+    },
+    "select_count": 1,
+    "options": [
+      {
+        "id": "A",
+        "en": "In EC2 instance metadata (169.254.169.254) on the launched instance for 60 seconds.",
+        "vi": "Trong EC2 instance metadata (169.254.169.254) trên instance vừa khởi chạy trong vòng 60 giây."
+      },
+      {
+        "id": "B",
+        "en": "In AWS Secrets Manager under a secret named after the CloudFormation stack ID.",
+        "vi": "Trong AWS Secrets Manager dưới một secret đặt tên theo CloudFormation stack ID."
+      },
+      {
+        "id": "C",
+        "en": "In the CloudFormation stack outputs in plaintext JSON format.",
+        "vi": "Trong phần Output của CloudFormation stack dưới dạng JSON plaintext."
+      },
+      {
+        "id": "D",
+        "en": "In AWS Systems Manager Parameter Store under /ec2/keypair/<key_pair_id>, retrieved with aws ssm get-parameter --with-decryption.",
+        "vi": "Trong AWS Systems Manager Parameter Store tại đường dẫn /ec2/keypair/<key_pair_id>, lấy ra bằng lệnh aws ssm get-parameter --with-decryption."
+      }
+    ],
+    "answer": ["D"],
+    "option_explanations": {
+      "A": {
+        "en": "Incorrect. EC2 Instance Connect pushes temporary public keys to instance metadata for 60 seconds; CloudFormation does not place private keys in instance metadata.",
+        "vi": "Sai. EC2 Instance Connect mới đẩy public key tạm thời vào instance metadata trong 60 giây; CloudFormation không đặt private key vào instance metadata."
+      },
+      "B": {
+        "en": "Incorrect. CloudFormation stores the AWS::EC2::KeyPair private key in Systems Manager Parameter Store, not Secrets Manager.",
+        "vi": "Sai. CloudFormation lưu private key của tài nguyên AWS::EC2::KeyPair vào Systems Manager Parameter Store, không phải Secrets Manager."
+      },
+      "C": {
+        "en": "Incorrect. CloudFormation does not expose the raw private key in stack outputs.",
+        "vi": "Sai. CloudFormation không xuất private key dạng rõ ra phần stack output."
+      },
+      "D": {
+        "en": "Correct. When creating a new key pair using CloudFormation (AWS::EC2::KeyPair), AWS automatically saves the private key as a SecureString parameter in Systems Manager Parameter Store under /ec2/keypair/<key_pair_id>.",
+        "vi": "Đúng. Khi tạo key pair mới bằng CloudFormation (AWS::EC2::KeyPair), AWS tự động lưu private key dưới dạng parameter SecureString trong Systems Manager Parameter Store tại /ec2/keypair/<key_pair_id>."
+      }
+    },
+    "explanation": {
+      "en": "When you create a new AWS::EC2::KeyPair resource in AWS CloudFormation, AWS saves the private key in AWS Systems Manager Parameter Store at /ec2/keypair/<key_pair_id>. Authorized users retrieve it using aws ssm get-parameter --with-decryption.",
+      "vi": "Khi tạo tài nguyên AWS::EC2::KeyPair mới bằng AWS CloudFormation, AWS lưu private key vào AWS Systems Manager Parameter Store tại /ec2/keypair/<key_pair_id>. Người dùng có quyền lấy khoá bằng lệnh aws ssm get-parameter --with-decryption."
+    },
+    "references": [
+      {
+        "title": "Create a key pair for your Amazon EC2 instance",
+        "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/create-key-pairs.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+  },
+  {
+    "id": "AWS_Q_2_2_019",
+    "task_id": "2.2",
+    "skill_ids": ["2.2.5"],
+    "difficulty": 2,
+    "question": {
+      "en": "A developer is building an internal microservice packaged as a Docker container and needs a development TLS certificate, certificate chain, and private key installed directly inside the container running on EC2 and locally. The organization already has an AWS Private CA. Which approach provides the exportable certificate and encrypted private key with the LEAST operational overhead?",
+      "vi": "Một lập trình viên đang đóng gói microservice nội bộ thành Docker container và cần cài đặt trực tiếp chứng chỉ TLS phát triển, chuỗi chứng chỉ và private key vào bên trong container chạy trên EC2 cũng như trên máy cá nhân. Tổ chức đã có sẵn một AWS Private CA. Cách tiếp cận nào cung cấp chứng chỉ có thể export cùng private key đã mã hoá với CHI PHÍ VẬN HÀNH ÍT NHẤT?"
+    },
+    "select_count": 1,
+    "options": [
+      {
+        "id": "A",
+        "en": "Request a public certificate in ACM with DNS validation and run aws acm export-certificate.",
+        "vi": "Yêu cầu một chứng chỉ công khai trong ACM với DNS validation rồi chạy aws acm export-certificate."
+      },
+      {
+        "id": "B",
+        "en": "Run aws ec2 create-key-pair --key-type rsa --key-format pem and install the output as a TLS server certificate.",
+        "vi": "Chạy aws ec2 create-key-pair --key-type rsa --key-format pem và cài kết quả làm chứng chỉ máy chủ TLS."
+      },
+      {
+        "id": "C",
+        "en": "Request a private certificate in ACM signed by the AWS Private CA and run aws acm export-certificate with a passphrase.",
+        "vi": "Yêu cầu một chứng chỉ private trong ACM do AWS Private CA ký rồi chạy aws acm export-certificate kèm passphrase."
+      },
+      {
+        "id": "D",
+        "en": "Store the root CA private key in a Standard Parameter Store String parameter and sign self-signed certificates inside the container.",
+        "vi": "Lưu private key của root CA vào parameter String tier Standard của Parameter Store và tự ký chứng chỉ bên trong container."
+      }
+    ],
+    "answer": ["C"],
+    "option_explanations": {
+      "A": {
+        "en": "Incorrect. Public ACM certificates cannot be exported; aws acm export-certificate works only for private certificates issued with AWS Private CA.",
+        "vi": "Sai. Không thể export chứng chỉ công khai của ACM; aws acm export-certificate chỉ hoạt động với chứng chỉ private cấp bởi AWS Private CA."
+      },
+      "B": {
+        "en": "Incorrect. EC2 key pairs are SSH authentication keys, not signed X.509 TLS certificates.",
+        "vi": "Sai. EC2 key pair là khoá xác thực SSH, không phải chứng chỉ TLS X.509 có chữ ký CA."
+      },
+      "C": {
+        "en": "Correct. Requesting a private certificate in ACM signed by AWS Private CA and calling aws acm export-certificate --passphrase returns the certificate, certificate chain, and passphrase-encrypted private key ready for installation on EC2 or containers.",
+        "vi": "Đúng. Yêu cầu chứng chỉ private trong ACM do AWS Private CA ký và gọi aws acm export-certificate --passphrase sẽ trả về chứng chỉ, chuỗi chứng chỉ và private key đã mã hoá bằng passphrase để cài lên EC2 hoặc container."
+      },
+      "D": {
+        "en": "Incorrect. Storing a root CA private key in an unencrypted String parameter and distributing it to containers violates security best practices.",
+        "vi": "Sai. Lưu private key của root CA vào parameter String không mã hoá và phát tán vào container vi phạm nghiêm trọng các nguyên tắc bảo mật."
+      }
+    },
+    "explanation": {
+      "en": "When a TLS certificate must be installed directly on an EC2 instance, container, or on-premises server, request a private certificate in ACM backed by AWS Private CA and export it using Export / aws acm export-certificate --passphrase. Note that exporting a private certificate incurs AWS Private CA per-certificate issuance fees.",
+      "vi": "Khi cần cài trực tiếp chứng chỉ TLS lên EC2 instance, container hoặc máy chủ tại chỗ, hãy yêu cầu chứng chỉ private trong ACM do AWS Private CA cấp rồi export bằng lệnh aws acm export-certificate --passphrase. Lưu ý chứng chỉ private được export sẽ tính phí phát hành chứng chỉ của AWS Private CA."
+    },
+    "references": [
+      {
+        "title": "Export an AWS Certificate Manager private certificate",
+        "url": "https://docs.aws.amazon.com/acm/latest/userguide/export-private.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+  },
+  {
+    "id": "AWS_Q_2_2_020",
+    "task_id": "2.2",
+    "skill_ids": ["2.2.5"],
+    "difficulty": 2,
+    "question": {
+      "en": "A developer is provisioning Amazon Linux and Windows Server EC2 instances for a development team using key pairs created via the AWS CLI and ssh-keygen. Which TWO statements accurately describe EC2 key pair behavior and supported formats? (Choose TWO.)",
+      "vi": "Một lập trình viên đang cấp phát các Amazon Linux và Windows Server EC2 instance cho nhóm phát triển bằng key pair tạo qua AWS CLI và ssh-keygen. HAI phát biểu nào mô tả chính xác hành vi và định dạng được hỗ trợ của EC2 key pair? (Chọn HAI.)"
+    },
+    "select_count": 2,
+    "options": [
+      {
+        "id": "A",
+        "en": "When generating a key pair locally with ssh-keygen, you import only the public key using ImportKeyPair; EC2 supports RSA and ED25519 keys (ED25519 for Linux only) and does not accept DSA keys.",
+        "vi": "Khi tự tạo key pair cục bộ bằng ssh-keygen, bạn chỉ import public key qua ImportKeyPair; EC2 hỗ trợ khoá RSA và ED25519 (ED25519 chỉ cho Linux) và không nhận khoá DSA."
+      },
+      {
+        "id": "B",
+        "en": "Amazon EC2 stores a backup of your private key so administrators can re-download a lost .pem file from the EC2 console.",
+        "vi": "Amazon EC2 lưu bản sao lưu private key của bạn để quản trị viên có thể tải lại tệp .pem bị mất từ console EC2."
+      },
+      {
+        "id": "C",
+        "en": "ED25519 key pairs are supported on Windows Server instances for decrypting the Administrator password.",
+        "vi": "Key pair ED25519 được hỗ trợ trên Windows Server instance để giải mã mật khẩu Administrator."
+      },
+      {
+        "id": "D",
+        "en": "When connecting from macOS or Linux using standard OpenSSH, the private key must be saved in .ppk format.",
+        "vi": "Khi kết nối từ macOS hoặc Linux bằng OpenSSH tiêu chuẩn, private key bắt buộc phải lưu ở định dạng .ppk."
+      },
+      {
+        "id": "E",
+        "en": "On Linux instances, EC2 places the public key in ~/.ssh/authorized_keys at first boot, whereas on Windows instances the RSA private key is used to decrypt the Administrator password.",
+        "vi": "Trên instance Linux, EC2 đặt public key vào ~/.ssh/authorized_keys ở lần khởi động đầu, còn trên instance Windows, private key RSA dùng để giải mã mật khẩu Administrator."
+      }
+    ],
+    "answer": ["A", "E"],
+    "option_explanations": {
+      "A": {
+        "en": "Correct. ImportKeyPair accepts only the public key generated by third-party tools like ssh-keygen, supporting RSA and ED25519 (Linux only) while rejecting DSA.",
+        "vi": "Đúng. ImportKeyPair chỉ nhận public key tạo từ công cụ như ssh-keygen, hỗ trợ RSA và ED25519 (chỉ Linux) và từ chối DSA."
+      },
+      "B": {
+        "en": "Incorrect. EC2 stores only the public key and never keeps a copy of your private key, so a lost private key cannot be recovered.",
+        "vi": "Sai. EC2 chỉ lưu public key và không bao giờ giữ bản sao private key, nên mất private key thì không thể khôi phục từ AWS."
+      },
+      "C": {
+        "en": "Incorrect. EC2 supports ED25519 keys for Linux instances only; Windows instances require RSA key pairs.",
+        "vi": "Sai. EC2 chỉ hỗ trợ khoá ED25519 cho instance Linux; instance Windows bắt buộc dùng key pair RSA."
+      },
+      "D": {
+        "en": "Incorrect. OpenSSH uses .pem format (with chmod 400 permissions on macOS/Linux), whereas .ppk format is for PuTTY.",
+        "vi": "Sai. OpenSSH dùng định dạng .pem (với quyền chmod 400 trên macOS/Linux), còn định dạng .ppk dành cho PuTTY."
+      },
+      "E": {
+        "en": "Correct. EC2 injects the public key into ~/.ssh/authorized_keys on Linux at first boot and uses the RSA key pair to encrypt the Windows Administrator password for client-side decryption with the private key.",
+        "vi": "Đúng. EC2 đặt public key vào ~/.ssh/authorized_keys trên Linux ở lần boot đầu và dùng key pair RSA để mã hoá mật khẩu Administrator của Windows cho việc giải mã bằng private key."
+      }
+    },
+    "explanation": {
+      "en": "Amazon EC2 stores only the public key (placed in ~/.ssh/authorized_keys on Linux at first boot, or used to encrypt the Windows Administrator password for RSA keys) and never stores the private key. Third-party RSA or Linux-only ED25519 public keys can be imported via ImportKeyPair, while DSA keys are unsupported.",
+      "vi": "Amazon EC2 chỉ lưu public key (đặt vào ~/.ssh/authorized_keys trên Linux ở lần boot đầu, hoặc dùng mã hoá mật khẩu Administrator của Windows với khoá RSA) và không bao giờ lưu private key. Có thể import public key RSA hoặc ED25519 (chỉ Linux) tự tạo qua ImportKeyPair; khoá DSA không được hỗ trợ."
+    },
+    "references": [
+      {
+        "title": "Amazon EC2 key pairs and Amazon EC2 instances",
+        "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-key-pairs.html"
+      },
+      {
+        "title": "Create a key pair for your Amazon EC2 instance",
+        "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/create-key-pairs.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+  },
+  {
+    "id": "AWS_Q_2_2_021",
+    "task_id": "2.2",
+    "skill_ids": ["2.2.6"],
+    "difficulty": 1,
+    "question": {
+      "en": "A healthcare startup stores millions of uploaded documents across multiple Amazon S3 general purpose buckets. The security team needs to automatically inspect object contents to discover unredacted PII and PHI (such as national IDs, credit card numbers, and medical identifiers) and emit findings to Amazon EventBridge to trigger an automated AWS Lambda quarantine workflow. Which AWS service should the developer enable?",
+      "vi": "Một startup y tế lưu trữ hàng triệu tài liệu tải lên trên nhiều Amazon S3 general purpose bucket. Đội bảo mật cần tự động kiểm tra nội dung các object để phát hiện dữ liệu PII và PHI chưa được che (như số giấy tờ tuỳ thân, số thẻ tín dụng, mã định danh y tế) và gửi phát hiện (finding) tới Amazon EventBridge để kích hoạt luồng cách ly tự động bằng AWS Lambda. Lập trình viên nên bật dịch vụ AWS nào?"
+    },
+    "select_count": 1,
+    "options": [
+      {
+        "id": "A",
+        "en": "Amazon GuardDuty with S3 Protection enabled.",
+        "vi": "Amazon GuardDuty có bật tính năng S3 Protection."
+      },
+      {
+        "id": "B",
+        "en": "AWS IAM Access Analyzer for S3.",
+        "vi": "AWS IAM Access Analyzer cho S3."
+      },
+      {
+        "id": "C",
+        "en": "Amazon Macie with sensitive data discovery and EventBridge integration.",
+        "vi": "Amazon Macie với tính năng phát hiện dữ liệu nhạy cảm (sensitive data discovery) và tích hợp EventBridge."
+      },
+      {
+        "id": "D",
+        "en": "Amazon CloudWatch Logs data protection policies.",
+        "vi": "Data protection policy của Amazon CloudWatch Logs."
+      }
+    ],
+    "answer": ["C"],
+    "option_explanations": {
+      "A": {
+        "en": "Incorrect. Amazon GuardDuty detects anomalous or malicious API activity from logs such as CloudTrail S3 data events; it does not inspect object payloads for PII or PHI.",
+        "vi": "Sai. Amazon GuardDuty phát hiện hoạt động API độc hại hoặc bất thường từ log như CloudTrail S3 data event; nó không quét nội dung object để tìm PII hay PHI."
+      },
+      "B": {
+        "en": "Incorrect. IAM Access Analyzer reports S3 buckets shared publicly or with external accounts, rather than scanning object contents for sensitive data.",
+        "vi": "Sai. IAM Access Analyzer chỉ báo cáo bucket bị chia sẻ public hoặc cho tài khoản ngoài, không quét nội dung object tìm dữ liệu nhạy cảm."
+      },
+      "C": {
+        "en": "Correct. Amazon Macie uses machine learning and pattern matching (managed and custom data identifiers) to discover PII/PHI in S3 objects and publishes findings to EventBridge for automated Lambda remediation.",
+        "vi": "Đúng. Amazon Macie dùng machine learning và so khớp mẫu (managed và custom data identifier) để phát hiện PII/PHI trong object S3 và gửi finding tới EventBridge nhằm tự động xử lý bằng Lambda."
+      },
+      "D": {
+        "en": "Incorrect. CloudWatch Logs data protection policies mask sensitive data in log events ingested into CloudWatch Logs, not files stored in S3 buckets.",
+        "vi": "Sai. Data protection policy của CloudWatch Logs che dữ liệu nhạy cảm trong log event đưa vào CloudWatch Logs, không quét tệp lưu trên S3 bucket."
+      }
+    },
+    "explanation": {
+      "en": "Amazon Macie discovers sensitive data such as PII and PHI inside Amazon S3 objects using managed and custom data identifiers, maintains an S3 bucket inventory, and sends findings to Amazon EventBridge so Lambda or SNS can automate remediation.",
+      "vi": "Amazon Macie phát hiện dữ liệu nhạy cảm như PII và PHI bên trong object Amazon S3 bằng các managed và custom data identifier, lập danh mục bucket S3 và gửi finding sang Amazon EventBridge để Lambda hoặc SNS tự động xử lý."
+    },
+    "references": [
+      {
+        "title": "What is Amazon Macie?",
+        "url": "https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html"
+      },
+      {
+        "title": "Security best practices for Amazon S3",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/security-best-practices.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+  },
+  {
+    "id": "AWS_Q_2_2_022",
+    "task_id": "2.2",
+    "skill_ids": ["2.2.6"],
+    "difficulty": 2,
+    "question": {
+      "en": "A Spring Boot microservice running on Amazon ECS accidentally logs customer credit card numbers and Social Security numbers to an Amazon CloudWatch Logs log group. The developer must ensure that engineers querying CloudWatch Logs Insights as well as downstream metric filters and subscription filters see masked values instead of plaintext PII, with the FEWEST application code changes. Only a small compliance team should be allowed to view the unmasked log data. Which solution meets these requirements?",
+      "vi": "Một microservice Spring Boot chạy trên Amazon ECS vô tình ghi số thẻ tín dụng và số an sinh xã hội của khách hàng vào một log group của Amazon CloudWatch Logs. Lập trình viên cần đảm bảo kỹ sư truy vấn CloudWatch Logs Insights cũng như các metric filter và subscription filter phía sau chỉ thấy giá trị đã được che thay vì PII dạng rõ, với ÍT THAY ĐỔI MÃ ỨNG DỤNG NHẤT. Chỉ một nhóm tuân thủ nhỏ mới được phép xem dữ liệu log chưa che. Giải pháp nào đáp ứng các yêu cầu này?"
+    },
+    "select_count": 1,
+    "options": [
+      {
+        "id": "A",
+        "en": "Configure a CloudWatch Logs data protection policy with managed data identifiers on the log group, and grant the logs:Unmask IAM permission only to the compliance team's IAM role.",
+        "vi": "Cấu hình data protection policy của CloudWatch Logs với các managed data identifier trên log group, và chỉ cấp quyền IAM logs:Unmask cho IAM role của nhóm tuân thủ."
+      },
+      {
+        "id": "B",
+        "en": "Encrypt the CloudWatch Logs log group with a customer managed AWS KMS key and grant kms:Decrypt to all engineers so they can run Logs Insights queries.",
+        "vi": "Mã hoá log group của CloudWatch Logs bằng customer managed AWS KMS key và cấp kms:Decrypt cho mọi kỹ sư để họ chạy truy vấn Logs Insights."
+      },
+      {
+        "id": "C",
+        "en": "Enable Amazon Macie automated sensitive data discovery on the CloudWatch Logs log group to redact PII before queries return results.",
+        "vi": "Bật tính năng tự động phát hiện dữ liệu nhạy cảm của Amazon Macie trên log group CloudWatch Logs để xoá mờ PII trước khi trả kết quả truy vấn."
+      },
+      {
+        "id": "D",
+        "en": "Attach the CloudWatchLogsFullAccess AWS managed policy to all engineers and deny logs:FilterLogEvents on the log group.",
+        "vi": "Gắn AWS managed policy CloudWatchLogsFullAccess cho mọi kỹ sư và từ chối quyền logs:FilterLogEvents trên log group."
+      }
+    ],
+    "answer": ["A"],
+    "option_explanations": {
+      "A": {
+        "en": "Correct. A CloudWatch Logs data protection policy masks matching PII at ingestion across all egress points (Logs Insights, metric filters, subscription filters), and only principals with logs:Unmask can view unmasked data.",
+        "vi": "Đúng. Data protection policy của CloudWatch Logs che PII khớp mẫu ngay khi tiếp nhận tại mọi đầu ra (Logs Insights, metric filter, subscription filter), và chỉ principal có quyền logs:Unmask mới xem được dữ liệu gốc."
+      },
+      "B": {
+        "en": "Incorrect. Encrypting a log group with KMS protects data at rest, but any engineer authorized to read/query the log group still sees plaintext PII.",
+        "vi": "Sai. Mã hoá log group bằng KMS chỉ bảo vệ dữ liệu at rest, không che giá trị PII đối với người có quyền đọc hoặc truy vấn log."
+      },
+      "C": {
+        "en": "Incorrect. Amazon Macie inspects Amazon S3 buckets, not CloudWatch Logs log groups.",
+        "vi": "Sai. Amazon Macie kiểm tra dữ liệu trong Amazon S3 bucket, không kiểm tra log group của CloudWatch Logs."
+      },
+      "D": {
+        "en": "Incorrect. CloudWatchLogsFullAccess includes the logs:Unmask permission, and denying FilterLogEvents blocks log reading without masking data in Logs Insights or subscription filters.",
+        "vi": "Sai. CloudWatchLogsFullAccess có sẵn quyền logs:Unmask, và chặn FilterLogEvents làm hỏng việc đọc log mà không hề che dữ liệu trong Logs Insights hay subscription filter."
+      }
+    },
+    "explanation": {
+      "en": "CloudWatch Logs data protection policies detect and mask sensitive data such as credit card numbers and PII at ingestion time across all egress points, including Logs Insights, metric filters, and subscription filters. Only principals granted the logs:Unmask permission can view unmasked values.",
+      "vi": "Data protection policy của CloudWatch Logs phát hiện và che dữ liệu nhạy cảm như số thẻ tín dụng và PII ngay lúc tiếp nhận trên mọi đầu ra gồm Logs Insights, metric filter và subscription filter. Chỉ các principal được cấp quyền logs:Unmask mới xem được giá trị chưa che."
+    },
+    "references": [
+      {
+        "title": "Help protect sensitive log data with masking (CloudWatch Logs)",
+        "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/mask-sensitive-log-data.html"
+      },
+      {
+        "title": "View unmasked data (CloudWatch Logs)",
+        "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/mask-sensitive-log-data-viewunmasked.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+  },
+  {
+    "id": "AWS_Q_2_2_023",
+    "task_id": "2.2",
+    "skill_ids": ["2.2.6"],
+    "difficulty": 3,
+    "question": {
+      "en": "A developer applies a CloudWatch Logs data protection policy with PII managed data identifiers to an existing application log group. Later, a senior developer runs a CloudWatch Logs Insights query spanning the past 7 days and observes that log events from 3 days ago still show unmasked PII, whereas events logged after the policy was applied are masked. Meanwhile, a junior developer whose IAM role uses the CloudWatchLogsFullAccess managed policy can still unmask even the newest log events. What explains BOTH observations?",
+      "vi": "Một lập trình viên áp dụng data protection policy của CloudWatch Logs với managed data identifier cho PII lên một log group ứng dụng đã tồn tại. Sau đó, một lập trình viên chính chạy truy vấn CloudWatch Logs Insights trong 7 ngày qua và thấy log event từ 3 ngày trước vẫn hiện PII chưa che, trong khi các log ghi sau khi bật policy đã được che. Cùng lúc đó, một lập trình viên mới có IAM role gắn managed policy CloudWatchLogsFullAccess vẫn giải che (unmask) được cả các log event mới nhất. Điều gì giải thích CẢ HAI hiện tượng trên?"
+    },
+    "select_count": 1,
+    "options": [
+      {
+        "id": "A",
+        "en": "Data protection policies mask only subscription filters by default, and logs:Unmask is implicitly allowed for all IAM principals unless explicitly denied.",
+        "vi": "Data protection policy mặc định chỉ che subscription filter, và quyền logs:Unmask được ngầm cấp cho mọi IAM principal trừ khi bị từ chối tường minh."
+      },
+      {
+        "id": "B",
+        "en": "Data protection policies apply retroactively only after 14 days, and CloudWatchLogsFullAccess grants kms:Decrypt to bypass masking.",
+        "vi": "Data protection policy chỉ áp dụng hồi tố sau 14 ngày, và CloudWatchLogsFullAccess cấp quyền kms:Decrypt để vượt qua cơ chế che."
+      },
+      {
+        "id": "C",
+        "en": "Logs Insights queries return unmasked events unless the mask(@message) function is used, and CloudWatchLogsFullAccess overrides account-level policies.",
+        "vi": "Truy vấn Logs Insights trả về dữ liệu chưa che trừ khi dùng hàm mask(@message), và CloudWatchLogsFullAccess ghi đè policy cấp tài khoản."
+      },
+      {
+        "id": "D",
+        "en": "Data protection policies detect and mask sensitive data only at ingestion time (so events ingested earlier remain unmasked), and the CloudWatchLogsFullAccess managed policy includes the logs:Unmask permission.",
+        "vi": "Data protection policy chỉ phát hiện và che dữ liệu nhạy cảm tại thời điểm tiếp nhận log (nên các event đã nhận trước đó vẫn chưa che), và managed policy CloudWatchLogsFullAccess có sẵn quyền logs:Unmask."
+      }
+    ],
+    "answer": ["D"],
+    "option_explanations": {
+      "A": {
+        "en": "Incorrect. Data protection policies mask at all egress points by default (including Logs Insights), and logs:Unmask is not granted unless included in an IAM policy.",
+        "vi": "Sai. Data protection policy mặc định che ở mọi đầu ra (kể cả Logs Insights), và logs:Unmask chỉ có khi được cấp trong IAM policy."
+      },
+      "B": {
+        "en": "Incorrect. Data protection policies never retroactively mask events ingested before the policy was set, and unmasking requires logs:Unmask rather than kms:Decrypt.",
+        "vi": "Sai. Data protection policy không bao giờ che hồi tố các log đã tiếp nhận trước khi đặt policy, và việc xem dữ liệu chưa che đòi hỏi quyền logs:Unmask chứ không phải kms:Decrypt."
+      },
+      "C": {
+        "en": "Incorrect. Logs Insights masks matching fields automatically by default and only reveals them when unmask(@message) is invoked by a principal holding logs:Unmask.",
+        "vi": "Sai. Logs Insights mặc định tự động che các trường khớp mẫu và chỉ hiện bản gốc khi principal có quyền logs:Unmask gọi unmask(@message)."
+      },
+      "D": {
+        "en": "Correct. Sensitive data is masked only as new log events are ingested into the log group, leaving older events unmasked, and CloudWatchLogsFullAccess includes logs:Unmask, allowing the junior developer to view unmasked log data.",
+        "vi": "Đúng. Dữ liệu nhạy cảm chỉ được che khi log event mới được đưa vào log group nên các event cũ hơn vẫn chưa che, đồng thời CloudWatchLogsFullAccess có sẵn quyền logs:Unmask cho phép lập trình viên mới xem dữ liệu log chưa che."
+      }
+    },
+    "explanation": {
+      "en": "CloudWatch Logs evaluates data protection policies at log ingestion time, meaning log events ingested before the policy is attached are never masked retroactively. Additionally, the AWS managed policy CloudWatchLogsFullAccess includes logs:Unmask, so it should not be attached to users who must not see raw PII.",
+      "vi": "CloudWatch Logs đánh giá data protection policy tại thời điểm tiếp nhận log, nghĩa là các log event đã vào trước khi gắn policy không bị che hồi tố. Ngoài ra, AWS managed policy CloudWatchLogsFullAccess có sẵn quyền logs:Unmask nên không nên gắn cho những người không được phép xem PII gốc."
+    },
+    "references": [
+      {
+        "title": "Help protect sensitive log data with masking (CloudWatch Logs)",
+        "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/mask-sensitive-log-data.html"
+      },
+      {
+        "title": "View unmasked data (CloudWatch Logs)",
+        "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/mask-sensitive-log-data-viewunmasked.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+  },
+  {
+    "id": "AWS_Q_2_2_024",
+    "task_id": "2.2",
+    "skill_ids": ["2.2.6"],
+    "difficulty": 2,
+    "question": {
+      "en": "A developer stores sensitive configuration values in AWS Systems Manager Parameter Store as SecureString parameters and in AWS Lambda environment variables, all encrypted with customer managed AWS KMS keys. The security team requires that support engineers with lambda:GetFunctionConfiguration and ssm:GetParameter permissions cannot read plaintext sensitive values, and that a billing microservice IAM role can decrypt only the /billing/prod/api-key parameter even though the same KMS key encrypts other parameters. Which TWO controls meet these requirements? (Choose TWO.)",
+      "vi": "Một lập trình viên lưu các giá trị cấu hình nhạy cảm trong AWS Systems Manager Parameter Store dưới dạng parameter SecureString và trong biến môi trường AWS Lambda, tất cả đều mã hoá bằng customer managed AWS KMS key. Đội bảo mật yêu cầu các kỹ sư hỗ trợ có quyền lambda:GetFunctionConfiguration và ssm:GetParameter không thể đọc giá trị nhạy cảm dạng rõ, đồng thời IAM role của microservice thanh toán chỉ giải mã được duy nhất parameter /billing/prod/api-key dù cùng một khoá KMS mã hoá nhiều parameter khác. HAI biện pháp kiểm soát nào đáp ứng các yêu cầu này? (Chọn HAI.)"
+    },
+    "select_count": 2,
+    "options": [
+      {
+        "id": "A",
+        "en": "Convert the Parameter Store parameters from SecureString to String so KMS decryption permissions are unnecessary.",
+        "vi": "Chuyển các parameter trong Parameter Store từ SecureString sang String để không cần quyền giải mã KMS."
+      },
+      {
+        "id": "B",
+        "en": "Do not grant kms:Decrypt (or explicitly deny it) on the customer managed KMS key for the support engineers' IAM role so they cannot view plaintext Lambda environment variables or decrypt SecureString values.",
+        "vi": "Không cấp quyền kms:Decrypt (hoặc Deny tường minh) trên customer managed KMS key cho IAM role của kỹ sư hỗ trợ để họ không xem được giá trị rõ của biến môi trường Lambda hay giải mã giá trị SecureString."
+      },
+      {
+        "id": "C",
+        "en": "Add an IAM policy condition on the billing microservice role's kms:Decrypt permission restricting kms:EncryptionContext:PARAMETER_ARN to the ARN of /billing/prod/api-key.",
+        "vi": "Thêm điều kiện IAM policy trên quyền kms:Decrypt của role microservice thanh toán để giới hạn kms:EncryptionContext:PARAMETER_ARN đúng bằng ARN của /billing/prod/api-key."
+      },
+      {
+        "id": "D",
+        "en": "Enable Amazon Macie automated discovery on Parameter Store and Lambda environment variables to hide sensitive fields in the AWS Management Console.",
+        "vi": "Bật tính năng tự động phát hiện của Amazon Macie trên Parameter Store và biến môi trường Lambda để ẩn các trường nhạy cảm trên AWS Management Console."
+      },
+      {
+        "id": "E",
+        "en": "Encrypt /billing/prod/api-key with the AWS managed key (aws/ssm) and edit its key policy to allow only the billing microservice role.",
+        "vi": "Mã hoá /billing/prod/api-key bằng AWS managed key (aws/ssm) rồi sửa key policy của nó để chỉ cho phép role của microservice thanh toán."
+      }
+    ],
+    "answer": ["B", "C"],
+    "option_explanations": {
+      "A": {
+        "en": "Incorrect. String parameters store values in plaintext, allowing anyone with ssm:GetParameter to read the sensitive values.",
+        "vi": "Sai. Parameter kiểu String lưu giá trị ở dạng rõ, khiến bất kỳ ai có quyền ssm:GetParameter đều đọc được dữ liệu nhạy cảm."
+      },
+      "B": {
+        "en": "Correct. Without kms:Decrypt on the customer managed KMS key, support engineers cannot view Lambda environment variables encrypted with that key or retrieve decrypted SecureString values using WithDecryption=true.",
+        "vi": "Đúng. Nếu không có quyền kms:Decrypt trên customer managed KMS key, kỹ sư hỗ trợ không thể xem biến môi trường Lambda được mã hoá bằng khoá đó hay lấy giá trị SecureString đã giải mã qua WithDecryption=true."
+      },
+      "C": {
+        "en": "Correct. Parameter Store passes PARAMETER_ARN in the KMS encryption context, so conditioning kms:Decrypt on kms:EncryptionContext:PARAMETER_ARN limits decryption to that single parameter.",
+        "vi": "Đúng. Parameter Store truyền PARAMETER_ARN trong encryption context của KMS, nên đặt điều kiện kms:Decrypt trên kms:EncryptionContext:PARAMETER_ARN sẽ giới hạn việc giải mã chỉ cho duy nhất parameter đó."
+      },
+      "D": {
+        "en": "Incorrect. Amazon Macie discovers sensitive data only in Amazon S3 and does not inspect or mask Parameter Store or Lambda environment variables.",
+        "vi": "Sai. Amazon Macie chỉ phát hiện dữ liệu nhạy cảm trong Amazon S3 và không kiểm tra hay che Parameter Store hoặc biến môi trường Lambda."
+      },
+      "E": {
+        "en": "Incorrect. You cannot modify the key policy of an AWS managed key such as aws/ssm.",
+        "vi": "Sai. Bạn không thể sửa đổi key policy của AWS managed key như aws/ssm."
+      }
+    },
+    "explanation": {
+      "en": "KMS permissions provide fine-grained access control over sensitive values: principals lacking kms:Decrypt cannot view Lambda environment variables encrypted with a customer managed KMS key or decrypt SecureString parameters. Furthermore, conditioning kms:Decrypt on kms:EncryptionContext:PARAMETER_ARN scopes decryption down to a single Parameter Store parameter.",
+      "vi": "Quyền KMS giúp kiểm soát truy cập chi tiết tới giá trị nhạy cảm: principal thiếu kms:Decrypt sẽ không xem được biến môi trường Lambda mã hoá bằng customer managed KMS key và không giải mã được SecureString. Ngoài ra, đặt điều kiện kms:Decrypt trên kms:EncryptionContext:PARAMETER_ARN giúp giới hạn giải mã xuống đúng một parameter duy nhất của Parameter Store."
+    },
+    "references": [
+      {
+        "title": "Securing Lambda environment variables",
+        "url": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-envvars-encryption.html"
+      },
+      {
+        "title": "AWS KMS encryption for Parameter Store SecureString parameters",
+        "url": "https://docs.aws.amazon.com/systems-manager/latest/userguide/secure-string-parameter-kms-encryption.html"
+      },
+      {
+        "title": "AWS KMS keys",
+        "url": "https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+  },
+  {
+    "id": "AWS_Q_2_2_025",
+    "task_id": "2.2",
+    "skill_ids": ["2.2.7"],
+    "difficulty": 1,
+    "question": {
+      "en": "A Java Spring Boot service running on Amazon ECS connects to an Amazon RDS for PostgreSQL database. Security compliance mandates that database credentials must never be hard-coded in source code and must rotate automatically every 30 days. Which solution meets these requirements with the LEAST operational overhead?",
+      "vi": "Một dịch vụ Java Spring Boot chạy trên Amazon ECS kết nối tới cơ sở dữ liệu Amazon RDS for PostgreSQL. Quy định bảo mật bắt buộc thông tin đăng nhập cơ sở dữ liệu không được viết cứng trong mã nguồn và phải tự động xoay vòng mỗi 30 ngày. Giải pháp nào đáp ứng các yêu cầu này với CHI PHÍ VẬN HÀNH ÍT NHẤT?"
+    },
+    "select_count": 1,
+    "options": [
+      {
+        "id": "A",
+        "en": "Store the database password in AWS Systems Manager Parameter Store as a SecureString parameter and enable Parameter Store's built-in 30-day credential rotation.",
+        "vi": "Lưu mật khẩu cơ sở dữ liệu trong AWS Systems Manager Parameter Store dưới dạng SecureString và bật lịch xoay vòng mật khẩu tự động 30 ngày tích hợp sẵn của Parameter Store."
+      },
+      {
+        "id": "B",
+        "en": "Store the database credentials in AWS Secrets Manager with automatic 30-day rotation enabled, and retrieve them at runtime using the GetSecretValue API.",
+        "vi": "Lưu thông tin đăng nhập cơ sở dữ liệu trong AWS Secrets Manager có bật tự động xoay vòng mỗi 30 ngày, và lấy thông tin lúc chạy bằng API GetSecretValue."
+      },
+      {
+        "id": "C",
+        "en": "Store the database password in an ECS task environment variable encrypted with a customer managed KMS key configured for automatic rotation.",
+        "vi": "Lưu mật khẩu cơ sở dữ liệu trong biến môi trường của ECS task được mã hoá bằng customer managed KMS key có bật xoay khoá tự động."
+      },
+      {
+        "id": "D",
+        "en": "Store the database password in AWS AppConfig and configure a 30-day feature flag rollout to update the RDS instance password.",
+        "vi": "Lưu mật khẩu cơ sở dữ liệu trong AWS AppConfig và cấu hình triển khai feature flag 30 ngày để đổi mật khẩu RDS instance."
+      }
+    ],
+    "answer": ["B"],
+    "option_explanations": {
+      "A": {
+        "en": "Incorrect. AWS Systems Manager Parameter Store does not provide automatic credential rotation.",
+        "vi": "Sai. AWS Systems Manager Parameter Store không hỗ trợ tính năng tự động xoay vòng thông tin đăng nhập."
+      },
+      "B": {
+        "en": "Correct. AWS Secrets Manager is purpose-built for credentials, supports automatic rotation on a schedule (including managed rotation or Lambda-backed RDS rotation), and lets applications fetch current credentials dynamically via GetSecretValue.",
+        "vi": "Đúng. AWS Secrets Manager được thiết kế chuyên biệt cho thông tin đăng nhập, hỗ trợ xoay vòng tự động theo lịch (gồm managed rotation hoặc xoay bằng Lambda cho RDS) và cho phép ứng dụng lấy thông tin mới nhất qua API GetSecretValue."
+      },
+      "C": {
+        "en": "Incorrect. KMS key rotation rotates only the cryptographic key material, not the database password inside the application or RDS.",
+        "vi": "Sai. Xoay khoá KMS chỉ đổi key material mã hoá, không đổi mật khẩu cơ sở dữ liệu trong ứng dụng hay trên RDS."
+      },
+      "D": {
+        "en": "Incorrect. AWS AppConfig manages application configuration and feature flags, not database credential storage or rotation.",
+        "vi": "Sai. AWS AppConfig quản lý cấu hình ứng dụng và feature flag, không dùng để lưu trữ hay xoay vòng mật khẩu cơ sở dữ liệu."
+      }
+    },
+    "explanation": {
+      "en": "AWS recommends AWS Secrets Manager for database credentials, API keys, and tokens that require automatic rotation. The application replaces hard-coded credentials with runtime GetSecretValue calls while Secrets Manager manages scheduled rotation.",
+      "vi": "AWS khuyến nghị dùng AWS Secrets Manager cho thông tin đăng nhập cơ sở dữ liệu, API key và token cần xoay vòng tự động. Ứng dụng thay thế thông tin viết cứng bằng lời gọi GetSecretValue lúc chạy trong khi Secrets Manager đảm nhận việc xoay vòng theo lịch."
+    },
+    "references": [
+      {
+        "title": "What is AWS Secrets Manager?",
+        "url": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html"
+      },
+      {
+        "title": "AWS Systems Manager Parameter Store",
+        "url": "https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-parameter-store.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+  },
+  {
+    "id": "AWS_Q_2_2_026",
+    "task_id": "2.2",
+    "skill_ids": ["2.2.7"],
+    "difficulty": 2,
+    "question": {
+      "en": "An AWS Lambda function calls AWS Secrets Manager GetSecretValue during every invocation to retrieve an OAuth client secret. Traffic has surged to thousands of requests per second, increasing both Secrets Manager API costs and invocation latency. How can the developer cache the secret locally in the Lambda execution environment with the FEWEST code changes?",
+      "vi": "Một hàm AWS Lambda gọi AWS Secrets Manager GetSecretValue trong mọi lần thực thi để lấy một OAuth client secret. Lưu lượng tăng vọt lên hàng nghìn request mỗi giây, làm tăng cả chi phí API Secrets Manager lẫn độ trễ thực thi. Lập trình viên có thể cache secret cục bộ trong môi trường chạy Lambda bằng cách nào với ÍT THAY ĐỔI MÃ NGUỒN NHẤT?"
+    },
+    "select_count": 1,
+    "options": [
+      {
+        "id": "A",
+        "en": "Move the OAuth client secret to an AWS Systems Manager Parameter Store String parameter so Lambda reads it without KMS decryption.",
+        "vi": "Chuyển OAuth client secret sang parameter kiểu String của AWS Systems Manager Parameter Store để Lambda đọc mà không cần giải mã KMS."
+      },
+      {
+        "id": "B",
+        "en": "Add the AWS Parameters and Secrets Lambda Extension layer to the function and query the local HTTP endpoint (port 2773) with the X-Aws-Parameters-Secrets-Token header.",
+        "vi": "Thêm layer AWS Parameters and Secrets Lambda Extension vào hàm và truy vấn qua HTTP endpoint cục bộ (cổng 2773) kèm header X-Aws-Parameters-Secrets-Token."
+      },
+      {
+        "id": "C",
+        "en": "Copy the OAuth client secret into Amazon DynamoDB with DynamoDB Accelerator (DAX) enabled in front of the table.",
+        "vi": "Sao chép OAuth client secret sang Amazon DynamoDB và bật DynamoDB Accelerator (DAX) phía trước bảng."
+      },
+      {
+        "id": "D",
+        "en": "Configure Secrets Manager to automatically overwrite the Lambda function's environment variables whenever the secret is accessed.",
+        "vi": "Cấu hình Secrets Manager tự động ghi đè biến môi trường của hàm Lambda mỗi khi secret được truy cập."
+      }
+    ],
+    "answer": ["B"],
+    "option_explanations": {
+      "A": {
+        "en": "Incorrect. Storing an OAuth secret as an unencrypted String parameter violates security best practices and still makes remote API calls on every invocation.",
+        "vi": "Sai. Lưu OAuth secret dưới dạng parameter String không mã hoá vi phạm bảo mật và vẫn phải gọi API từ xa mỗi lần thực thi."
+      },
+      "B": {
+        "en": "Correct. The AWS Parameters and Secrets Lambda Extension layer caches Secrets Manager secrets in memory (300 seconds TTL by default) and serves them over a local HTTP endpoint on port 2773 with minimal handler changes.",
+        "vi": "Đúng. Layer AWS Parameters and Secrets Lambda Extension cache secret của Secrets Manager trong bộ nhớ (TTL mặc định 300 giây) và phục vụ qua HTTP endpoint cục bộ ở cổng 2773 với rất ít thay đổi mã nguồn."
+      },
+      "C": {
+        "en": "Incorrect. Introducing DynamoDB and DAX adds significant infrastructure, cost, and code changes while bypassing secret management features.",
+        "vi": "Sai. Đưa thêm DynamoDB và DAX làm tăng đáng kể hạ tầng, chi phí và công sức sửa code trong khi bỏ qua tính năng quản lý secret."
+      },
+      "D": {
+        "en": "Incorrect. Secrets Manager does not push secrets into Lambda environment variables.",
+        "vi": "Sai. Secrets Manager không tự động đẩy giá trị secret vào biến môi trường của hàm Lambda."
+      }
+    },
+    "explanation": {
+      "en": "Adding the AWS Parameters and Secrets Lambda Extension layer lets Lambda functions retrieve and cache Secrets Manager secrets and Parameter Store parameters via a local HTTP endpoint (default port 2773, header X-Aws-Parameters-Secrets-Token). The extension caches up to 1,000 secrets for 300 seconds by default, reducing latency and API costs.",
+      "vi": "Thêm layer AWS Parameters and Secrets Lambda Extension giúp hàm Lambda lấy và cache secret của Secrets Manager cũng như parameter của Parameter Store qua HTTP endpoint cục bộ (cổng mặc định 2773, header X-Aws-Parameters-Secrets-Token). Extension cache tối đa 1.000 secret trong mặc định 300 giây, giúp giảm độ trễ và chi phí API."
+    },
+    "references": [
+      {
+        "title": "Use Secrets Manager secrets in Lambda functions",
+        "url": "https://docs.aws.amazon.com/lambda/latest/dg/with-secrets-manager.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+  },
+  {
+    "id": "AWS_Q_2_2_027",
+    "task_id": "2.2",
+    "skill_ids": ["2.2.7"],
+    "difficulty": 3,
+    "question": {
+      "en": "A developer configures Lambda-based automatic rotation in AWS Secrets Manager for a high-availability Amazon RDS MySQL database. The application cannot tolerate even a brief window of rejected connections while credentials switch during rotation, and a superuser secret is available to manage database users. Which rotation strategy should the developer choose, and which staging label is assigned to the newly created secret version during createSecret before finishSecret promotes it to AWSCURRENT?",
+      "vi": "Một lập trình viên cấu hình xoay vòng tự động bằng Lambda trong AWS Secrets Manager cho cơ sở dữ liệu Amazon RDS MySQL có tính sẵn sàng cao. Ứng dụng không chấp nhận dù chỉ một khoảnh khắc ngắn bị từ chối kết nối khi đổi thông tin đăng nhập lúc xoay vòng, và hiện có sẵn một superuser secret để quản lý user cơ sở dữ liệu. Lập trình viên nên chọn chiến lược xoay vòng nào, và nhãn staging label nào được gắn cho phiên bản secret mới tạo ở bước createSecret trước khi finishSecret chuyển nó thành AWSCURRENT?"
+    },
+    "select_count": 1,
+    "options": [
+      {
+        "id": "A",
+        "en": "Single-user rotation strategy; the newly created version initially receives the AWSPREVIOUS staging label.",
+        "vi": "Chiến lược single user; phiên bản mới tạo ban đầu nhận nhãn staging AWSPREVIOUS."
+      },
+      {
+        "id": "B",
+        "en": "Alternating-users rotation strategy; the newly created version initially receives the AWSPREVIOUS staging label.",
+        "vi": "Chiến lược alternating users; phiên bản mới tạo ban đầu nhận nhãn staging AWSPREVIOUS."
+      },
+      {
+        "id": "C",
+        "en": "Single-user rotation strategy; the newly created version initially receives the AWSPENDING staging label.",
+        "vi": "Chiến lược single user; phiên bản mới tạo ban đầu nhận nhãn staging AWSPENDING."
+      },
+      {
+        "id": "D",
+        "en": "Alternating-users rotation strategy; the newly created version initially receives the AWSPENDING staging label.",
+        "vi": "Chiến lược alternating users; phiên bản mới tạo ban đầu nhận nhãn staging AWSPENDING."
+      }
+    ],
+    "answer": ["D"],
+    "option_explanations": {
+      "A": {
+        "en": "Incorrect. The single-user strategy carries a small risk of denied database calls during the switch window, and new versions start with AWSPENDING, not AWSPREVIOUS.",
+        "vi": "Sai. Chiến lược single user vẫn có rủi ro nhỏ bị từ chối kết nối trong khoảnh khắc chuyển đổi, và phiên bản mới bắt đầu bằng AWSPENDING chứ không phải AWSPREVIOUS."
+      },
+      "B": {
+        "en": "Incorrect. AWSPREVIOUS is assigned to the prior AWSCURRENT version after finishSecret completes, not to the newly created version.",
+        "vi": "Sai. AWSPREVIOUS được gắn cho phiên bản AWSCURRENT trước đó sau khi bước finishSecret hoàn tất, không phải cho phiên bản mới tạo."
+      },
+      "C": {
+        "en": "Incorrect. Although AWSPENDING is correct, the single-user strategy updates the same database user password in place and can briefly reject calls during rotation; alternating users avoids that downtime.",
+        "vi": "Sai. Dù AWSPENDING là đúng, chiến lược single user đổi mật khẩu trên cùng một user database nên có thể từ chối kết nối trong khoảnh khắc chuyển đổi; alternating users tránh được gián đoạn này."
+      },
+      "D": {
+        "en": "Correct. The alternating-users strategy (using user and user_clone with a superuser secret) provides high availability without rejected calls during rotation, and createSecret labels the new version AWSPENDING before finishSecret promotes it to AWSCURRENT.",
+        "vi": "Đúng. Chiến lược alternating users (dùng user và user_clone cùng superuser secret) đảm bảo tính sẵn sàng cao không bị từ chối kết nối khi xoay vòng, và bước createSecret gắn nhãn AWSPENDING cho phiên bản mới trước khi finishSecret nâng lên AWSCURRENT."
+      }
+    },
+    "explanation": {
+      "en": "Secrets Manager's alternating-users rotation strategy alternates between two database users (cloning via a superuser secret) so active credentials remain valid throughout rotation for high availability. During the four-step Lambda rotation flow, createSecret stages the new version with AWSPENDING, and finishSecret promotes it to AWSCURRENT while moving AWSPREVIOUS to the previous version.",
+      "vi": "Chiến lược xoay vòng alternating users của Secrets Manager luân phiên giữa hai user cơ sở dữ liệu (tạo bản sao nhờ superuser secret) để thông tin cũ vẫn hợp lệ suốt quá trình xoay vòng, đảm bảo tính sẵn sàng cao. Trong quy trình Lambda 4 bước, createSecret gắn nhãn AWSPENDING cho phiên bản mới, rồi finishSecret chuyển nó sang AWSCURRENT và gắn AWSPREVIOUS cho phiên bản cũ."
+    },
+    "references": [
+      {
+        "title": "Lambda function rotation strategies",
+        "url": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotation-strategy.html"
+      },
+      {
+        "title": "Lambda rotation functions (Secrets Manager)",
+        "url": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotate-secrets_lambda-functions.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+  },
+  {
+    "id": "AWS_Q_2_2_028",
+    "task_id": "2.2",
+    "skill_ids": ["2.2.7"],
+    "difficulty": 2,
+    "question": {
+      "en": "A developer is consolidating configuration and secrets for a legacy service that already calls AWS Systems Manager GetParameter with WithDecryption=true and cannot be modified to call the Secrets Manager SDK. The service needs to read both a 6 KB encrypted JSON configuration blob and a database password managed in AWS Secrets Manager. Meanwhile, non-secret static service endpoint URLs must be stored at the lowest possible cost. Which TWO approaches meet these requirements? (Choose TWO.)",
+      "vi": "Một lập trình viên đang hợp nhất cấu hình và secret cho một dịch vụ cũ vốn đã gọi AWS Systems Manager GetParameter với WithDecryption=true và không thể sửa mã để gọi trực tiếp SDK của Secrets Manager. Dịch vụ này cần đọc cả một khối cấu hình JSON đã mã hoá dung lượng 6 KB lẫn mật khẩu cơ sở dữ liệu đang quản lý trong AWS Secrets Manager. Đồng thời, các URL endpoint tĩnh không bí mật phải được lưu với chi phí thấp nhất có thể. HAI cách tiếp cận nào đáp ứng các yêu cầu này? (Chọn HAI.)"
+    },
+    "select_count": 2,
+    "options": [
+      {
+        "id": "A",
+        "en": "Store the 6 KB JSON configuration as an Advanced tier SecureString parameter in Parameter Store (supporting up to 8 KB using envelope encryption with kms:GenerateDataKey and kms:Decrypt).",
+        "vi": "Lưu cấu hình JSON 6 KB dưới dạng parameter SecureString tier Advanced trong Parameter Store (hỗ trợ tối đa 8 KB bằng envelope encryption với kms:GenerateDataKey và kms:Decrypt)."
+      },
+      {
+        "id": "B",
+        "en": "Store the 6 KB JSON configuration as a Standard tier SecureString parameter in Parameter Store to avoid tier charges.",
+        "vi": "Lưu cấu hình JSON 6 KB dưới dạng parameter SecureString tier Standard trong Parameter Store để tránh phí tier."
+      },
+      {
+        "id": "C",
+        "en": "Upgrade the Parameter Store parameter to Advanced tier temporarily and downgrade it back to Standard tier after deployment to reduce cost.",
+        "vi": "Nâng cấp parameter của Parameter Store lên tier Advanced tạm thời rồi hạ trở lại tier Standard sau khi triển khai để tiết kiệm chi phí."
+      },
+      {
+        "id": "D",
+        "en": "Have the legacy service call GetParameter with WithDecryption=true on /aws/reference/secretsmanager/<secret-name> to read the Secrets Manager secret, and store static endpoint URLs in Standard tier Parameter Store String parameters.",
+        "vi": "Cho dịch vụ cũ gọi GetParameter với WithDecryption=true tới /aws/reference/secretsmanager/<secret-name> để đọc secret từ Secrets Manager, và lưu các URL endpoint tĩnh trong parameter String tier Standard của Parameter Store."
+      },
+      {
+        "id": "E",
+        "en": "Move the database password from Secrets Manager into a Standard tier Parameter Store StringList parameter and keep Secrets Manager rotation attached to Parameter Store.",
+        "vi": "Chuyển mật khẩu cơ sở dữ liệu từ Secrets Manager sang parameter StringList tier Standard của Parameter Store và giữ nguyên cơ chế xoay vòng của Secrets Manager gắn với Parameter Store."
+      }
+    ],
+    "answer": ["A", "D"],
+    "option_explanations": {
+      "A": {
+        "en": "Correct. Standard Parameter Store parameters support up to 4 KB, whereas Advanced tier parameters support up to 8 KB and encrypt SecureString values using envelope encryption with the AWS Encryption SDK (requiring kms:GenerateDataKey to write and kms:Decrypt to read).",
+        "vi": "Đúng. Parameter tier Standard chỉ hỗ trợ tối đa 4 KB, còn tier Advanced hỗ trợ tối đa 8 KB và mã hoá SecureString bằng envelope encryption với AWS Encryption SDK (cần kms:GenerateDataKey khi ghi và kms:Decrypt khi đọc)."
+      },
+      "B": {
+        "en": "Incorrect. Standard tier parameters have a 4 KB maximum value size and cannot store a 6 KB JSON payload.",
+        "vi": "Sai. Parameter tier Standard giới hạn kích thước tối đa 4 KB nên không thể lưu payload JSON 6 KB."
+      },
+      "C": {
+        "en": "Incorrect. A Standard tier parameter can be upgraded to Advanced tier, but an Advanced tier parameter cannot be downgraded back to Standard tier.",
+        "vi": "Sai. Parameter tier Standard có thể nâng lên tier Advanced, nhưng parameter tier Advanced không thể hạ cấp trở lại tier Standard."
+      },
+      "D": {
+        "en": "Correct. Parameter Store's reserved path /aws/reference/secretsmanager/<secret-name> allows GetParameter (with WithDecryption=true) to retrieve Secrets Manager secrets seamlessly, and Standard tier String parameters are free for non-secret static configuration.",
+        "vi": "Đúng. Đường dẫn dành riêng /aws/reference/secretsmanager/<secret-name> cho phép GetParameter (với WithDecryption=true) lấy secret từ Secrets Manager mà không cần đổi SDK, còn parameter String tier Standard miễn phí cho cấu hình tĩnh không bí mật."
+      },
+      "E": {
+        "en": "Incorrect. StringList parameters are unencrypted, and Parameter Store does not support Secrets Manager credential rotation.",
+        "vi": "Sai. Parameter StringList không được mã hoá và Parameter Store không hỗ trợ cơ chế xoay vòng thông tin đăng nhập của Secrets Manager."
+      }
+    },
+    "explanation": {
+      "en": "Parameter Store Advanced tier parameters support values up to 8 KB using envelope encryption (whereas Standard tier caps at 4 KB and cannot be downgraded once upgraded). Additionally, Parameter Store can proxy Secrets Manager secrets via the /aws/reference/secretsmanager/<secret-name> path while Standard tier String parameters hold static non-secret configuration at no extra parameter charge.",
+      "vi": "Parameter tier Advanced của Parameter Store hỗ trợ giá trị tối đa 8 KB bằng envelope encryption (trong khi tier Standard giới hạn 4 KB và một khi đã nâng lên Advanced thì không hạ cấp lại được). Ngoài ra, Parameter Store có thể tham chiếu secret của Secrets Manager qua đường dẫn /aws/reference/secretsmanager/<secret-name>, còn parameter String tier Standard lưu cấu hình tĩnh không bí mật mà không tốn phí parameter."
+    },
+    "references": [
+      {
+        "title": "AWS Systems Manager Parameter Store",
+        "url": "https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-parameter-store.html"
+      },
+      {
+        "title": "AWS KMS encryption for Parameter Store SecureString parameters",
+        "url": "https://docs.aws.amazon.com/systems-manager/latest/userguide/secure-string-parameter-kms-encryption.html"
+      },
+      {
+        "title": "Referencing AWS Secrets Manager secrets from Parameter Store parameters",
+        "url": "https://docs.aws.amazon.com/systems-manager/latest/userguide/integration-ps-secretsmanager.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+  }
+]

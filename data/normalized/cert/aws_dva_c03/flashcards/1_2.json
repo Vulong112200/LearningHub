@@ -1,0 +1,390 @@
+[
+  {
+    "id": "AWS_C_1_2_001",
+    "task_id": "1.2",
+    "skill_id": "1.2.1",
+    "front": {
+      "en": "Which IAM permissions and networking component does AWS Lambda use to connect to a VPC?",
+      "vi": "AWS Lambda cần quyền IAM và thành phần mạng nào để kết nối vào một VPC?"
+    },
+    "back": {
+      "en": "The Lambda execution role needs EC2 network interface permissions (ec2:CreateNetworkInterface, ec2:DescribeNetworkInterfaces, ec2:DeleteNetworkInterface), provided by the AWSLambdaVPCAccessExecutionRole managed policy. Lambda connects via Lambda-managed Hyperplane ENIs (up to 65,000 connections/ports each), which are reused across functions in the same account that share the exact same subnet and security group combination.",
+      "vi": "Execution role của Lambda cần các quyền network interface EC2 (ec2:CreateNetworkInterface, ec2:DescribeNetworkInterfaces, ec2:DeleteNetworkInterface), được cấp sẵn trong managed policy AWSLambdaVPCAccessExecutionRole. Lambda kết nối qua các Hyperplane ENI do Lambda quản lý (mỗi ENI hỗ trợ tới 65.000 kết nối/cổng), được tái sử dụng giữa các hàm cùng tài khoản có chính xác cùng tổ hợp subnet và security group."
+    },
+    "references": [
+      {
+        "title": "Configure Lambda functions to access VPC resources",
+        "url": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-vpc.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored from topics/1_2.json"
+      }
+    ]
+  },
+  {
+    "id": "AWS_C_1_2_002",
+    "task_id": "1.2",
+    "skill_id": "1.2.1",
+    "front": {
+      "en": "When should a VPC-connected Lambda function use a VPC Endpoint vs. a NAT Gateway?",
+      "vi": "Khi nào hàm Lambda trong VPC nên dùng VPC Endpoint thay vì NAT Gateway?"
+    },
+    "back": {
+      "en": "Use VPC Gateway Endpoints (for S3 and DynamoDB) or AWS PrivateLink Interface Endpoints (for Secrets Manager, KMS, and other AWS services) to reach AWS services privately without internet traversal or NAT Gateway data-processing charges. Use a NAT Gateway in a public subnet (with private-subnet Lambda routing 0.0.0.0/0 to it) only when the function needs outbound public internet access—VPC-connected Lambda never receives a public IP, even in a public subnet.",
+      "vi": "Dùng VPC Gateway Endpoint (cho S3 và DynamoDB) hoặc AWS PrivateLink Interface Endpoint (cho Secrets Manager, KMS và dịch vụ AWS khác) để truy cập dịch vụ AWS riêng tư mà không đi qua internet hay tốn phí xử lý dữ liệu của NAT Gateway. Chỉ dùng NAT Gateway ở public subnet (cùng Lambda ở private subnet định tuyến 0.0.0.0/0 tới đó) khi hàm cần gọi ra internet công cộng—hàm Lambda gắn VPC không bao giờ được cấp public IP, kể cả khi đặt trong public subnet."
+    },
+    "references": [
+      {
+        "title": "Configure Lambda functions to access VPC resources",
+        "url": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-vpc.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored from topics/1_2.json"
+      }
+    ]
+  },
+  {
+    "id": "AWS_C_1_2_003",
+    "task_id": "1.2",
+    "skill_id": "1.2.1",
+    "front": {
+      "en": "How do you prevent high-concurrency VPC Lambda functions from exhausting max_connections on Amazon RDS or Aurora?",
+      "vi": "Làm thế nào để ngăn hàm Lambda có độ đồng thời cao trong VPC làm cạn giới hạn max_connections của Amazon RDS hoặc Aurora?"
+    },
+    "back": {
+      "en": "Deploy Amazon RDS Proxy inside the VPC (with database credentials stored in AWS Secrets Manager) to pool and share database connections across concurrent Lambda execution environments. Also ensure the Lambda security group allows outbound DB traffic and the target RDS/proxy security group allows inbound traffic from the Lambda security group.",
+      "vi": "Triển khai Amazon RDS Proxy trong VPC (lưu thông tin đăng nhập database trong AWS Secrets Manager) để gộp (pool) và chia sẻ kết nối database qua các môi trường thực thi Lambda đồng thời. Đồng thời bảo đảm security group của Lambda cho phép outbound tới DB và security group của RDS/proxy cho phép inbound từ security group của Lambda."
+    },
+    "references": [
+      {
+        "title": "Configure Lambda database access with Amazon RDS Proxy",
+        "url": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-database.html"
+      },
+      {
+        "title": "Configure Lambda functions to access VPC resources",
+        "url": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-vpc.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored from topics/1_2.json"
+      }
+    ]
+  },
+  {
+    "id": "AWS_C_1_2_004",
+    "task_id": "1.2",
+    "skill_id": "1.2.2",
+    "front": {
+      "en": "What are the key configuration limits for Lambda memory, /tmp ephemeral storage, timeout, and environment variables?",
+      "vi": "Các giới hạn cấu hình chính cho memory, bộ nhớ tạm /tmp, timeout và biến môi trường của Lambda là gì?"
+    },
+    "back": {
+      "en": "Memory: 128 MB to 10,240 MB in 1-MB increments (CPU scales linearly; 1,769 MB = 1 vCPU). Ephemeral /tmp storage: 512 MB default up to 10,240 MB (encrypted at rest, persists across warm invocations). Timeout: 3 seconds default, up to 1,800 seconds (30 min) for on-demand event functions (3–900s for Lambda Web Functions). Environment variables: 4 KB hard aggregate limit per function (encrypted at rest with KMS).",
+      "vi": "Memory: 128 MB đến 10.240 MB theo bước 1 MB (CPU tăng tuyến tính; 1.769 MB = 1 vCPU). Bộ nhớ tạm /tmp: mặc định 512 MB, tối đa 10.240 MB (mã hóa at rest, giữ lại qua các lần gọi ấm). Timeout: mặc định 3 giây, tối đa 1.800 giây (30 phút) cho hàm sự kiện on-demand (3–900 giây cho Lambda Web Functions). Biến môi trường: giới hạn tổng cứng 4 KB mỗi hàm (mã hóa at rest bằng KMS)."
+    },
+    "references": [
+      {
+        "title": "Configure Lambda function memory",
+        "url": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-memory.html"
+      },
+      {
+        "title": "Configure ephemeral storage for Lambda functions",
+        "url": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-ephemeral-storage.html"
+      },
+      {
+        "title": "Configure Lambda function timeout",
+        "url": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-timeout.html"
+      },
+      {
+        "title": "Using AWS Lambda environment variables",
+        "url": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-envvars.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored from topics/1_2.json"
+      }
+    ]
+  },
+  {
+    "id": "AWS_C_1_2_005",
+    "task_id": "1.2",
+    "skill_id": "1.2.2",
+    "front": {
+      "en": "When should you use Reserved Concurrency (ReservedConcurrentExecutions) vs. Provisioned Concurrency?",
+      "vi": "Khi nào nên dùng Reserved Concurrency (ReservedConcurrentExecutions) so với Provisioned Concurrency?"
+    },
+    "back": {
+      "en": "Reserved Concurrency guarantees dedicated concurrency and caps a function's maximum scale (setting ReservedConcurrentExecutions to 0 throttles all invocations) at no extra charge. Provisioned Concurrency pre-initializes execution environments to eliminate cold starts (for a fee) and applies only to published versions or aliases, not $LATEST. Both count against the 1,000 regional account concurrency quota (at least 100 stays unreserved).",
+      "vi": "Reserved Concurrency bảo đảm năng lực riêng và giới hạn mức mở rộng tối đa của hàm (đặt ReservedConcurrentExecutions bằng 0 sẽ throttle mọi lệnh gọi) mà không tốn thêm phí. Provisioned Concurrency khởi tạo sẵn môi trường thực thi để loại bỏ cold start (có tính phí) và chỉ áp dụng cho version đã publish hoặc alias, không áp dụng cho $LATEST. Cả hai đều trừ vào hạn mức 1.000 concurrency theo Region của tài khoản (giữ tối thiểu 100 cho nhóm unreserved)."
+    },
+    "references": [
+      {
+        "title": "Understanding Lambda function scaling and concurrency",
+        "url": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-concurrency.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored from topics/1_2.json"
+      }
+    ]
+  },
+  {
+    "id": "AWS_C_1_2_006",
+    "task_id": "1.2",
+    "skill_id": "1.2.2",
+    "front": {
+      "en": "How do Lambda Layers, Lambda Extensions, Container Images, and SnapStart differ in purpose and limits?",
+      "vi": "Lambda Layer, Lambda Extension, Container Image và SnapStart khác nhau thế nào về mục đích và giới hạn?"
+    },
+    "back": {
+      "en": "Layers (max 5 per function, extracted to /opt) share code/libraries across functions within a 250 MB combined unzipped limit (function + layers; direct .zip upload max 50 MB); use Container Images (up to 10 GB) when larger. Extensions (max 10 per function) integrate observability/security tools internally (e.g., JAVA_TOOL_OPTIONS) or externally (/opt/extensions/ via Extensions/Telemetry API). SnapStart restores Java 11+, Python 3.12+, or .NET 8+ versions/aliases (not $LATEST) from an encrypted Init snapshot.",
+      "vi": "Layer (tối đa 5 mỗi hàm, giải nén vào /opt) chia sẻ thư viện trong giới hạn tổng 250 MB sau giải nén (hàm + layer; tải .zip trực tiếp tối đa 50 MB); dùng Container Image (tới 10 GB) nếu lớn hơn. Extension (tối đa 10 mỗi hàm) tích hợp công cụ giám sát/bảo mật dạng internal (như JAVA_TOOL_OPTIONS) hoặc external (/opt/extensions/ qua Extensions/Telemetry API). SnapStart khôi phục version/alias (không áp dụng $LATEST) của Java 11+, Python 3.12+, .NET 8+ từ snapshot đã Init."
+    },
+    "references": [
+      {
+        "title": "Managing Lambda dependencies with layers",
+        "url": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html"
+      },
+      {
+        "title": "AWS Lambda quotas",
+        "url": "https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html"
+      },
+      {
+        "title": "Using Lambda extensions",
+        "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-extensions.html"
+      },
+      {
+        "title": "Improving startup performance with Lambda SnapStart",
+        "url": "https://docs.aws.amazon.com/lambda/latest/dg/snapstart.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored from topics/1_2.json"
+      }
+    ]
+  },
+  {
+    "id": "AWS_C_1_2_007",
+    "task_id": "1.2",
+    "skill_id": "1.2.3",
+    "front": {
+      "en": "How does Lambda retry synchronous vs. asynchronous invocations, and which PutFunctionEventInvokeConfig parameters customize async retries?",
+      "vi": "Lambda thử lại lệnh gọi đồng bộ và bất đồng bộ khác nhau thế nào, và các tham số nào của PutFunctionEventInvokeConfig tùy chỉnh retry bất đồng bộ?"
+    },
+    "back": {
+      "en": "Synchronous invocations (API Gateway, ALB, SDK RequestResponse) do not auto-retry—the caller handles retries. Asynchronous invocations (S3, SNS, EventBridge, SDK Event) return 202 Accepted and retry function errors up to 2 times (3 attempts total), and 429/5xx errors with exponential backoff for up to 6 hours. PutFunctionEventInvokeConfig sets MaximumRetryAttempts (0, 1, or 2; default 2) and MaximumEventAgeInSeconds (60 to 21,600 seconds; default 6 hours).",
+      "vi": "Lệnh gọi đồng bộ (API Gateway, ALB, SDK RequestResponse) không tự retry—caller tự xử lý. Lệnh gọi bất đồng bộ (S3, SNS, EventBridge, SDK Event) trả 202 Accepted, tự retry lỗi hàm tối đa 2 lần (tổng 3 lần chạy) và lỗi 429/5xx theo exponential backoff tới tối đa 6 giờ. PutFunctionEventInvokeConfig cấu hình MaximumRetryAttempts (0, 1 hoặc 2; mặc định 2) và MaximumEventAgeInSeconds (60 đến 21.600 giây; mặc định 6 giờ)."
+    },
+    "references": [
+      {
+        "title": "Understanding retry behavior in Lambda",
+        "url": "https://docs.aws.amazon.com/lambda/latest/dg/retries-errors.html"
+      },
+      {
+        "title": "Asynchronous invocation in AWS Lambda",
+        "url": "https://docs.aws.amazon.com/lambda/latest/dg/invocation-async.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored from topics/1_2.json"
+      }
+    ]
+  },
+  {
+    "id": "AWS_C_1_2_008",
+    "task_id": "1.2",
+    "skill_id": "1.2.3",
+    "front": {
+      "en": "When should you choose Lambda Destinations over a function-level Dead-Letter Queue (DeadLetterConfig)?",
+      "vi": "Khi nào nên chọn Lambda Destinations thay cho Dead-Letter Queue ở mức hàm (DeadLetterConfig)?"
+    },
+    "back": {
+      "en": "Use Lambda Destinations for new asynchronous workloads whenever you need OnSuccess and OnFailure routing, more target types (another Lambda function, SQS standard, SNS standard, EventBridge, or S3 for OnFailure), or structured execution context (requestContext, request payload, errorType, errorMessage, stackTrace) without writing SDK code. Legacy DeadLetterConfig only handles failures to standard SQS/SNS and sends only the raw payload.",
+      "vi": "Dùng Lambda Destinations cho hệ thống bất đồng bộ mới khi cần định tuyến cả OnSuccess và OnFailure, nhiều loại đích hơn (hàm Lambda khác, SQS standard, SNS standard, EventBridge, hoặc S3 cho OnFailure), hoặc giữ lại ngữ cảnh thực thi có cấu trúc (requestContext, payload, errorType, errorMessage, stackTrace) mà không cần code SDK. DeadLetterConfig cũ chỉ gửi payload thô khi thất bại tới SQS/SNS standard."
+    },
+    "references": [
+      {
+        "title": "Asynchronous invocation in AWS Lambda",
+        "url": "https://docs.aws.amazon.com/lambda/latest/dg/invocation-async.html"
+      },
+      {
+        "title": "Understanding retry behavior in Lambda",
+        "url": "https://docs.aws.amazon.com/lambda/latest/dg/retries-errors.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored from topics/1_2.json"
+      }
+    ]
+  },
+  {
+    "id": "AWS_C_1_2_009",
+    "task_id": "1.2",
+    "skill_id": "1.2.3",
+    "front": {
+      "en": "How do you handle partial batch failures and poison-pill records in SQS, Kinesis, and DynamoDB Streams Event Source Mappings?",
+      "vi": "Cách xử lý lỗi từng phần trong batch và bản ghi poison-pill trên Event Source Mapping của SQS, Kinesis và DynamoDB Streams?"
+    },
+    "back": {
+      "en": "Add ReportBatchItemFailures to FunctionResponseTypes on the ESM and return {\"batchItemFailures\": [{\"itemIdentifier\": \"...\"}]} (messageId for SQS; sequenceNumber for streams) so valid items are not retried. For stream poison pills that block a shard, enable BisectBatchOnFunctionError, bound retries with MaximumRetryAttempts or MaximumRecordAgeInSeconds, and attach an ESM OnFailure destination (SQS, SNS, or S3). For SQS, configure a redrive policy (maxReceiveCount) on the source queue.",
+      "vi": "Thêm ReportBatchItemFailures vào FunctionResponseTypes trên ESM và trả về {\"batchItemFailures\": [{\"itemIdentifier\": \"...\"}]} (messageId cho SQS; sequenceNumber cho stream) để tránh xử lý lại các mục hợp lệ. Với bản ghi lỗi làm tắc shard stream, bật BisectBatchOnFunctionError, giới hạn bằng MaximumRetryAttempts hoặc MaximumRecordAgeInSeconds, và gắn OnFailure destination trên ESM (SQS, SNS hoặc S3). Với SQS, cấu hình redrive policy (maxReceiveCount) trên hàng đợi nguồn."
+    },
+    "references": [
+      {
+        "title": "Lambda event source mappings",
+        "url": "https://docs.aws.amazon.com/lambda/latest/dg/invocation-eventsourcemapping.html"
+      },
+      {
+        "title": "Using AWS Lambda with Amazon DynamoDB",
+        "url": "https://docs.aws.amazon.com/lambda/latest/dg/with-ddb.html"
+      },
+      {
+        "title": "Using AWS Lambda with Amazon SQS",
+        "url": "https://docs.aws.amazon.com/lambda/latest/dg/with-sqs.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored from topics/1_2.json"
+      }
+    ]
+  },
+  {
+    "id": "AWS_C_1_2_010",
+    "task_id": "1.2",
+    "skill_id": "1.2.4",
+    "front": {
+      "en": "When integrating AWS services with Lambda, when do you configure a resource-based policy (lambda:AddPermission) vs. an IAM execution role?",
+      "vi": "Khi tích hợp dịch vụ AWS với Lambda, khi nào cấu hình resource-based policy (lambda:AddPermission) và khi nào cấu hình IAM execution role?"
+    },
+    "back": {
+      "en": "Configure a resource-based policy on the Lambda function (via lambda:AddPermission granting lambda:InvokeFunction to the service principal and aws:SourceArn) for push/direct invocations from services like API Gateway, S3, SNS, or EventBridge. Configure the function's IAM execution role for pull Event Source Mappings (SQS, Kinesis, DynamoDB Streams, MSK) and for outbound AWS SDK calls or Destinations.",
+      "vi": "Cấu hình resource-based policy trên hàm Lambda (qua lambda:AddPermission cấp lambda:InvokeFunction cho service principal và aws:SourceArn) cho mô hình push/gọi trực tiếp từ API Gateway, S3, SNS hoặc EventBridge. Cấu hình IAM execution role của hàm cho mô hình pull Event Source Mapping (SQS, Kinesis, DynamoDB Streams, MSK) và cho các lệnh gọi AWS SDK đi ra hoặc Destination."
+    },
+    "references": [
+      {
+        "title": "Lambda event source mappings",
+        "url": "https://docs.aws.amazon.com/lambda/latest/dg/invocation-eventsourcemapping.html"
+      },
+      {
+        "title": "Using AWS Lambda with Amazon API Gateway",
+        "url": "https://docs.aws.amazon.com/lambda/latest/dg/services-apigateway.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored from topics/1_2.json"
+      }
+    ]
+  },
+  {
+    "id": "AWS_C_1_2_011",
+    "task_id": "1.2",
+    "skill_id": "1.2.4",
+    "front": {
+      "en": "What does API Gateway Lambda proxy integration require from your handler, and how do you integrate payloads exceeding Lambda size quotas?",
+      "vi": "Lambda proxy integration trong API Gateway yêu cầu gì từ handler, và xử lý thế nào khi payload vượt quá hạn mức kích thước của Lambda?"
+    },
+    "back": {
+      "en": "In Lambda proxy integration, API Gateway forwards the entire HTTP request and expects a JSON response containing statusCode and body (an invalid structure causes a 502 Bad Gateway error); use non-proxy integration for VTL payload transformations. Lambda quotas are 6 MB for synchronous request/response (200 MB for streamed responses) and 1 MB for asynchronous request payloads—use the S3 claim-check pattern (store the object in S3 and pass its bucket/key) for larger payloads.",
+      "vi": "Với Lambda proxy integration, API Gateway chuyển toàn bộ HTTP request và yêu cầu JSON trả về có statusCode và body (sai định dạng gây lỗi 502 Bad Gateway); dùng non-proxy integration khi cần biến đổi payload bằng VTL. Hạn mức payload của Lambda là 6 MB cho request/response đồng bộ (200 MB cho response dạng stream) và 1 MB cho request bất đồng bộ—áp dụng mô hình S3 claim-check (lưu vào S3 và truyền bucket/key) cho payload lớn hơn."
+    },
+    "references": [
+      {
+        "title": "Using AWS Lambda with Amazon API Gateway",
+        "url": "https://docs.aws.amazon.com/lambda/latest/dg/services-apigateway.html"
+      },
+      {
+        "title": "AWS Lambda quotas",
+        "url": "https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored from topics/1_2.json"
+      }
+    ]
+  },
+  {
+    "id": "AWS_C_1_2_012",
+    "task_id": "1.2",
+    "skill_id": "1.2.4",
+    "front": {
+      "en": "How do ParallelizationFactor, FilterCriteria, and SQS BatchSize/MaximumConcurrency tune Event Source Mappings?",
+      "vi": "ParallelizationFactor, FilterCriteria và BatchSize/MaximumConcurrency của SQS tinh chỉnh Event Source Mapping như thế nào?"
+    },
+    "back": {
+      "en": "ParallelizationFactor (1–10) runs up to 10 concurrent batches per Kinesis/DynamoDB shard while preserving per-partition-key order (Kinesis also supports TumblingWindowInSeconds 0–900s and enhanced fan-out 2 MB/s per-shard HTTP/2 consumers). FilterCriteria (up to 5 ORed patterns default, 10 via Service Quotas) drops non-matching records before invoking Lambda. SQS BatchSize is 1–10,000 for Standard queues (cap scale with MaximumConcurrency) and up to 10 default for FIFO (1 concurrent batch per MessageGroupId), with VisibilityTimeout set well above Lambda timeout.",
+      "vi": "ParallelizationFactor (1–10) chạy tối đa 10 batch đồng thời mỗi shard Kinesis/DynamoDB mà vẫn giữ thứ tự theo partition key (Kinesis còn hỗ trợ TumblingWindowInSeconds 0–900 giây và enhanced fan-out 2 MB/giây mỗi shard qua HTTP/2). FilterCriteria (tối đa 5 mẫu OR mặc định, 10 qua Service Quotas) loại bỏ bản ghi không khớp trước khi gọi hàm. BatchSize của SQS là 1–10.000 cho Standard (giới hạn mở rộng bằng MaximumConcurrency) và mặc định tối đa 10 cho FIFO (1 batch đồng thời mỗi MessageGroupId), với VisibilityTimeout cao hơn hẳn timeout của Lambda."
+    },
+    "references": [
+      {
+        "title": "Using AWS Lambda with Amazon DynamoDB",
+        "url": "https://docs.aws.amazon.com/lambda/latest/dg/with-ddb.html"
+      },
+      {
+        "title": "Using AWS Lambda with Amazon Kinesis",
+        "url": "https://docs.aws.amazon.com/lambda/latest/dg/with-kinesis.html"
+      },
+      {
+        "title": "Using AWS Lambda with Amazon SQS",
+        "url": "https://docs.aws.amazon.com/lambda/latest/dg/with-sqs.html"
+      },
+      {
+        "title": "Control which events Lambda sends to your function (Event filtering)",
+        "url": "https://docs.aws.amazon.com/lambda/latest/dg/invocation-eventfiltering.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored from topics/1_2.json"
+      }
+    ]
+  }
+]

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { api, type Dashboard as D } from '../api'
-import { Button, ErrorBox, fmtDuration, Loading, Panel, StartButton } from '../ui'
+import { Button, ErrorBox, fmtDuration, jaTrack, Loading, Panel, StartButton, useJaLevel } from '../ui'
 import { TodayPlan } from './Plan'
 
 const CARD_STATUS: [string, string, string][] = [
@@ -73,9 +73,11 @@ function GoalCard({ d, onSaved }: { d: D; onSaved: (goal: number) => void }) {
 }
 
 export default function Dashboard() {
+  const [jaLevel] = useJaLevel()
+  const track = jaTrack(jaLevel)
   const [d, setD] = useState<D | null>(null)
   const [err, setErr] = useState<unknown>(null)
-  useEffect(() => { api.dashboard().then(setD).catch(setErr) }, [])
+  useEffect(() => { setD(null); api.dashboard(track).then(setD).catch(setErr) }, [track])
   if (err) return <ErrorBox error={err} />
   if (!d) return <Loading />
 
@@ -161,7 +163,7 @@ export default function Dashboard() {
             <dt className="text-slate-500">Ngân hàng câu hỏi</dt><dd className="tabular-nums font-medium">{d.exam.bank_questions}</dd>
           </dl>
         </Panel>
-        <Panel title="Kiến thức N5 đã xác minh">
+        <Panel title={`Kiến thức ${d.level} đã xác minh`}>
           <dl className="grid grid-cols-2 gap-2 text-sm">
             {([['Từ vựng', d.vocabulary_by_status, '#/vocabulary'], ['Ngữ pháp', d.grammar_by_status, '#/grammar'],
               ['Kanji', d.kanji_by_status, '#/kanji']] as const).map(([l, m, href]) => (
@@ -183,7 +185,7 @@ export default function Dashboard() {
                   <a href={`#/grammar?id=${w.grammar_id}`} className="jp hover:underline">{w.pattern ?? w.grammar_id}</a>
                   <span className="flex shrink-0 items-center gap-2">
                     <span className="tabular-nums text-slate-500">đúng {w.correct}/{w.total}</span>
-                    <StartButton body={{ mode: 'practice', grammar_id: w.grammar_id, limit: 10 }}>Luyện</StartButton>
+                    <StartButton body={{ mode: 'practice', track, grammar_id: w.grammar_id, limit: 10 }}>Luyện</StartButton>
                   </span>
                 </li>
               ))}

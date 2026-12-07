@@ -34,7 +34,7 @@ def import_report(conn) -> str:
 
 Tạo tự động bởi `python -m hub report` lúc {repo.iso()}. Số liệu đọc từ `data/database/hub.sqlite`.
 
-Thư mục đã kiểm tra: `D:\\Japanese\\docs\\N5\\Exam`, `D:\\Japanese\\docs\\N5\\flashcards` (truy cập trực tiếp từ Windows, không qua WSL/Docker).
+Thư mục đã kiểm tra: `{ROOT / 'docs' / 'N5' / 'Exam'}`, `{ROOT / 'docs' / 'N5' / 'flashcards'}` (truy cập trực tiếp từ Windows, không qua WSL/Docker).
 
 ## Tóm tắt
 - Tệp cục bộ đã đăng ký: **{len(srcs)}**

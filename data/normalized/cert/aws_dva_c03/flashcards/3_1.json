@@ -1,0 +1,511 @@
+[
+  {
+    "id": "AWS_C_3_1_001",
+    "task_id": "3.1",
+    "skill_id": "3.1.1",
+    "front": {
+      "en": "How do AWS CodeArtifact upstream repositories and external connections work together, and what is the direct-attachment limit?",
+      "vi": "Upstream repository và external connection trong AWS CodeArtifact phối hợp với nhau như thế nào, và giới hạn gắn trực tiếp là gì?"
+    },
+    "back": {
+      "en": "A CodeArtifact repository can link up to 10 direct upstream repositories in the same domain (searched in priority order), and each package asset is stored only once per domain regardless of how many repositories reference it. A single repository cannot have both an external connection (to public registries like npmjs.com, PyPI, or Maven Central) and upstream repositories directly—place the external connection on a dedicated upstream repository and point team repositories to it.",
+      "vi": "Một repository CodeArtifact có thể liên kết tối đa 10 upstream repository trực tiếp trong cùng domain (tìm theo thứ tự ưu tiên), và mỗi tài nguyên gói chỉ được lưu một lần trong domain bất kể bao nhiêu repository tham chiếu tới. Một repository không thể gắn đồng thời cả external connection (tới registry công khai như npmjs.com, PyPI, Maven Central) lẫn upstream repository trực tiếp—hãy đặt external connection ở một upstream repository riêng rồi trỏ repository của nhóm tới đó."
+    },
+    "references": [
+      {
+        "title": "CodeArtifact domains overview",
+        "url": "https://docs.aws.amazon.com/codeartifact/latest/ug/domains-overview.html"
+      },
+      {
+        "title": "Working with upstream repositories in CodeArtifact",
+        "url": "https://docs.aws.amazon.com/codeartifact/latest/ug/upstream-repositories.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored from topics/3_1.json"
+      }
+    ]
+  },
+  {
+    "id": "AWS_C_3_1_002",
+    "task_id": "3.1",
+    "skill_id": "3.1.1",
+    "front": {
+      "en": "Which AWS CLI commands authenticate package managers with AWS CodeArtifact, and what is the bearer token lifetime?",
+      "vi": "Lệnh AWS CLI nào xác thực trình quản lý gói với AWS CodeArtifact, và thời hạn hiệu lực của bearer token là bao lâu?"
+    },
+    "back": {
+      "en": "Use `aws codeartifact login` to automatically fetch a bearer token and configure package tools (`npm`, `pip`, `dotnet`, `nuget`, `swift`, `twine`), or call `aws codeartifact get-authorization-token` (requiring `codeartifact:GetAuthorizationToken` and `sts:GetServiceBearerToken`) to inject the token into CI/CD environment variables or files such as `.npmrc` and `settings.xml`. Bearer tokens are valid for 12 hours by default (configurable from 15 minutes to 12 hours).",
+      "vi": "Dùng `aws codeartifact login` để tự động lấy bearer token và cấu hình công cụ (`npm`, `pip`, `dotnet`, `nuget`, `swift`, `twine`), hoặc gọi `aws codeartifact get-authorization-token` (cần quyền `codeartifact:GetAuthorizationToken` và `sts:GetServiceBearerToken`) để truyền token vào biến môi trường CI/CD hoặc file như `.npmrc`, `settings.xml`. Bearer token mặc định có hiệu lực 12 giờ (cấu hình được từ 15 phút đến 12 giờ)."
+    },
+    "references": [
+      {
+        "title": "AWS CLI codeartifact login",
+        "url": "https://docs.aws.amazon.com/cli/latest/reference/codeartifact/login.html"
+      },
+      {
+        "title": "CodeArtifact GetAuthorizationToken API Reference",
+        "url": "https://docs.aws.amazon.com/codeartifact/latest/APIReference/API_GetAuthorizationToken.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored from topics/3_1.json"
+      }
+    ]
+  },
+  {
+    "id": "AWS_C_3_1_003",
+    "task_id": "3.1",
+    "skill_id": "3.1.1",
+    "front": {
+      "en": "When should you package AWS Lambda dependencies in a `.zip` file, a Lambda layer, or a container image, and what are the key size limits?",
+      "vi": "Khi nào nên đóng gói phụ thuộc AWS Lambda dạng file `.zip`, Lambda layer hay container image, và các giới hạn kích thước là gì?"
+    },
+    "back": {
+      "en": "Bundle handler code and dependencies in a `.zip` (50 MB max direct console upload; use S3 or CLI/SDK for larger `.zip` files) or share common libraries in up to 5 Lambda layers (extracted to `/opt` under runtime paths like `nodejs/node_modules`, `python/`, or `java/lib/`), keeping total unzipped code plus layers at most 250 MB. Compile native binaries for Amazon Linux (e.g., via Docker); if dependencies exceed 250 MB unzipped, package Lambda as a container image up to 10 GB uncompressed.",
+      "vi": "Đóng gói mã handler cùng thư viện vào file `.zip` (tối đa 50 MB khi tải trực tiếp qua console; dùng S3 hoặc CLI/SDK nếu lớn hơn) hoặc chia sẻ thư viện chung qua tối đa 5 Lambda layer (giải nén vào `/opt` theo đúng thư mục runtime như `nodejs/node_modules`, `python/`, `java/lib/`), với tổng dung lượng giải nén của mã và mọi layer tối đa 250 MB. Binary biên dịch sẵn phải build trên môi trường Amazon Linux (ví dụ qua Docker); nếu vượt 250 MB giải nén, đóng gói Lambda dạng container image (tối đa 10 GB chưa nén)."
+    },
+    "references": [
+      {
+        "title": "Lambda deployment packages",
+        "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-deployment-pkgs.html"
+      },
+      {
+        "title": "Managing Lambda dependencies with layers",
+        "url": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html"
+      },
+      {
+        "title": "Deploy Lambda functions with container images",
+        "url": "https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-images.html"
+      },
+      {
+        "title": "Lambda quotas",
+        "url": "https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored from topics/3_1.json"
+      }
+    ]
+  },
+  {
+    "id": "AWS_C_3_1_004",
+    "task_id": "3.1",
+    "skill_id": "3.1.2",
+    "front": {
+      "en": "How do you authenticate Docker CLI to a private Amazon ECR repository, and which CodeBuild setting is required to run `docker build`?",
+      "vi": "Cách xác thực Docker CLI với private repository Amazon ECR là gì, và CodeBuild cần cấu hình nào để chạy `docker build`?"
+    },
+    "back": {
+      "en": "Run `aws ecr get-login-password --region <region> | docker login --username AWS --password-stdin <account-id>.dkr.ecr.<region>.amazonaws.com`. The literal username must be `AWS`, the region must match the registry, and the token expires after 12 hours. When building Docker images inside AWS CodeBuild, you must enable `privilegedMode: true` in the project environment so the build container can run the Docker daemon.",
+      "vi": "Chạy lệnh `aws ecr get-login-password --region <region> | docker login --username AWS --password-stdin <account-id>.dkr.ecr.<region>.amazonaws.com`. Username bắt buộc là `AWS`, region phải khớp với registry, và token hết hạn sau 12 giờ. Khi build Docker image bên trong AWS CodeBuild, bắt buộc bật `privilegedMode: true` trong cấu hình môi trường của project để container build chạy được Docker daemon."
+    },
+    "references": [
+      {
+        "title": "Pushing a Docker image to an Amazon ECR private repository",
+        "url": "https://docs.aws.amazon.com/AmazonECR/latest/userguide/docker-push.html"
+      },
+      {
+        "title": "Docker samples for CodeBuild",
+        "url": "https://docs.aws.amazon.com/codebuild/latest/userguide/sample-docker.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored from topics/3_1.json"
+      }
+    ]
+  },
+  {
+    "id": "AWS_C_3_1_005",
+    "task_id": "3.1",
+    "skill_id": "3.1.2",
+    "front": {
+      "en": "How do Amazon ECR image tag mutability (`MUTABLE` vs. `IMMUTABLE`) and lifecycle policies manage container image versions and cleanup?",
+      "vi": "Tính bất biến tag (`MUTABLE` và `IMMUTABLE`) và lifecycle policy của Amazon ECR quản lý phiên bản và dọn dẹp container image như thế nào?"
+    },
+    "back": {
+      "en": "By default tags are `MUTABLE` (re-pushing a tag moves it and leaves the prior image untagged); setting `IMMUTABLE` blocks overwrites with `ImageTagAlreadyExistsException` (keep pull-through cache repos `MUTABLE` or configure tag exclusions). ECR lifecycle policies expire images via JSON `rules` evaluated from lowest `rulePriority` integer to highest (`tagStatus: \"any\"` must have the highest integer), using `imageCountMoreThan` or `sinceImagePushed` (`countUnit: \"days\"`), without checking active ECS task or EKS pod references.",
+      "vi": "Mặc định tag là `MUTABLE` (push đè tag sẽ chuyển tag sang digest mới và để image cũ thành untagged); đặt `IMMUTABLE` sẽ chặn ghi đè bằng lỗi `ImageTagAlreadyExistsException` (với pull-through cache nên giữ `MUTABLE` hoặc cấu hình ngoại lệ tag). Lifecycle policy của ECR tự expire image qua mảng `rules` JSON xét từ `rulePriority` nhỏ đến lớn (`tagStatus: \"any\"` phải có số lớn nhất), dùng `imageCountMoreThan` hoặc `sinceImagePushed` (`countUnit: \"days\"`), và không kiểm tra ECS task hay EKS pod đang chạy có còn tham chiếu digest đó không."
+    },
+    "references": [
+      {
+        "title": "Preventing image tags from being overwritten in Amazon ECR",
+        "url": "https://docs.aws.amazon.com/AmazonECR/latest/userguide/image-tag-mutability.html"
+      },
+      {
+        "title": "Automate image cleanup with ECR lifecycle policies",
+        "url": "https://docs.aws.amazon.com/AmazonECR/latest/userguide/lifecycle-policies.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored from topics/3_1.json"
+      }
+    ]
+  },
+  {
+    "id": "AWS_C_3_1_006",
+    "task_id": "3.1",
+    "skill_id": "3.1.2",
+    "front": {
+      "en": "When should you choose Amazon ECR Enhanced scanning over Basic scanning, and what problem do pull through cache rules solve?",
+      "vi": "Khi nào nên chọn Enhanced scanning thay cho Basic scanning trên Amazon ECR, và pull through cache rule giải quyết vấn đề gì?"
+    },
+    "back": {
+      "en": "Basic scanning uses open-source CVE databases to scan OS packages only (manually or on push), whereas Enhanced scanning integrates with Amazon Inspector for continuous, automated vulnerability scanning of both OS packages and programming language dependencies (npm, pip, Java, etc.). Pull through cache rules synchronize private ECR repositories with supported upstream public registries (such as Docker Hub, Quay, or ECR Public) to cache images locally, reducing pull latency and avoiding public rate limits.",
+      "vi": "Basic scanning dùng cơ sở dữ liệu CVE mã nguồn mở và chỉ quét các gói OS (thủ công hoặc khi push), còn Enhanced scanning tích hợp Amazon Inspector để quét liên tục, tự động cho cả gói OS lẫn thư viện phụ thuộc của ngôn ngữ lập trình (npm, pip, Java…). Pull through cache rule đồng bộ private ECR repository với các public registry đầu nguồn được hỗ trợ (như Docker Hub, Quay, ECR Public) để lưu cache cục bộ, giảm độ trễ và tránh giới hạn tốc độ (rate limit) công khai."
+    },
+    "references": [
+      {
+        "title": "Scan images for software vulnerabilities in Amazon ECR",
+        "url": "https://docs.aws.amazon.com/AmazonECR/latest/userguide/image-scanning.html"
+      },
+      {
+        "title": "Pull through cache rules in Amazon ECR",
+        "url": "https://docs.aws.amazon.com/AmazonECR/latest/userguide/pull-through-cache.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored from topics/3_1.json"
+      }
+    ]
+  },
+  {
+    "id": "AWS_C_3_1_007",
+    "task_id": "3.1",
+    "skill_id": "3.1.3",
+    "front": {
+      "en": "How does AWS CodePipeline connect to third-party Git repositories without static credentials, and what native AWS sources does it support?",
+      "vi": "AWS CodePipeline kết nối tới kho Git bên thứ ba mà không cần credential tĩnh bằng cách nào, và nó hỗ trợ các nguồn gốc AWS nào?"
+    },
+    "back": {
+      "en": "Use AWS CodeConnections (formerly AWS CodeStar Connections) to connect CodePipeline and CodeBuild to GitHub, GitHub Enterprise Cloud/Server, Bitbucket Cloud, or GitLab without storing long-lived personal access tokens. In CodePipeline, configure the Source stage with the `CodeStarSourceConnection` action (`ConnectionArn`, `FullRepositoryId`, `BranchName`), or use AWS-native sources: AWS CodeCommit repositories, Amazon S3 `.zip` objects, and Amazon ECR container image pushes.",
+      "vi": "Dùng AWS CodeConnections (trước đây là AWS CodeStar Connections) để kết nối CodePipeline và CodeBuild với GitHub, GitHub Enterprise Cloud/Server, Bitbucket Cloud hoặc GitLab mà không phải lưu personal access token dài hạn. Trong CodePipeline, cấu hình stage Source bằng action `CodeStarSourceConnection` (`ConnectionArn`, `FullRepositoryId`, `BranchName`), hoặc dùng nguồn gốc AWS: AWS CodeCommit repository, file `.zip` trên Amazon S3 và sự kiện push image lên Amazon ECR."
+    },
+    "references": [
+      {
+        "title": "AWS CodeConnections product and service integrations",
+        "url": "https://docs.aws.amazon.com/dtconsole/latest/userguide/connections-integrations.html"
+      },
+      {
+        "title": "Add third-party source providers using AWS CodeConnections",
+        "url": "https://docs.aws.amazon.com/codepipeline/latest/userguide/connections-getting-started.html"
+      },
+      {
+        "title": "CodeCommit, S3, and ECR source actions in CodePipeline",
+        "url": "https://docs.aws.amazon.com/codepipeline/latest/userguide/action-reference-CodeCommit.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored from topics/3_1.json"
+      }
+    ]
+  },
+  {
+    "id": "AWS_C_3_1_008",
+    "task_id": "3.1",
+    "skill_id": "3.1.3",
+    "front": {
+      "en": "How do you configure AWS CodePipeline to run only when specific branches or file paths change in a Git repository?",
+      "vi": "Làm thế nào cấu hình AWS CodePipeline chỉ chạy khi các nhánh hoặc đường dẫn file cụ thể thay đổi trong kho Git?"
+    },
+    "back": {
+      "en": "Use a CodePipeline V2 pipeline (`pipelineType: \"V2\"`; V1 pipelines reject pipeline-level `triggers`) with `triggers` and `gitConfiguration` over AWS CodeConnections. Filter `push` or `pullRequest` (`OPEN`, `UPDATED`) webhook events using glob patterns in `branches` (`includes`/`excludes`) and `filePaths` (`includes`/`excludes`), such as skipping runs when commits only modify `README.md` or `docs/**/*`.",
+      "vi": "Dùng pipeline CodePipeline V2 (`pipelineType: \"V2\"`; pipeline V1 không hỗ trợ `triggers` cấp pipeline) với `triggers` và `gitConfiguration` qua AWS CodeConnections. Lọc sự kiện webhook `push` hoặc `pullRequest` (`OPEN`, `UPDATED`) bằng mẫu glob trong `branches` (`includes`/`excludes`) và `filePaths` (`includes`/`excludes`), ví dụ bỏ qua lần chạy khi commit chỉ sửa `README.md` hoặc `docs/**/*`."
+    },
+    "references": [
+      {
+        "title": "Automate starting pipelines using triggers and filtering",
+        "url": "https://docs.aws.amazon.com/codepipeline/latest/userguide/pipelines-webhooks-filter.html"
+      },
+      {
+        "title": "Pipeline declaration structure reference",
+        "url": "https://docs.aws.amazon.com/codepipeline/latest/userguide/reference-pipeline-structure.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored from topics/3_1.json"
+      }
+    ]
+  },
+  {
+    "id": "AWS_C_3_1_009",
+    "task_id": "3.1",
+    "skill_id": "3.1.3",
+    "front": {
+      "en": "How do AWS Amplify Hosting and AWS CodeCommit support branch-based deployments and pull request workflows?",
+      "vi": "AWS Amplify Hosting và AWS CodeCommit hỗ trợ triển khai theo nhánh và luồng pull request như thế nào?"
+    },
+    "back": {
+      "en": "AWS Amplify Hosting integrates with GitHub, GitLab, Bitbucket, and CodeCommit to trigger builds on branch pushes, map branches (e.g., `main`, `dev`, `feature/*`) to distinct URLs, and spin up ephemeral Pull Request preview environments that are automatically deleted when the PR closes or merges. AWS CodeCommit (reopened to new customers) provides native pull requests with diff reviews, comments, and approval rules before merging into deployment branches.",
+      "vi": "AWS Amplify Hosting tích hợp với GitHub, GitLab, Bitbucket và CodeCommit để tự động build khi push lên nhánh, ánh xạ nhánh (như `main`, `dev`, `feature/*`) sang URL riêng, và tạo môi trường xem trước tạm thời cho Pull Request rồi tự xoá khi PR đóng hoặc merge. AWS CodeCommit (đã mở lại cho khách hàng mới) cung cấp pull request tích hợp với review diff, bình luận và quy tắc phê duyệt trước khi merge vào nhánh triển khai."
+    },
+    "references": [
+      {
+        "title": "Setting up continuous deployment from Git in Amplify",
+        "url": "https://docs.aws.amazon.com/amplify/latest/userguide/setting-up-git-integration.html"
+      },
+      {
+        "title": "Feature branch deployments and PR previews in Amplify",
+        "url": "https://docs.aws.amazon.com/amplify/latest/userguide/feature-branch-deployments.html"
+      },
+      {
+        "title": "Working with pull requests in AWS CodeCommit",
+        "url": "https://docs.aws.amazon.com/codecommit/latest/userguide/pull-requests.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored from topics/3_1.json"
+      }
+    ]
+  },
+  {
+    "id": "AWS_C_3_1_010",
+    "task_id": "3.1",
+    "skill_id": "3.1.4",
+    "front": {
+      "en": "When should you use SSM Parameter Store (Standard vs. Advanced) vs. AWS Secrets Manager for environment-specific configuration?",
+      "vi": "Khi nào nên dùng SSM Parameter Store (Standard hay Advanced) so với AWS Secrets Manager để lưu cấu hình theo môi trường?"
+    },
+    "back": {
+      "en": "Use Parameter Store for hierarchical non-rotating config (`/dev/db/url`) as `String`, `StringList`, or KMS-encrypted `SecureString`: Standard tier is free (<= 4 KB/value, 10,000 parameters/Region), while Advanced tier ($0.05/parameter/month) supports <= 8 KB/value, 100,000/Region, and parameter policies (cannot downgrade back to Standard). Use Secrets Manager (64 KB max per version) for credentials requiring automatic rotation across `create_secret` (`AWSPENDING`), `set_secret`, `test_secret`, and `finish_secret` (`AWSCURRENT`).",
+      "vi": "Dùng Parameter Store cho cấu hình phân cấp không cần xoay vòng (`/dev/db/url`) kiểu `String`, `StringList` hoặc `SecureString` mã hoá KMS: tier Standard miễn phí (<= 4 KB/giá trị, 10.000 parameter/Region), còn tier Advanced (0,05 USD/parameter/tháng) hỗ trợ <= 8 KB/giá trị, 100.000/Region và parameter policy (không hạ cấp ngược về Standard được). Dùng Secrets Manager (tối đa 64 KB mỗi version) cho credential cần xoay vòng tự động qua 4 bước `create_secret` (`AWSPENDING`), `set_secret`, `test_secret` và `finish_secret` (`AWSCURRENT`)."
+    },
+    "references": [
+      {
+        "title": "Standard and advanced parameter tiers",
+        "url": "https://docs.aws.amazon.com/systems-manager/latest/userguide/parameter-store-advanced-parameters.html"
+      },
+      {
+        "title": "Rotate AWS Secrets Manager secrets",
+        "url": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotating-secrets.html"
+      },
+      {
+        "title": "AWS Secrets Manager endpoints and quotas",
+        "url": "https://docs.aws.amazon.com/general/latest/gr/secretsmanager.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored from topics/3_1.json"
+      }
+    ]
+  },
+  {
+    "id": "AWS_C_3_1_011",
+    "task_id": "3.1",
+    "skill_id": "3.1.4",
+    "front": {
+      "en": "How does AWS AppConfig validate, gradually deploy, and roll back runtime configuration and feature flags?",
+      "vi": "AWS AppConfig kiểm tra hợp lệ, triển khai dần và rollback cấu hình runtime cùng feature flag như thế nào?"
+    },
+    "back": {
+      "en": "AppConfig separates runtime config and boolean or multi-variate feature flags (with user-segment targeting and percentage rollouts) from code deployments across Applications and Environments. Validators (JSON Schema or custom Lambda functions) reject invalid updates before rollout, while deployment strategies configure Growth Factor, Deployment Duration, and Bake Time and automatically halt and roll back if a linked Amazon CloudWatch alarm fires.",
+      "vi": "AppConfig tách biệt cấu hình runtime và feature flag dạng boolean hoặc đa biến (hỗ trợ nhắm mục tiêu theo phân khúc và chia phần trăm) khỏi việc triển khai mã qua Application và Environment. Validator (JSON Schema hoặc hàm Lambda tuỳ chỉnh) chặn cấu hình lỗi trước khi phát hành, còn deployment strategy điều chỉnh Growth Factor, Deployment Duration và Bake Time đồng thời tự động dừng và rollback nếu Amazon CloudWatch alarm liên kết kích hoạt."
+    },
+    "references": [
+      {
+        "title": "Creating feature flags in AWS AppConfig",
+        "url": "https://docs.aws.amazon.com/appconfig/latest/userguide/appconfig-creating-feature-flag-associations.html"
+      },
+      {
+        "title": "Understanding validators in AWS AppConfig",
+        "url": "https://docs.aws.amazon.com/appconfig/latest/userguide/understanding-validators.html"
+      },
+      {
+        "title": "Working with deployment strategies in AWS AppConfig",
+        "url": "https://docs.aws.amazon.com/appconfig/latest/userguide/working-with-deployment-strategies.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored from topics/3_1.json"
+      }
+    ]
+  },
+  {
+    "id": "AWS_C_3_1_012",
+    "task_id": "3.1",
+    "skill_id": "3.1.4",
+    "front": {
+      "en": "Which Lambda extensions cache AppConfig vs. Parameter Store/Secrets Manager values, and how do Lambda env vars compare to API Gateway stage variables?",
+      "vi": "Lambda extension nào cache giá trị từ AppConfig so với Parameter Store/Secrets Manager, và biến môi trường Lambda khác gì stage variable của API Gateway?"
+    },
+    "back": {
+      "en": "Use the AWS AppConfig Agent Lambda extension (`http://localhost:2772`) to cache AppConfig config, and the AWS Parameters and Secrets Lambda Extension (`http://localhost:2773`, requiring `X-Aws-Parameters-Secrets-Token` set from `AWS_SESSION_TOKEN`) to cache Parameter Store/Secrets Manager values. Lambda env vars store per-function KMS-encrypted config (4 KB combined limit), whereas API Gateway stage variables (`${stageVariables.variableName}`) provide per-stage (`dev`, `prod`) values to route to different Lambda aliases or HTTP backends; never put secrets in plaintext env vars or stage variables.",
+      "vi": "Dùng AWS AppConfig Agent Lambda extension (`http://localhost:2772`) để cache cấu hình AppConfig, và AWS Parameters and Secrets Lambda Extension (`http://localhost:2773`, bắt buộc header `X-Aws-Parameters-Secrets-Token` lấy từ `AWS_SESSION_TOKEN`) để cache giá trị Parameter Store/Secrets Manager. Biến môi trường Lambda lưu cấu hình theo hàm được mã hoá KMS (giới hạn tổng 4 KB), còn stage variable của API Gateway (`${stageVariables.variableName}`) truyền giá trị theo stage (`dev`, `prod`) để trỏ tới Lambda alias hoặc HTTP backend khác nhau; không bao giờ lưu secret trong biến môi trường thường hay stage variable."
+    },
+    "references": [
+      {
+        "title": "Using AWS AppConfig Agent with AWS Lambda",
+        "url": "https://docs.aws.amazon.com/appconfig/latest/userguide/appconfig-integration-lambda.html"
+      },
+      {
+        "title": "Use AWS Secrets Manager secrets in AWS Lambda functions",
+        "url": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/retrieving-secrets_lambda.html"
+      },
+      {
+        "title": "Using API Gateway stage variables",
+        "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/stage-variables.html"
+      },
+      {
+        "title": "Using AWS Lambda environment variables",
+        "url": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-envvars.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored from topics/3_1.json"
+      }
+    ]
+  },
+  {
+    "id": "AWS_C_3_1_013",
+    "task_id": "3.1",
+    "skill_id": "3.1.5",
+    "front": {
+      "en": "How do API Gateway Edge-optimized, Regional, and Private REST API endpoints differ, including ACM certificate Region rules for custom domains?",
+      "vi": "Các loại endpoint Edge-optimized, Regional và Private của API Gateway REST API khác nhau ra sao, kể cả quy tắc Region cho chứng chỉ ACM của custom domain?"
+    },
+    "back": {
+      "en": "An API deployment is exposed on a named stage (`https://{api-id}.execute-api.{region}.amazonaws.com/{stage}`). Edge-optimized endpoints (default) use an AWS-managed CloudFront distribution and require custom domain ACM certificates in `us-east-1`; Regional endpoints run in the API's Region (supporting your own CloudFront/ALB or Route 53 latency routing) and require ACM certificates in the same Region; Private endpoints are accessible only inside a VPC via an AWS PrivateLink interface VPC endpoint (supporting Private Custom Domain Names).",
+      "vi": "Một bản deployment của API được mở qua stage đặt tên (`https://{api-id}.execute-api.{region}.amazonaws.com/{stage}`). Endpoint Edge-optimized (mặc định) đi qua CloudFront do AWS quản lý và bắt buộc chứng chỉ ACM của custom domain nằm ở `us-east-1`; Regional endpoint chạy tại Region của API (hỗ trợ tự đặt CloudFront/ALB phía trước hoặc định tuyến Route 53 latency) và cần chứng chỉ ACM ở cùng Region; Private endpoint chỉ truy cập được từ trong VPC qua interface VPC endpoint dùng AWS PrivateLink (hỗ trợ Private Custom Domain Name)."
+    },
+    "references": [
+      {
+        "title": "Setting up a stage for a REST API in API Gateway",
+        "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/how-to-stage.html"
+      },
+      {
+        "title": "API endpoint types in Amazon API Gateway",
+        "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-control-access-upstream-api-endpoint-types.html"
+      },
+      {
+        "title": "Custom domain names for public REST APIs",
+        "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/how-to-custom-domains.html"
+      },
+      {
+        "title": "Custom domain names for private APIs",
+        "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-private-apis-custom-domain-names.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored from topics/3_1.json"
+      }
+    ]
+  },
+  {
+    "id": "AWS_C_3_1_014",
+    "task_id": "3.1",
+    "skill_id": "3.1.5",
+    "front": {
+      "en": "How do you restrict access to an API Gateway Private REST API, and how do stage caching and canary release deployments work?",
+      "vi": "Cách giới hạn truy cập vào Private REST API của API Gateway là gì, và stage caching cùng canary release deployment hoạt động ra sao?"
+    },
+    "back": {
+      "en": "Attach an API Gateway resource policy targeting `execute-api` ARNs with condition keys such as `aws:SourceVpce` or `aws:SourceVpc` so only authorized VPC endpoints or VPCs can invoke the Private API. Stage caching caches backend responses at the stage level (default TTL 300s, max 3600s; overridable per method, with specific query strings/headers as cache keys), whereas canary release deployments shift a `percentTraffic` slice on an existing stage to test a new deployment or stage variable overrides with shared or isolated caching.",
+      "vi": "Gắn resource policy của API Gateway trỏ tới ARN `execute-api` cùng condition key như `aws:SourceVpce` hoặc `aws:SourceVpc` để chỉ VPC endpoint hoặc VPC được phép mới gọi được Private API. Stage caching lưu cache phản hồi backend ở cấp stage (TTL mặc định 300 giây, tối đa 3600 giây; ghi đè được theo method, dùng query string/header làm cache key), còn canary release deployment chuyển một tỷ lệ `percentTraffic` trên stage hiện tại để thử nghiệm bản deployment mới hoặc stage variable ghi đè với cache dùng chung hoặc tách riêng."
+    },
+    "references": [
+      {
+        "title": "Private REST APIs in Amazon API Gateway",
+        "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-private-apis.html"
+      },
+      {
+        "title": "Control access to a REST API with resource policies",
+        "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-resource-policies.html"
+      },
+      {
+        "title": "Enable API Gateway caching for REST APIs",
+        "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-caching.html"
+      },
+      {
+        "title": "Set up an API Gateway canary release deployment",
+        "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/canary-release.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored from topics/3_1.json"
+      }
+    ]
+  },
+  {
+    "id": "AWS_C_3_1_015",
+    "task_id": "3.1",
+    "skill_id": "3.1.5",
+    "front": {
+      "en": "When should you choose an Amazon API Gateway REST API instead of an HTTP API?",
+      "vi": "Khi nào bạn nên chọn REST API thay vì HTTP API trong Amazon API Gateway?"
+    },
+    "back": {
+      "en": "Choose REST API when you need features that HTTP API does not support: stage-level response caching, Private API endpoints, usage plans and API keys, model-based request validation, or direct AWS WAF association. Choose HTTP API for lower latency and lower cost (~71% cheaper) when only lightweight JWT or IAM proxying is needed.",
+      "vi": "Chọn REST API khi cần các tính năng mà HTTP API không hỗ trợ: cache phản hồi cấp stage, Private API endpoint, usage plan và API key, kiểm tra hợp lệ request bằng model, hoặc gắn trực tiếp AWS WAF. Chọn HTTP API để có độ trễ thấp hơn và chi phí rẻ hơn (~71%) khi chỉ cần proxy nhẹ với xác thực JWT hoặc IAM."
+    },
+    "references": [
+      {
+        "title": "Choose between REST APIs and HTTP APIs",
+        "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-vs-rest.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored from topics/3_1.json"
+      }
+    ]
+  }
+]

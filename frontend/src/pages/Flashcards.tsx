@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { api, type Card, type SrsEntity } from '../api'
-import { Button, ErrorBox, Loading, Panel, SpeakButton, StatusBadge, readPref, writePref } from '../ui'
+import { Button, ErrorBox, Loading, Panel, SpeakButton, StatusBadge, jaTrack, readPref, useJaLevel, writePref } from '../ui'
 
 const RATINGS = [
   { id: 'again', label: 'Lại', key: '1', cls: 'bg-rose-600 hover:bg-rose-500' },
@@ -32,6 +32,8 @@ const hashEntity = () => {
 }
 
 export default function Flashcards() {
+  const [jaLevel] = useJaLevel()
+  const track = jaTrack(jaLevel)
   const [entity, setEntity] = useState<SrsEntity>(() => hashEntity() ?? readPref('srs.entity', 'vocabulary'))
   const [vocabDirection, setDirection] = useState<'jp_vi' | 'vi_jp'>(() => readPref('srs.direction', 'jp_vi'))
   const direction = entity === 'vocabulary' ? vocabDirection : 'jp_vi'   // grammar/kanji: one direction (ADR-021)
@@ -51,17 +53,26 @@ export default function Flashcards() {
   const [err, setErr] = useState<unknown>(null)
   const cram = mode === 'cram'
   const intensive = mode === 'intensive'   // SRS cấp tốc (ADR-030)
-  useEffect(() => { api.settings().then(s => setExamDate(s.exam_date)).catch(setErr) }, [])
+  useEffect(() => {
+    if (jaLevel === 'N4' && entity === 'number') setEntity('vocabulary')
+  }, [jaLevel, entity])
+  useEffect(() => {
+    if (jaLevel === 'N4') {
+      api.tracks().then(ts => setExamDate(ts.find(t => t.track === 'JLPT_N4')?.exam_date ?? null)).catch(setErr)
+    } else {
+      api.settings().then(s => setExamDate(s.exam_date)).catch(setErr)
+    }
+  }, [jaLevel])
   const ratings = cram ? CRAM_RATINGS : RATINGS
 
   const load = useCallback(() => {
     setQueue(null); setShown(false); setDone(0); setForgot(0)
-    const p = { direction, entity, lesson_from: lessonFrom, lesson_to: lessonTo }
+    const p = { direction, entity, lesson_from: lessonFrom, lesson_to: lessonTo, track }
     const req = cram ? api.cram({ ...p, source: cramSource, n: cramN })
       : api.due({ ...p, new_limit: newLimit, shuffle: shuffle ? 'true' : undefined, intensive: intensive ? 'true' : undefined })
         .then(q => (shuffle ? shuffled(q) : q))
     req.then(setQueue).catch(setErr)
-  }, [direction, newLimit, entity, cram, intensive, lessonFrom, lessonTo, shuffle, cramSource, cramN])
+  }, [direction, newLimit, entity, cram, intensive, lessonFrom, lessonTo, shuffle, cramSource, cramN, track])
   useEffect(() => { load() }, [load])
 
   const card = queue?.[0]
@@ -104,11 +115,11 @@ export default function Flashcards() {
   return (
     <div className="mx-auto max-w-2xl space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h1 className="text-xl font-semibold">Ôn tập SRS</h1>
+        <h1 className="text-xl font-semibold">Ôn tập SRS · {jaLevel}</h1>
         <div className="flex flex-wrap items-center gap-2 text-sm">
           <select aria-label="Loại thẻ" className="rounded-lg border border-slate-300 bg-white px-2 py-1 dark:border-slate-700 dark:bg-slate-900"
             value={entity} onChange={e => { const v = e.target.value as SrsEntity; setEntity(v); writePref('srs.entity', v) }}>
-            {ENTITIES.map(([k, l]) => <option key={k} value={k}>{l}</option>)}
+            {ENTITIES.filter(([k]) => jaLevel === 'N5' || k !== 'number').map(([k, l]) => <option key={k} value={k}>{l}</option>)}
           </select>
           {entity === 'vocabulary' && <select aria-label="Chiều ôn" className="rounded-lg border border-slate-300 bg-white px-2 py-1 dark:border-slate-700 dark:bg-slate-900"
             value={direction} onChange={e => { const v = e.target.value as 'jp_vi' | 'vi_jp'; setDirection(v); writePref('srs.direction', v) }}>
@@ -153,7 +164,9 @@ export default function Flashcards() {
           {intensive && <>
             <label className="flex items-center gap-1">Ngày thi
               <input type="date" value={examDate ?? ''} aria-label="Ngày thi" className="rounded-lg border border-slate-300 bg-white px-2 py-1 dark:border-slate-700 dark:bg-slate-900"
-                onChange={e => api.saveSettings({ exam_date: e.target.value || null }).then(s => setExamDate(s.exam_date)).catch(setErr)} />
+                onChange={e => (jaLevel === 'N4'
+                  ? api.saveTrack('JLPT_N4', { exam_date: e.target.value || null }).then(t => setExamDate(t.exam_date))
+                  : api.saveSettings({ exam_date: e.target.value || null }).then(s => setExamDate(s.exam_date))).catch(setErr)} />
             </label>
             <p className="basis-full text-right text-xs text-slate-500">
               {examDate && daysUntil(examDate) > 0 ? `Còn ${daysUntil(examDate)} ngày. ` : ''}

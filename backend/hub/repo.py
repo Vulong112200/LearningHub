@@ -4,7 +4,7 @@ import json
 import sqlite3
 from datetime import datetime, timedelta, timezone
 
-from .learning import srs
+from .learning import profiles, srs
 from .learning.analytics import active_seconds
 
 TZ = timezone(timedelta(hours=7))  # learner's timezone (Vietnam)
@@ -119,10 +119,13 @@ def get_vocab(conn, vid: str) -> dict | None:
 
 
 def list_vocab(conn, q=None, lesson=None, status=None, pos=None, deck=None, include_archived=False,
-               limit=200, offset=0) -> tuple[list[dict], int]:
+               limit=200, offset=0, level: str | None = None) -> tuple[list[dict], int]:
     where, args = ["1=1"], []
     if not include_archived:
         where.append("archived=0")
+    if level:
+        where.append("level=?")
+        args.append(level)
     if q:
         where.append("(word LIKE ? OR reading LIKE ? OR romaji LIKE ? OR meaning_vi LIKE ? OR han_viet LIKE ?)")
         args += [f"%{q}%"] * 5
@@ -158,10 +161,11 @@ def next_vocab_id(conn) -> str:
     return f"VOC_{(r or 0) + 1:06d}"
 
 
-def vocab_decks(conn) -> list[dict]:
+def vocab_decks(conn, level: str | None = None) -> list[dict]:
+    w, args = _track_sql(level, "level")
     return rows(conn.execute(
-        "SELECT deck, lesson_number, COUNT(*) AS n FROM vocabulary WHERE archived=0 "
-        "GROUP BY deck ORDER BY COALESCE(lesson_number, 999), deck"))
+        f"SELECT deck, lesson_number, COUNT(*) AS n FROM vocabulary WHERE archived=0{w} "
+        "GROUP BY deck ORDER BY COALESCE(lesson_number, 999), deck", args))
 
 
 # ---------- SRS ----------
@@ -211,23 +215,26 @@ def _card_view(r: dict) -> dict:
     return r
 
 
-def _srs_base(entity: str, lesson_from: int | None, lesson_to: int | None) -> tuple[str, list, str]:
-    """SELECT ... WHERE active AND entity AND direction AND lesson range; params after: [entity, direction, *lesson]."""
+def _srs_base(entity: str, lesson_from: int | None, lesson_to: int | None, track: str | None = None) -> tuple[str, list, str]:
+    """SELECT ... WHERE active AND entity AND direction AND track AND lesson range; params after: [entity, direction, *track, *lesson]."""
     cols, join, active, order = SRS_ENTITIES[entity]
     alias = join.split()[1]
     sql = (f"SELECT c.*, {cols} FROM srs_cards c JOIN {join} AND c.entity_type=? "
            f"WHERE {active} AND c.direction=? ")
     la: list = []
+    if track:
+        sql += "AND c.track=? "
+        la.append(track)
     if entity in ("vocabulary", "grammar") and (lesson_from is not None or lesson_to is not None):   # kanji have no lesson
         sql += f"AND {alias}.lesson_number BETWEEN ? AND ? "
-        la = [lesson_from if lesson_from is not None else 0, lesson_to if lesson_to is not None else 999]
+        la += [lesson_from if lesson_from is not None else 0, lesson_to if lesson_to is not None else 999]
     return sql, la, order
 
 
 def due_cards(conn, direction: str, new_limit: int = 20, lesson_from: int | None = None,
               lesson_to: int | None = None, limit: int = 1000, entity: str = "vocabulary",
-              shuffle: bool = False, intensive: bool = False) -> list[dict]:
-    base, la, order = _srs_base(entity, lesson_from, lesson_to)
+              shuffle: bool = False, intensive: bool = False, track: str | None = None) -> list[dict]:
+    base, la, order = _srs_base(entity, lesson_from, lesson_to, track)
     # SRS cấp tốc (ADR-030): due by the compressed ladder (streak -> gap) even if normal SM-2 booked it later
     t = now()
     ladder = ("OR c.last_studied<=CASE " + " ".join(
@@ -236,9 +243,10 @@ def due_cards(conn, direction: str, new_limit: int = 20, lesson_from: int | None
         f" ELSE '{iso(t - timedelta(days=srs.INTENSIVE_MAX))}' END") if intensive else ""
     due = rows(conn.execute(base + f"AND c.due_at IS NOT NULL AND (c.due_at<=? {ladder}) ORDER BY c.due_at LIMIT ?",
                             [entity, direction, *la, iso(t), limit]))
+    tw, ta = _track_sql(track)
     new_today = conn.execute(
-        "SELECT COUNT(*) FROM srs_cards WHERE entity_type=? AND direction=? AND first_studied>=?",
-        (entity, direction, iso(now().replace(hour=0, minute=0, second=0, microsecond=0)))).fetchone()[0]
+        f"SELECT COUNT(*) FROM srs_cards WHERE entity_type=? AND direction=?{tw} AND first_studied>=?",
+        (entity, direction, *ta, iso(now().replace(hour=0, minute=0, second=0, microsecond=0)))).fetchone()[0]
     remaining_new = max(0, new_limit - new_today)
     new = rows(conn.execute(base + f"AND c.due_at IS NULL ORDER BY {'RANDOM()' if shuffle else order} LIMIT ?",
                             [entity, direction, *la, remaining_new])) if remaining_new else []
@@ -256,8 +264,8 @@ CRAM_SOURCES = {   # source -> (extra filter, order): off-schedule review before
 
 
 def cram_cards(conn, entity: str, direction: str, source: str, n: int,
-               lesson_from: int | None = None, lesson_to: int | None = None) -> list[dict]:
-    base, la, _ = _srs_base(entity, lesson_from, lesson_to)
+               lesson_from: int | None = None, lesson_to: int | None = None, track: str | None = None) -> list[dict]:
+    base, la, _ = _srs_base(entity, lesson_from, lesson_to, track)
     where, order = CRAM_SOURCES[source]
     return [_card_view(r) for r in rows(conn.execute(base + where + f"ORDER BY {order} LIMIT ?",
                                                      [entity, direction, *la, n]))]
@@ -321,20 +329,21 @@ def dashboard(conn, track: str = "JLPT_N5") -> dict:
     def kv(sql, *a):
         return {r[0]: r[1] for r in conn.execute(sql, a)}
     today = now().date().isoformat()
+    level = profiles.get(track)["level"] if track in profiles.PROFILES else track.removeprefix("JLPT_")
     return {
-        "level": track.removeprefix("JLPT_"),
+        "level": level,
         "track": track,
-        "vocabulary_by_status": kv("SELECT verification_status, COUNT(*) FROM vocabulary WHERE archived=0 GROUP BY 1"),
+        "vocabulary_by_status": kv("SELECT verification_status, COUNT(*) FROM vocabulary WHERE archived=0 AND level=? GROUP BY 1", level),
         "vocabulary_verified_by": kv("SELECT COALESCE(verified_by,'none'), COUNT(*) FROM vocabulary "
-                                     "WHERE archived=0 AND verification_status='verified' GROUP BY 1"),
-        "cards_by_status": kv(f"SELECT status, COUNT(*) FROM srs_cards WHERE {VOC} AND direction='jp_vi' GROUP BY 1"),
-        "cards_by_status_vi_jp": kv(f"SELECT status, COUNT(*) FROM srs_cards WHERE {VOC} AND direction='vi_jp' GROUP BY 1"),
-        "due_now": kv(f"SELECT direction, COUNT(*) FROM srs_cards WHERE {VOC} AND due_at IS NOT NULL AND due_at<=? "
-                      "GROUP BY 1", iso()),
-        "cards_by_entity": {e: kv("SELECT status, COUNT(*) FROM srs_cards WHERE entity_type=? AND direction='jp_vi' "
-                                  "GROUP BY 1", e) for e in SRS_ENTITIES},
-        "due_by_entity": kv("SELECT entity_type, COUNT(*) FROM srs_cards WHERE due_at IS NOT NULL AND due_at<=? "
-                            "GROUP BY 1", iso()),
+                                     "WHERE archived=0 AND verification_status='verified' AND level=? GROUP BY 1", level),
+        "cards_by_status": kv(f"SELECT status, COUNT(*) FROM srs_cards WHERE {VOC} AND direction='jp_vi' AND track=? GROUP BY 1", track),
+        "cards_by_status_vi_jp": kv(f"SELECT status, COUNT(*) FROM srs_cards WHERE {VOC} AND direction='vi_jp' AND track=? GROUP BY 1", track),
+        "due_now": kv(f"SELECT direction, COUNT(*) FROM srs_cards WHERE {VOC} AND track=? AND due_at IS NOT NULL AND due_at<=? "
+                      "GROUP BY 1", track, iso()),
+        "cards_by_entity": {e: kv("SELECT status, COUNT(*) FROM srs_cards WHERE entity_type=? AND direction='jp_vi' AND track=? "
+                                  "GROUP BY 1", e, track) for e in SRS_ENTITIES},
+        "due_by_entity": kv("SELECT entity_type, COUNT(*) FROM srs_cards WHERE track=? AND due_at IS NOT NULL AND due_at<=? "
+                            "GROUP BY 1", track, iso()),
         "reviews_today": conn.execute("SELECT COUNT(*) FROM review_log JOIN srs_cards USING (card_id) "
                                       "WHERE reviewed_at>=? AND track=?", (today, track)).fetchone()[0],
         "correct_today": conn.execute("SELECT COUNT(*) FROM review_log JOIN srs_cards USING (card_id) "
@@ -343,15 +352,15 @@ def dashboard(conn, track: str = "JLPT_N5") -> dict:
         "questions_by_status": kv("SELECT q.verification_status, COUNT(*) FROM questions q JOIN exams e USING (exam_id) "
                                   "WHERE e.track=? GROUP BY 1", track),
         "exam": exam_stats(conn, track),
-        "grammar_by_status": kv("SELECT verification_status, COUNT(*) FROM grammar GROUP BY 1"),
-        "kanji_by_status": kv("SELECT verification_status, COUNT(*) FROM kanji GROUP BY 1"),
+        "grammar_by_status": kv("SELECT verification_status, COUNT(*) FROM grammar WHERE level=? GROUP BY 1", level),
+        "kanji_by_status": kv("SELECT verification_status, COUNT(*) FROM kanji WHERE level=? GROUP BY 1", level),
         "sources_by_access": kv("SELECT COALESCE(access_status,'unchecked'), COUNT(*) FROM sources GROUP BY 1"),
         "open_issues": kv("SELECT severity, COUNT(*) FROM validation_issues WHERE resolved=0 GROUP BY 1"),
         "weak_lessons": rows(conn.execute(
             "SELECT v.lesson_number, v.deck, SUM(c.incorrect_count) AS wrong, SUM(c.correct_count) AS right "
             "FROM srs_cards c JOIN vocabulary v ON v.id=c.entity_id AND c.entity_type='vocabulary' "
-            "WHERE c.review_count>0 GROUP BY v.deck HAVING wrong>0 "
-            "ORDER BY CAST(wrong AS REAL)/(wrong+right) DESC LIMIT 5")),
+            "WHERE c.review_count>0 AND c.track=? GROUP BY v.deck HAVING wrong>0 "
+            "ORDER BY CAST(wrong AS REAL)/(wrong+right) DESC LIMIT 5", (track,))),
     }
 
 
@@ -405,10 +414,11 @@ def exam_overview(conn, track: str = "JLPT_N5") -> dict:
 def questions_where(conn, exam_id=None, section=None, mondai_type=None, exam_type=None, ids=None,
                     grammar_id=None, grammar_lessons=None, categories=None, track=None) -> list[dict]:
     sql, args = f"SELECT q.* FROM questions q JOIN exams e ON e.exam_id=q.exam_id WHERE q.{LIVE_Q}", []
-    if grammar_lessons:     # lesson numbers; points with no lesson count as 26. Passages excluded: never split a passage
+    if grammar_lessons:     # lesson numbers; points with no lesson map to track supplement (26 for N5, 51 for N4)
+        sup_lesson = (profiles.lesson_range(track) or (1, 26))[1]
         sql += (" AND q.passage_id IS NULL AND json_extract(q.extra_json,'$.grammar_id') IN "
-                f"(SELECT id FROM grammar WHERE COALESCE(lesson_number, 26) IN ({','.join('?' * len(grammar_lessons))}))")
-        args += list(grammar_lessons)
+                f"(SELECT id FROM grammar WHERE COALESCE(lesson_number, ?) IN ({','.join('?' * len(grammar_lessons))}))")
+        args += [sup_lesson, *grammar_lessons]
     for col, val in (("q.exam_id", exam_id), ("q.section", section), ("q.mondai_type", mondai_type),
                      ("e.exam_type", exam_type), ("json_extract(q.extra_json,'$.grammar_id')", grammar_id),
                      ("e.track", track)):

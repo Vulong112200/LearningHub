@@ -1,6 +1,6 @@
 # HANDOFF — tiếp tục phát triển Learning Hub
 
-Cập nhật: 2026-12-07, cuối phiên 20. Dành cho phiên tiếp theo mở project `D:\LearningHub` (và người dùng).
+Cập nhật: 2026-12-07, phiên 22. Dành cho phiên tiếp theo mở project `D:\LearningHub` (và người dùng).
 
 Thứ tự đọc:
 1. File này.
@@ -16,14 +16,13 @@ Thứ tự đọc:
   - Backend `backend/hub/modules/progress/{logic,store,router}.py` (`/api/progress/*`: tổng hợp tuần × track, CRUD phiên học/lab/điểm ngoài, self-explain, Weekly Review, export JSON/CSV theo entity `StudySession`/`ExamAttempt`/`Certification`/`Review`);
   - Frontend `frontend/src/modules/progress/Progress.tsx` (`#/progress/overview`, gắn vào thanh module);
   - Test `backend/tests/test_progress.py` (4 test xanh).
-- **Phase 2 (AWS DVA-C03) — hạ tầng & UI xong** (ADR-038), **đang chờ biên soạn nội dung**:
-  - Bảng `lessons`, `cards`;
-  - `data/normalized/cert/aws_dva_c03/exam_guide.json` (chính thức 4 domain, 12 task, 72 skill, 11 nhóm dịch vụ, song ngữ `en`/`vi`) + `AUTHORING_BRIEF.md`;
-  - Backend `backend/hub/modules/cert/{content,importer,router}.py` + lệnh CLI `python -m hub cert-check` và `python -m hub cert-import AWS_DVA_C03`;
-  - Frontend `frontend/src/modules/cert/{CertOverview,CertLessons,CertFlashcards,CertExam,CertLabs}.tsx` (`#/cert/*`, gắn vào thanh module), `Exam.tsx` hỗ trợ toggle dịch VI song ngữ;
-  - Test `backend/tests/test_cert.py` (4 test xanh);
-  - Đã có 8 bài học Task 2.2 (`data/normalized/cert/aws_dva_c03/topics/2_2.json`, 0 lỗi `cert-check`).
-- **Việc tiếp theo**: biên soạn nội dung AWS DVA-C03 cho 11 task còn lại (`topics/*.json`), `flashcards/*.json`, và ≥300 câu tình huống (`questions/*.json` + 2 AI giải mù `data/normalized/ai_review/aws_dva_c03_questions_review.json`), sau đó chạy `cert-check` + `cert-import AWS_DVA_C03`. Tiếp theo là Phase 3 JLPT N4 (07/2027), Phase 4 VSTEP B1, Phase 5 nhập Udemy.
+- **Phase 2 (AWS DVA-C03) xong** (ADR-038):
+  - Hạ tầng: bảng `lessons`, `cards`; `exam_guide.json` (4 domain, 12 task, 72 skill, 11 nhóm dịch vụ) + `AUTHORING_BRIEF.md`; `modules/cert/{content,importer,router}.py`; CLI `cert-check` / `cert-import`; giao diện 5 màn `#/cert/*`; `Exam.tsx` hỗ trợ toggle dịch VI; test `test_cert.py` (4 test xanh).
+  - Nội dung đầy đủ (phiên 21): **73 bài học** phủ **72/72 skill** (`topics/*.json`), **216 thẻ SRS song ngữ** (`flashcards/*.json`, 3 thẻ/skill), **308 câu tình huống song ngữ** (`questions/*.json`, 92/80/68/68 theo trọng số domain, 79 câu chọn nhiều `(Choose TWO.)`).
+  - Kiểm chứng: `python -m hub cert-check` báo `errors: 0`; 2 lượt AI giải mù độc lập đạt **308/308 khớp đáp án** (`data/normalized/ai_review/aws_dva_c03_questions_review.json`); `python -m hub cert-import AWS_DVA_C03` nhập `73/73` bài học, `216/216` thẻ (+216 SRS), `308/308` câu hỏi ở trạng thái `verified` (`needs_review: 0`).
+- **Phase 3 JLPT N4 — nền xong** (phiên 22, ADR-039): chọn cấp N5/N4, `hub n4-check`/`n4-import`, nội dung AI (106 ngữ pháp, 181 kanji, 486 từ, 40 câu đọc) đã nhập DB thật. Còn: bổ sung từ vựng (mới phủ 350/668 danh sách JLPT N4), rà soát 2 vòng kanji + từ vựng, ngân hàng câu ngữ pháp N4.
+- **Phase 4 VSTEP B1 — bản đầu xong** (phiên 22, ADR-040): `#/en/*`, `hub en-check`/`en-import`, 75 câu L/R + 21 đề W/S + 160 thẻ đã nhập DB. **Phase 5**: skill `/tao-cau-hoi`, `/cham-viet-vstep`, `/nhap-udemy` đã có; chờ người dùng đưa nội dung Udemy.
+- **Việc tiếp theo (trước đây)**: **Phase 3 JLPT N4** (07/2027: đối chiếu mốc đỗ trên `jlpt.jp`, gỡ cứng N5 trong backend, UI chọn cấp N5/N4, dữ liệu Minna 26–50), **Phase 4 Tiếng Anh VSTEP B1** (`#/en/*`), **Phase 5 nhập Udemy**. (Nếu đổi tên thư mục trên máy chính: đóng IDE, đổi `D:\Japanese` → `D:\LearningHub` và cập nhật shortcut "Learning Hub").
 
 ## 2. Quyết định người dùng đã chốt (đừng hỏi lại)
 | Ngày | Quyết định |

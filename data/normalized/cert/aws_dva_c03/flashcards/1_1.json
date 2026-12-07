@@ -1,0 +1,908 @@
+[
+  {
+    "id": "AWS_C_1_1_001",
+    "task_id": "1.1",
+    "skill_id": "1.1.1",
+    "front": {
+      "en": "When decoupling with Amazon SQS, when should you choose a FIFO queue over a Standard queue, and which parameters enforce ordering and deduplication?",
+      "vi": "Khi tách rời thành phần bằng Amazon SQS, khi nào nên chọn FIFO queue thay vì Standard queue, và dùng tham số nào để bảo đảm thứ tự và chống trùng?"
+    },
+    "back": {
+      "en": "Choose a FIFO queue when strict First-In-First-Out ordering and exactly-once processing are required (Standard queues offer nearly unlimited throughput, at-least-once delivery, and best-effort ordering). FIFO queues use MessageGroupId for ordering within a group and MessageDeduplicationId for deduplication.",
+      "vi": "Chọn FIFO queue khi cần đúng thứ tự vào-trước-ra-trước và xử lý đúng một lần (Standard queue cho throughput gần như không giới hạn, giao hàng ít nhất một lần và thứ tự cố gắng tối đa). FIFO queue dùng MessageGroupId để giữ thứ tự theo nhóm và MessageDeduplicationId để loại bỏ trùng lặp."
+    },
+    "references": [
+      {
+        "title": "Amazon SQS FIFO queues",
+        "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/FIFO-queues.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored from topics/1_1.json"
+      }
+    ]
+  },
+  {
+    "id": "AWS_C_1_1_002",
+    "task_id": "1.1",
+    "skill_id": "1.1.1",
+    "front": {
+      "en": "What are the default and maximum values for Amazon SQS VisibilityTimeout, message retention, payload size, and long polling WaitTimeSeconds?",
+      "vi": "Giá trị mặc định và tối đa của VisibilityTimeout, thời gian lưu message, kích thước payload và WaitTimeSeconds (long polling) trong Amazon SQS là bao nhiêu?"
+    },
+    "back": {
+      "en": "VisibilityTimeout: default 30 seconds, configurable from 0 seconds to 12 hours. Retention: default 4 days, configurable from 1 minute to 14 days. Payload limit: 1 MiB (store larger payloads in Amazon S3 with the SQS Extended Client Library). Long polling: WaitTimeSeconds > 0 up to 20 seconds.",
+      "vi": "VisibilityTimeout: mặc định 30 giây, cấu hình từ 0 giây đến 12 giờ. Thời gian lưu: mặc định 4 ngày, từ 1 phút đến 14 ngày. Kích thước payload tối đa: 1 MiB (dữ liệu lớn hơn lưu trên Amazon S3 kèm SQS Extended Client Library). Long polling: WaitTimeSeconds > 0, tối đa 20 giây."
+    },
+    "references": [
+      {
+        "title": "Amazon SQS visibility timeout",
+        "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html"
+      },
+      {
+        "title": "Amazon SQS message quotas",
+        "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-message-quotas.html"
+      },
+      {
+        "title": "Amazon SQS short and long polling",
+        "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-short-and-long-polling.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored from topics/1_1.json"
+      }
+    ]
+  },
+  {
+    "id": "AWS_C_1_1_003",
+    "task_id": "1.1",
+    "skill_id": "1.1.1",
+    "front": {
+      "en": "How do you broadcast one message to multiple independent consumers with durable buffering, and how do you isolate repeatedly failing SQS messages?",
+      "vi": "Làm thế nào để phát một thông điệp tới nhiều consumer độc lập có bộ đệm bền vững, và cách cô lập các message SQS lỗi lặp lại?"
+    },
+    "back": {
+      "en": "Use the Amazon SNS + Amazon SQS fan-out pattern: publish to an SNS topic and subscribe a separate SQS queue per microservice (use SNS FIFO + SQS FIFO when strict ordering is required). To isolate poison messages, attach an SQS Dead-Letter Queue (DLQ) via a redrive policy with maxReceiveCount.",
+      "vi": "Dùng mô hình fan-out Amazon SNS + Amazon SQS: gửi thông điệp vào một SNS topic và cho mỗi microservice đăng ký một SQS queue riêng (dùng SNS FIFO + SQS FIFO nếu cần giữ đúng thứ tự). Để cô lập poison message, gắn Dead-Letter Queue (DLQ) qua redrive policy với tham số maxReceiveCount."
+    },
+    "references": [
+      {
+        "title": "Common Amazon SNS scenarios: Fan-out and asynchronous processing with SQS",
+        "url": "https://docs.aws.amazon.com/sns/latest/dg/sns-common-scenarios.html#sns-sqs-asynchronous-processing"
+      },
+      {
+        "title": "Amazon SQS dead-letter queues",
+        "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored from topics/1_1.json"
+      }
+    ]
+  },
+  {
+    "id": "AWS_C_1_1_004",
+    "task_id": "1.1",
+    "skill_id": "1.1.2",
+    "front": {
+      "en": "What is the maximum integration timeout for Amazon API Gateway REST APIs and HTTP APIs, and what happens if a synchronous Lambda backend exceeds it?",
+      "vi": "Timeout tích hợp tối đa của Amazon API Gateway REST API và HTTP API là bao nhiêu, và điều gì xảy ra nếu hàm Lambda đồng bộ chạy vượt ngưỡng đó?"
+    },
+    "back": {
+      "en": "Amazon API Gateway enforces a maximum integration timeout of 29 seconds for REST APIs (and 30 seconds for HTTP APIs). Even though AWS Lambda can run up to 15 minutes, a synchronous API Gateway call exceeding this limit returns HTTP 504 Gateway Timeout to the client.",
+      "vi": "Amazon API Gateway giới hạn timeout tích hợp tối đa 29 giây cho REST API (và 30 giây cho HTTP API). Dù hàm AWS Lambda chạy được tới 15 phút, lời gọi đồng bộ vượt ngưỡng này sẽ trả về lỗi HTTP 504 Gateway Timeout cho client."
+    },
+    "references": [
+      {
+        "title": "Amazon API Gateway quotas and important notes",
+        "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/limits.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored from topics/1_1.json"
+      }
+    ]
+  },
+  {
+    "id": "AWS_C_1_1_005",
+    "task_id": "1.1",
+    "skill_id": "1.1.2",
+    "front": {
+      "en": "How do you configure an API Gateway REST API to invoke Lambda asynchronously, and when should you use REST API response streaming instead?",
+      "vi": "Làm thế nào cấu hình API Gateway REST API gọi Lambda bất đồng bộ, và khi nào nên dùng REST API response streaming?"
+    },
+    "back": {
+      "en": "For fire-and-forget async invocation, set the integration request header X-Amz-Invocation-Type to 'Event' (returns HTTP 202 Accepted immediately; default sync is RequestResponse). Use REST API response streaming with Lambda proxy integrations when a synchronous client needs progressive chunks (e.g., LLM tokens or large downloads) beyond 29 seconds.",
+      "vi": "Với tác vụ bất đồng bộ fire-and-forget, đặt header integration request X-Amz-Invocation-Type là 'Event' (trả ngay HTTP 202 Accepted; mặc định đồng bộ là RequestResponse). Dùng REST API response streaming với Lambda proxy khi client đồng bộ cần nhận dữ liệu từng phần (như token LLM hoặc tải file lớn) vượt quá 29 giây."
+    },
+    "references": [
+      {
+        "title": "Set up asynchronous invocation of the backend Lambda function",
+        "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/set-up-lambda-asynchronous-invocation.html"
+      },
+      {
+        "title": "Response streaming for REST APIs in API Gateway",
+        "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/rest-api-response-streaming.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored from topics/1_1.json"
+      }
+    ]
+  },
+  {
+    "id": "AWS_C_1_1_006",
+    "task_id": "1.1",
+    "skill_id": "1.1.2",
+    "front": {
+      "en": "When orchestrating workflows with AWS Step Functions, when should you choose Standard workflows vs. Express workflows?",
+      "vi": "Khi điều phối quy trình bằng AWS Step Functions, khi nào chọn Standard workflow và khi nào chọn Express workflow?"
+    },
+    "back": {
+      "en": "Choose Standard workflows for long-running (up to 1 year), auditable, exactly-once asynchronous orchestrations. Choose Express workflows (synchronous or asynchronous, up to 5 minutes) for high-volume, short-lived event processing or synchronous microservices orchestration behind API Gateway.",
+      "vi": "Chọn Standard workflow cho điều phối bất đồng bộ chạy dài (tối đa 1 năm), lưu lịch sử kiểm toán và thực thi đúng một lần. Chọn Express workflow (hỗ trợ cả đồng bộ và bất đồng bộ, tối đa 5 phút) cho xử lý sự kiện lưu lượng cao, ngắn hạn hoặc điều phối microservice đồng bộ sau API Gateway."
+    },
+    "references": [
+      {
+        "title": "Choosing workflow type in Step Functions",
+        "url": "https://docs.aws.amazon.com/step-functions/latest/dg/concepts-standard-vs-express.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored from topics/1_1.json"
+      }
+    ]
+  },
+  {
+    "id": "AWS_C_1_1_007",
+    "task_id": "1.1",
+    "skill_id": "1.1.3",
+    "front": {
+      "en": "Why do AWS SDKs pair exponential backoff with jitter when retrying transient errors and throttling exceptions?",
+      "vi": "Vì sao AWS SDK kết hợp exponential backoff với jitter khi retry lỗi tạm thời và lỗi throttling?"
+    },
+    "back": {
+      "en": "Exponential backoff spaces out retries over increasing intervals, while jitter adds randomized delay so concurrent clients do not retry in lockstep and create a thundering herd against a recovering endpoint.",
+      "vi": "Exponential backoff giãn dần khoảng thời gian chờ giữa các lần thử lại, còn jitter thêm độ trễ ngẫu nhiên để các client đồng thời không retry cùng một nhịp gây ra hiện tượng thundering herd làm quá tải lại dịch vụ đang phục hồi."
+    },
+    "references": [
+      {
+        "title": "Retry behavior - AWS SDKs and Tools Reference Guide",
+        "url": "https://docs.aws.amazon.com/sdkref/latest/guide/feature-retry-behavior.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored from topics/1_1.json"
+      }
+    ]
+  },
+  {
+    "id": "AWS_C_1_1_008",
+    "task_id": "1.1",
+    "skill_id": "1.1.3",
+    "front": {
+      "en": "How do AWS SDK Standard and Adaptive retry modes differ, and what are the default Standard mode attempt and token-bucket limits?",
+      "vi": "Chế độ retry Standard và Adaptive trong AWS SDK khác nhau thế nào, và giới hạn mặc định của chế độ Standard là gì?"
+    },
+    "back": {
+      "en": "Standard (default) allows 3 total attempts (4 for DynamoDB) and enforces a client-side token bucket (500 tokens default; throttling deducts 5, other transient errors deduct 14, success replenishes 1) to fail fast during sustained outages. Adaptive extends Standard with a client-side rate limiter that paces outgoing requests when throttling rises.",
+      "vi": "Standard (mặc định) thử tối đa 3 lần (4 lần với DynamoDB) và dùng token bucket phía client (mặc định 500 token; lỗi throttling trừ 5, lỗi tạm thời khác trừ 14, gọi thành công hồi 1) để fail fast khi sự cố kéo dài. Adaptive mở rộng thêm bộ giới hạn tốc độ phía client để điều tiết tốc độ gửi request khi tỷ lệ throttling tăng."
+    },
+    "references": [
+      {
+        "title": "Retry behavior - AWS SDKs and Tools Reference Guide",
+        "url": "https://docs.aws.amazon.com/sdkref/latest/guide/feature-retry-behavior.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored from topics/1_1.json"
+      }
+    ]
+  },
+  {
+    "id": "AWS_C_1_1_009",
+    "task_id": "1.1",
+    "skill_id": "1.1.3",
+    "front": {
+      "en": "How can an application implement graceful degradation and static stability using feature flags without calling AWS control planes on every request?",
+      "vi": "Làm thế nào để ứng dụng triển khai graceful degradation và static stability bằng feature flag mà không phải gọi AWS control plane ở mỗi request?"
+    },
+    "back": {
+      "en": "Use AWS AppConfig feature flags via the AWS AppConfig Agent (ECS/EKS) or AWS AppConfig Lambda Extension. The agent polls AppConfig in the background and caches the last known good configuration locally, so the application serves safe defaults or disables non-critical features even if AppConfig is unreachable.",
+      "vi": "Dùng feature flag của AWS AppConfig qua AWS AppConfig Agent (ECS/EKS) hoặc AWS AppConfig Lambda Extension. Agent tự poll ngầm và cache bản cấu hình tốt gần nhất tại local, giúp ứng dụng dùng giá trị dự phòng an toàn hoặc tắt tính năng không thiết yếu ngay cả khi không kết nối được AppConfig."
+    },
+    "references": [
+      {
+        "title": "Retrieving feature flags - AWS AppConfig",
+        "url": "https://docs.aws.amazon.com/appconfig/latest/userguide/appconfig-retrieving-feature-flags.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored from topics/1_1.json"
+      }
+    ]
+  },
+  {
+    "id": "AWS_C_1_1_010",
+    "task_id": "1.1",
+    "skill_id": "1.1.4",
+    "front": {
+      "en": "How can an Amazon API Gateway REST API reject malformed requests before invoking the backend Lambda function?",
+      "vi": "Làm thế nào để REST API của Amazon API Gateway từ chối request sai định dạng trước khi gọi hàm Lambda ở backend?"
+    },
+    "back": {
+      "en": "Define JSON Schema models and attach a RequestValidator configured to validate the request body, request parameters (query strings and headers), or both. Invalid requests are rejected at the gateway with HTTP 400 Bad Request, saving backend compute cost.",
+      "vi": "Khai báo model JSON Schema và gắn RequestValidator để kiểm tra request body, tham số (query string và header) hoặc cả hai. Request không hợp lệ bị từ chối ngay tại gateway với mã HTTP 400 Bad Request, giúp tiết kiệm chi phí tính toán ở backend."
+    },
+    "references": [
+      {
+        "title": "Enable request validation in API Gateway",
+        "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-method-request-validation.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored from topics/1_1.json"
+      }
+    ]
+  },
+  {
+    "id": "AWS_C_1_1_011",
+    "task_id": "1.1",
+    "skill_id": "1.1.4",
+    "front": {
+      "en": "When transforming API Gateway requests and responses, when must you choose a REST API over an HTTP API?",
+      "vi": "Khi cần biến đổi request và response ở API Gateway, trường hợp nào bắt buộc phải chọn REST API thay vì HTTP API?"
+    },
+    "back": {
+      "en": "Choose a REST API when you need Velocity Template Language (VTL) mapping templates (with $input, $context, and $stageVariables) to transform request/response bodies or native JSON Schema RequestValidator models. HTTP APIs offer lower latency and cost and support Parameter Mappings (headers, query strings, path), but do not support VTL body transformations.",
+      "vi": "Chọn REST API khi cần VTL mapping template (với $input, $context, $stageVariables) để biến đổi body request/response hoặc cần RequestValidator theo JSON Schema. HTTP API có độ trễ/chi phí thấp hơn và hỗ trợ Parameter Mapping (header, query string, path), nhưng không hỗ trợ biến đổi body bằng VTL."
+    },
+    "references": [
+      {
+        "title": "Mapping template transformations for REST APIs in API Gateway",
+        "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/rest-api-data-transformations.html"
+      },
+      {
+        "title": "API Gateway mapping template and access logging variable reference",
+        "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-mapping-template-reference.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored from topics/1_1.json"
+      }
+    ]
+  },
+  {
+    "id": "AWS_C_1_1_012",
+    "task_id": "1.1",
+    "skill_id": "1.1.4",
+    "front": {
+      "en": "What is the maximum payload size for API Gateway REST/HTTP APIs (and WebSocket APIs), and how should you handle larger payloads?",
+      "vi": "Kích thước payload tối đa của API Gateway REST/HTTP API (và WebSocket API) là bao nhiêu, và xử lý dữ liệu lớn hơn thế nào?"
+    },
+    "back": {
+      "en": "API Gateway REST and HTTP APIs enforce a maximum payload size of 10 MB per request/response (WebSocket APIs limit messages to 128 KB with 32 KB frames). For payloads larger than 10 MB, return an Amazon S3 presigned URL from the API so clients upload or download directly with S3.",
+      "vi": "REST API và HTTP API giới hạn payload tối đa 10 MB mỗi request/response (WebSocket API giới hạn 128 KB mỗi message với frame 32 KB). Với dữ liệu lớn hơn 10 MB, hãy để API trả về Amazon S3 presigned URL để client upload/download trực tiếp với S3."
+    },
+    "references": [
+      {
+        "title": "Amazon API Gateway quotas and important notes",
+        "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/limits.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored from topics/1_1.json"
+      }
+    ]
+  },
+  {
+    "id": "AWS_C_1_1_013",
+    "task_id": "1.1",
+    "skill_id": "1.1.5",
+    "front": {
+      "en": "How does the AWS SDK resolve credentials at runtime without hardcoded keys, and why might an EC2/Lambda app get AccessDenied even after its IAM role is updated?",
+      "vi": "AWS SDK lấy credential lúc chạy như thế nào mà không cần hardcode key, và vì sao ứng dụng trên EC2/Lambda vẫn gặp AccessDenied dù đã cập nhật IAM role?"
+    },
+    "back": {
+      "en": "The SDK checks the Default Credential Provider Chain in order: environment variables (AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, AWS_SESSION_TOKEN), language properties, IAM Identity Center (SSO) token caches, ~/.aws/config and ~/.aws/credentials, process/assume-role providers, container credentials (ECS/EKS), and EC2 IMDSv2. Stale env vars or credentials files take precedence over IAM roles.",
+      "vi": "SDK kiểm tra Default Credential Provider Chain theo thứ tự: biến môi trường (AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, AWS_SESSION_TOKEN), thuộc tính ngôn ngữ, cache IAM Identity Center (SSO), ~/.aws/config và ~/.aws/credentials, provider process/assume-role, container credentials (ECS/EKS) và EC2 IMDSv2. Biến môi trường hoặc file credentials cũ sẽ ghi đè lên IAM role."
+    },
+    "references": [
+      {
+        "title": "Standardized credential providers - AWS SDKs and Tools Reference Guide",
+        "url": "https://docs.aws.amazon.com/sdkref/latest/guide/standardized-credentials.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored from topics/1_1.json"
+      }
+    ]
+  },
+  {
+    "id": "AWS_C_1_1_014",
+    "task_id": "1.1",
+    "skill_id": "1.1.5",
+    "front": {
+      "en": "How are HTTP calls to AWS service APIs authenticated when using the AWS SDK vs. a custom HTTP client?",
+      "vi": "Các lời gọi HTTP tới AWS service API được xác thực như thế nào khi dùng AWS SDK so với tự gọi qua HTTP client?"
+    },
+    "back": {
+      "en": "AWS SDKs automatically sign every HTTP request using Signature Version 4 (SigV4)—or SigV4a for multi-region endpoints—by creating a canonical request, hashing the payload, deriving a scoped HMAC-SHA256 signing key (by date, region, and service), and attaching the Authorization header. Custom clients without an SDK must implement SigV4 signing manually.",
+      "vi": "AWS SDK tự động ký mọi HTTP request bằng Signature Version 4 (SigV4)—hoặc SigV4a cho endpoint đa vùng—bằng cách tạo canonical request, băm payload, sinh khoá ký HMAC-SHA256 theo ngày/region/dịch vụ và gắn header Authorization. Client tự viết không qua SDK phải tự triển khai ký SigV4."
+    },
+    "references": [
+      {
+        "title": "Authentication schemes - AWS SDKs and Tools Reference Guide",
+        "url": "https://docs.aws.amazon.com/sdkref/latest/guide/auth-schemes.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored from topics/1_1.json"
+      }
+    ]
+  },
+  {
+    "id": "AWS_C_1_1_015",
+    "task_id": "1.1",
+    "skill_id": "1.1.5",
+    "front": {
+      "en": "In AWS SDKs, when should you use Paginators versus Waiters?",
+      "vi": "Trong AWS SDK, khi nào nên dùng Paginator và khi nào nên dùng Waiter?"
+    },
+    "back": {
+      "en": "Use Paginators (e.g., auto-paginating iterables in AWS SDK for Java 2.x or get_paginator() in Boto3) to iterate safely across truncated list/query pages (NextToken, Marker, LastEvaluatedKey) without dropping records. Use Waiters to pause cleanly with built-in polling and backoff until an async resource operation reaches a target state (e.g., DynamoDB table ACTIVE).",
+      "vi": "Dùng Paginator (như iterable tự phân trang trong AWS SDK for Java 2.x hoặc get_paginator() trong Boto3) để duyệt đủ các trang kết quả có token tiếp tục (NextToken, Marker, LastEvaluatedKey) mà không sót dữ liệu. Dùng Waiter để chờ có chu kỳ poll và backoff tích hợp tới khi tài nguyên đạt trạng thái đích (ví dụ bảng DynamoDB chuyển sang ACTIVE)."
+    },
+    "references": [
+      {
+        "title": "Using paginated results in the AWS SDK for Java 2.x",
+        "url": "https://docs.aws.amazon.com/sdk-for-java/latest/developer-guide/pagination.html"
+      },
+      {
+        "title": "Using waiters in the AWS SDK for Java 2.x",
+        "url": "https://docs.aws.amazon.com/sdk-for-java/latest/developer-guide/waiters.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored from topics/1_1.json"
+      }
+    ]
+  },
+  {
+    "id": "AWS_C_1_1_016",
+    "task_id": "1.1",
+    "skill_id": "1.1.6",
+    "front": {
+      "en": "What are the per-shard throughput, record size, batch API, and retention limits of Amazon Kinesis Data Streams, and how do you avoid hot shards?",
+      "vi": "Giới hạn băng thông mỗi shard, kích thước record, API ghi lô và thời gian lưu của Amazon Kinesis Data Streams là gì, và tránh hot shard thế nào?"
+    },
+    "back": {
+      "en": "Each shard supports up to 1 MB/sec or 1,000 records/sec for writes and 2 MB/sec for reads (both Provisioned and On-Demand modes). Max record size is 10 MiB; retention defaults to 24 hours (up to 365 days). Use PutRecord or PutRecords (up to 500 records/call) with a high-cardinality PartitionKey (MD5-hashed to a shard) to avoid ProvisionedThroughputExceededException.",
+      "vi": "Mỗi shard cho phép ghi tối đa 1 MB/giây hoặc 1.000 record/giây và đọc 2 MB/giây (cả chế độ Provisioned và On-Demand). Record tối đa 10 MiB; lưu giữ mặc định 24 giờ (tối đa 365 ngày). Dùng PutRecord hoặc PutRecords (tối đa 500 record/lần gọi) với PartitionKey có độ phân tán cao (băm MD5 vào shard) để tránh ProvisionedThroughputExceededException."
+    },
+    "references": [
+      {
+        "title": "Kinesis Data Streams quotas and limits",
+        "url": "https://docs.aws.amazon.com/streams/latest/dev/service-sizes-and-limits.html"
+      },
+      {
+        "title": "PutRecords - Amazon Kinesis Data Streams API Reference",
+        "url": "https://docs.aws.amazon.com/kinesis/latest/APIReference/API_PutRecords.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored from topics/1_1.json"
+      }
+    ]
+  },
+  {
+    "id": "AWS_C_1_1_017",
+    "task_id": "1.1",
+    "skill_id": "1.1.6",
+    "front": {
+      "en": "How do KPL Aggregation/Collection and Enhanced Fan-Out solve Kinesis Data Streams write and read bottlenecks?",
+      "vi": "KPL Aggregation/Collection và Enhanced Fan-Out giải quyết nút thắt ghi và đọc trên Kinesis Data Streams như thế nào?"
+    },
+    "back": {
+      "en": "KPL Aggregation packs multiple small user records into one Kinesis record (bypassing the 1,000 records/sec per-shard limit; de-aggregated automatically by KCL and Lambda), while Collection batches Kinesis records into fewer PutRecords calls. Enhanced Fan-Out gives each registered consumer a dedicated 2 MB/sec per shard over HTTP/2 push (SubscribeToShard) instead of sharing 2 MB/sec.",
+      "vi": "KPL Aggregation gộp nhiều user record nhỏ vào chung một Kinesis record (vượt ngưỡng 1.000 record/giây mỗi shard; KCL và Lambda tự giải nén), còn Collection gom nhiều record để giảm số lần gọi PutRecords. Enhanced Fan-Out cấp riêng cho mỗi consumer 2 MB/giây mỗi shard qua HTTP/2 push (SubscribeToShard) thay vì dùng chung 2 MB/giây."
+    },
+    "references": [
+      {
+        "title": "KPL key concepts",
+        "url": "https://docs.aws.amazon.com/streams/latest/dev/kinesis-kpl-concepts.html"
+      },
+      {
+        "title": "Developing consumers using the Amazon Kinesis Client Library",
+        "url": "https://docs.aws.amazon.com/streams/latest/dev/shared-throughput-kcl.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored from topics/1_1.json"
+      }
+    ]
+  },
+  {
+    "id": "AWS_C_1_1_018",
+    "task_id": "1.1",
+    "skill_id": "1.1.6",
+    "front": {
+      "en": "When should you use Amazon Data Firehose vs. Kinesis Data Streams, and when should you integrate DynamoDB with Kinesis Data Streams instead of DynamoDB Streams?",
+      "vi": "Khi nào chọn Amazon Data Firehose thay cho Kinesis Data Streams, và khi nào tích hợp DynamoDB với Kinesis Data Streams thay vì DynamoDB Streams?"
+    },
+    "back": {
+      "en": "Use Amazon Data Firehose for zero-admin, near-real-time delivery (buffered by 1–128 MB or 60–900 seconds, with optional Lambda transformation) to S3, Redshift, OpenSearch, or HTTP endpoints without managing shards/consumers. For DynamoDB CDC, DynamoDB Streams retains changes for 24 hours; integrating with Kinesis Data Streams adds up to 365-day retention, multiple consumers, and Firehose pipelines.",
+      "vi": "Dùng Amazon Data Firehose để phân phối dữ liệu gần thời gian thực không cần quản trị shard/consumer (buffer 1–128 MB hoặc 60–900 giây, có thể biến đổi qua Lambda) tới S3, Redshift, OpenSearch hoặc HTTP endpoint. Với CDC trên DynamoDB, DynamoDB Streams giữ thay đổi 24 giờ, còn đẩy sang Kinesis Data Streams cho phép lưu tới 365 ngày, nhiều consumer và nối sang Firehose."
+    },
+    "references": [
+      {
+        "title": "What is Amazon Data Firehose?",
+        "url": "https://docs.aws.amazon.com/firehose/latest/dev/what-is-this-service.html"
+      },
+      {
+        "title": "Change data capture for DynamoDB Streams and Kinesis Data Streams",
+        "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Streams.Kinesis.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored from topics/1_1.json"
+      }
+    ]
+  },
+  {
+    "id": "AWS_C_1_1_019",
+    "task_id": "1.1",
+    "skill_id": "1.1.7",
+    "front": {
+      "en": "How does AWS Glue Schema Registry validate and evolve schemas for Kinesis, MSK, and Lambda without sending full schemas on every record?",
+      "vi": "AWS Glue Schema Registry kiểm tra và tiến hoá schema cho Kinesis, MSK và Lambda như thế nào mà không cần gửi kèm toàn bộ schema trong mỗi record?"
+    },
+    "back": {
+      "en": "AWS Glue Schema Registry supports Apache Avro, JSON Schema, and Protocol Buffers (Protobuf). The producer serializer validates and optionally compresses records, embedding only a compact schema version ID in the payload header; the consumer deserializer reads that ID, retrieves/caches the schema from Glue, and deserializes safely.",
+      "vi": "AWS Glue Schema Registry hỗ trợ Apache Avro, JSON Schema và Protocol Buffers (Protobuf). Bộ serializer phía producer kiểm tra và tuỳ chọn nén dữ liệu, chỉ gắn schema version ID nhỏ gọn vào header payload; bộ deserializer phía consumer đọc ID đó, lấy/cache schema từ Glue rồi giải tuần tự hoá."
+    },
+    "references": [
+      {
+        "title": "AWS Glue Schema Registry",
+        "url": "https://docs.aws.amazon.com/glue/latest/dg/schema-registry.html"
+      },
+      {
+        "title": "How the AWS Glue Schema Registry works",
+        "url": "https://docs.aws.amazon.com/glue/latest/dg/schema-registry-how-it-works.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored from topics/1_1.json"
+      }
+    ]
+  },
+  {
+    "id": "AWS_C_1_1_020",
+    "task_id": "1.1",
+    "skill_id": "1.1.7",
+    "front": {
+      "en": "How does Amazon DynamoDB's low-level wire API represent item fields, and how are binary attributes transmitted over HTTP JSON?",
+      "vi": "API mức thấp của Amazon DynamoDB biểu diễn các trường của item thế nào, và thuộc tính nhị phân được truyền qua HTTP JSON ra sao?"
+    },
+    "back": {
+      "en": "DynamoDB's low-level API represents each field as a typed AttributeValue object (S, N sent as string, B, BOOL, NULL, M, L, and sets SS, NS, BS) instead of plain JSON. Because AWS APIs transport JSON over HTTP, binary (B) and binary set (BS) attributes must be Base64-encoded on the wire (handled automatically by higher-level SDK clients).",
+      "vi": "API mức thấp của DynamoDB bọc mỗi trường trong đối tượng AttributeValue có định kiểu (S, N gửi dạng chuỗi, B, BOOL, NULL, M, L và các tập hợp SS, NS, BS) thay vì JSON thuần. Vì API truyền JSON qua HTTP, dữ liệu nhị phân (B và BS) phải mã hoá Base64 trên đường truyền (các client SDK bậc cao tự động chuyển đổi)."
+    },
+    "references": [
+      {
+        "title": "AttributeValue - Amazon DynamoDB API Reference",
+        "url": "https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_AttributeValue.html"
+      },
+      {
+        "title": "Naming rules and data types - Amazon DynamoDB",
+        "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.NamingRulesDataTypes.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored from topics/1_1.json"
+      }
+    ]
+  },
+  {
+    "id": "AWS_C_1_1_021",
+    "task_id": "1.1",
+    "skill_id": "1.1.7",
+    "front": {
+      "en": "What must be configured in an API Gateway REST API and a Lambda proxy function to accept and return binary payloads (such as Protobuf, PDFs, or images)?",
+      "vi": "Cần cấu hình gì ở API Gateway REST API và hàm Lambda proxy để nhận và trả về payload nhị phân (như Protobuf, PDF hoặc ảnh)?"
+    },
+    "back": {
+      "en": "Configure binaryMediaTypes (and contentHandling: CONVERT_TO_BINARY or CONVERT_TO_TEXT) on the REST API matching the MIME types. API Gateway passes matched binary requests to Lambda proxy integrations as Base64 strings, and the Lambda response must set \"isBase64Encoded\": true with a Base64-encoded body.",
+      "vi": "Cấu hình binaryMediaTypes (và contentHandling: CONVERT_TO_BINARY hoặc CONVERT_TO_TEXT) trên REST API khớp với MIME type. API Gateway sẽ chuyển request nhị phân sang Lambda proxy dưới dạng chuỗi Base64, và phản hồi từ Lambda phải đặt \"isBase64Encoded\": true kèm body đã mã hoá Base64."
+    },
+    "references": [
+      {
+        "title": "Binary media types for REST APIs in API Gateway",
+        "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-payload-encodings.html"
+      },
+      {
+        "title": "Return binary media from a Lambda proxy integration",
+        "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-set-up-simple-proxy.html#api-gateway-set-up-simple-proxy-binary"
+      }
+    ],
+    "audited": true,
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored from topics/1_1.json"
+      }
+    ]
+  },
+  {
+    "id": "AWS_C_1_1_022",
+    "task_id": "1.1",
+    "skill_id": "1.1.8",
+    "front": {
+      "en": "When should you choose Amazon EventBridge Event Bus versus Amazon EventBridge Pipes?",
+      "vi": "Khi nào nên chọn Amazon EventBridge Event Bus và khi nào chọn Amazon EventBridge Pipes?"
+    },
+    "back": {
+      "en": "Choose EventBridge Event Bus (default, custom, or partner bus) for many-to-many pub/sub routing with declarative JSON event patterns (prefix, suffix, anything-but, numeric, exists, cidr) to multiple targets. Choose EventBridge Pipes for ordered, 1-to-1 point-to-point integration from a supported source (SQS, DynamoDB Streams, Kinesis) with optional filtering and enrichment to a single target without polling code.",
+      "vi": "Chọn EventBridge Event Bus (default, custom hoặc partner bus) cho định tuyến pub/sub nhiều-nhiều bằng event pattern (prefix, suffix, anything-but, numeric, exists, cidr) tới nhiều đích. Chọn EventBridge Pipes cho kết nối 1-1 giữ thứ tự từ nguồn (SQS, DynamoDB Streams, Kinesis) qua bước lọc/làm giàu tới một đích duy nhất mà không cần code poll."
+    },
+    "references": [
+      {
+        "title": "Comparison operators for use in event patterns in Amazon EventBridge",
+        "url": "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-event-patterns-content-based-filtering.html"
+      },
+      {
+        "title": "Amazon EventBridge Pipes",
+        "url": "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-pipes.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored from topics/1_1.json"
+      }
+    ]
+  },
+  {
+    "id": "AWS_C_1_1_023",
+    "task_id": "1.1",
+    "skill_id": "1.1.8",
+    "front": {
+      "en": "What are the limitations of native Amazon S3 Event Notifications, and when should you route S3 events to Amazon EventBridge instead?",
+      "vi": "Hạn chế của Amazon S3 Event Notifications gốc là gì, và khi nào nên bật gửi sự kiện S3 sang Amazon EventBridge?"
+    },
+    "back": {
+      "en": "Native S3 Event Notifications deliver only to SNS, SQS, or Lambda and filter only by object key prefix and suffix (without overlapping prefix rules). Enable S3 to EventBridge when you need advanced filtering (file size, metadata, overlapping rules), multiple destinations from one bucket, or direct targets such as Step Functions and API destinations.",
+      "vi": "S3 Event Notifications gốc chỉ gửi tới SNS, SQS hoặc Lambda và chỉ lọc theo prefix và suffix tên object (không được trùng lặp prefix). Bật gửi sự kiện S3 sang EventBridge khi cần lọc nâng cao (kích thước file, metadata, nhiều rule trùng prefix), gửi tới nhiều đích hoặc kích hoạt thẳng Step Functions và API destination."
+    },
+    "references": [
+      {
+        "title": "Event notification types and destinations - Amazon S3",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/EventNotifications.html"
+      },
+      {
+        "title": "Using EventBridge with Amazon S3",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/event-bridge.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored from topics/1_1.json"
+      }
+    ]
+  },
+  {
+    "id": "AWS_C_1_1_024",
+    "task_id": "1.1",
+    "skill_id": "1.1.8",
+    "front": {
+      "en": "How can each subscriber to an Amazon SNS topic receive only a relevant subset of messages, and what does FilterPolicyScope control?",
+      "vi": "Làm thế nào để mỗi subscriber của Amazon SNS topic chỉ nhận tập con message phù hợp, và FilterPolicyScope điều khiển điều gì?"
+    },
+    "back": {
+      "en": "Attach an Amazon SNS subscription filter policy to each subscription (such as SQS or Lambda). FilterPolicyScope defaults to MessageAttributes (filtering on message attributes), or can be set to MessageBody to filter directly on properties inside a JSON message payload.",
+      "vi": "Gắn Amazon SNS subscription filter policy vào từng subscription (như SQS queue hoặc hàm Lambda). FilterPolicyScope mặc định là MessageAttributes (lọc theo thuộc tính message), hoặc đặt thành MessageBody để lọc trực tiếp theo các trường bên trong payload JSON của message."
+    },
+    "references": [
+      {
+        "title": "Amazon SNS message filtering",
+        "url": "https://docs.aws.amazon.com/sns/latest/dg/sns-message-filtering.html"
+      },
+      {
+        "title": "Amazon SNS subscription filter policies",
+        "url": "https://docs.aws.amazon.com/sns/latest/dg/subscription-filter-policies.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored from topics/1_1.json"
+      }
+    ]
+  },
+  {
+    "id": "AWS_C_1_1_025",
+    "task_id": "1.1",
+    "skill_id": "1.1.9",
+    "front": {
+      "en": "What is Kiro's spec-driven development (SDD) workflow, and what are the three spec artifacts it creates inside .kiro/specs/?",
+      "vi": "Quy trình phát triển theo đặc tả (SDD) của Kiro là gì, và ba tài liệu đặc tả được tạo trong .kiro/specs/ gồm những gì?"
+    },
+    "back": {
+      "en": "Kiro is AWS's agentic AI development environment built around spec-driven development, guiding prompts into structured artifacts inside .kiro/specs/: requirements.md (functional requirements and acceptance criteria), design.md (technical architecture, API contracts, data flows), and tasks.md (ordered implementation and test checklist).",
+      "vi": "Kiro là môi trường phát triển AI tác nhân của AWS xoay quanh phát triển theo đặc tả (SDD), biến prompt thành bộ tài liệu có cấu trúc trong .kiro/specs/: requirements.md (yêu cầu chức năng và tiêu chí nghiệm thu), design.md (kiến trúc kỹ thuật, hợp đồng API, luồng dữ liệu) và tasks.md (danh sách tác vụ triển khai và kiểm thử tuần tự)."
+    },
+    "references": [
+      {
+        "title": "DVA-C03 In-Scope AWS Services",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/dva-03-in-scope-services.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored from topics/1_1.json"
+      }
+    ]
+  },
+  {
+    "id": "AWS_C_1_1_026",
+    "task_id": "1.1",
+    "skill_id": "1.1.9",
+    "front": {
+      "en": "In Kiro, how do steering files (.kiro/steering/), agent hooks (.kiro/hooks/), and Model Context Protocol (MCP) servers differ in purpose?",
+      "vi": "Trong Kiro, steering file (.kiro/steering/), agent hook (.kiro/hooks/) và Model Context Protocol (MCP) server khác nhau ở vai trò nào?"
+    },
+    "back": {
+      "en": "Steering files store persistent project context (tech stack, conventions, architecture guidelines); agent hooks trigger automated tasks on IDE events (such as file saves or tool execution to run checks or update tests); MCP servers connect Kiro securely to external docs, tools, and enterprise knowledge bases.",
+      "vi": "Steering file lưu ngữ cảnh dự án xuyên suốt (stack công nghệ, quy ước code, hướng dẫn kiến trúc); agent hook kích hoạt tác vụ tự động theo sự kiện IDE (như lưu file hoặc gọi tool để kiểm tra hay cập nhật test); MCP server kết nối an toàn với tài liệu, công cụ và kho tri thức doanh nghiệp."
+    },
+    "references": [
+      {
+        "title": "DVA-C03 In-Scope AWS Services",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/dva-03-in-scope-services.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored from topics/1_1.json"
+      }
+    ]
+  },
+  {
+    "id": "AWS_C_1_1_027",
+    "task_id": "1.1",
+    "skill_id": "1.1.9",
+    "front": {
+      "en": "How does Amazon Q Developer assist with inline code completion, automated code reviews, and security scanning in the IDE?",
+      "vi": "Amazon Q Developer hỗ trợ hoàn thành mã inline, review mã tự động và quét bảo mật trong IDE như thế nào?"
+    },
+    "back": {
+      "en": "Amazon Q Developer provides real-time inline suggestions (line-by-line and full-function from open file context and comments), automated code reviews (evaluating quality, logic issues, and refactoring fixes), and security scans (analyzing code and IaC templates for vulnerabilities, hardcoded secrets, OWASP Top 10 risks, and IAM/AWS misconfigurations via the Amazon Q Detector Library).",
+      "vi": "Amazon Q Developer cung cấp gợi ý inline thời gian thực (từng dòng hoặc cả hàm dựa trên ngữ cảnh file và comment), review mã tự động (đánh giá chất lượng, lỗi logic và gợi ý refactor), và quét bảo mật (phân tích mã ứng dụng và template IaC tìm lỗ hổng, secret hardcode, rủi ro OWASP Top 10 và cấu hình sai IAM/AWS dựa trên Amazon Q Detector Library)."
+    },
+    "references": [
+      {
+        "title": "Generating inline suggestions with Amazon Q Developer",
+        "url": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/inline-suggestions.html"
+      },
+      {
+        "title": "Starting a code review with Amazon Q Developer",
+        "url": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/code-review.html"
+      },
+      {
+        "title": "Security scans - Amazon Q Developer",
+        "url": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/security-scans.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored from topics/1_1.json"
+      }
+    ]
+  },
+  {
+    "id": "AWS_C_1_1_028",
+    "task_id": "1.1",
+    "skill_id": "1.1.10",
+    "front": {
+      "en": "In Amazon Bedrock, when should application code call Converse or ConverseStream instead of InvokeModel?",
+      "vi": "Trong Amazon Bedrock, khi nào mã ứng dụng nên gọi Converse hoặc ConverseStream thay vì InvokeModel?"
+    },
+    "back": {
+      "en": "Use Converse for a unified, portable interface across multiple foundation models (consistent message schema, system prompts, inference parameters, and tool use) without rewriting per-model payloads. Use ConverseStream when user-facing apps need low time-to-first-token via progressive token streaming. Use InvokeModel only for model-native request/response payloads.",
+      "vi": "Dùng Converse để có giao diện thống nhất, linh hoạt đổi nhiều foundation model (chung cấu trúc tin nhắn, system prompt, tham số suy luận và tool use) mà không phải viết lại payload theo từng model. Dùng ConverseStream khi ứng dụng cần độ trễ token đầu tiên thấp bằng stream từng phần. Chỉ dùng InvokeModel khi cần payload đặc thù riêng của model."
+    },
+    "references": [
+      {
+        "title": "Converse - Amazon Bedrock API Reference",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_Converse.html"
+      },
+      {
+        "title": "ConverseStream - Amazon Bedrock API Reference",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_ConverseStream.html"
+      },
+      {
+        "title": "InvokeModel - Amazon Bedrock API Reference",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_InvokeModel.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored from topics/1_1.json"
+      }
+    ]
+  },
+  {
+    "id": "AWS_C_1_1_029",
+    "task_id": "1.1",
+    "skill_id": "1.1.10",
+    "front": {
+      "en": "How do Amazon Bedrock Knowledge Bases, Guardrails, Agents, and AgentCore differ in an AI application?",
+      "vi": "Amazon Bedrock Knowledge Bases, Guardrails, Agents và AgentCore đảm nhiệm vai trò gì khác nhau trong ứng dụng AI?"
+    },
+    "back": {
+      "en": "Knowledge Bases handle managed RAG ingestion and vector querying; Guardrails enforce content filtering, denied topics, and PII/sensitive data redaction; Bedrock Agents orchestrate multi-step tasks across APIs and knowledge bases; Bedrock AgentCore is a modular, framework- and model-agnostic platform for operating agents (Runtime, Gateway, Memory, Identity, Code Interpreter, Browser, Observability).",
+      "vi": "Knowledge Bases xử lý trọn gói RAG (nạp dữ liệu và truy vấn vector); Guardrails lọc nội dung độc hại, chủ đề cấm và che PII/dữ liệu nhạy cảm; Bedrock Agents điều phối tác vụ nhiều bước qua API và knowledge base; Bedrock AgentCore là nền tảng mô-đun độc lập framework và model để vận hành agent (Runtime, Gateway, Memory, Identity, Code Interpreter, Browser, Observability)."
+    },
+    "references": [
+      {
+        "title": "Amazon Bedrock Knowledge Bases",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base.html"
+      },
+      {
+        "title": "Amazon Bedrock Guardrails",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html"
+      },
+      {
+        "title": "Automate tasks in your application using AI agents - Amazon Bedrock",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/agents.html"
+      },
+      {
+        "title": "What is Amazon Bedrock AgentCore?",
+        "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-agentcore.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored from topics/1_1.json"
+      }
+    ]
+  },
+  {
+    "id": "AWS_C_1_1_030",
+    "task_id": "1.1",
+    "skill_id": "1.1.10",
+    "front": {
+      "en": "What do AgentCore Runtime (including its max workload duration) and AgentCore Gateway provide, and what is Amazon Quick?",
+      "vi": "AgentCore Runtime (cùng thời lượng tối đa) và AgentCore Gateway cung cấp gì, và Amazon Quick là dịch vụ gì?"
+    },
+    "back": {
+      "en": "AgentCore Runtime provides serverless microVM session-isolated execution supporting up to 8-hour workloads, while AgentCore Gateway exposes APIs, Lambda functions, and MCP servers as agent tools with policy controls. Amazon Quick (AWS Quick) is an AI-powered enterprise workspace and BI service that also integrates with Amazon Bedrock Knowledge Bases.",
+      "vi": "AgentCore Runtime cung cấp môi trường chạy serverless cô lập theo microVM cho từng phiên, hỗ trợ tác vụ dài tới 8 giờ, còn AgentCore Gateway biến API, hàm Lambda và MCP server thành tool có kiểm soát chính sách cho agent. Amazon Quick (AWS Quick) là dịch vụ workspace và BI doanh nghiệp có hỗ trợ AI, tích hợp được với Amazon Bedrock Knowledge Bases."
+    },
+    "references": [
+      {
+        "title": "What is Amazon Bedrock AgentCore?",
+        "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-agentcore.html"
+      },
+      {
+        "title": "What is AWS Quick?",
+        "url": "https://docs.aws.amazon.com/quick/latest/userguide/what-is-quick.html"
+      },
+      {
+        "title": "Amazon Quick integration with managed knowledge bases",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/quick-knowledge-bases.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored from topics/1_1.json"
+      }
+    ]
+  }
+]

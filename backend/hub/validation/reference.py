@@ -209,6 +209,7 @@ HV_OVERRIDES = {
     "鶏": ["KÊ"], "着": ["TRƯỚC"], "晩": ["VÃN"], "両": ["LƯỠNG"], "桜": ["ANH"], "伝": ["TRUYỀN"],
     "払": ["PHẤT"], "県": ["HUYỆN"], "住": ["TRÚ"], "画": ["HỌA"], "政": ["CHÍNH"], "領": ["LÃNH"],
     "予": ["DỰ"],                     # 予 = shinjitai of 豫 (予約 DỰ ƯỚC, 予定 DỰ ĐỊNH)
+    "戦": ["CHIẾN"],                  # 戦 = shinjitai of 戰 (戦争 CHIẾN TRANH; KANJIDIC2 mis-maps to KHUYẾT)
 }
 
 

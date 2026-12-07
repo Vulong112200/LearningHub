@@ -1,5 +1,5 @@
-import { useState, type ReactNode } from 'react'
-import { api, type AttemptStart, type Issue, type Status } from './api'
+import { useEffect, useState, type ReactNode } from 'react'
+import { api, type AttemptStart, type Issue, type Status, type TrackId } from './api'
 
 const STATUS: Record<string, [string, string]> = {
   verified: ['Đã xác minh', 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-200'],
@@ -146,4 +146,23 @@ export function readPref<T>(k: string, d: T): T {
 }
 export function writePref(k: string, v: unknown) {
   try { localStorage.setItem(k, JSON.stringify(v)) } catch { /* storage blocked */ }
+}
+
+export type JaLevel = 'N5' | 'N4'
+export const jaTrack = (lv: JaLevel): TrackId => (lv === 'N4' ? 'JLPT_N4' : 'JLPT_N5')
+const JA_EVENT = 'hub:ja-level'
+
+export function setJaLevel(lv: JaLevel) {
+  writePref('ja.level', lv)
+  try { window.dispatchEvent(new CustomEvent(JA_EVENT, { detail: lv })) } catch { /* ssr */ }
+}
+
+export function useJaLevel(): [JaLevel, (lv: JaLevel) => void] {
+  const [lv, setLv] = useState<JaLevel>(() => readPref<JaLevel>('ja.level', 'N5'))
+  useEffect(() => {
+    const on = (e: Event) => setLv((e as CustomEvent<JaLevel>).detail ?? readPref<JaLevel>('ja.level', 'N5'))
+    window.addEventListener(JA_EVENT, on)
+    return () => window.removeEventListener(JA_EVENT, on)
+  }, [])
+  return [lv, setJaLevel]
 }

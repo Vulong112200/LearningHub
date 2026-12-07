@@ -1,0 +1,499 @@
+[
+  {
+    "id": "AWS_C_4_1_001",
+    "task_id": "4.1",
+    "skill_id": "4.1.1",
+    "front": {
+      "en": "When should you use `sam local invoke -d <port>` vs. AWS Lambda remote debugging in the AWS Toolkit for VS Code?",
+      "vi": "Khi nào nên dùng `sam local invoke -d <port>` thay vì AWS Lambda remote debugging trong AWS Toolkit for VS Code?"
+    },
+    "back": {
+      "en": "Use `sam local invoke -d <port> -e event.json <FunctionLogicalID>` (or `sam local start-api -d <port>`) for local step-through debugging in a Docker container against local event payloads (`--debugger-path` / `DEBUGGER_ARGS` pass runtime options). Use AWS Lambda remote debugging (Python, Java, Node.js/TypeScript on Amazon Linux 2023) when a defect only reproduces in the real cloud environment (such as inside a VPC or with live IAM roles); it temporarily attaches a debugging layer, extends timeout up to 900 seconds, tunnels over AWS IoT Secure Tunneling, and reverts the function configuration when finished.",
+      "vi": "Dùng `sam local invoke -d <port> -e event.json <FunctionLogicalID>` (hoặc `sam local start-api -d <port>`) để gỡ lỗi từng bước ở máy local trong container Docker với payload giả lập (`--debugger-path` / `DEBUGGER_ARGS` truyền tùy chọn debugger). Dùng AWS Lambda remote debugging (hỗ trợ Python, Java, Node.js/TypeScript trên Amazon Linux 2023) khi lỗi chỉ tái hiện trong môi trường cloud thật (như trong VPC hoặc với IAM role thật); công cụ tạm gắn một debugging layer, tăng timeout tối đa lên 900 giây, mở đường hầm qua AWS IoT Secure Tunneling và tự hoàn nguyên cấu hình hàm khi kết thúc."
+    },
+    "references": [
+      {
+        "title": "Locally debug functions with AWS SAM",
+        "url": "https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/serverless-sam-cli-using-debugging.html"
+      },
+      {
+        "title": "sam local invoke (AWS SAM CLI)",
+        "url": "https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-cli-command-reference-sam-local-invoke.html"
+      },
+      {
+        "title": "AWS Lambda remote debugging (AWS Toolkit for VS Code)",
+        "url": "https://docs.aws.amazon.com/toolkit-for-vscode/latest/userguide/lambda-remote-debugging.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored from topics/4_1.json"
+      }
+    ]
+  },
+  {
+    "id": "AWS_C_4_1_002",
+    "task_id": "4.1",
+    "skill_id": "4.1.1",
+    "front": {
+      "en": "In Amazon API Gateway logs, how do you distinguish an HTTP 502 Bad Gateway from an HTTP 500 Internal Server Error, and what IAM setup is needed for CloudWatch logging?",
+      "vi": "Trong log Amazon API Gateway, làm sao phân biệt lỗi HTTP 502 Bad Gateway với HTTP 500 Internal Server Error, và cần cấu hình IAM gì để ghi CloudWatch log?"
+    },
+    "back": {
+      "en": "HTTP 502 with `Malformed Lambda proxy response` indicates the Lambda function failed to return `{isBase64Encoded, statusCode, headers, body}`, timed out, or lacked `lambda:InvokeFunction` in its resource-based policy. HTTP 500 often stems from a VTL mapping template error or missing IAM execution role permissions on an AWS Service Proxy integration (such as DynamoDB or SQS). Both Execution Logs (`API-Gateway-Execution-Logs_{rest-api-id}/{stage_name}`, with `ERROR`/`INFO` and optional `dataTraceEnabled`) and Access Logs (`$context` variables) require an account-level `cloudWatchRoleArn` with `AmazonAPIGatewayPushToCloudWatchLogs` and AWS STS enabled in the Region.",
+      "vi": "HTTP 502 kèm `Malformed Lambda proxy response` cho thấy hàm Lambda trả về sai cấu trúc `{isBase64Encoded, statusCode, headers, body}`, bị timeout hoặc thiếu quyền `lambda:InvokeFunction` trong resource-based policy. HTTP 500 thường do lỗi VTL mapping template hoặc IAM execution role thiếu quyền khi tích hợp trực tiếp với dịch vụ AWS (như DynamoDB hoặc SQS). Cả Execution Logs (`API-Gateway-Execution-Logs_{rest-api-id}/{stage_name}`, mức `ERROR`/`INFO`, tùy chọn `dataTraceEnabled`) và Access Logs (biến `$context`) đều cần `cloudWatchRoleArn` cấp tài khoản có policy `AmazonAPIGatewayPushToCloudWatchLogs` và bật AWS STS tại Region đó."
+    },
+    "references": [
+      {
+        "title": "Set up CloudWatch logging for REST APIs in API Gateway",
+        "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/set-up-cloudwatch-logging.html"
+      },
+      {
+        "title": "Configure logging for HTTP APIs in API Gateway",
+        "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-logging.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored from topics/4_1.json"
+      }
+    ]
+  },
+  {
+    "id": "AWS_C_4_1_003",
+    "task_id": "4.1",
+    "skill_id": "4.1.1",
+    "front": {
+      "en": "What are the limits of CloudTrail Event History when diagnosing `AccessDenied` errors, and what do Amazon Bedrock's `AccessDeniedException`, `ThrottlingException`, and `ModelErrorException` indicate?",
+      "vi": "Giới hạn của CloudTrail Event History khi chẩn đoán lỗi `AccessDenied` là gì, và các lỗi `AccessDeniedException`, `ThrottlingException`, `ModelErrorException` của Amazon Bedrock báo hiệu điều gì?"
+    },
+    "back": {
+      "en": "CloudTrail Event History (`aws cloudtrail lookup-events`) retains only the past 90 days of management events per Region, cannot filter directly by `errorCode`, and excludes data events (such as `s3:GetObject` or DynamoDB item calls) unless a trail or CloudTrail Lake is enabled; you can also run `AWSSupport-TroubleshootIAMAccessDeniedEvents`. For Amazon Bedrock APIs: `AccessDeniedException` (403) means missing `bedrock:InvokeModel`/`bedrock:Converse` permissions, an SCP/VPC endpoint policy block, or Model access not enabled in that Region; `ThrottlingException` (429) indicates RPM/TPM quota exhaustion; `ModelErrorException` reports model-side failures with `originalStatusCode` (e.g., invalid payload schema or context-window overflow).",
+      "vi": "CloudTrail Event History (`aws cloudtrail lookup-events`) chỉ lưu 90 ngày gần nhất của management event theo từng Region, không lọc trực tiếp theo `errorCode` và không ghi data event (như `s3:GetObject` hay thao tác item DynamoDB) trừ khi bật trail hoặc CloudTrail Lake; cũng có thể chạy runbook `AWSSupport-TroubleshootIAMAccessDeniedEvents`. Với API Amazon Bedrock: `AccessDeniedException` (403) do thiếu quyền `bedrock:InvokeModel`/`bedrock:Converse`, bị SCP/VPC endpoint policy chặn hoặc chưa bật Model access ở Region đó; `ThrottlingException` (429) báo vượt hạn mức RPM/TPM; `ModelErrorException` báo lỗi phía model kèm `originalStatusCode` (như sai schema payload hoặc vượt context window)."
+    },
+    "references": [
+      {
+        "title": "Viewing CloudTrail events in the CloudTrail console",
+        "url": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/view-cloudtrail-events-console.html"
+      },
+      {
+        "title": "Troubleshooting Amazon Bedrock API error codes",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/troubleshooting-api-error-codes.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored from topics/4_1.json"
+      }
+    ]
+  },
+  {
+    "id": "AWS_C_4_1_004",
+    "task_id": "4.1",
+    "skill_id": "4.1.2",
+    "front": {
+      "en": "Why should you inspect CloudWatch percentiles (`p95`, `p99`) instead of `Average` for latency spikes, and how do `Errors` and `Throttles` differ in `AWS/Lambda`?",
+      "vi": "Tại sao nên xem bách phân vị (`p95`, `p99`) của CloudWatch thay vì `Average` khi tìm độ trễ đột biến, và `Errors` khác gì `Throttles` trong `AWS/Lambda`?"
+    },
+    "back": {
+      "en": "`Average` hides tail latency affecting a small percentage of requests, whereas percentiles (`p95`, `p99`) expose intermittent latency spikes. You can also use CloudWatch Metric Math (via `GetMetricData`) for derived metrics such as `Errors / Invocations * 100` and Anomaly Detection for periodic baselines. In `AWS/Lambda`, `Errors` counts code or runtime failures during execution, whereas `Throttles` counts invocations rejected with HTTP 429 before execution because concurrency limits were reached.",
+      "vi": "`Average` che lấp độ trễ đuôi (tail latency) của một phần nhỏ request, còn bách phân vị (`p95`, `p99`) làm lộ các đợt tăng độ trễ không thường xuyên. Có thể dùng CloudWatch Metric Math (qua `GetMetricData`) để tính metric dẫn xuất như `Errors / Invocations * 100` và Anomaly Detection để học đường nền chu kỳ. Trong `AWS/Lambda`, `Errors` đếm lỗi mã hoặc runtime khi hàm đang chạy, còn `Throttles` đếm số lần gọi bị từ chối với mã HTTP 429 trước khi chạy do chạm ngưỡng concurrency."
+    },
+    "references": [
+      {
+        "title": "CloudWatch statistics definitions",
+        "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/statistics-definitions.html"
+      },
+      {
+        "title": "Using metric math (Amazon CloudWatch)",
+        "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/using-metric-math.html"
+      },
+      {
+        "title": "Using CloudWatch metrics with AWS Lambda",
+        "url": "https://docs.aws.amazon.com/lambda/latest/dg/monitoring-metrics.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored from topics/4_1.json"
+      }
+    ]
+  },
+  {
+    "id": "AWS_C_4_1_005",
+    "task_id": "4.1",
+    "skill_id": "4.1.2",
+    "front": {
+      "en": "What do `Init Duration` and `Max Memory Used` tell you in an AWS Lambda CloudWatch Logs `REPORT` line?",
+      "vi": "`Init Duration` và `Max Memory Used` trong dòng log `REPORT` của AWS Lambda cho biết điều gì?"
+    },
+    "back": {
+      "en": "Every Lambda invocation writes a `REPORT` line with `RequestId`, `Duration`, `Billed Duration` (1-ms increments), `Memory Size`, `Max Memory Used`, and `Init Duration`. `Init Duration` appears only on cold starts and measures initialization overhead (absent on warm starts). If `Max Memory Used` approaches `Memory Size`, increase memory to prevent out-of-memory (OOM) exits—noting that concurrent invocations in a shared warm execution environment report peak memory across those invocations.",
+      "vi": "Mỗi lần gọi Lambda đều ghi dòng `REPORT` gồm `RequestId`, `Duration`, `Billed Duration` (tính theo bước 1 ms), `Memory Size`, `Max Memory Used` và `Init Duration`. `Init Duration` chỉ xuất hiện ở cold start để đo thời gian khởi tạo (không có ở warm start). Nếu `Max Memory Used` tiến sát `Memory Size`, cần tăng bộ nhớ để tránh thoát do hết bộ nhớ (OOM)—lưu ý các lần gọi đồng thời dùng chung môi trường ấm sẽ báo mức bộ nhớ đỉnh chung."
+    },
+    "references": [
+      {
+        "title": "Working with Lambda function logs",
+        "url": "https://docs.aws.amazon.com/lambda/latest/dg/monitoring-functions-logs.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored from topics/4_1.json"
+      }
+    ]
+  },
+  {
+    "id": "AWS_C_4_1_006",
+    "task_id": "4.1",
+    "skill_id": "4.1.2",
+    "front": {
+      "en": "In AWS X-Ray, when should you use annotations vs. metadata, what do Service Map ring colors mean, and how do Application Signals and Transaction Search extend tracing?",
+      "vi": "Trong AWS X-Ray, khi nào dùng annotation thay vì metadata, màu viền trên Service Map có ý nghĩa gì, và Application Signals cùng Transaction Search mở rộng tracing ra sao?"
+    },
+    "back": {
+      "en": "Use **annotations** (indexed string, number, or Boolean key-value pairs; avoid high cardinality and PII) to search and filter traces with filter expressions; use **metadata** (unindexed key-value pairs of any type, including nested objects/arrays) for detailed debugging context inside a single trace. Service Map node ring colors represent **Green** (success), **Yellow** (`4xx` client error), **Red** (`5xx` server fault/unhandled exception), and **Purple** (`429` throttled). CloudWatch Application Signals links SLI dips directly to X-Ray traces, log trace/span IDs, and CloudTrail changes, while Transaction Search ingests spans into the `aws/spans` log group for querying 100% of traces.",
+      "vi": "Dùng **annotation** (cặp key-value string, number hoặc Boolean có đánh chỉ mục; tránh độ phân tán quá cao và PII) để tìm kiếm và lọc trace qua biểu thức filter; dùng **metadata** (không đánh chỉ mục, kiểu dữ liệu bất kỳ gồm object/mảng lồng nhau) để xem ngữ cảnh gỡ lỗi chi tiết trong từng trace. Màu viền node trên Service Map là **Xanh lá** (thành công), **Vàng** (lỗi client `4xx`), **Đỏ** (lỗi server `5xx`/exception chưa bắt) và **Tím** (bị throttle `429`). CloudWatch Application Signals nối điểm suy giảm SLI tới X-Ray trace, log có trace/span ID và sự kiện CloudTrail, còn Transaction Search nạp span vào log group `aws/spans` để truy vấn 100% trace."
+    },
+    "references": [
+      {
+        "title": "AWS X-Ray concepts",
+        "url": "https://docs.aws.amazon.com/xray/latest/devguide/xray-concepts.html"
+      },
+      {
+        "title": "Viewing traces and service maps in the X-Ray console",
+        "url": "https://docs.aws.amazon.com/xray/latest/devguide/xray-console.html"
+      },
+      {
+        "title": "Monitor operational health with CloudWatch Application Signals",
+        "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Application-Signals.html"
+      },
+      {
+        "title": "Transaction Search in Amazon CloudWatch",
+        "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Transaction-Search.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored from topics/4_1.json"
+      }
+    ]
+  },
+  {
+    "id": "AWS_C_4_1_007",
+    "task_id": "4.1",
+    "skill_id": "4.1.3",
+    "front": {
+      "en": "What are the core commands and syntax rules in CloudWatch Logs Insights QL, and how do you aggregate fields embedded inside unstructured text logs?",
+      "vi": "Các lệnh cốt lõi và quy tắc cú pháp của CloudWatch Logs Insights QL là gì, và làm sao tổng hợp các trường nằm trong log văn bản chưa có cấu trúc?"
+    },
+    "back": {
+      "en": "Logs Insights QL chains commands with pipes (`|`), uses `#` for comments, prefixes system fields with `@` (`@timestamp`, `@message`, `@logStream`, `@log`), and auto-discovers JSON log fields. Core commands include `fields` (select/compute), `filter` or `where` (e.g., `@message like /ERROR/`), `parse` (extract fields from unstructured text using glob, regex named groups `(?<name>...)`, logfmt, or CSV), `stats` (`count(*)`, `avg()`, `sum()`, `min()`, `max()`, `count_distinct()` grouped `by bin(5m)`), `sort`, `limit`, and `display`. Always run `parse` before `stats` on unstructured log lines.",
+      "vi": "Logs Insights QL nối các lệnh bằng dấu gạch đứng (`|`), chú thích bằng `#`, đặt tiền tố `@` cho trường hệ thống (`@timestamp`, `@message`, `@logStream`, `@log`) và tự nhận diện trường JSON. Các lệnh chính gồm `fields` (chọn/tính trường), `filter` hoặc `where` (ví dụ `@message like /ERROR/`), `parse` (trích trường từ văn bản chưa có cấu trúc bằng glob, regex named group `(?<name>...)`, logfmt hoặc CSV), `stats` (`count(*)`, `avg()`, `sum()`, `min()`, `max()`, `count_distinct()` nhóm `by bin(5m)`), `sort`, `limit` và `display`. Với log chưa có cấu trúc, cần chạy `parse` trước `stats`."
+    },
+    "references": [
+      {
+        "title": "CloudWatch Logs Insights query syntax",
+        "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CWL_QuerySyntax.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored from topics/4_1.json"
+      }
+    ]
+  },
+  {
+    "id": "AWS_C_4_1_008",
+    "task_id": "4.1",
+    "skill_id": "4.1.3",
+    "front": {
+      "en": "When should you use CloudWatch Logs filter patterns vs. CloudWatch Logs Live Tail vs. CloudWatch Logs Insights?",
+      "vi": "Khi nào nên dùng CloudWatch Logs filter pattern, CloudWatch Logs Live Tail và CloudWatch Logs Insights?"
+    },
+    "back": {
+      "en": "Use **filter patterns** (lightweight term, phrase, or JSON property matching such as `{ $.errorCode = \"AccessDenied\" }`) for metric filters, subscription filters, and the `FilterLogEvents` API. Use **CloudWatch Logs Live Tail** (or `sam logs -n <FunctionLogicalID> --stack-name <stack> --tail` for SAM apps) to watch and filter newly ingested events in near real time during an active deployment or reproduction test. Use **CloudWatch Logs Insights** for interactive historical queries, field parsing, and aggregations across CloudWatch log groups.",
+      "vi": "Dùng **filter pattern** (cú pháp khớp nhẹ theo từ khóa, cụm từ hoặc thuộc tính JSON như `{ $.errorCode = \"AccessDenied\" }`) cho metric filter, subscription filter và API `FilterLogEvents`. Dùng **CloudWatch Logs Live Tail** (hoặc `sam logs -n <FunctionLogicalID> --stack-name <stack> --tail` với ứng dụng SAM) để theo dõi và lọc log mới đổ về gần như theo thời gian thực trong lúc triển khai hay tái hiện lỗi. Dùng **CloudWatch Logs Insights** để truy vấn lịch sử tương tác, trích xuất trường và tổng hợp dữ liệu trên các log group."
+    },
+    "references": [
+      {
+        "title": "Filter pattern syntax (CloudWatch Logs)",
+        "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/FilterAndPatternSyntax.html"
+      },
+      {
+        "title": "Troubleshoot with CloudWatch Logs Live Tail",
+        "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/LiveTail.html"
+      },
+      {
+        "title": "sam logs (AWS SAM CLI)",
+        "url": "https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-cli-command-reference-sam-logs.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored from topics/4_1.json"
+      }
+    ]
+  },
+  {
+    "id": "AWS_C_4_1_009",
+    "task_id": "4.1",
+    "skill_id": "4.1.3",
+    "front": {
+      "en": "When querying historical audit or access logs, how do Amazon Athena, AWS CloudTrail Lake, and CloudTrail Event History compare?",
+      "vi": "Khi truy vấn log kiểm toán hoặc log truy cập lịch sử, Amazon Athena, AWS CloudTrail Lake và CloudTrail Event History khác nhau thế nào?"
+    },
+    "back": {
+      "en": "Use **Amazon Athena** for serverless SQL over logs archived in Amazon S3 (ALB access logs via `RegexSerDe`, CloudTrail via Hive JSON SerDe with `CROSS JOIN UNNEST`, or VPC Flow Logs with backticks around `` `end` ``) using **partition projection** to speed up date-partitioned queries without manual partition maintenance. Use **AWS CloudTrail Lake** for SQL queries (such as `WHERE errorCode = 'AccessDenied'`) over immutable multi-Region management and data event data stores. Use **CloudTrail Event History** (`aws cloudtrail lookup-events`) only for the past 90 days of single-Region management events (one lookup attribute, no direct `errorCode` filter).",
+      "vi": "Dùng **Amazon Athena** để chạy SQL serverless trên log lưu tại Amazon S3 (ALB access log dùng `RegexSerDe`, CloudTrail dùng Hive JSON SerDe kèm `CROSS JOIN UNNEST`, VPC Flow Logs bọc backtick quanh `` `end` ``) kết hợp **partition projection** để tăng tốc truy vấn theo ngày mà không cần cập nhật partition thủ công. Dùng **AWS CloudTrail Lake** để chạy SQL (như `WHERE errorCode = 'AccessDenied'`) trên kho sự kiện bất biến gồm cả management event đa Region và data event. Dùng **CloudTrail Event History** (`aws cloudtrail lookup-events`) chỉ cho management event trong 90 ngày gần nhất ở một Region (một thuộc tính tra cứu, không lọc trực tiếp theo `errorCode`)."
+    },
+    "references": [
+      {
+        "title": "Query Application Load Balancer logs (Amazon Athena)",
+        "url": "https://docs.aws.amazon.com/athena/latest/ug/application-load-balancer-logs.html"
+      },
+      {
+        "title": "Query AWS CloudTrail logs (Amazon Athena)",
+        "url": "https://docs.aws.amazon.com/athena/latest/ug/cloudtrail-logs.html"
+      },
+      {
+        "title": "Query Amazon VPC flow logs (Amazon Athena)",
+        "url": "https://docs.aws.amazon.com/athena/latest/ug/vpc-flow-logs.html"
+      },
+      {
+        "title": "Run queries on CloudTrail Lake event data stores",
+        "url": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-lake-queries.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored from topics/4_1.json"
+      }
+    ]
+  },
+  {
+    "id": "AWS_C_4_1_010",
+    "task_id": "4.1",
+    "skill_id": "4.1.4",
+    "front": {
+      "en": "How do you prevent AWS CloudFormation from deleting EC2 logs on failure, and which log files record `cfn-init` and `cfn-signal` bootstrap errors?",
+      "vi": "Làm sao ngăn AWS CloudFormation xoá log trên EC2 khi triển khai lỗi, và những file log nào ghi nhận lỗi khởi tạo của `cfn-init` và `cfn-signal`?"
+    },
+    "back": {
+      "en": "First check the stack **Events** tab for `CREATE_FAILED`/`UPDATE_FAILED` **Status reason**. Because CloudFormation rolls back and terminates failed instances by default, pass `--disable-rollback` in the CLI (or choose **Preserve successfully provisioned resources** in the console) to keep the instance alive for inspection. On Linux, check `/var/log/cfn-init.log`, `/var/log/cfn-init-cmd.log`, `/var/log/cloud-init.log`, and `/var/log/cloud-init-output.log` (or `C:\\cfn\\log\\cfn-init.log` and EC2Launch `agent.log` on Windows) for missing IAM instance profile permissions, missing NAT Gateway/VPC endpoints, YAML/JSON escaping mistakes, or `CreationPolicy` timeouts.",
+      "vi": "Trước hết kiểm tra tab **Events** của stack để xem **Status reason** ở các dòng `CREATE_FAILED`/`UPDATE_FAILED`. Vì CloudFormation mặc định rollback và xoá instance lỗi, hãy truyền `--disable-rollback` qua CLI (hoặc chọn **Preserve successfully provisioned resources** trên console) để giữ lại instance. Trên Linux, kiểm tra `/var/log/cfn-init.log`, `/var/log/cfn-init-cmd.log`, `/var/log/cloud-init.log` và `/var/log/cloud-init-output.log` (hoặc `C:\\cfn\\log\\cfn-init.log` và `agent.log` của EC2Launch trên Windows) để tìm lỗi thiếu quyền IAM instance profile, thiếu NAT Gateway/VPC endpoint, lỗi cú pháp YAML/JSON hoặc quá thời gian `CreationPolicy`."
+    },
+    "references": [
+      {
+        "title": "Troubleshooting CloudFormation",
+        "url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/troubleshooting.html"
+      },
+      {
+        "title": "AWS::CloudFormation::Init reference",
+        "url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-init.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored from topics/4_1.json"
+      }
+    ]
+  },
+  {
+    "id": "AWS_C_4_1_011",
+    "task_id": "4.1",
+    "skill_id": "4.1.4",
+    "front": {
+      "en": "How do you locate and interpret deployment failure logs in AWS CodeBuild, AWS CodeDeploy, and AWS Elastic Beanstalk?",
+      "vi": "Cách tìm và đọc log lỗi triển khai trong AWS CodeBuild, AWS CodeDeploy và AWS Elastic Beanstalk là gì?"
+    },
+    "back": {
+      "en": "In **CodeBuild**, inspect **Build logs** (or CloudWatch Logs/S3) and **Phase details** (`SUBMITTED` through `UPLOAD_ARTIFACTS`)—sparse logs often point to `buildspec.yml` indentation errors, mismatched `artifacts.files` paths, or missing role permissions; test locally using the Docker CodeBuild local build agent. In **CodeDeploy**, check **View events -> View logs** and `/opt/codedeploy-agent/deployment-root/deployment-logs/codedeploy-agent-deployments.log` plus `/var/log/aws/codedeploy-agent/codedeploy-agent.log` (watch for missing `chmod +x`, stopped agent, or the default 300-second hook `timeout` in `appspec.yml`). In **Elastic Beanstalk**, run `eb logs` (includes `/var/log/eb-engine.log`) and enable CloudWatch Logs streaming so logs survive Auto Scaling replacement.",
+      "vi": "Trong **CodeBuild**, xem **Build logs** (hoặc CloudWatch Logs/S3) và **Phase details** (`SUBMITTED` đến `UPLOAD_ARTIFACTS`)—log ít thông tin thường do sai thụt lề `buildspec.yml`, sai đường dẫn `artifacts.files` hoặc role thiếu quyền; có thể chạy thử cục bộ bằng Docker CodeBuild local build agent. Trong **CodeDeploy**, xem **View events -> View logs** cùng `/opt/codedeploy-agent/deployment-root/deployment-logs/codedeploy-agent-deployments.log` và `/var/log/aws/codedeploy-agent/codedeploy-agent.log` (hay gặp lỗi thiếu `chmod +x`, agent dừng hoặc vượt `timeout` mặc định 300 giây trong `appspec.yml`). Trong **Elastic Beanstalk**, chạy `eb logs` (gồm `/var/log/eb-engine.log`) và bật đẩy log sang CloudWatch Logs để giữ log khi Auto Scaling thay instance."
+    },
+    "references": [
+      {
+        "title": "View build details in AWS CodeBuild",
+        "url": "https://docs.aws.amazon.com/codebuild/latest/userguide/build-ref-view-details.html"
+      },
+      {
+        "title": "Run builds locally with the AWS CodeBuild agent",
+        "url": "https://docs.aws.amazon.com/codebuild/latest/userguide/local-build.html"
+      },
+      {
+        "title": "View deployment details with CodeDeploy",
+        "url": "https://docs.aws.amazon.com/codedeploy/latest/userguide/deployments-view.html"
+      },
+      {
+        "title": "Viewing logs from Amazon EC2 instances in your Elastic Beanstalk environment",
+        "url": "https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/using-features.logging.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored from topics/4_1.json"
+      }
+    ]
+  },
+  {
+    "id": "AWS_C_4_1_012",
+    "task_id": "4.1",
+    "skill_id": "4.1.4",
+    "front": {
+      "en": "When `aws ecs describe-tasks` shows an Amazon ECS task stopped before starting, how do `CannotPullContainerError` and `ResourceInitializationError` differ, and which IAM role is involved?",
+      "vi": "Khi `aws ecs describe-tasks` báo Amazon ECS task dừng trước khi khởi chạy, `CannotPullContainerError` và `ResourceInitializationError` khác nhau thế nào và liên quan tới IAM role nào?"
+    },
+    "back": {
+      "en": "Both errors involve the **Task Execution Role** or VPC networking—NOT the application's **Task Role** (and can be diagnosed with `aws ecs describe-tasks` or `AWSSupport-TroubleshootECSTaskFailedToStart`). `CannotPullContainerError` indicates missing NAT Gateway/VPC endpoints (`ecr.api`, `ecr.dkr`, S3 gateway), missing `AmazonEC2ContainerRegistryReadOnly` on the Task Execution Role, or an invalid image URI. `ResourceInitializationError` indicates the Task Execution Role cannot fetch `secrets` or `environmentFiles` (`secretsmanager:GetSecretValue`, `ssm:GetParameters`, `kms:Decrypt`) or lacks Secrets Manager/SSM VPC endpoints.",
+      "vi": "Cả hai lỗi đều liên quan tới **Task Execution Role** hoặc mạng VPC—KHÔNG phải **Task Role** của mã ứng dụng (có thể kiểm tra bằng `aws ecs describe-tasks` hoặc runbook `AWSSupport-TroubleshootECSTaskFailedToStart`). `CannotPullContainerError` báo thiếu NAT Gateway/VPC endpoint (`ecr.api`, `ecr.dkr`, S3 gateway), thiếu `AmazonEC2ContainerRegistryReadOnly` trên Task Execution Role hoặc sai URI image. `ResourceInitializationError` cho thấy Task Execution Role không lấy được `secrets` hay `environmentFiles` (`secretsmanager:GetSecretValue`, `ssm:GetParameters`, `kms:Decrypt`) hoặc thiếu VPC endpoint tới Secrets Manager/SSM."
+    },
+    "references": [
+      {
+        "title": "Amazon ECS stopped task errors",
+        "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/stopped-task-errors.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored from topics/4_1.json"
+      }
+    ]
+  },
+  {
+    "id": "AWS_C_4_1_013",
+    "task_id": "4.1",
+    "skill_id": "4.1.5",
+    "front": {
+      "en": "How does Amazon CloudWatch Investigations assist in root cause analysis, and how do zero-setup mode and Investigation Groups differ?",
+      "vi": "Amazon CloudWatch Investigations hỗ trợ phân tích nguyên nhân gốc thế nào, và chế độ zero-setup khác gì Investigation Group?"
+    },
+    "back": {
+      "en": "Amazon CloudWatch Investigations (AI Operations) automatically correlates metrics, logs, X-Ray traces, Application Signals, and CloudTrail change events—triggered manually or automatically on `ALARM`—to surface root-cause hypotheses, support conversational **5 Whys** analysis, and suggest Systems Manager Automation runbooks. **Zero-setup mode** uses your active console read-only permissions with 24-hour retention and an AWS-owned key. **Investigation Groups** provide up to 90-day retention, custom KMS encryption, and dedicated IAM roles governed by `AIOpsConsoleAdminPolicy`, `AIOpsOperatorAccess`, and `AIOpsReadOnlyAccess`.",
+      "vi": "Amazon CloudWatch Investigations (AI Operations) tự động đối chiếu metric, log, X-Ray trace, Application Signals và sự kiện thay đổi CloudTrail—kích hoạt thủ công hoặc tự động khi có `ALARM`—để đưa giả thuyết nguyên nhân gốc, hỗ trợ hỏi đáp **5 Whys** và gợi ý runbook Systems Manager Automation. **Chế độ zero-setup** dùng quyền chỉ đọc của phiên console hiện tại, lưu dữ liệu 24 giờ và khoá AWS-owned. **Investigation Group** lưu tối đa 90 ngày, hỗ trợ mã hoá KMS tuỳ chỉnh và IAM role riêng qua `AIOpsConsoleAdminPolicy`, `AIOpsOperatorAccess` và `AIOpsReadOnlyAccess`."
+    },
+    "references": [
+      {
+        "title": "Investigate operational issues with CloudWatch investigations",
+        "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Investigations.html"
+      },
+      {
+        "title": "Set up an investigation group (Amazon CloudWatch)",
+        "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Investigations-group.html"
+      },
+      {
+        "title": "Start a CloudWatch investigation",
+        "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Investigations-start.html"
+      },
+      {
+        "title": "Conduct a CloudWatch investigation without additional configuration",
+        "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Investigations-zero-config.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored from topics/4_1.json"
+      }
+    ]
+  },
+  {
+    "id": "AWS_C_4_1_014",
+    "task_id": "4.1",
+    "skill_id": "4.1.5",
+    "front": {
+      "en": "When should you use CloudWatch Logs Insights natural language query generation vs. Amazon Q Developer's \"Diagnose with AWS assistant\"?",
+      "vi": "Khi nào nên dùng tính năng sinh truy vấn ngôn ngữ tự nhiên của CloudWatch Logs Insights thay vì \"Diagnose with AWS assistant\" của Amazon Q Developer?"
+    },
+    "back": {
+      "en": "Use **CloudWatch Logs Insights natural language query generation** to describe a log search in plain English (for example, top error messages or slow requests by status) and generate an executable Logs Insights QL query (`fields`, `filter`, `stats`, `parse`) that you can refine iteratively. Use **Diagnose with AWS assistant** / **Help me resolve** (Amazon Q Developer in the AWS Management Console across supported services such as EC2, S3, Lambda, ECS, CloudFormation, IAM, and Athena) when a console error banner appears and you need a root-cause explanation and remediation steps built from the error message, console URL, and IAM role context.",
+      "vi": "Dùng **sinh truy vấn ngôn ngữ tự nhiên trong CloudWatch Logs Insights** khi muốn mô tả điều cần tìm trong log bằng tiếng Anh thông thường (như các lỗi nhiều nhất hoặc request chậm theo status) để chuyển thành truy vấn Logs Insights QL (`fields`, `filter`, `stats`, `parse`) và tinh chỉnh tiếp. Dùng **Diagnose with AWS assistant** / **Help me resolve** (Amazon Q Developer trên AWS Management Console cho các dịch vụ như EC2, S3, Lambda, ECS, CloudFormation, IAM và Athena) khi gặp thông báo lỗi ngay trên console và cần giải thích nguyên nhân gốc cùng hướng dẫn khắc phục theo ngữ cảnh lỗi, URL và IAM role."
+    },
+    "references": [
+      {
+        "title": "Use natural language to generate and update CloudWatch Logs Insights queries",
+        "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CWL_Analyze-Data-Natural-Language.html"
+      },
+      {
+        "title": "Diagnosing console errors with the AWS assistant",
+        "url": "https://docs.aws.amazon.com/aws-assistant/latest/userguide/troubleshooting-console-errors.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored from topics/4_1.json"
+      }
+    ]
+  },
+  {
+    "id": "AWS_C_4_1_015",
+    "task_id": "4.1",
+    "skill_id": "4.1.5",
+    "front": {
+      "en": "How does Amazon Q Developer help troubleshoot code errors inside an IDE, and how do you inspect diagnostic logs if the extension itself fails?",
+      "vi": "Amazon Q Developer hỗ trợ xử lý lỗi mã nguồn trong IDE như thế nào, và xem log chẩn đoán ở đâu nếu chính extension gặp sự cố?"
+    },
+    "back": {
+      "en": "Inside VS Code, JetBrains, or Visual Studio, Amazon Q Developer analyzes stack traces and failing code snippets in the chat panel, and its `/dev` agent inspects workspace context to propose multi-file bug fixes. If the Amazon Q extension itself fails or times out, click **Show Logs** in the chat panel (or run `Amazon Q: View Logs` in VS Code) to open the extension diagnostic logs.",
+      "vi": "Trong VS Code, JetBrains hoặc Visual Studio, Amazon Q Developer phân tích stack trace và đoạn mã lỗi ngay trong bảng chat, còn agent `/dev` đọc ngữ cảnh workspace để đề xuất bản vá lỗi trên nhiều file. Nếu chính extension Amazon Q gặp lỗi hoặc timeout, chọn **Show Logs** trên bảng chat (hoặc chạy lệnh `Amazon Q: View Logs` trong VS Code) để xem log chẩn đoán của extension."
+    },
+    "references": [
+      {
+        "title": "Troubleshoot Amazon Q Developer",
+        "url": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/troubleshooting.html"
+      },
+      {
+        "title": "Accessing and using Amazon Q Developer logs",
+        "url": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/log-access.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored from topics/4_1.json"
+      }
+    ]
+  }
+]

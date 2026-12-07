@@ -229,7 +229,7 @@ def test_real_database_copy_migrates_without_changing_n5_results(tmp_path):
     conn = db.connect(copy)
     assert {t: conn.execute(f"SELECT COUNT(*) FROM {t}").fetchone()[0] for t in tables} == before
     for t in ("srs_cards", "exam_attempts", "exams"):
-        assert {r[0] for r in conn.execute(f"SELECT DISTINCT track FROM {t}")} <= {"JLPT_N5"}
+        assert {r[0] for r in conn.execute(f"SELECT DISTINCT track FROM {t}")} <= set(profiles.PROFILES)
     assert conn.execute("PRAGMA foreign_key_check").fetchall() == []
     api.set_conn(conn)
     for a in conn.execute("SELECT attempt_id FROM exam_attempts WHERE submitted_at IS NOT NULL").fetchall():

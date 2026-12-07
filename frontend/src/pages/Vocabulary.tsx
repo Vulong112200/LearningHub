@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react'
 import { api, type Vocab, type VocabDetail } from '../api'
-import { Button, ErrorBox, IssueList, Loading, Panel, SpeakButton, StatusBadge, Tag } from '../ui'
+import { Button, ErrorBox, IssueList, Loading, Panel, SpeakButton, StatusBadge, Tag, useJaLevel } from '../ui'
 
 const PAGE = 50
 
 export default function Vocabulary() {
+  const [jaLevel] = useJaLevel()
   const [q, setQ] = useState('')
   const [deck, setDeck] = useState('')
   const [status, setStatus] = useState('')
@@ -14,13 +15,13 @@ export default function Vocabulary() {
   const [err, setErr] = useState<unknown>(null)
   const [openId, setOpenId] = useState<string | null>(null)
 
-  useEffect(() => { api.decks().then(setDecks).catch(setErr) }, [])
+  useEffect(() => { setDeck(''); setOffset(0); api.decks(jaLevel).then(setDecks).catch(setErr) }, [jaLevel])
   useEffect(() => {
     const t = setTimeout(() => {
-      api.vocab({ q, deck, status, limit: PAGE, offset }).then(setData).catch(setErr)
+      api.vocab({ q, deck, status, level: jaLevel, limit: PAGE, offset }).then(setData).catch(setErr)
     }, 200)
     return () => clearTimeout(t)
-  }, [q, deck, status, offset])
+  }, [q, deck, status, jaLevel, offset])
 
   if (err) return <ErrorBox error={err} />
   const input = 'rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm dark:border-slate-700 dark:bg-slate-900'
@@ -28,8 +29,10 @@ export default function Vocabulary() {
   return (
     <div className="space-y-4">
       <div>
-        <h1 className="text-xl font-semibold">Từ vựng</h1>
-        <p className="text-sm text-slate-500">Nhập từ flashcard CSV của bạn. Mục "Chưa xác minh" vẫn học được; mục "Cần duyệt" có vấn đề được phát hiện.</p>
+        <h1 className="text-xl font-semibold">Từ vựng {jaLevel}</h1>
+        <p className="text-sm text-slate-500">{jaLevel === 'N4'
+          ? 'Từ vựng Minna no Nihongo bài 26–50 (đối chiếu JMdict/KANJIDIC2).'
+          : 'Nhập từ flashcard CSV của bạn. Mục "Chưa xác minh" vẫn học được; mục "Cần duyệt" có vấn đề được phát hiện.'}</p>
       </div>
       <div className="flex flex-wrap gap-2">
         <label className="sr-only" htmlFor="vq">Tìm kiếm</label>

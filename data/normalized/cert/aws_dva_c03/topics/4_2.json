@@ -1,0 +1,439 @@
+{
+  "task_id": "4.2",
+  "lessons": [
+    {
+      "id": "AWS_L_4_2_01",
+      "skill_ids": ["4.2.1"],
+      "title": {
+        "en": "Implementing effective and structured logging strategies",
+        "vi": "Triển khai chiến lược logging hiệu quả và có cấu trúc (structured logging)"
+      },
+      "points": [
+        {
+          "en": "Enable AWS Lambda advanced logging controls via LoggingConfig (LogFormat, ApplicationLogLevel, SystemLogLevel, LogGroup) to emit native structured JSON logs without third-party formatting wrappers. When LogFormat is JSON, you can independently filter application logs (TRACE, DEBUG, INFO, WARN, ERROR, FATAL) and Lambda platform system logs (DEBUG, INFO, WARN) via console, CLI, SAM, or CloudFormation without redeploying code, and optionally route logs to a custom CloudWatch log group.",
+          "vi": "Bật tính năng điều khiển logging nâng cao của AWS Lambda qua LoggingConfig (LogFormat, ApplicationLogLevel, SystemLogLevel, LogGroup) để xuất log JSON có cấu trúc nguyên bản mà không cần thư viện định dạng bên thứ ba. Khi LogFormat là JSON, bạn có thể lọc độc lập mức log ứng dụng (TRACE, DEBUG, INFO, WARN, ERROR, FATAL) và log hệ thống của nền tảng Lambda (DEBUG, INFO, WARN) qua console, CLI, SAM hoặc CloudFormation mà không cần deploy lại mã, đồng thời có thể trỏ tới một CloudWatch log group tuỳ chỉnh.",
+          "references": [
+            {"title": "Sending Lambda function logs to CloudWatch Logs", "url": "https://docs.aws.amazon.com/lambda/latest/dg/monitoring-cloudwatchlogs.html"}
+          ]
+        },
+        {
+          "en": "Use structured JSON logging libraries—such as Powertools for AWS Lambda (Logger)—to attach consistent context to every log event, including correlation IDs, AWS request IDs, cold-start indicators, service names (POWERTOOLS_SERVICE_NAME), and user action or business attributes. Structured key-value fields allow CloudWatch Logs Insights and filter patterns to query specific user actions or state transitions directly without brittle regex parsing.",
+          "vi": "Dùng thư viện structured JSON logging—như Powertools for AWS Lambda (Logger)—để gắn ngữ cảnh nhất quán vào mọi log event, gồm correlation ID, AWS request ID, trạng thái cold start, tên dịch vụ (POWERTOOLS_SERVICE_NAME) và thông tin hành động người dùng hay nghiệp vụ. Các trường key-value có cấu trúc giúp CloudWatch Logs Insights và filter pattern truy vấn trực tiếp hành động hoặc chuyển đổi trạng thái cụ thể mà không cần regex dễ lỗi.",
+          "references": [
+            {"title": "Powertools for AWS Lambda", "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-powertools.html"},
+            {"title": "Analyzing log data with CloudWatch Logs Insights", "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/AnalyzingLogData.html"}
+          ]
+        },
+        {
+          "en": "Choose the CloudWatch Logs log class when creating a log group (it cannot be changed later). The Standard log class supports real-time features including metric filters, subscription filters, and Live Tail, whereas the Essentials (Infrequent Access) log class lowers ingestion cost for verbose forensic logs that only need KMS encryption, retention, Data Protection, and ad-hoc CloudWatch Logs Insights queries.",
+          "vi": "Chọn log class của CloudWatch Logs ngay khi tạo log group (không thể đổi về sau). Log class Standard hỗ trợ đầy đủ tính năng thời gian thực gồm metric filter, subscription filter và Live Tail; trong khi log class Essentials (Infrequent Access) giảm chi phí ingest cho log chi tiết dùng để điều tra sự cố khi cần, vốn chỉ cần mã hoá KMS, chính sách lưu giữ, Data Protection và truy vấn CloudWatch Logs Insights theo nhu cầu.",
+          "references": [
+            {"title": "Log classes (Amazon CloudWatch Logs)", "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch_Logs_Log_Classes.html"}
+          ]
+        },
+        {
+          "en": "Set explicit log retention policies on CloudWatch log groups to control storage costs and compliance. By default, log groups are set to Never Expire (retained indefinitely); you can configure retention periods from 1 day up to 10 years at the log group level or via account-level policies so expired log events are automatically deleted.",
+          "vi": "Thiết lập chính sách lưu giữ log (retention policy) rõ ràng trên CloudWatch log group để kiểm soát chi phí lưu trữ và tuân thủ. Mặc định, log group đặt chế độ Never Expire (lưu vĩnh viễn); bạn có thể cấu hình thời hạn lưu giữ từ 1 ngày đến 10 năm ở cấp log group hoặc cấp tài khoản để các log hết hạn tự động bị xoá.",
+          "references": [
+            {"title": "Working with log groups and log streams (Setting log retention)", "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/Working-with-log-groups-and-streams.html#SettingLogRetention"}
+          ],
+          "volatile": true
+        },
+        {
+          "en": "Use CloudWatch Logs Subscription Filters (up to 5 per Standard log group, or account-level) to stream matching log events in real time to AWS Lambda, Amazon Kinesis Data Streams, Amazon Data Firehose, or Amazon OpenSearch Service. Payloads delivered to Lambda via subscription filters are gzip-compressed and base64-encoded inside the awslogs.data field. Use Live Tail when you need interactive real-time streaming inspection during debugging.",
+          "vi": "Dùng CloudWatch Logs Subscription Filter (tối đa 5 filter mỗi Standard log group, hoặc ở cấp tài khoản) để truyền các log event khớp mẫu theo thời gian thực tới AWS Lambda, Amazon Kinesis Data Streams, Amazon Data Firehose hoặc Amazon OpenSearch Service. Payload gửi tới Lambda qua subscription filter được nén gzip và mã hoá base64 trong trường awslogs.data. Dùng Live Tail khi cần xem luồng log trực tiếp theo thời gian thực lúc gỡ lỗi.",
+          "references": [
+            {"title": "Real-time processing of log data with subscription filters", "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/SubscriptionFilters.html"},
+            {"title": "Watch log events in real time with Live Tail", "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Live-Tail.html"}
+          ],
+          "volatile": true
+        },
+        {
+          "en": "Centralize logs from containers and EC2 hosts into CloudWatch Logs using native drivers and agents. On Amazon ECS, use the awslogs log driver to forward stdout/stderr directly to CloudWatch Logs, or use FireLens (Fluent Bit / Fluentd) when you need pre-ingestion filtering, enrichment, or multi-destination routing. On Amazon EC2, install and configure the Unified CloudWatch Agent to stream local log files over TLS.",
+          "vi": "Tập trung log từ container và máy chủ EC2 về CloudWatch Logs bằng driver và agent gốc. Trên Amazon ECS, dùng log driver awslogs để đẩy stdout/stderr trực tiếp vào CloudWatch Logs, hoặc dùng FireLens (Fluent Bit / Fluentd) khi cần lọc, làm giàu dữ liệu trước khi ingest hay định tuyến tới nhiều đích. Trên Amazon EC2, cài đặt và cấu hình Unified CloudWatch Agent để truyền file log cục bộ qua TLS.",
+          "references": [
+            {"title": "Using the awslogs log driver (Amazon ECS)", "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/using_awslogs.html"},
+            {"title": "Custom log routing with FireLens (Amazon ECS)", "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/using_firelens.html"},
+            {"title": "Install and run the CloudWatch agent", "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Install-CloudWatch-Agent.html"}
+          ]
+        },
+        {
+          "en": "Apply CloudWatch Logs Data Protection policies to detect and mask sensitive data (such as PII, PHI, or credentials) as log events are ingested. Masked fields remain hidden across CloudWatch Logs Insights, Live Tail, metric filters, and subscription filters unless a principal explicitly holds the logs:Unmask IAM permission; policies do not retroactively mask previously ingested logs.",
+          "vi": "Áp dụng chính sách Data Protection của CloudWatch Logs để phát hiện và che (mask) dữ liệu nhạy cảm (như PII, PHI hoặc thông tin xác thực) ngay tại thời điểm log event được nạp vào. Các trường bị che sẽ ẩn trên cả CloudWatch Logs Insights, Live Tail, metric filter và subscription filter trừ khi IAM principal có tường minh quyền logs:Unmask; lưu ý chính sách không tự động che ngược lại các log đã nạp trước đó.",
+          "references": [
+            {"title": "Help protect sensitive log data with masking", "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/protect-sensitive-log-data.html"},
+            {"title": "Managed data identifiers (CloudWatch Logs)", "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/mask-sensitive-log-data-identifiers.html"}
+          ]
+        }
+      ],
+      "exam_tips": [
+        {
+          "en": "Need to change Lambda log verbosity from INFO to DEBUG without redeploying code? Use Lambda LoggingConfig with LogFormat=JSON and update ApplicationLogLevel.",
+          "vi": "Đề yêu cầu đổi mức log Lambda từ INFO sang DEBUG mà không deploy lại code? Bật Lambda LoggingConfig với LogFormat=JSON rồi cập nhật ApplicationLogLevel."
+        },
+        {
+          "en": "If a scenario requires subscription filters, metric filters, or Live Tail, the CloudWatch log group must use the Standard log class (not Infrequent Access), because log class cannot be changed after creation.",
+          "vi": "Nếu kịch bản cần subscription filter, metric filter hoặc Live Tail, CloudWatch log group bắt buộc phải dùng log class Standard (không phải Infrequent Access), và log class không đổi được sau khi tạo."
+        },
+        {
+          "en": "ECS log routing with custom filtering or forwarding to third-party SIEM/S3 alongside CloudWatch points to FireLens (Fluent Bit); simple stdout-to-CloudWatch points to the awslogs driver.",
+          "vi": "Định tuyến log ECS có lọc tuỳ chỉnh hoặc gửi sang SIEM bên thứ ba/S3 song song với CloudWatch → FireLens (Fluent Bit); chỉ đẩy stdout đơn giản vào CloudWatch → driver awslogs."
+        }
+      ],
+      "glossary": [
+        {"term": "LoggingConfig", "vi": "Cấu hình logging nâng cao của Lambda (LogFormat, ApplicationLogLevel, SystemLogLevel, LogGroup)"},
+        {"term": "structured logging", "vi": "Ghi log theo định dạng có cấu trúc (thường là JSON) để dễ lọc và truy vấn theo trường"},
+        {"term": "subscription filter", "vi": "Bộ lọc luồng log thời gian thực đẩy event sang Lambda, Kinesis, Firehose hoặc OpenSearch"},
+        {"term": "FireLens", "vi": "Bộ định tuyến log cho Amazon ECS dùng Fluent Bit hoặc Fluentd"},
+        {"term": "logs:Unmask", "vi": "Quyền IAM cần có để xem lại dữ liệu nhạy cảm đã bị chính sách Data Protection che"}
+      ],
+      "audited": true,
+      "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored from official AWS docs"}]
+    },
+    {
+      "id": "AWS_L_4_2_02",
+      "skill_ids": ["4.2.2"],
+      "title": {
+        "en": "Emitting custom metrics from application code",
+        "vi": "Phát custom metric từ mã nguồn ứng dụng"
+      },
+      "points": [
+        {
+          "en": "Choose between the PutMetricData API and the CloudWatch Embedded Metric Format (EMF) when emitting custom metrics from code. PutMetricData makes a synchronous HTTPS POST request directly to CloudWatch and is suited for batch jobs or cases needing immediate API confirmation; EMF writes structured JSON logs to stdout/CloudWatch Logs so CloudWatch extracts metrics asynchronously without blocking function execution or adding API call latency.",
+          "vi": "Chọn giữa API PutMetricData và CloudWatch Embedded Metric Format (EMF) khi phát custom metric từ mã nguồn. PutMetricData gửi HTTPS POST đồng bộ trực tiếp tới CloudWatch, phù hợp cho batch job hoặc nơi cần xác nhận API ngay; EMF ghi log JSON có cấu trúc ra stdout/CloudWatch Logs để CloudWatch tách metric bất đồng bộ mà không chặn luồng chạy hay tăng độ trễ gọi API.",
+          "references": [
+            {"title": "PutMetricData API Reference", "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/APIReference/API_PutMetricData.html"},
+            {"title": "Specification: Embedded metric format", "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Embedded_Metric_Format_Specification.html"}
+          ]
+        },
+        {
+          "en": "Follow PutMetricData payload and structure limits to batch efficiently and avoid throttling: each HTTP POST request can be up to 1 MB (gzip compression supported) and contain up to 1,000 metrics, with up to 150 values per metric (using Values and Counts arrays) and up to 30 dimensions per metric.",
+          "vi": "Tuân thủ giới hạn payload và cấu trúc của PutMetricData để gộp batch hiệu quả và tránh throttling: mỗi HTTP POST tối đa 1 MB (hỗ trợ nén gzip), chứa tối đa 1.000 metric, tối đa 150 giá trị mỗi metric (dùng mảng Values và Counts) và tối đa 30 dimension cho mỗi metric.",
+          "references": [
+            {"title": "PutMetricData API Reference", "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/APIReference/API_PutMetricData.html"}
+          ],
+          "volatile": true
+        },
+        {
+          "en": "Use the Embedded Metric Format (EMF) in AWS Lambda and containers by printing a JSON log containing an _aws metadata object (Timestamp and CloudWatchMetrics array with Namespace, Dimensions, and Metrics) alongside root-level dimension and metric fields. Client libraries like aws-embedded-metrics and Powertools for AWS Lambda (Metrics) automate EMF formatting; EMF allows up to 100 metrics per directive, 30 dimensions per set, and 1 MB max log event size.",
+          "vi": "Dùng Embedded Metric Format (EMF) trong AWS Lambda và container bằng cách in log JSON chứa khối metadata _aws (Timestamp và mảng CloudWatchMetrics gồm Namespace, Dimensions, Metrics) cùng các trường dimension và giá trị metric ở cấp gốc. Các thư viện như aws-embedded-metrics và Powertools for AWS Lambda (Metrics) tự động hoá việc tạo EMF; EMF hỗ trợ tối đa 100 metric mỗi directive, 30 dimension mỗi tập và log event tối đa 1 MB.",
+          "references": [
+            {"title": "Specification: Embedded metric format", "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Embedded_Metric_Format_Specification.html"},
+            {"title": "Metrics - Powertools for AWS Lambda", "url": "https://docs.aws.amazon.com/powertools/python/latest/core/metrics/"}
+          ],
+          "volatile": true
+        },
+        {
+          "en": "Configure StorageResolution to control metric granularity: omit it or set 60 for standard resolution (1-minute granularity), or set StorageResolution=1 (via PutMetricData or inside an EMF metric definition) for high-resolution custom metrics stored at 1-second granularity. High-resolution metrics enable CloudWatch alarms with sub-minute evaluation periods of 10, 20, or 30 seconds.",
+          "vi": "Cấu hình StorageResolution để kiểm soát độ mịn của metric: bỏ qua hoặc đặt 60 cho standard resolution (độ mịn 1 phút), hoặc đặt StorageResolution=1 (qua PutMetricData hay trong định nghĩa metric của EMF) cho custom metric độ phân giải cao lưu theo mức 1 giây. Metric độ phân giải cao cho phép tạo CloudWatch alarm với chu kỳ đánh giá dưới 1 phút là 10, 20 hoặc 30 giây.",
+          "references": [
+            {"title": "PutMetricData API Reference", "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/APIReference/API_PutMetricData.html"},
+            {"title": "Specification: Embedded metric format", "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Embedded_Metric_Format_Specification.html"}
+          ],
+          "volatile": true
+        },
+        {
+          "en": "Account for CloudWatch metric data retention periods when querying historical trends: high-resolution data points (<60 seconds) are retained for 3 hours, 1-minute (60s) data points for 15 days, 5-minute (300s) data points for 63 days, and 1-hour (3600s) data points for 455 days (15 months).",
+          "vi": "Lưu ý thời hạn lưu giữ dữ liệu metric của CloudWatch khi truy vấn xu hướng lịch sử: điểm dữ liệu độ phân giải cao (<60 giây) lưu trong 3 giờ, dữ liệu 1 phút (60 giây) lưu 15 ngày, dữ liệu 5 phút (300 giây) lưu 63 ngày, và dữ liệu 1 giờ (3600 giây) lưu 455 ngày (15 tháng).",
+          "references": [
+            {"title": "Amazon CloudWatch concepts (Metrics retention)", "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/cloudwatch_concepts.html#about_metrics"}
+          ],
+          "volatile": true
+        },
+        {
+          "en": "Contrast CloudWatch Logs Metric Filters with EMF and PutMetricData: use a Metric Filter on a Standard CloudWatch log group when you want to derive numeric metrics from existing log patterns (such as counting HTTP 5xx or error strings) without changing application code; use EMF when authoring Lambda/container code that needs custom business metrics with low overhead.",
+          "vi": "Phân biệt CloudWatch Logs Metric Filter với EMF và PutMetricData: dùng Metric Filter trên Standard log group khi muốn trích xuất metric số từ mẫu log sẵn có (như đếm lỗi HTTP 5xx hay chuỗi lỗi) mà không cần sửa mã ứng dụng; dùng EMF khi viết mới mã Lambda/container cần phát custom business metric với độ trễ thấp.",
+          "references": [
+            {"title": "Creating metrics from log events using filters", "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/MonitoringLogData.html"}
+          ]
+        },
+        {
+          "en": "Keep dimension cardinality bounded and never prefix custom namespaces with AWS/. Because each unique combination of namespace, metric name, and dimension key-value pairs creates a separate custom metric, place unbounded identifiers (such as requestId, orderId, or userId) in regular JSON log properties rather than in EMF Dimensions.",
+          "vi": "Giữ số lượng giá trị dimension (cardinality) có kiểm soát và không đặt tiền tố namespace tuỳ chỉnh bằng AWS/. Do mỗi tổ hợp duy nhất giữa namespace, tên metric và cặp key-value dimension tạo thành một custom metric riêng tính phí, hãy đặt các định danh biến thiên vô hạn (như requestId, orderId, userId) vào trường log JSON thông thường thay vì đưa vào Dimensions của EMF.",
+          "references": [
+            {"title": "Specification: Embedded metric format", "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Embedded_Metric_Format_Specification.html"}
+          ]
+        }
+      ],
+      "exam_tips": [
+        {
+          "en": "\"Emit custom business metrics from Lambda with minimal execution latency and no extra API calls\" points directly to CloudWatch Embedded Metric Format (EMF) or Powertools Metrics, not PutMetricData.",
+          "vi": "\"Phát custom business metric từ Lambda với độ trễ thực thi thấp nhất và không gọi API phụ\" → chọn CloudWatch Embedded Metric Format (EMF) hoặc Powertools Metrics, không phải PutMetricData."
+        },
+        {
+          "en": "Need alarms that trigger in 10–30 seconds on a custom metric? You must publish the metric with StorageResolution=1 (high resolution).",
+          "vi": "Cần alarm kích hoạt trong 10–30 giây dựa trên custom metric? Phải phát metric với StorageResolution=1 (high resolution)."
+        },
+        {
+          "en": "Cannot modify legacy application code, yet need a CloudWatch metric and alarm for specific errors in logs? Create a CloudWatch Logs Metric Filter on the Standard log group.",
+          "vi": "Không thể sửa mã ứng dụng cũ nhưng vẫn cần metric và alarm cho lỗi cụ thể trong log? Tạo CloudWatch Logs Metric Filter trên Standard log group."
+        }
+      ],
+      "glossary": [
+        {"term": "PutMetricData", "vi": "API đồng bộ của CloudWatch để đẩy dữ liệu custom metric"},
+        {"term": "Embedded Metric Format (EMF)", "vi": "Định dạng log JSON nhúng metadata _aws để CloudWatch tự tách metric bất đồng bộ"},
+        {"term": "StorageResolution", "vi": "Tham số chọn độ phân giải lưu trữ metric: 1 (1 giây - high-res) hoặc 60 (1 phút - mặc định)"},
+        {"term": "Dimension", "vi": "Cặp tên/giá trị phân loại metric (ví dụ Environment=Prod); mỗi tổ hợp tạo 1 metric riêng"},
+        {"term": "Metric Filter", "vi": "Bộ lọc trên Standard log group chuyển dòng log khớp mẫu thành số liệu CloudWatch metric"}
+      ],
+      "audited": true,
+      "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored from official AWS docs"}]
+    },
+    {
+      "id": "AWS_L_4_2_03",
+      "skill_ids": ["4.2.3"],
+      "title": {
+        "en": "Implementing notification alerts for actions and thresholds",
+        "vi": "Triển khai cảnh báo thông báo cho các hành động và ngưỡng sự kiện"
+      },
+      "points": [
+        {
+          "en": "Configure Amazon CloudWatch Metric Alarms to monitor single metrics, metric math expressions, or anomaly detection bands and transition between OK, ALARM, and INSUFFICIENT_DATA states. Attach Amazon SNS topics as alarm actions to deliver notifications to email, SMS, HTTPS endpoints, Lambda functions, or chat channels (via AWS Chatbot / Amazon Q Developer in chat applications).",
+          "vi": "Cấu hình Amazon CloudWatch Metric Alarm để theo dõi một metric đơn, biểu thức metric math hoặc dải anomaly detection và chuyển đổi giữa các trạng thái OK, ALARM, INSUFFICIENT_DATA. Gắn Amazon SNS topic làm hành động của alarm để gửi thông báo qua email, SMS, HTTP/HTTPS endpoint, hàm Lambda hoặc kênh chat (qua AWS Chatbot / Amazon Q Developer in chat applications).",
+          "references": [
+            {"title": "Creating a CloudWatch alarm that sends an Amazon SNS message", "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/AlarmThatSendsEmail.html"},
+            {"title": "Notifying users on alarm changes", "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Console-User-Notifications.html"}
+          ]
+        },
+        {
+          "en": "Tune TreatMissingData on CloudWatch alarms to prevent false alerts: use notBreaching for sparse error metrics (missing data means no errors), breaching for heartbeat/health metrics (silence means failure), ignore to preserve the previous alarm state across intermittent gaps, or missing (default, transitions to INSUFFICIENT_DATA). Use Composite Alarms with Boolean alarm rules (AND, OR, NOT) across multiple underlying alarms to reduce alert fatigue.",
+          "vi": "Điều chỉnh TreatMissingData trên CloudWatch alarm để tránh báo động giả: dùng notBreaching cho metric lỗi thưa thớt (thiếu dữ liệu nghĩa là không có lỗi), breaching cho metric heartbeat/sức khoẻ (im lặng nghĩa là hỏng), ignore để giữ nguyên trạng thái hiện tại qua các khoảng trống, hoặc missing (mặc định, chuyển sang INSUFFICIENT_DATA). Dùng Composite Alarm với biểu thức logic Boolean (AND, OR, NOT) trên nhiều alarm con để giảm nhiễu cảnh báo.",
+          "references": [
+            {"title": "Configuring how CloudWatch alarms treat missing data", "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/AlarmThatSendsEmail.html#alarms-and-missing-data"},
+            {"title": "Creating a composite alarm", "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Algebraic-alarms.html"}
+          ]
+        },
+        {
+          "en": "Proactively alert before hitting AWS Service Quotas by creating CloudWatch Alarms on the AWS/Usage namespace (ResourceCount metric with Service, Type, Resource, and Class dimensions). You can visualize usage alongside the SERVICE_QUOTA() metric math function or configure utilization alarms directly from the Service Quotas console to publish alerts to an SNS topic when usage crosses a percentage threshold (such as 80%).",
+          "vi": "Cảnh báo chủ động trước khi chạm giới hạn AWS Service Quotas bằng cách tạo CloudWatch Alarm trên namespace AWS/Usage (metric ResourceCount với các dimension Service, Type, Resource, Class). Có thể trực quan hoá mức sử dụng cùng hàm metric math SERVICE_QUOTA() hoặc tạo utilization alarm trực tiếp từ Service Quotas console để gửi thông báo tới SNS topic khi vượt ngưỡng phần trăm (ví dụ 80%).",
+          "references": [
+            {"title": "Visualizing your service quotas and setting alarms", "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Quotas-Visualize-Alarms.html"},
+            {"title": "Service Quotas and Amazon CloudWatch alarms", "url": "https://docs.aws.amazon.com/servicequotas/latest/userguide/configure-cloudwatch.html"}
+          ]
+        },
+        {
+          "en": "Use Developer Tools Notification Rules (CodeStar Notifications) on AWS CodeDeploy applications, AWS CodePipeline pipelines, and AWS CodeBuild projects to send alerts on lifecycle actions such as DeploymentSucceeded, DeploymentFailed, DeploymentStarted, build phase changes, or pipeline execution states. Choose Basic or Full detail type and target an Amazon SNS topic or AWS Chatbot chat channel without writing custom code.",
+          "vi": "Dùng Notification Rules của Developer Tools (CodeStar Notifications) trên ứng dụng AWS CodeDeploy, pipeline AWS CodePipeline và project AWS CodeBuild để gửi cảnh báo khi có sự kiện vòng đời như DeploymentSucceeded, DeploymentFailed, DeploymentStarted, đổi pha build hoặc trạng thái pipeline. Chọn mức chi tiết Basic hoặc Full và trỏ tới Amazon SNS topic hoặc kênh chat AWS Chatbot mà không cần viết code tuỳ chỉnh.",
+          "references": [
+            {"title": "Create a notification rule for a deployment application (CodeDeploy)", "url": "https://docs.aws.amazon.com/codedeploy/latest/userguide/how-to-create-notification-rule.html"},
+            {"title": "Create a notification rule for a pipeline (CodePipeline)", "url": "https://docs.aws.amazon.com/codepipeline/latest/userguide/notifications-action-create.html"},
+            {"title": "Manage notifications in the Developer Tools console", "url": "https://docs.aws.amazon.com/dtconsole/latest/userguide/automate-notifs-console.html"}
+          ]
+        },
+        {
+          "en": "Use Amazon EventBridge rules for flexible event-driven alerting and automation when native AWS service state changes occur—for example, matching source \"aws.codedeploy\" with detail-type \"CodeDeploy Deployment State-change Notification\" (or CodePipeline/ECS/AWS Health events). Unlike simple notification rules, EventBridge can filter by specific detail fields (such as state: \"FAILURE\" or \"SUCCEEDED\") and fan out to Lambda, SQS, Step Functions, or SNS with input transformation.",
+          "vi": "Dùng Amazon EventBridge rule để cảnh báo và tự động hoá linh hoạt theo sự kiện khi dịch vụ AWS đổi trạng thái—ví dụ khớp source \"aws.codedeploy\" với detail-type \"CodeDeploy Deployment State-change Notification\" (hoặc sự kiện CodePipeline, ECS, AWS Health). Khác với notification rule đơn thuần, EventBridge lọc được theo từng trường trong detail (như state: \"FAILURE\" hoặc \"SUCCEEDED\") và fan-out tới Lambda, SQS, Step Functions hoặc SNS kèm biến đổi input.",
+          "references": [
+            {"title": "AWS CodeDeploy events in Amazon EventBridge", "url": "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-service-event.html#eb-codedeploy-events"}
+          ]
+        },
+        {
+          "en": "Monitor and alert on AWS spending or usage forecasts by configuring AWS Budgets with an Amazon SNS topic (or direct email recipients) so teams receive notifications when actual or forecasted costs exceed defined thresholds.",
+          "vi": "Giám sát và cảnh báo chi phí hoặc dự báo sử dụng AWS bằng cách cấu hình AWS Budgets gắn với Amazon SNS topic (hoặc email nhận trực tiếp) để đội ngũ nhận thông báo khi chi phí thực tế hoặc dự báo vượt ngưỡng đặt ra.",
+          "references": [
+            {"title": "Configuring Amazon SNS notifications for AWS Budgets", "url": "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-sns-topic.html"}
+          ]
+        }
+      ],
+      "exam_tips": [
+        {
+          "en": "\"Alert when a Lambda error metric is zero-absent vs alert when a heartbeat disappears\": set TreatMissingData to notBreaching for error metrics, and breaching for heartbeat/health metrics.",
+          "vi": "\"Không báo lỗi giả khi metric lỗi vắng dữ liệu, nhưng phải báo động khi heartbeat biến mất\": đặt TreatMissingData=notBreaching cho metric lỗi, và breaching cho metric heartbeat."
+        },
+        {
+          "en": "Need to notify Slack/email on CodeDeploy or CodePipeline completion with LEAST effort? Create a Developer Tools Notification Rule -> SNS/AWS Chatbot. Need custom JSON filtering or automated rollback/remediation? Use EventBridge rule -> Lambda/Step Functions.",
+          "vi": "Cần báo Slack/email khi CodeDeploy hay CodePipeline hoàn tất với ít công sức nhất? Dùng Developer Tools Notification Rule -> SNS/AWS Chatbot. Cần lọc JSON chi tiết hoặc tự động hoá xử lý? Dùng EventBridge rule -> Lambda/Step Functions."
+        },
+        {
+          "en": "Proactive quota alerts before hitting limits use CloudWatch Alarms on the AWS/Usage namespace (ResourceCount) or Service Quotas alarms + SNS.",
+          "vi": "Cảnh báo chủ động trước khi chạm giới hạn quota dùng CloudWatch Alarm trên namespace AWS/Usage (ResourceCount) hoặc Service Quotas alarm + SNS."
+        }
+      ],
+      "glossary": [
+        {"term": "TreatMissingData", "vi": "Cách CloudWatch alarm xử lý điểm dữ liệu bị thiếu (missing, notBreaching, breaching, ignore)"},
+        {"term": "composite alarm", "vi": "Alarm kết hợp trạng thái của nhiều alarm khác bằng toán tử Boolean (AND, OR, NOT)"},
+        {"term": "AWS/Usage", "vi": "Namespace CloudWatch chứa metric ResourceCount để theo dõi mức dùng so với Service Quotas"},
+        {"term": "notification rule", "vi": "Quy tắc thông báo trên CodeDeploy/CodePipeline/CodeBuild gửi sự kiện tới SNS hoặc AWS Chatbot"},
+        {"term": "event pattern", "vi": "Mẫu JSON trong EventBridge dùng để lọc sự kiện AWS theo source, detail-type và detail"}
+      ],
+      "audited": true,
+      "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored from official AWS docs"}]
+    },
+    {
+      "id": "AWS_L_4_2_04",
+      "skill_ids": ["4.2.4"],
+      "title": {
+        "en": "Implementing distributed tracing with AWS services and tools",
+        "vi": "Triển khai distributed tracing bằng các dịch vụ và công cụ AWS"
+      },
+      "points": [
+        {
+          "en": "AWS X-Ray builds an end-to-end Service Map and trace timeline from segments (work done by each compute resource) and subsegments (downstream AWS SDK/HTTP calls or custom timed code blocks). Note that legacy AWS X-Ray SDKs and the X-Ray daemon (which listens for segment JSON over UDP port 2000) are in maintenance mode; AWS recommends migrating to OpenTelemetry / AWS Distro for OpenTelemetry (ADOT).",
+          "vi": "AWS X-Ray dựng Service Map đầu-cuối và dòng thời gian trace từ các segment (công việc tại từng tài nguyên tính toán) và subsegment (lời gọi AWS SDK/HTTP xuống dưới hoặc khối mã tự đo). Lưu ý các X-Ray SDK cũ và X-Ray daemon (nhận JSON segment qua UDP cổng 2000) đã chuyển sang chế độ bảo trì; AWS khuyến nghị dùng OpenTelemetry / AWS Distro for OpenTelemetry (ADOT).",
+          "references": [
+            {"title": "AWS X-Ray concepts", "url": "https://docs.aws.amazon.com/xray/latest/devguide/xray-concepts.html"}
+          ],
+          "volatile": true
+        },
+        {
+          "en": "Differentiate X-Ray Annotations and Metadata when adding custom context to segments or subsegments: Annotations are indexed key-value pairs (string, number, or boolean; up to 50 annotations per trace) used to search and group traces with filter expressions, whereas Metadata stores unindexed arbitrary JSON values (objects, lists) for detailed debugging inside individual traces.",
+          "vi": "Phân biệt Annotations và Metadata trong X-Ray khi gắn ngữ cảnh tuỳ chỉnh vào segment/subsegment: Annotations là các cặp key-value được lập chỉ mục (kiểu chuỗi, số hoặc boolean; tối đa 50 annotation mỗi trace) dùng để tìm kiếm và nhóm trace bằng biểu thức lọc, còn Metadata lưu dữ liệu JSON tuỳ ý (object, list) không lập chỉ mục để phục vụ gỡ lỗi chi tiết bên trong từng trace.",
+          "references": [
+            {"title": "AWS X-Ray concepts", "url": "https://docs.aws.amazon.com/xray/latest/devguide/xray-concepts.html"},
+            {"title": "Recording annotations and metadata (X-Ray SDK)", "url": "https://docs.aws.amazon.com/xray/latest/devguide/xray-sdk-java-annotations.html"}
+          ],
+          "volatile": true
+        },
+        {
+          "en": "Propagate trace context across service boundaries using the X-Amzn-Trace-Id header (containing Root trace ID, Parent segment ID, and Sampled flag) or the OpenTelemetry W3C traceparent header. Instrumented AWS services and SDK HTTP clients read and forward this header so upstream callers and downstream workers appear in one unified trace.",
+          "vi": "Lan truyền ngữ cảnh trace qua ranh giới dịch vụ bằng header X-Amzn-Trace-Id (gồm Root trace ID, Parent segment ID và cờ Sampled) hoặc header chuẩn W3C traceparent của OpenTelemetry. Các dịch vụ AWS được cấu hình tracing và HTTP client trong SDK sẽ đọc và chuyển tiếp header này để caller phía trên và worker phía dưới nối liền trong cùng một trace.",
+          "references": [
+            {"title": "AWS X-Ray concepts", "url": "https://docs.aws.amazon.com/xray/latest/devguide/xray-concepts.html"}
+          ]
+        },
+        {
+          "en": "Enable Active Tracing on AWS Lambda, Amazon API Gateway, and AWS Step Functions so those services make sampling decisions (when no upstream decision exists) and emit segments automatically. Asynchronous messaging services—including Amazon SQS, Amazon SNS, and Amazon EventBridge (PutEvents)—propagate trace context through message/event metadata to downstream consumers so decoupled workflows stay connected on the X-Ray service map.",
+          "vi": "Bật Active Tracing trên AWS Lambda, Amazon API Gateway và AWS Step Functions để dịch vụ tự đưa ra quyết định sampling (khi chưa có từ phía trước) và tự phát segment. Các dịch vụ nhắn tin bất đồng bộ—gồm Amazon SQS, Amazon SNS và Amazon EventBridge (PutEvents)—lan truyền ngữ cảnh trace qua metadata của message/event tới consumer phía sau để các luồng tách rời vẫn nối liền trên service map.",
+          "references": [
+            {"title": "Using AWS Lambda with AWS X-Ray", "url": "https://docs.aws.amazon.com/xray/latest/devguide/aws-lambda.html"},
+            {"title": "Trace API Gateway requests with AWS X-Ray", "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-xray.html"},
+            {"title": "AWS Step Functions and AWS X-Ray", "url": "https://docs.aws.amazon.com/step-functions/latest/dg/concepts-xray-tracing.html"},
+            {"title": "Amazon SQS and AWS X-Ray", "url": "https://docs.aws.amazon.com/xray/latest/devguide/xray-services-sqs.html"},
+            {"title": "Amazon EventBridge and AWS X-Ray", "url": "https://docs.aws.amazon.com/xray/latest/devguide/xray-services-eventbridge.html"}
+          ]
+        },
+        {
+          "en": "Control tracing overhead and cost with centralized X-Ray Sampling Rules. By default, X-Ray and ADOT record 1 request per second (reservoir) plus 5% of additional requests. Define custom centralized sampling rules in the X-Ray console (matching service name, HTTP method, or URL path) or enable adaptive sampling to adjust capture rates dynamically without redeploying application code.",
+          "vi": "Kiểm soát chi phí và tải tracing bằng X-Ray Sampling Rules tập trung. Mặc định, X-Ray và ADOT ghi lại 1 request mỗi giây (reservoir) cộng thêm 5% các request tiếp theo. Có thể tạo quy tắc sampling tập trung trên X-Ray console (lọc theo service name, HTTP method, đường dẫn URL) hoặc bật adaptive sampling để điều chỉnh tỉ lệ thu thập linh hoạt mà không cần deploy lại mã.",
+          "references": [
+            {"title": "Configuring sampling rules in AWS X-Ray", "url": "https://docs.aws.amazon.com/xray/latest/devguide/xray-console-sampling.html"},
+            {"title": "Configuring adaptive sampling", "url": "https://docs.aws.amazon.com/xray/latest/devguide/xray-guide-adaptive-sampling.html"}
+          ],
+          "volatile": true
+        },
+        {
+          "en": "Use AWS Distro for OpenTelemetry (ADOT) and Amazon CloudWatch Application Signals for standards-based auto-instrumentation. Turning on CloudWatch Application Signals for AWS Lambda, ECS, or EC2 automatically attaches the ADOT layer/agent (setting AWS_LAMBDA_EXEC_WRAPPER on Lambda) and collects OpenTelemetry spans, service maps, latency, faults, and errors without manual SDK trace instrumentation.",
+          "vi": "Dùng AWS Distro for OpenTelemetry (ADOT) và Amazon CloudWatch Application Signals để tự động gắn instrumentation theo chuẩn mở. Bật CloudWatch Application Signals cho AWS Lambda, ECS hoặc EC2 sẽ tự động gắn layer/agent ADOT (cấu hình AWS_LAMBDA_EXEC_WRAPPER trên Lambda) và thu thập span OpenTelemetry, service map, độ trễ, fault và error mà không cần tự viết mã trace SDK thủ công.",
+          "references": [
+            {"title": "Instrumenting Lambda functions with AWS Distro for OpenTelemetry", "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-otel.html"},
+            {"title": "Application Signals (Amazon CloudWatch)", "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Application-Signals.html"}
+          ]
+        },
+        {
+          "en": "Enable CloudWatch Transaction Search to ingest and index 100% of OpenTelemetry/X-Ray spans into CloudWatch Logs for full-span querying and correlation. For AI agent workloads, Amazon Bedrock AgentCore integrates with CloudWatch Transaction Search, X-Ray, and ADOT (supporting X-Amzn-Trace-Id and W3C traceparent headers) to trace model invocations, memory operations, gateways, and tool calls.",
+          "vi": "Bật CloudWatch Transaction Search để nạp và lập chỉ mục 100% span OpenTelemetry/X-Ray vào CloudWatch Logs nhằm truy vấn và đối chiếu toàn bộ span. Với workload AI agent, Amazon Bedrock AgentCore tích hợp với CloudWatch Transaction Search, X-Ray và ADOT (hỗ trợ cả header X-Amzn-Trace-Id và W3C traceparent) để trace lời gọi model, thao tác memory, gateway và tool execution.",
+          "references": [
+            {"title": "CloudWatch Transaction Search", "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Transaction-Search.html"},
+            {"title": "Observability, audit logging, and tracing (Amazon Bedrock AgentCore)", "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/agentcore-observability.html"}
+          ]
+        }
+      ],
+      "exam_tips": [
+        {
+          "en": "Need to filter/search X-Ray traces by userId or orderId in the console? Store them as X-Ray Annotations (indexed), NOT Metadata (unindexed).",
+          "vi": "Cần tìm kiếm/lọc trace trên X-Ray console theo userId hoặc orderId? Phải ghi vào Annotations (có lập chỉ mục), KHÔNG dùng Metadata (không lập chỉ mục)."
+        },
+        {
+          "en": "Lambda Active Tracing traces the Lambda runtime and function handler, but to see subsegments for downstream AWS SDK calls (like DynamoDB or S3) or HTTP requests, instrument the client with ADOT/OpenTelemetry or the X-Ray SDK (and ensure the execution role has xray:PutTraceSegments and xray:PutTelemetryRecords).",
+          "vi": "Bật Active Tracing trên Lambda chỉ tự trace phần runtime và handler; để thấy subsegment của lệnh gọi AWS SDK (như DynamoDB, S3) hoặc HTTP ra ngoài, cần instrument client bằng ADOT/OpenTelemetry hoặc X-Ray SDK (và gắn quyền xray:PutTraceSegments, xray:PutTelemetryRecords cho execution role)."
+        },
+        {
+          "en": "Need to change trace sampling rates dynamically across services without redeploying code? Configure centralized Sampling Rules in the X-Ray console.",
+          "vi": "Cần đổi tỉ lệ sampling linh hoạt giữa các dịch vụ mà không phải deploy lại mã? Cấu hình Sampling Rules tập trung trên X-Ray console."
+        }
+      ],
+      "glossary": [
+        {"term": "segment / subsegment", "vi": "Đơn vị dữ liệu trace trong X-Ray: segment đại diện cho dịch vụ/compute, subsegment đại diện cho lời gọi con"},
+        {"term": "annotation vs metadata", "vi": "Annotation được lập chỉ mục để lọc/tìm trace; Metadata lưu JSON chi tiết nhưng không tìm kiếm được"},
+        {"term": "X-Amzn-Trace-Id", "vi": "HTTP header truyền Root trace ID, Parent ID và cờ Sampled giữa các dịch vụ AWS"},
+        {"term": "ADOT", "vi": "AWS Distro for OpenTelemetry: bản phân phối OpenTelemetry do AWS hỗ trợ để thu thập trace và metric"},
+        {"term": "CloudWatch Application Signals", "vi": "Tính năng APM tự động dùng ADOT/OpenTelemetry để theo dõi service map, độ trễ và lỗi"}
+      ],
+      "audited": true,
+      "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored from official AWS docs"}]
+    },
+    {
+      "id": "AWS_L_4_2_05",
+      "skill_ids": ["4.2.5"],
+      "title": {
+        "en": "Monitoring workload health with health checks and probes",
+        "vi": "Giám sát sức khoẻ workload bằng health check và probe"
+      },
+      "points": [
+        {
+          "en": "Elastic Load Balancing (ALB/NLB) target group health checks probe registered targets over HTTP/HTTPS, TCP, or gRPC to decide whether to route traffic. For instance/IP target groups on ALB, defaults are path /, interval 30s, timeout 5s, healthy threshold 5 consecutive successes, and unhealthy threshold 2 consecutive failures; keep the health endpoint lightweight (avoid heavy database queries) so transient DB load does not trigger cascading unhealthy states.",
+          "vi": "Target group health check của Elastic Load Balancing (ALB/NLB) kiểm tra định kỳ các target đã đăng ký qua HTTP/HTTPS, TCP hoặc gRPC để quyết định có chuyển traffic tới không. Với target group kiểu instance/IP trên ALB, mặc định là đường dẫn /, chu kỳ 30 giây, timeout 5 giây, ngưỡng khoẻ 5 lần thành công liên tiếp và ngưỡng lỗi 2 lần thất bại liên tiếp; giữ endpoint health check thật nhẹ (tránh truy vấn DB nặng) để tránh hiệu ứng dây chuyền khi DB tải cao.",
+          "references": [
+            {"title": "Health checks for Application Load Balancer target groups", "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/target-group-health-checks.html"}
+          ],
+          "volatile": true
+        },
+        {
+          "en": "In Amazon EC2 Auto Scaling groups behind a load balancer, set HealthCheckType to ELB (default is EC2) so Auto Scaling replaces instances that fail ALB/NLB application health checks, not just underlying EC2 status checks. Set HealthCheckGracePeriod long enough for instance boot, user data scripts, and application warm-up so Auto Scaling does not terminate newly launched instances prematurely.",
+          "vi": "Trong Amazon EC2 Auto Scaling group chạy sau load balancer, đặt HealthCheckType thành ELB (mặc định là EC2) để Auto Scaling thay thế cả các instance hỏng health check ứng dụng của ALB/NLB chứ không chỉ kiểm tra phần cứng EC2. Cấu hình HealthCheckGracePeriod đủ dài cho thời gian khởi động OS, chạy user data và khởi tạo ứng dụng để Auto Scaling không kết liễu sớm instance mới tạo.",
+          "references": [
+            {"title": "Set the health check grace period for an Auto Scaling group", "url": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/health-check-grace-period.html"}
+          ]
+        },
+        {
+          "en": "For Amazon ECS tasks, configure container-level healthCheck in the task definition (command, interval, timeout, retries, startPeriod) so ECS stops and replaces containers whose internal check fails; startPeriod grants an initialization grace window where failures do not count toward retries. On ECS services attached to an ELB, also set healthCheckGracePeriodSeconds on the service so ECS ignores failed load balancer health checks during task startup.",
+          "vi": "Với task Amazon ECS, cấu hình healthCheck cấp container trong task definition (command, interval, timeout, retries, startPeriod) để ECS dừng và thay thế container nếu kiểm tra nội bộ thất bại; startPeriod cấp khoảng ân hạn lúc khởi động để lỗi không bị tính vào retries. Với ECS service gắn ELB, cấu hình thêm healthCheckGracePeriodSeconds trên service để ECS bỏ qua lỗi health check từ load balancer trong lúc task đang khởi tạo.",
+          "references": [
+            {"title": "Task definition parameters (Container healthCheck)", "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_definition_parameters.html#container_definition_healthcheck"}
+          ]
+        },
+        {
+          "en": "On Amazon EKS (Kubernetes), use three distinct probes executed by kubelet: startupProbe disables liveness and readiness checks until slow-starting apps finish booting; livenessProbe detects deadlocks/hung processes and restarts the container on failure; readinessProbe verifies the Pod can serve traffic and removes the Pod IP from Service/ALB endpoints without restarting the container on failure.",
+          "vi": "Trên Amazon EKS (Kubernetes), dùng ba loại probe khác nhau do kubelet thực thi: startupProbe tạm vô hiệu hoá kiểm tra liveness và readiness cho tới khi ứng dụng khởi động chậm hoàn tất; livenessProbe phát hiện deadlock/tiến trình treo và khởi động lại (restart) container khi thất bại; readinessProbe xác định Pod đã sẵn sàng nhận traffic và gỡ IP của Pod khỏi endpoint của Service/ALB khi thất bại mà không restart container.",
+          "references": [
+            {"title": "Configure probes and load balancer health checks (Amazon EKS)", "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/eks-design-for-resiliency/probes-lb-health-checks.html"}
+          ]
+        },
+        {
+          "en": "Separate EKS liveness and readiness probe paths or logic: keep liveness probes focused on local process health so an external dependency outage (like a shared database hiccup) does not trigger mass Pod restarts across the cluster, while aligning the readiness probe with downstream/warm-up readiness and the ALB target group health check.",
+          "vi": "Tách riêng đường dẫn hoặc logic của liveness probe và readiness probe trên EKS: giữ liveness probe chỉ kiểm tra sức khoẻ tiến trình cục bộ để sự cố ở phụ thuộc bên ngoài (như DB chung bị gián đoạn tạm thời) không gây restart hàng loạt toàn bộ Pod, trong khi gắn readiness probe với trạng thái sẵn sàng phục vụ và đồng bộ với health check của ALB target group.",
+          "references": [
+            {"title": "Configure probes and load balancer health checks (Amazon EKS)", "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/eks-design-for-resiliency/probes-lb-health-checks.html"}
+          ]
+        },
+        {
+          "en": "Use Amazon Route 53 health checks for global DNS failover across Regions or endpoints: Route 53 supports direct endpoint checks (HTTP/HTTPS/TCP from global checkers), calculated health checks (combining multiple child checks), and CloudWatch alarm-based health checks (to monitor private VPC resources without exposing public endpoints). When routing an Alias record to an ALB or NLB, enable Evaluate Target Health so Route 53 respects the load balancer's target health automatically.",
+          "vi": "Dùng Amazon Route 53 health check cho DNS failover toàn cầu giữa các Region hoặc endpoint: Route 53 hỗ trợ kiểm tra trực tiếp endpoint (HTTP/HTTPS/TCP từ các bộ kiểm tra toàn cầu), calculated health check (gộp nhiều health check con) và health check dựa trên CloudWatch alarm (để theo dõi tài nguyên riêng trong VPC mà không cần mở endpoint công khai). Khi trỏ Alias record tới ALB/NLB, bật Evaluate Target Health để Route 53 tự động dựa theo sức khoẻ target của load balancer.",
+          "references": [
+            {"title": "How Amazon Route 53 checks the health of your resources", "url": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover-determining-health-of-endpoints.html"}
+          ]
+        },
+        {
+          "en": "Run Amazon CloudWatch Synthetics Canaries (configurable Node.js or Python scripts executed on a schedule via Lambda) to continuously test critical API workflows, multi-step UI journeys, broken links, or TLS certificates—even during periods with zero live user traffic—and alert on SuccessPercent or latency degradation.",
+          "vi": "Chạy Amazon CloudWatch Synthetics Canary (script Node.js hoặc Python thực thi định kỳ qua Lambda) để kiểm thử liên tục các luồng API quan trọng, hành trình UI nhiều bước, liên kết hỏng hoặc chứng chỉ TLS—ngay cả khi không có lưu lượng người dùng thật—và cảnh báo khi SuccessPercent giảm hoặc độ trễ tăng.",
+          "references": [
+            {"title": "Using synthetic monitoring (canaries) in CloudWatch", "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Synthetics_Canaries.html"}
+          ]
+        }
+      ],
+      "exam_tips": [
+        {
+          "en": "If an EKS Pod is temporarily overloaded or waiting for a cache warm-up and should stop receiving new requests WITHOUT losing in-memory state via a restart, fail the readinessProbe—not the livenessProbe.",
+          "vi": "Nếu một EKS Pod đang quá tải tạm thời hoặc chờ nạp cache và cần ngừng nhận request mới MÀ KHÔNG bị restart mất trạng thái bộ nhớ, hãy để readinessProbe trả lỗi—không dùng livenessProbe."
+        },
+        {
+          "en": "Newly launched EC2 instances or ECS tasks enter a terminate-and-relaunch loop before finishing startup? Increase HealthCheckGracePeriod (EC2 ASG) or healthCheckGracePeriodSeconds / startPeriod (ECS).",
+          "vi": "EC2 instance hoặc ECS task mới tạo cứ bị tắt rồi tạo lại liên tục trước khi khởi động xong? Tăng HealthCheckGracePeriod (EC2 ASG) hoặc healthCheckGracePeriodSeconds / startPeriod (ECS)."
+        },
+        {
+          "en": "Need Route 53 to check the health of a private internal endpoint in a VPC without opening it to the public internet? Use a Route 53 health check that monitors the state of an Amazon CloudWatch alarm.",
+          "vi": "Cần Route 53 kiểm tra sức khoẻ một endpoint nội bộ trong VPC mà không muốn mở ra Internet công khai? Tạo Route 53 health check theo dõi trạng thái của một Amazon CloudWatch alarm."
+        }
+      ],
+      "glossary": [
+        {"term": "livenessProbe", "vi": "Probe trong Kubernetes/EKS kiểm tra container còn sống không; thất bại sẽ khiến kubelet restart container"},
+        {"term": "readinessProbe", "vi": "Probe trong Kubernetes/EKS kiểm tra Pod sẵn sàng nhận traffic chưa; thất bại sẽ gỡ Pod khỏi endpoint Service/ALB"},
+        {"term": "startupProbe", "vi": "Probe bảo vệ ứng dụng khởi động chậm bằng cách trì hoãn liveness và readiness probe tới khi boot xong"},
+        {"term": "HealthCheckGracePeriod", "vi": "Khoảng thời gian chờ sau khi instance/task khởi chạy trước khi Auto Scaling hoặc ECS xử lý lỗi health check"},
+        {"term": "CloudWatch Synthetics Canary", "vi": "Script Lambda chạy theo lịch mô phỏng lưu lượng người dùng để giám sát tính khả dụng của endpoint/API"}
+      ],
+      "audited": true,
+      "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored from official AWS docs"}]
+    }
+  ]
+}

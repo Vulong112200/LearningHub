@@ -1,4 +1,5 @@
 import { useEffect, useState, type ComponentType } from 'react'
+import { setJaLevel, useJaLevel, type JaLevel } from './ui'
 import Analytics from './pages/Analytics'
 import Dashboard from './pages/Dashboard'
 import Exam from './pages/Exam'
@@ -17,6 +18,11 @@ import CertFlashcards from './modules/cert/CertFlashcards'
 import CertLabs from './modules/cert/CertLabs'
 import CertLessons from './modules/cert/CertLessons'
 import CertOverviewPage from './modules/cert/CertOverview'
+import EnFlashcards from './modules/english/EnFlashcards'
+import EnListeningReading from './modules/english/EnListeningReading'
+import EnOverviewPage from './modules/english/EnOverview'
+import EnSpeaking from './modules/english/EnSpeaking'
+import EnWriting from './modules/english/EnWriting'
 import Progress from './modules/progress/Progress'
 
 // Learning Hub (ADR-037): one app, modules grouped as Ngôn ngữ / Chứng chỉ / Tiến độ. A module is listed only once it
@@ -43,6 +49,14 @@ const JA_ROUTES: readonly Route[] = [
   { id: 'library', label: 'Thư viện nguồn', el: Library },
 ]
 
+const EN_ROUTES: readonly Route[] = [
+  { id: 'overview', label: 'Tổng quan VSTEP', el: EnOverviewPage },
+  { id: 'lr', label: 'Listening · Reading', el: EnListeningReading },
+  { id: 'writing', label: 'Writing', el: EnWriting },
+  { id: 'speaking', label: 'Speaking', el: EnSpeaking },
+  { id: 'flashcards', label: 'Từ vựng B1 (SRS)', el: EnFlashcards },
+]
+
 const CERT_ROUTES: readonly Route[] = [
   { id: 'overview', label: 'Exam Guide', el: CertOverviewPage },
   { id: 'lessons', label: 'Bài học', el: CertLessons },
@@ -57,6 +71,7 @@ const PROGRESS_ROUTES: readonly Route[] = [
 
 const MODULES: readonly Module[] = [
   { id: 'ja', group: 'lang', label: 'Tiếng Nhật', badge: '日', prefix: '', routes: JA_ROUTES },
+  { id: 'en', group: 'lang', label: 'Tiếng Anh B1', badge: 'EN', prefix: 'en', routes: EN_ROUTES },
   { id: 'cert', group: 'cert', label: 'AWS DVA-C03', badge: '☁', prefix: 'cert', routes: CERT_ROUTES },
   { id: 'progress', group: 'progress', label: 'Tiến độ', badge: '◎', prefix: 'progress', routes: PROGRESS_ROUTES },
 ]
@@ -100,6 +115,7 @@ function ThemeToggle() {
 
 export default function App() {
   const { mod, route: current } = resolve(useHashRoute())
+  const [jaLevel] = useJaLevel()
   const Page = current.el
   const groups = (Object.keys(GROUPS) as (keyof typeof GROUPS)[])
     .map(g => [g, MODULES.filter(m => m.group === g)] as const).filter(([, ms]) => ms.length)
@@ -128,8 +144,8 @@ export default function App() {
           </nav>
           <ThemeToggle />
         </div>
-        <div className="mx-auto max-w-6xl px-4 py-2">
-          <nav className="flex gap-1 overflow-x-auto" aria-label={`Điều hướng ${mod.label}`}>
+        <div className="mx-auto flex max-w-6xl items-center gap-2 px-4 py-2">
+          <nav className="flex flex-1 gap-1 overflow-x-auto" aria-label={`Điều hướng ${mod.label}`}>
             {mod.routes.map(r => (
               <a key={r.id} href={href(mod, r)} aria-current={r.id === current.id ? 'page' : undefined}
                 className={`whitespace-nowrap rounded-lg px-3 py-1.5 text-sm ${r.id === current.id
@@ -139,6 +155,16 @@ export default function App() {
               </a>
             ))}
           </nav>
+          {mod.id === 'ja' && (
+            <div className="flex shrink-0 items-center rounded-lg border border-slate-200 bg-slate-50 p-0.5 text-xs dark:border-slate-700 dark:bg-slate-800" role="group" aria-label="Cấp độ JLPT">
+              {(['N5', 'N4'] as JaLevel[]).map(lv => (
+                <button key={lv} type="button" onClick={() => setJaLevel(lv)} aria-pressed={jaLevel === lv}
+                  className={`rounded-md px-2 py-1 font-semibold ${jaLevel === lv ? 'bg-indigo-600 text-white' : 'text-slate-600 hover:text-slate-900 dark:text-slate-300'}`}>
+                  {lv}
+                </button>
+              ))}
+            </div>
+          )}
         </div>
       </header>
       <main className="mx-auto max-w-6xl px-4 py-6">

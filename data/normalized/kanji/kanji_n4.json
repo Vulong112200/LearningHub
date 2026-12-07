@@ -1,0 +1,6634 @@
+{
+ "description": "181 kanji N4 (danh sách cấp 3 JLPT cũ trong KANJIDIC2, loại trừ 103 chữ đã có ở N5; không phải danh sách JLPT chính thức). meaning_vi/han_viet/ví dụ: AI_GENERATED, kiểm bằng KANJIDIC2 + JMdict.",
+ "origin": "AI_GENERATED",
+ "entries": [
+  {
+   "id": "KAN_N4_001",
+   "kanji": "力",
+   "han_viet": "LỰC",
+   "han_viet_note": null,
+   "meaning_vi": "sức lực, năng lực",
+   "onyomi": [
+    "リョク",
+    "リキ"
+   ],
+   "kunyomi": [
+    "ちから"
+   ],
+   "example_words": [
+    {
+     "vocab_id": null,
+     "word": "握力",
+     "reading": "あくりょく",
+     "meaning_vi": "lực nắm, sức bóp tay"
+    },
+    {
+     "vocab_id": null,
+     "word": "圧力",
+     "reading": "あつりょく",
+     "meaning_vi": "áp lực"
+    },
+    {
+     "vocab_id": null,
+     "word": "影響力",
+     "reading": "えいきょうりょく",
+     "meaning_vi": "sức ảnh hưởng"
+    }
+   ],
+   "stroke_count": 2,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_002",
+   "kanji": "夕",
+   "han_viet": "TỊCH",
+   "han_viet_note": null,
+   "meaning_vi": "buổi chiều tối",
+   "onyomi": [
+    "セキ"
+   ],
+   "kunyomi": [
+    "ゆう"
+   ],
+   "example_words": [
+    {
+     "vocab_id": null,
+     "word": "朝夕",
+     "reading": "あさゆう",
+     "meaning_vi": "sáng tối, sớm chiều"
+    },
+    {
+     "vocab_id": null,
+     "word": "夕刊",
+     "reading": "ゆうかん",
+     "meaning_vi": "báo chiều"
+    },
+    {
+     "vocab_id": null,
+     "word": "夕刻",
+     "reading": "ゆうこく",
+     "meaning_vi": "lúc chiều tối, hoàng hôn"
+    }
+   ],
+   "stroke_count": 3,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_003",
+   "kanji": "工",
+   "han_viet": "CÔNG",
+   "han_viet_note": null,
+   "meaning_vi": "công trình, thủ công, kỹ thuật",
+   "onyomi": [
+    "コウ",
+    "ク"
+   ],
+   "kunyomi": [],
+   "example_words": [
+    {
+     "vocab_id": null,
+     "word": "加工",
+     "reading": "かこう",
+     "meaning_vi": "gia công, chế biến"
+    },
+    {
+     "vocab_id": null,
+     "word": "工員",
+     "reading": "こういん",
+     "meaning_vi": "công nhân nhà máy"
+    },
+    {
+     "vocab_id": null,
+     "word": "工学",
+     "reading": "こうがく",
+     "meaning_vi": "kỹ thuật học, ngành công nghệ"
+    }
+   ],
+   "stroke_count": 3,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_004",
+   "kanji": "不",
+   "han_viet": "BẤT",
+   "han_viet_note": null,
+   "meaning_vi": "không, bất (phủ định)",
+   "onyomi": [
+    "フ",
+    "ブ"
+   ],
+   "kunyomi": [],
+   "example_words": [
+    {
+     "vocab_id": null,
+     "word": "運動不足",
+     "reading": "うんどうぶそく",
+     "meaning_vi": "thiếu vận động"
+    },
+    {
+     "vocab_id": null,
+     "word": "過不足",
+     "reading": "かふそく",
+     "meaning_vi": "sự thừa thiếu"
+    },
+    {
+     "vocab_id": null,
+     "word": "行方不明",
+     "reading": "ゆくえふめい",
+     "meaning_vi": "mất tích, không rõ tung tích"
+    }
+   ],
+   "stroke_count": 4,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_005",
+   "kanji": "元",
+   "han_viet": "NGUYÊN",
+   "han_viet_note": null,
+   "meaning_vi": "gốc, nguồn gốc, khởi đầu",
+   "onyomi": [
+    "ゲン",
+    "ガン"
+   ],
+   "kunyomi": [
+    "もと"
+   ],
+   "example_words": [
+    {
+     "vocab_id": null,
+     "word": "家元",
+     "reading": "いえもと",
+     "meaning_vi": "trưởng môn phái nghệ thuật truyền thống"
+    },
+    {
+     "vocab_id": null,
+     "word": "火元",
+     "reading": "ひもと",
+     "meaning_vi": "nơi phát hỏa, nguồn lửa"
+    },
+    {
+     "vocab_id": null,
+     "word": "紀元前",
+     "reading": "きげんぜん",
+     "meaning_vi": "trước Công nguyên"
+    }
+   ],
+   "stroke_count": 4,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_006",
+   "kanji": "切",
+   "han_viet": "THIẾT",
+   "han_viet_note": null,
+   "meaning_vi": "cắt, chặt, thiết tha",
+   "onyomi": [
+    "セツ",
+    "サイ"
+   ],
+   "kunyomi": [
+    "き.る",
+    "き.れる"
+   ],
+   "example_words": [
+    {
+     "vocab_id": null,
+     "word": "一切",
+     "reading": "いっさい",
+     "meaning_vi": "tất cả, hoàn toàn"
+    },
+    {
+     "vocab_id": null,
+     "word": "押し切る",
+     "reading": "おしきる",
+     "meaning_vi": "bất chấp, quyết làm cho bằng được"
+    },
+    {
+     "vocab_id": null,
+     "word": "縁切り",
+     "reading": "えんきり",
+     "meaning_vi": "cắt đứt quan hệ"
+    }
+   ],
+   "stroke_count": 4,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_007",
+   "kanji": "区",
+   "han_viet": "KHU",
+   "han_viet_note": null,
+   "meaning_vi": "khu vực, quận",
+   "onyomi": [
+    "ク"
+   ],
+   "kunyomi": [],
+   "example_words": [
+    {
+     "vocab_id": null,
+     "word": "区",
+     "reading": "く",
+     "meaning_vi": "quận, khu"
+    },
+    {
+     "vocab_id": null,
+     "word": "区域",
+     "reading": "くいき",
+     "meaning_vi": "khu vực, địa hạt"
+    },
+    {
+     "vocab_id": null,
+     "word": "区間",
+     "reading": "くかん",
+     "meaning_vi": "đoạn, chặng (tuyến đường)"
+    }
+   ],
+   "stroke_count": 4,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_008",
+   "kanji": "太",
+   "han_viet": "THÁI",
+   "han_viet_note": null,
+   "meaning_vi": "béo, to, dày",
+   "onyomi": [
+    "タイ",
+    "タ"
+   ],
+   "kunyomi": [
+    "ふと.い",
+    "ふと.る"
+   ],
+   "example_words": [
+    {
+     "vocab_id": null,
+     "word": "伊太利",
+     "reading": "イタリア",
+     "meaning_vi": "nước Ý"
+    },
+    {
+     "vocab_id": null,
+     "word": "濠太剌利",
+     "reading": "オーストラリア",
+     "meaning_vi": "nước Úc"
+    },
+    {
+     "vocab_id": null,
+     "word": "プー太郎",
+     "reading": "プーたろう",
+     "meaning_vi": "người thất nghiệp, sống lông bông"
+    }
+   ],
+   "stroke_count": 4,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_009",
+   "kanji": "引",
+   "han_viet": "DẪN",
+   "han_viet_note": null,
+   "meaning_vi": "kéo, lôi, dẫn",
+   "onyomi": [
+    "イン"
+   ],
+   "kunyomi": [
+    "ひ.く",
+    "ひ.ける"
+   ],
+   "example_words": [
+    {
+     "vocab_id": null,
+     "word": "引かれる",
+     "reading": "ひかれる",
+     "meaning_vi": "bị cuốn hút, bị kéo"
+    },
+    {
+     "vocab_id": null,
+     "word": "引き下がる",
+     "reading": "ひきさがる",
+     "meaning_vi": "lùi lại, rút lui"
+    },
+    {
+     "vocab_id": null,
+     "word": "引き下げ",
+     "reading": "ひきさげ",
+     "meaning_vi": "sự cắt giảm, hạ xuống"
+    }
+   ],
+   "stroke_count": 4,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_010",
+   "kanji": "心",
+   "han_viet": "TÂM",
+   "han_viet_note": null,
+   "meaning_vi": "tim, tấm lòng, tâm trí",
+   "onyomi": [
+    "シン"
+   ],
+   "kunyomi": [
+    "こころ"
+   ],
+   "example_words": [
+    {
+     "vocab_id": null,
+     "word": "安心",
+     "reading": "あんしん",
+     "meaning_vi": "an tâm, yên tâm"
+    },
+    {
+     "vocab_id": null,
+     "word": "一心",
+     "reading": "いっしん",
+     "meaning_vi": "nhất tâm, hết lòng"
+    },
+    {
+     "vocab_id": null,
+     "word": "以心伝心",
+     "reading": "いしんでんしん",
+     "meaning_vi": "tâm đầu ý hợp, thấu hiểu không cần lời"
+    }
+   ],
+   "stroke_count": 4,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_011",
+   "kanji": "文",
+   "han_viet": "VĂN",
+   "han_viet_note": null,
+   "meaning_vi": "văn chương, câu văn, chữ viết",
+   "onyomi": [
+    "ブン",
+    "モン"
+   ],
+   "kunyomi": [
+    "ふみ"
+   ],
+   "example_words": [
+    {
+     "vocab_id": null,
+     "word": "英文",
+     "reading": "えいぶん",
+     "meaning_vi": "câu văn tiếng Anh"
+    },
+    {
+     "vocab_id": null,
+     "word": "英文学",
+     "reading": "えいぶんがく",
+     "meaning_vi": "văn học Anh"
+    },
+    {
+     "vocab_id": null,
+     "word": "絵文字",
+     "reading": "えもじ",
+     "meaning_vi": "biểu tượng cảm xúc (emoji)"
+    }
+   ],
+   "stroke_count": 4,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_012",
+   "kanji": "方",
+   "han_viet": "PHƯƠNG",
+   "han_viet_note": null,
+   "meaning_vi": "phương hướng, phía, vị (người)",
+   "onyomi": [
+    "ホウ"
+   ],
+   "kunyomi": [
+    "かた"
+   ],
+   "example_words": [
+    {
+     "vocab_id": null,
+     "word": "あの方",
+     "reading": "あのかた",
+     "meaning_vi": "vị kia, người ấy (lịch sự)"
+    },
+    {
+     "vocab_id": null,
+     "word": "此方",
+     "reading": "こちら",
+     "meaning_vi": "phía này, đằng này"
+    },
+    {
+     "vocab_id": null,
+     "word": "其方",
+     "reading": "そちら",
+     "meaning_vi": "phía đó, đằng đó"
+    }
+   ],
+   "stroke_count": 4,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_013",
+   "kanji": "止",
+   "han_viet": "CHỈ",
+   "han_viet_note": null,
+   "meaning_vi": "dừng lại, ngừng, cấm",
+   "onyomi": [
+    "シ"
+   ],
+   "kunyomi": [
+    "と.まる",
+    "と.める",
+    "や.める"
+   ],
+   "example_words": [
+    {
+     "vocab_id": null,
+     "word": "禁止",
+     "reading": "きんし",
+     "meaning_vi": "cấm, nghiêm cấm"
+    },
+    {
+     "vocab_id": null,
+     "word": "休止",
+     "reading": "きゅうし",
+     "meaning_vi": "tạm ngừng, đình chỉ"
+    },
+    {
+     "vocab_id": null,
+     "word": "呼び止める",
+     "reading": "よびとめる",
+     "meaning_vi": "gọi giật lại, gọi dừng lại"
+    }
+   ],
+   "stroke_count": 4,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_014",
+   "kanji": "牛",
+   "han_viet": "NGƯU",
+   "han_viet_note": null,
+   "meaning_vi": "con bò",
+   "onyomi": [
+    "ギュウ"
+   ],
+   "kunyomi": [
+    "うし"
+   ],
+   "example_words": [
+    {
+     "vocab_id": null,
+     "word": "牛",
+     "reading": "うし",
+     "meaning_vi": "con bò"
+    },
+    {
+     "vocab_id": null,
+     "word": "牛舎",
+     "reading": "ぎゅうしゃ",
+     "meaning_vi": "chuồng bò"
+    },
+    {
+     "vocab_id": null,
+     "word": "牛耳る",
+     "reading": "ぎゅうじる",
+     "meaning_vi": "nắm quyền chi phối, thao túng"
+    }
+   ],
+   "stroke_count": 4,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_015",
+   "kanji": "犬",
+   "han_viet": "KHUYỂN",
+   "han_viet_note": null,
+   "meaning_vi": "con chó",
+   "onyomi": [
+    "ケン"
+   ],
+   "kunyomi": [
+    "いぬ"
+   ],
+   "example_words": [
+    {
+     "vocab_id": null,
+     "word": "犬",
+     "reading": "いぬ",
+     "meaning_vi": "con chó"
+    },
+    {
+     "vocab_id": null,
+     "word": "愛犬",
+     "reading": "あいけん",
+     "meaning_vi": "chó cưng"
+    },
+    {
+     "vocab_id": null,
+     "word": "盲導犬",
+     "reading": "もうどうけん",
+     "meaning_vi": "chó dẫn đường"
+    }
+   ],
+   "stroke_count": 4,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_016",
+   "kanji": "世",
+   "han_viet": "THẾ",
+   "han_viet_note": null,
+   "meaning_vi": "thế giới, đời, xã hội",
+   "onyomi": [
+    "セイ",
+    "セ"
+   ],
+   "kunyomi": [
+    "よ"
+   ],
+   "example_words": [
+    {
+     "vocab_id": null,
+     "word": "お世辞",
+     "reading": "おせじ",
+     "meaning_vi": "lời khen xã giao, tâng bốc"
+    },
+    {
+     "vocab_id": null,
+     "word": "お世話になる",
+     "reading": "おせわになる",
+     "meaning_vi": "được giúp đỡ, được chăm sóc"
+    },
+    {
+     "vocab_id": null,
+     "word": "永世",
+     "reading": "えいせい",
+     "meaning_vi": "vĩnh thế, muôn đời"
+    }
+   ],
+   "stroke_count": 5,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_017",
+   "kanji": "主",
+   "han_viet": "CHỦ",
+   "han_viet_note": null,
+   "meaning_vi": "chủ nhân, chính, chủ yếu",
+   "onyomi": [
+    "シュ",
+    "ス"
+   ],
+   "kunyomi": [
+    "ぬし",
+    "おも"
+   ],
+   "example_words": [
+    {
+     "vocab_id": null,
+     "word": "家主",
+     "reading": "やぬし",
+     "meaning_vi": "chủ nhà"
+    },
+    {
+     "vocab_id": null,
+     "word": "株主",
+     "reading": "かぶぬし",
+     "meaning_vi": "cổ đông"
+    },
+    {
+     "vocab_id": null,
+     "word": "君主",
+     "reading": "くんしゅ",
+     "meaning_vi": "quân chủ, vua"
+    }
+   ],
+   "stroke_count": 5,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_018",
+   "kanji": "仕",
+   "han_viet": "SĨ",
+   "han_viet_note": null,
+   "meaning_vi": "phục vụ, làm việc",
+   "onyomi": [
+    "シ",
+    "ジ"
+   ],
+   "kunyomi": [
+    "つか.える"
+   ],
+   "example_words": [
+    {
+     "vocab_id": null,
+     "word": "仕える",
+     "reading": "つかえる",
+     "meaning_vi": "phụng sự, hầu hạ"
+    },
+    {
+     "vocab_id": null,
+     "word": "お仕舞い",
+     "reading": "おしまい",
+     "meaning_vi": "kết thúc, hết"
+    },
+    {
+     "vocab_id": null,
+     "word": "給仕",
+     "reading": "きゅうじ",
+     "meaning_vi": "phục vụ bàn, tiếp viên"
+    }
+   ],
+   "stroke_count": 5,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_019",
+   "kanji": "代",
+   "han_viet": "ĐẠI",
+   "han_viet_note": null,
+   "meaning_vi": "thay thế, thời đại, đời",
+   "onyomi": [
+    "ダイ",
+    "タイ"
+   ],
+   "kunyomi": [
+    "か.わる",
+    "か.える",
+    "よ"
+   ],
+   "example_words": [
+    {
+     "vocab_id": null,
+     "word": "近代",
+     "reading": "きんだい",
+     "meaning_vi": "cận đại"
+    },
+    {
+     "vocab_id": null,
+     "word": "学生時代",
+     "reading": "がくせいじだい",
+     "meaning_vi": "thời sinh viên"
+    },
+    {
+     "vocab_id": null,
+     "word": "近代的",
+     "reading": "きんだいてき",
+     "meaning_vi": "mang tính cận đại, hiện đại"
+    }
+   ],
+   "stroke_count": 5,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_020",
+   "kanji": "以",
+   "han_viet": "DĨ",
+   "han_viet_note": null,
+   "meaning_vi": "bằng, lấy, so với",
+   "onyomi": [
+    "イ"
+   ],
+   "kunyomi": [
+    "もっ.て"
+   ],
+   "example_words": [
+    {
+     "vocab_id": null,
+     "word": "以下",
+     "reading": "いか",
+     "meaning_vi": "trở xuống, dưới đây"
+    },
+    {
+     "vocab_id": null,
+     "word": "以外",
+     "reading": "いがい",
+     "meaning_vi": "ngoài ra, ngoại trừ"
+    },
+    {
+     "vocab_id": null,
+     "word": "以後",
+     "reading": "いご",
+     "meaning_vi": "sau này, từ đó về sau"
+    }
+   ],
+   "stroke_count": 5,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_021",
+   "kanji": "兄",
+   "han_viet": "HUYNH",
+   "han_viet_note": null,
+   "meaning_vi": "anh trai",
+   "onyomi": [
+    "ケイ",
+    "キョウ"
+   ],
+   "kunyomi": [
+    "あに"
+   ],
+   "example_words": [
+    {
+     "vocab_id": null,
+     "word": "兄",
+     "reading": "あに",
+     "meaning_vi": "anh trai (của mình)"
+    },
+    {
+     "vocab_id": null,
+     "word": "お兄さん",
+     "reading": "おにいさん",
+     "meaning_vi": "anh trai (của người khác)"
+    },
+    {
+     "vocab_id": null,
+     "word": "兄貴",
+     "reading": "あにき",
+     "meaning_vi": "đại ca, anh trai"
+    }
+   ],
+   "stroke_count": 5,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_022",
+   "kanji": "写",
+   "han_viet": "TẢ",
+   "han_viet_note": null,
+   "meaning_vi": "sao chép, chụp ảnh, phản chiếu",
+   "onyomi": [
+    "シャ"
+   ],
+   "kunyomi": [
+    "うつ.す",
+    "うつ.る"
+   ],
+   "example_words": [
+    {
+     "vocab_id": null,
+     "word": "写る",
+     "reading": "うつる",
+     "meaning_vi": "được chụp (ảnh), hiện lên"
+    },
+    {
+     "vocab_id": null,
+     "word": "写し",
+     "reading": "うつし",
+     "meaning_vi": "bản sao"
+    },
+    {
+     "vocab_id": null,
+     "word": "映写機",
+     "reading": "えいしゃき",
+     "meaning_vi": "máy chiếu phim"
+    }
+   ],
+   "stroke_count": 5,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_023",
+   "kanji": "冬",
+   "han_viet": "ĐÔNG",
+   "han_viet_note": null,
+   "meaning_vi": "mùa đông",
+   "onyomi": [
+    "トウ"
+   ],
+   "kunyomi": [
+    "ふゆ"
+   ],
+   "example_words": [
+    {
+     "vocab_id": null,
+     "word": "冬",
+     "reading": "ふゆ",
+     "meaning_vi": "mùa đông"
+    },
+    {
+     "vocab_id": null,
+     "word": "真冬",
+     "reading": "まふゆ",
+     "meaning_vi": "giữa mùa đông"
+    },
+    {
+     "vocab_id": null,
+     "word": "春夏秋冬",
+     "reading": "しゅんかしゅうとう",
+     "meaning_vi": "xuân hạ thu đông, bốn mùa"
+    }
+   ],
+   "stroke_count": 5,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_024",
+   "kanji": "去",
+   "han_viet": "KHỨ",
+   "han_viet_note": null,
+   "meaning_vi": "đi qua, rời đi, quá khứ",
+   "onyomi": [
+    "キョ",
+    "コ"
+   ],
+   "kunyomi": [
+    "さ.る"
+   ],
+   "example_words": [
+    {
+     "vocab_id": null,
+     "word": "去年",
+     "reading": "きょねん",
+     "meaning_vi": "năm ngoái"
+    },
+    {
+     "vocab_id": null,
+     "word": "過去",
+     "reading": "かこ",
+     "meaning_vi": "quá khứ"
+    },
+    {
+     "vocab_id": null,
+     "word": "去る",
+     "reading": "さる",
+     "meaning_vi": "rời đi, trôi qua"
+    }
+   ],
+   "stroke_count": 5,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_025",
+   "kanji": "台",
+   "han_viet": "ĐÀI",
+   "han_viet_note": null,
+   "meaning_vi": "bệ, đài; lượng từ đếm máy móc, xe cộ",
+   "onyomi": [
+    "ダイ",
+    "タイ"
+   ],
+   "kunyomi": [],
+   "example_words": [
+    {
+     "vocab_id": null,
+     "word": "一台",
+     "reading": "いちだい",
+     "meaning_vi": "một chiếc (xe, máy)"
+    },
+    {
+     "vocab_id": null,
+     "word": "屋台",
+     "reading": "やたい",
+     "meaning_vi": "quán hàng rong, xe đẩy bán hàng"
+    },
+    {
+     "vocab_id": null,
+     "word": "気象台",
+     "reading": "きしょうだい",
+     "meaning_vi": "đài khí tượng"
+    }
+   ],
+   "stroke_count": 5,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_026",
+   "kanji": "市",
+   "han_viet": "THỊ",
+   "han_viet_note": null,
+   "meaning_vi": "thành phố, chợ",
+   "onyomi": [
+    "シ"
+   ],
+   "kunyomi": [
+    "いち"
+   ],
+   "example_words": [
+    {
+     "vocab_id": null,
+     "word": "市",
+     "reading": "し",
+     "meaning_vi": "thành phố"
+    },
+    {
+     "vocab_id": null,
+     "word": "市",
+     "reading": "いち",
+     "meaning_vi": "chợ, phiên chợ"
+    },
+    {
+     "vocab_id": null,
+     "word": "魚市場",
+     "reading": "うおいちば",
+     "meaning_vi": "chợ cá"
+    }
+   ],
+   "stroke_count": 5,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_027",
+   "kanji": "広",
+   "han_viet": "QUẢNG",
+   "han_viet_note": null,
+   "meaning_vi": "rộng, rộng rãi",
+   "onyomi": [
+    "コウ"
+   ],
+   "kunyomi": [
+    "ひろ.い",
+    "ひろ.がる",
+    "ひろ.げる"
+   ],
+   "example_words": [
+    {
+     "vocab_id": null,
+     "word": "広い",
+     "reading": "ひろい",
+     "meaning_vi": "rộng, rộng rãi"
+    },
+    {
+     "vocab_id": null,
+     "word": "広まる",
+     "reading": "ひろまる",
+     "meaning_vi": "lan rộng, phổ biến"
+    },
+    {
+     "vocab_id": null,
+     "word": "広める",
+     "reading": "ひろめる",
+     "meaning_vi": "truyền bá, mở rộng"
+    }
+   ],
+   "stroke_count": 5,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_028",
+   "kanji": "正",
+   "han_viet": "CHÍNH",
+   "han_viet_note": null,
+   "meaning_vi": "đúng đắn, chính xác, ngay thẳng",
+   "onyomi": [
+    "セイ",
+    "ショウ"
+   ],
+   "kunyomi": [
+    "ただ.しい",
+    "ただ.す",
+    "まさ.に"
+   ],
+   "example_words": [
+    {
+     "vocab_id": null,
+     "word": "改正",
+     "reading": "かいせい",
+     "meaning_vi": "sửa đổi, cải chính"
+    },
+    {
+     "vocab_id": null,
+     "word": "公正",
+     "reading": "こうせい",
+     "meaning_vi": "công bằng, công chính"
+    },
+    {
+     "vocab_id": null,
+     "word": "旧正月",
+     "reading": "きゅうしょうがつ",
+     "meaning_vi": "Tết Nguyên đán (Tết âm lịch)"
+    }
+   ],
+   "stroke_count": 5,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_029",
+   "kanji": "民",
+   "han_viet": "DÂN",
+   "han_viet_note": null,
+   "meaning_vi": "nhân dân, dân tộc",
+   "onyomi": [
+    "ミン"
+   ],
+   "kunyomi": [
+    "たみ"
+   ],
+   "example_words": [
+    {
+     "vocab_id": null,
+     "word": "国民",
+     "reading": "こくみん",
+     "meaning_vi": "quốc dân, công dân"
+    },
+    {
+     "vocab_id": null,
+     "word": "移民",
+     "reading": "いみん",
+     "meaning_vi": "di dân, nhập cư"
+    },
+    {
+     "vocab_id": null,
+     "word": "公民館",
+     "reading": "こうみんかん",
+     "meaning_vi": "nhà văn hóa cộng đồng"
+    }
+   ],
+   "stroke_count": 5,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_030",
+   "kanji": "用",
+   "han_viet": "DỤNG",
+   "han_viet_note": null,
+   "meaning_vi": "sử dụng, công việc, dùng",
+   "onyomi": [
+    "ヨウ"
+   ],
+   "kunyomi": [
+    "もち.いる"
+   ],
+   "example_words": [
+    {
+     "vocab_id": null,
+     "word": "愛用",
+     "reading": "あいよう",
+     "meaning_vi": "ưa dùng, tin dùng"
+    },
+    {
+     "vocab_id": null,
+     "word": "応用",
+     "reading": "おうよう",
+     "meaning_vi": "ứng dụng"
+    },
+    {
+     "vocab_id": null,
+     "word": "画用紙",
+     "reading": "がようし",
+     "meaning_vi": "giấy vẽ"
+    }
+   ],
+   "stroke_count": 5,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_031",
+   "kanji": "田",
+   "han_viet": "ĐIỀN",
+   "han_viet_note": null,
+   "meaning_vi": "ruộng lúa, đồng ruộng",
+   "onyomi": [
+    "デン"
+   ],
+   "kunyomi": [
+    "た"
+   ],
+   "example_words": [
+    {
+     "vocab_id": null,
+     "word": "塩田",
+     "reading": "えんでん",
+     "meaning_vi": "ruộng muối"
+    },
+    {
+     "vocab_id": null,
+     "word": "桑田",
+     "reading": "そうでん",
+     "meaning_vi": "ruộng dâu"
+    },
+    {
+     "vocab_id": null,
+     "word": "御田",
+     "reading": "おでん",
+     "meaning_vi": "món oden"
+    }
+   ],
+   "stroke_count": 5,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_032",
+   "kanji": "光",
+   "han_viet": "QUANG",
+   "han_viet_note": null,
+   "meaning_vi": "ánh sáng, tia sáng, tỏa sáng",
+   "onyomi": [
+    "コウ"
+   ],
+   "kunyomi": [
+    "ひか.る",
+    "ひかり"
+   ],
+   "example_words": [
+    {
+     "vocab_id": null,
+     "word": "観光",
+     "reading": "かんこう",
+     "meaning_vi": "tham quan, du lịch"
+    },
+    {
+     "vocab_id": null,
+     "word": "観光客",
+     "reading": "かんこうきゃく",
+     "meaning_vi": "khách du lịch"
+    },
+    {
+     "vocab_id": null,
+     "word": "月光",
+     "reading": "げっこう",
+     "meaning_vi": "ánh trăng"
+    }
+   ],
+   "stroke_count": 6,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_033",
+   "kanji": "合",
+   "han_viet": "HỢP",
+   "han_viet_note": null,
+   "meaning_vi": "hợp, phù hợp, gặp nhau",
+   "onyomi": [
+    "ゴウ",
+    "ガッ",
+    "カッ"
+   ],
+   "kunyomi": [
+    "あ.う",
+    "あ.わせる"
+   ],
+   "example_words": [
+    {
+     "vocab_id": null,
+     "word": "アメリカ合衆国",
+     "reading": "アメリカがっしゅうこく",
+     "meaning_vi": "Hợp chúng quốc Hoa Kỳ (nước Mỹ)"
+    },
+    {
+     "vocab_id": null,
+     "word": "意気投合",
+     "reading": "いきとうごう",
+     "meaning_vi": "tâm đầu ý hợp"
+    },
+    {
+     "vocab_id": null,
+     "word": "押し合い",
+     "reading": "おしあい",
+     "meaning_vi": "sự chen lấn, xô đẩy lẫn nhau"
+    }
+   ],
+   "stroke_count": 6,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_034",
+   "kanji": "同",
+   "han_viet": "ĐỒNG",
+   "han_viet_note": null,
+   "meaning_vi": "giống nhau, cùng",
+   "onyomi": [
+    "ドウ"
+   ],
+   "kunyomi": [
+    "おな.じ"
+   ],
+   "example_words": [
+    {
+     "vocab_id": null,
+     "word": "一同",
+     "reading": "いちどう",
+     "meaning_vi": "tất cả mọi người"
+    },
+    {
+     "vocab_id": null,
+     "word": "共同体",
+     "reading": "きょうどうたい",
+     "meaning_vi": "cộng đồng"
+    },
+    {
+     "vocab_id": null,
+     "word": "一心同体",
+     "reading": "いっしんどうたい",
+     "meaning_vi": "đồng tâm hiệp lực"
+    }
+   ],
+   "stroke_count": 6,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_035",
+   "kanji": "回",
+   "han_viet": "HỒI",
+   "han_viet_note": null,
+   "meaning_vi": "quay, vòng, lần (số lần)",
+   "onyomi": [
+    "カイ",
+    "エ"
+   ],
+   "kunyomi": [
+    "まわ.る",
+    "まわ.す"
+   ],
+   "example_words": [
+    {
+     "vocab_id": null,
+     "word": "一回",
+     "reading": "いっかい",
+     "meaning_vi": "một lần"
+    },
+    {
+     "vocab_id": null,
+     "word": "一回り",
+     "reading": "ひとまわり",
+     "meaning_vi": "một vòng"
+    },
+    {
+     "vocab_id": null,
+     "word": "遠回り",
+     "reading": "とおまわり",
+     "meaning_vi": "đi đường vòng"
+    }
+   ],
+   "stroke_count": 6,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_036",
+   "kanji": "地",
+   "han_viet": "ĐỊA",
+   "han_viet_note": null,
+   "meaning_vi": "đất, mặt đất, địa phương",
+   "onyomi": [
+    "チ",
+    "ジ"
+   ],
+   "kunyomi": [],
+   "example_words": [
+    {
+     "vocab_id": null,
+     "word": "安全地帯",
+     "reading": "あんぜんちたい",
+     "meaning_vi": "khu vực an toàn, đảo an toàn"
+    },
+    {
+     "vocab_id": null,
+     "word": "意地",
+     "reading": "いじ",
+     "meaning_vi": "tính bướng bỉnh, cố chấp"
+    },
+    {
+     "vocab_id": null,
+     "word": "意気地",
+     "reading": "いくじ",
+     "meaning_vi": "ý chí, nghị lực"
+    }
+   ],
+   "stroke_count": 6,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_037",
+   "kanji": "好",
+   "han_viet": "HẢO",
+   "han_viet_note": null,
+   "meaning_vi": "thích, tốt, hảo",
+   "onyomi": [
+    "コウ"
+   ],
+   "kunyomi": [
+    "す.く",
+    "この.む",
+    "よ.い"
+   ],
+   "example_words": [
+    {
+     "vocab_id": null,
+     "word": "お好み焼き",
+     "reading": "おこのみやき",
+     "meaning_vi": "bánh xèo Nhật Bản (okonomiyaki)"
+    },
+    {
+     "vocab_id": null,
+     "word": "愛好",
+     "reading": "あいこう",
+     "meaning_vi": "yêu thích, ham thích"
+    },
+    {
+     "vocab_id": null,
+     "word": "気持ち好い",
+     "reading": "きもちいい",
+     "meaning_vi": "dễ chịu, thoải mái"
+    }
+   ],
+   "stroke_count": 6,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_038",
+   "kanji": "字",
+   "han_viet": "TỰ",
+   "han_viet_note": null,
+   "meaning_vi": "chữ viết, ký tự",
+   "onyomi": [
+    "ジ"
+   ],
+   "kunyomi": [
+    "あざ"
+   ],
+   "example_words": [
+    {
+     "vocab_id": null,
+     "word": "ローマ字",
+     "reading": "ローマじ",
+     "meaning_vi": "chữ La-tinh (romaji)"
+    },
+    {
+     "vocab_id": null,
+     "word": "英字",
+     "reading": "えいじ",
+     "meaning_vi": "chữ cái tiếng Anh"
+    },
+    {
+     "vocab_id": null,
+     "word": "横文字",
+     "reading": "よこもじ",
+     "meaning_vi": "chữ viết ngang (chữ phương Tây)"
+    }
+   ],
+   "stroke_count": 6,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_039",
+   "kanji": "早",
+   "han_viet": "TẢO",
+   "han_viet_note": null,
+   "meaning_vi": "sớm, nhanh",
+   "onyomi": [
+    "ソウ",
+    "サッ"
+   ],
+   "kunyomi": [
+    "はや.い",
+    "はや.まる",
+    "はや.める"
+   ],
+   "example_words": [
+    {
+     "vocab_id": null,
+     "word": "お早うございます",
+     "reading": "おはようございます",
+     "meaning_vi": "chào buổi sáng"
+    },
+    {
+     "vocab_id": null,
+     "word": "いち早く",
+     "reading": "いちはやく",
+     "meaning_vi": "nhanh chóng, trước tiên"
+    }
+   ],
+   "stroke_count": 6,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_040",
+   "kanji": "有",
+   "han_viet": "HỮU",
+   "han_viet_note": null,
+   "meaning_vi": "có, tồn tại, sở hữu",
+   "onyomi": [
+    "ユウ",
+    "ウ"
+   ],
+   "kunyomi": [
+    "あ.る"
+   ],
+   "example_words": [
+    {
+     "vocab_id": null,
+     "word": "有る",
+     "reading": "ある",
+     "meaning_vi": "có, tồn tại"
+    },
+    {
+     "vocab_id": null,
+     "word": "共有",
+     "reading": "きょうゆう",
+     "meaning_vi": "chia sẻ, dùng chung"
+    },
+    {
+     "vocab_id": null,
+     "word": "固有名詞",
+     "reading": "こゆうめいし",
+     "meaning_vi": "danh từ riêng"
+    }
+   ],
+   "stroke_count": 6,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_041",
+   "kanji": "死",
+   "han_viet": "TỬ",
+   "han_viet_note": null,
+   "meaning_vi": "chết, tử vong",
+   "onyomi": [
+    "シ"
+   ],
+   "kunyomi": [
+    "し.ぬ"
+   ],
+   "example_words": [
+    {
+     "vocab_id": null,
+     "word": "急死",
+     "reading": "きゅうし",
+     "meaning_vi": "chết đột ngột, đột tử"
+    },
+    {
+     "vocab_id": null,
+     "word": "安楽死",
+     "reading": "あんらくし",
+     "meaning_vi": "cái chết êm ái, trợ tử"
+    },
+    {
+     "vocab_id": null,
+     "word": "起死回生",
+     "reading": "きしかいせい",
+     "meaning_vi": "cải tử hoàn sinh, lật ngược tình thế"
+    }
+   ],
+   "stroke_count": 6,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_042",
+   "kanji": "池",
+   "han_viet": "TRÌ",
+   "han_viet_note": null,
+   "meaning_vi": "ao, hồ nhỏ",
+   "onyomi": [
+    "チ"
+   ],
+   "kunyomi": [
+    "いけ"
+   ],
+   "example_words": [
+    {
+     "vocab_id": null,
+     "word": "池",
+     "reading": "いけ",
+     "meaning_vi": "ao, hồ"
+    },
+    {
+     "vocab_id": null,
+     "word": "電池",
+     "reading": "でんち",
+     "meaning_vi": "pin"
+    },
+    {
+     "vocab_id": null,
+     "word": "太陽電池",
+     "reading": "たいようでんち",
+     "meaning_vi": "pin mặt trời"
+    }
+   ],
+   "stroke_count": 6,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_043",
+   "kanji": "考",
+   "han_viet": "KHẢO",
+   "han_viet_note": null,
+   "meaning_vi": "suy nghĩ, cân nhắc",
+   "onyomi": [
+    "コウ"
+   ],
+   "kunyomi": [
+    "かんが.える",
+    "かんが.え"
+   ],
+   "example_words": [
+    {
+     "vocab_id": null,
+     "word": "考える",
+     "reading": "かんがえる",
+     "meaning_vi": "suy nghĩ, nghĩ"
+    },
+    {
+     "vocab_id": null,
+     "word": "考え",
+     "reading": "かんがえ",
+     "meaning_vi": "suy nghĩ, ý nghĩ"
+    },
+    {
+     "vocab_id": null,
+     "word": "考え出す",
+     "reading": "かんがえだす",
+     "meaning_vi": "nghĩ ra, phát minh"
+    }
+   ],
+   "stroke_count": 6,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_044",
+   "kanji": "肉",
+   "han_viet": "NHỤC",
+   "han_viet_note": null,
+   "meaning_vi": "thịt, cơ thể",
+   "onyomi": [
+    "ニク"
+   ],
+   "kunyomi": [
+    "しし"
+   ],
+   "example_words": [
+    {
+     "vocab_id": null,
+     "word": "牛肉",
+     "reading": "ぎゅうにく",
+     "meaning_vi": "thịt bò"
+    },
+    {
+     "vocab_id": null,
+     "word": "鶏肉",
+     "reading": "とりにく",
+     "meaning_vi": "thịt gà"
+    },
+    {
+     "vocab_id": null,
+     "word": "筋肉",
+     "reading": "きんにく",
+     "meaning_vi": "cơ bắp"
+    }
+   ],
+   "stroke_count": 6,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_045",
+   "kanji": "自",
+   "han_viet": "TỰ",
+   "han_viet_note": null,
+   "meaning_vi": "tự mình, bản thân",
+   "onyomi": [
+    "ジ",
+    "シ"
+   ],
+   "kunyomi": [
+    "みずか.ら",
+    "おの.ずから"
+   ],
+   "example_words": [
+    {
+     "vocab_id": null,
+     "word": "各自",
+     "reading": "かくじ",
+     "meaning_vi": "mỗi người, tự từng người"
+    },
+    {
+     "vocab_id": null,
+     "word": "自ら",
+     "reading": "みずから",
+     "meaning_vi": "tự mình, đích thân"
+    },
+    {
+     "vocab_id": null,
+     "word": "私自身",
+     "reading": "わたしじしん",
+     "meaning_vi": "bản thân tôi"
+    }
+   ],
+   "stroke_count": 6,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_046",
+   "kanji": "色",
+   "han_viet": "SẮC",
+   "han_viet_note": null,
+   "meaning_vi": "màu sắc, sắc thái",
+   "onyomi": [
+    "ショク",
+    "シキ"
+   ],
+   "kunyomi": [
+    "いろ"
+   ],
+   "example_words": [
+    {
+     "word": "黄色い",
+     "reading": "きいろい",
+     "meaning_vi": "màu vàng",
+     "vocab_id": null
+    },
+    {
+     "word": "灰色",
+     "reading": "はいいろ",
+     "meaning_vi": "màu xám",
+     "vocab_id": null
+    },
+    {
+     "word": "顔色",
+     "reading": "かおいろ",
+     "meaning_vi": "sắc mặt",
+     "vocab_id": null
+    }
+   ],
+   "stroke_count": 6,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_047",
+   "kanji": "低",
+   "han_viet": "ĐÊ",
+   "han_viet_note": null,
+   "meaning_vi": "thấp, hạ thấp",
+   "onyomi": [
+    "テイ"
+   ],
+   "kunyomi": [
+    "ひく.い",
+    "ひく.める",
+    "ひく.まる"
+   ],
+   "example_words": [
+    {
+     "word": "低い",
+     "reading": "ひくい",
+     "meaning_vi": "thấp",
+     "vocab_id": null
+    },
+    {
+     "word": "最低",
+     "reading": "さいてい",
+     "meaning_vi": "thấp nhất, tệ nhất",
+     "vocab_id": null
+    },
+    {
+     "word": "高低",
+     "reading": "こうてい",
+     "meaning_vi": "độ cao thấp",
+     "vocab_id": null
+    }
+   ],
+   "stroke_count": 7,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_048",
+   "kanji": "住",
+   "han_viet": "TRÚ",
+   "han_viet_note": null,
+   "meaning_vi": "sống, cư trú, ở",
+   "onyomi": [
+    "ジュウ"
+   ],
+   "kunyomi": [
+    "す.む",
+    "す.まう"
+   ],
+   "example_words": [
+    {
+     "word": "移住",
+     "reading": "いじゅう",
+     "meaning_vi": "di cư, chuyển đến ở",
+     "vocab_id": null
+    },
+    {
+     "word": "居住",
+     "reading": "きょじゅう",
+     "meaning_vi": "cư trú",
+     "vocab_id": null
+    },
+    {
+     "word": "現住所",
+     "reading": "げんじゅうしょ",
+     "meaning_vi": "địa chỉ hiện tại",
+     "vocab_id": null
+    }
+   ],
+   "stroke_count": 7,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_049",
+   "kanji": "体",
+   "han_viet": "THỂ",
+   "han_viet_note": null,
+   "meaning_vi": "cơ thể, thân thể",
+   "onyomi": [
+    "タイ",
+    "テイ"
+   ],
+   "kunyomi": [
+    "からだ"
+   ],
+   "example_words": [
+    {
+     "word": "液体",
+     "reading": "えきたい",
+     "meaning_vi": "chất lỏng",
+     "vocab_id": null
+    },
+    {
+     "word": "一体",
+     "reading": "いったい",
+     "meaning_vi": "rốt cuộc, một thể",
+     "vocab_id": null
+    },
+    {
+     "word": "遺体",
+     "reading": "いたい",
+     "meaning_vi": "thi thể",
+     "vocab_id": null
+    }
+   ],
+   "stroke_count": 7,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_050",
+   "kanji": "作",
+   "han_viet": "TÁC",
+   "han_viet_note": null,
+   "meaning_vi": "làm, chế tạo, sáng tác",
+   "onyomi": [
+    "サク",
+    "サ"
+   ],
+   "kunyomi": [
+    "つく.る",
+    "つく.り"
+   ],
+   "example_words": [
+    {
+     "word": "荷作り",
+     "reading": "にづくり",
+     "meaning_vi": "đóng gói hành lý",
+     "vocab_id": null
+    },
+    {
+     "word": "改作",
+     "reading": "かいさく",
+     "meaning_vi": "cải biên, sửa lại tác phẩm",
+     "vocab_id": null
+    },
+    {
+     "word": "稲作",
+     "reading": "いなさく",
+     "meaning_vi": "trồng lúa",
+     "vocab_id": null
+    }
+   ],
+   "stroke_count": 7,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_051",
+   "kanji": "別",
+   "han_viet": "BIỆT",
+   "han_viet_note": null,
+   "meaning_vi": "riêng biệt, phân biệt, chia tay",
+   "onyomi": [
+    "ベツ"
+   ],
+   "kunyomi": [
+    "わか.れる",
+    "わ.ける"
+   ],
+   "example_words": [
+    {
+     "word": "区別",
+     "reading": "くべつ",
+     "meaning_vi": "phân biệt",
+     "vocab_id": null
+    },
+    {
+     "word": "格別",
+     "reading": "かくべつ",
+     "meaning_vi": "đặc biệt",
+     "vocab_id": null
+    },
+    {
+     "word": "決別",
+     "reading": "けつべつ",
+     "meaning_vi": "chia tay, từ biệt",
+     "vocab_id": null
+    }
+   ],
+   "stroke_count": 7,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_052",
+   "kanji": "医",
+   "han_viet": "Y",
+   "han_viet_note": null,
+   "meaning_vi": "y học, bác sĩ, chữa bệnh",
+   "onyomi": [
+    "イ"
+   ],
+   "kunyomi": [],
+   "example_words": [
+    {
+     "word": "医学",
+     "reading": "いがく",
+     "meaning_vi": "y học",
+     "vocab_id": null
+    },
+    {
+     "word": "医師",
+     "reading": "いし",
+     "meaning_vi": "bác sĩ",
+     "vocab_id": null
+    },
+    {
+     "word": "医院",
+     "reading": "いいん",
+     "meaning_vi": "phòng khám",
+     "vocab_id": null
+    }
+   ],
+   "stroke_count": 7,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_053",
+   "kanji": "図",
+   "han_viet": "ĐỒ",
+   "han_viet_note": null,
+   "meaning_vi": "bản đồ, hình vẽ, kế hoạch",
+   "onyomi": [
+    "ズ",
+    "ト"
+   ],
+   "kunyomi": [
+    "え",
+    "はか.る"
+   ],
+   "example_words": [
+    {
+     "word": "合図",
+     "reading": "あいず",
+     "meaning_vi": "ra hiệu, tín hiệu",
+     "vocab_id": null
+    },
+    {
+     "word": "意図",
+     "reading": "いと",
+     "meaning_vi": "ý định, mục đích",
+     "vocab_id": null
+    },
+    {
+     "word": "構図",
+     "reading": "こうず",
+     "meaning_vi": "bố cục",
+     "vocab_id": null
+    }
+   ],
+   "stroke_count": 7,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_054",
+   "kanji": "声",
+   "han_viet": "THANH",
+   "han_viet_note": null,
+   "meaning_vi": "giọng nói, âm thanh, tiếng",
+   "onyomi": [
+    "セイ",
+    "ショウ"
+   ],
+   "kunyomi": [
+    "こえ"
+   ],
+   "example_words": [
+    {
+     "word": "音声",
+     "reading": "おんせい",
+     "meaning_vi": "âm thanh, giọng nói",
+     "vocab_id": null
+    },
+    {
+     "word": "歓声",
+     "reading": "かんせい",
+     "meaning_vi": "tiếng reo hò",
+     "vocab_id": null
+    },
+    {
+     "word": "泣き声",
+     "reading": "なきごえ",
+     "meaning_vi": "tiếng khóc",
+     "vocab_id": null
+    }
+   ],
+   "stroke_count": 7,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_055",
+   "kanji": "売",
+   "han_viet": "MẠI",
+   "han_viet_note": null,
+   "meaning_vi": "bán",
+   "onyomi": [
+    "バイ"
+   ],
+   "kunyomi": [
+    "う.る",
+    "う.れる"
+   ],
+   "example_words": [
+    {
+     "word": "商売",
+     "reading": "しょうばい",
+     "meaning_vi": "buôn bán, kinh doanh",
+     "vocab_id": null
+    },
+    {
+     "word": "自動販売機",
+     "reading": "じどうはんばいき",
+     "meaning_vi": "máy bán hàng tự động",
+     "vocab_id": null
+    },
+    {
+     "word": "安売り",
+     "reading": "やすうり",
+     "meaning_vi": "bán hạ giá",
+     "vocab_id": null
+    }
+   ],
+   "stroke_count": 7,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_056",
+   "kanji": "弟",
+   "han_viet": "ĐỆ",
+   "han_viet_note": null,
+   "meaning_vi": "em trai, đệ tử",
+   "onyomi": [
+    "テイ",
+    "ダイ",
+    "デ"
+   ],
+   "kunyomi": [
+    "おとうと"
+   ],
+   "example_words": [
+    {
+     "word": "兄弟",
+     "reading": "きょうだい",
+     "meaning_vi": "anh em",
+     "vocab_id": null
+    },
+    {
+     "word": "義弟",
+     "reading": "ぎてい",
+     "meaning_vi": "em rể, em chồng/vợ",
+     "vocab_id": null
+    },
+    {
+     "word": "師弟",
+     "reading": "してい",
+     "meaning_vi": "thầy và trò",
+     "vocab_id": null
+    }
+   ],
+   "stroke_count": 7,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_057",
+   "kanji": "村",
+   "han_viet": "THÔN",
+   "han_viet_note": null,
+   "meaning_vi": "làng, thôn",
+   "onyomi": [
+    "ソン"
+   ],
+   "kunyomi": [
+    "むら"
+   ],
+   "example_words": [
+    {
+     "word": "村",
+     "reading": "むら",
+     "meaning_vi": "làng, thôn",
+     "vocab_id": null
+    },
+    {
+     "word": "村長",
+     "reading": "そんちょう",
+     "meaning_vi": "trưởng thôn, trưởng xã",
+     "vocab_id": null
+    },
+    {
+     "word": "市町村",
+     "reading": "しちょうそん",
+     "meaning_vi": "thành phố, thị trấn và làng",
+     "vocab_id": null
+    }
+   ],
+   "stroke_count": 7,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_058",
+   "kanji": "町",
+   "han_viet": "ĐINH",
+   "han_viet_note": null,
+   "meaning_vi": "thị trấn, khu phố",
+   "onyomi": [
+    "チョウ"
+   ],
+   "kunyomi": [
+    "まち"
+   ],
+   "example_words": [
+    {
+     "word": "下町",
+     "reading": "したまち",
+     "meaning_vi": "khu phố cổ, khu bình dân",
+     "vocab_id": null
+    },
+    {
+     "word": "町角",
+     "reading": "まちかど",
+     "meaning_vi": "góc phố",
+     "vocab_id": null
+    },
+    {
+     "word": "市町村",
+     "reading": "しちょうそん",
+     "meaning_vi": "thành phố, thị trấn và làng",
+     "vocab_id": null
+    }
+   ],
+   "stroke_count": 7,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_059",
+   "kanji": "私",
+   "han_viet": "TƯ",
+   "han_viet_note": null,
+   "meaning_vi": "tôi, riêng tư",
+   "onyomi": [
+    "シ"
+   ],
+   "kunyomi": [
+    "わたくし",
+    "わたし"
+   ],
+   "example_words": [
+    {
+     "word": "私",
+     "reading": "わたし",
+     "meaning_vi": "tôi",
+     "vocab_id": null
+    },
+    {
+     "word": "公私",
+     "reading": "こうし",
+     "meaning_vi": "công và tư",
+     "vocab_id": null
+    },
+    {
+     "word": "私見",
+     "reading": "しけん",
+     "meaning_vi": "ý kiến cá nhân",
+     "vocab_id": null
+    }
+   ],
+   "stroke_count": 7,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_060",
+   "kanji": "究",
+   "han_viet": "CỨU",
+   "han_viet_note": null,
+   "meaning_vi": "nghiên cứu, tìm hiểu đến cùng",
+   "onyomi": [
+    "キュウ"
+   ],
+   "kunyomi": [
+    "きわ.める"
+   ],
+   "example_words": [
+    {
+     "word": "研究",
+     "reading": "けんきゅう",
+     "meaning_vi": "nghiên cứu",
+     "vocab_id": null
+    },
+    {
+     "word": "研究室",
+     "reading": "けんきゅうしつ",
+     "meaning_vi": "phòng nghiên cứu",
+     "vocab_id": null
+    },
+    {
+     "word": "研究者",
+     "reading": "けんきゅうしゃ",
+     "meaning_vi": "nhà nghiên cứu",
+     "vocab_id": null
+    }
+   ],
+   "stroke_count": 7,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_061",
+   "kanji": "赤",
+   "han_viet": "XÍCH",
+   "han_viet_note": null,
+   "meaning_vi": "màu đỏ",
+   "onyomi": [
+    "セキ",
+    "シャク"
+   ],
+   "kunyomi": [
+    "あか",
+    "あか.い"
+   ],
+   "example_words": [
+    {
+     "word": "赤い",
+     "reading": "あかい",
+     "meaning_vi": "đỏ",
+     "vocab_id": null
+    },
+    {
+     "word": "赤ちゃん",
+     "reading": "あかちゃん",
+     "meaning_vi": "em bé",
+     "vocab_id": null
+    },
+    {
+     "word": "真っ赤",
+     "reading": "まっか",
+     "meaning_vi": "đỏ rực, đỏ bừng",
+     "vocab_id": null
+    }
+   ],
+   "stroke_count": 7,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_062",
+   "kanji": "走",
+   "han_viet": "TẨU",
+   "han_viet_note": null,
+   "meaning_vi": "chạy",
+   "onyomi": [
+    "ソウ"
+   ],
+   "kunyomi": [
+    "はし.る"
+   ],
+   "example_words": [
+    {
+     "word": "競走",
+     "reading": "きょうそう",
+     "meaning_vi": "chạy đua",
+     "vocab_id": null
+    },
+    {
+     "word": "滑走路",
+     "reading": "かっそうろ",
+     "meaning_vi": "đường băng (sân bay)",
+     "vocab_id": null
+    },
+    {
+     "word": "完走",
+     "reading": "かんそう",
+     "meaning_vi": "chạy hết chặng đường",
+     "vocab_id": null
+    }
+   ],
+   "stroke_count": 7,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_063",
+   "kanji": "近",
+   "han_viet": "CẬN",
+   "han_viet_note": null,
+   "meaning_vi": "gần, cận kề",
+   "onyomi": [
+    "キン"
+   ],
+   "kunyomi": [
+    "ちか.い"
+   ],
+   "example_words": [
+    {
+     "word": "遠近",
+     "reading": "えんきん",
+     "meaning_vi": "xa và gần",
+     "vocab_id": null
+    },
+    {
+     "word": "遠近法",
+     "reading": "えんきんほう",
+     "meaning_vi": "phép phối cảnh",
+     "vocab_id": null
+    },
+    {
+     "word": "間近",
+     "reading": "まぢか",
+     "meaning_vi": "rất gần, cận kề",
+     "vocab_id": null
+    }
+   ],
+   "stroke_count": 7,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_064",
+   "kanji": "事",
+   "han_viet": "SỰ",
+   "han_viet_note": null,
+   "meaning_vi": "việc, sự việc",
+   "onyomi": [
+    "ジ"
+   ],
+   "kunyomi": [
+    "こと"
+   ],
+   "example_words": [
+    {
+     "word": "お大事に",
+     "reading": "おだいじに",
+     "meaning_vi": "chúc mau khỏe, giữ gìn sức khỏe",
+     "vocab_id": null
+    },
+    {
+     "word": "悪事",
+     "reading": "あくじ",
+     "meaning_vi": "việc xấu, điều ác",
+     "vocab_id": null
+    },
+    {
+     "word": "医事",
+     "reading": "いじ",
+     "meaning_vi": "việc y tế",
+     "vocab_id": null
+    }
+   ],
+   "stroke_count": 8,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_065",
+   "kanji": "京",
+   "han_viet": "KINH",
+   "han_viet_note": null,
+   "meaning_vi": "kinh đô, thủ đô",
+   "onyomi": [
+    "キョウ",
+    "ケイ"
+   ],
+   "kunyomi": [
+    "みやこ"
+   ],
+   "example_words": [
+    {
+     "word": "上京",
+     "reading": "じょうきょう",
+     "meaning_vi": "lên thủ đô (Tokyo)",
+     "vocab_id": null
+    },
+    {
+     "word": "帰京",
+     "reading": "ききょう",
+     "meaning_vi": "trở về thủ đô (Tokyo)",
+     "vocab_id": null
+    },
+    {
+     "word": "京",
+     "reading": "みやこ",
+     "meaning_vi": "kinh đô",
+     "vocab_id": null
+    }
+   ],
+   "stroke_count": 8,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_066",
+   "kanji": "使",
+   "han_viet": "SỬ",
+   "han_viet_note": null,
+   "meaning_vi": "sử dụng, sai khiến",
+   "onyomi": [
+    "シ"
+   ],
+   "kunyomi": [
+    "つか.う",
+    "つか.い"
+   ],
+   "example_words": [
+    {
+     "word": "お使い",
+     "reading": "おつかい",
+     "meaning_vi": "việc chạy vặt, đi mua hộ",
+     "vocab_id": null
+    },
+    {
+     "word": "駆使",
+     "reading": "くし",
+     "meaning_vi": "sử dụng thành thạo, vận dụng",
+     "vocab_id": null
+    },
+    {
+     "word": "遣唐使",
+     "reading": "けんとうし",
+     "meaning_vi": "sứ thần sang nhà Đường",
+     "vocab_id": null
+    }
+   ],
+   "stroke_count": 8,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_067",
+   "kanji": "味",
+   "han_viet": "VỊ",
+   "han_viet_note": null,
+   "meaning_vi": "mùi vị, hương vị, ý vị",
+   "onyomi": [
+    "ミ"
+   ],
+   "kunyomi": [
+    "あじ",
+    "あじ.わう"
+   ],
+   "example_words": [
+    {
+     "word": "意味",
+     "reading": "いみ",
+     "meaning_vi": "ý nghĩa",
+     "vocab_id": null
+    },
+    {
+     "word": "塩味",
+     "reading": "しおあじ",
+     "meaning_vi": "vị mặn",
+     "vocab_id": null
+    },
+    {
+     "word": "一味",
+     "reading": "いちみ",
+     "meaning_vi": "đồng bọn, một nhóm",
+     "vocab_id": null
+    }
+   ],
+   "stroke_count": 8,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_068",
+   "kanji": "夜",
+   "han_viet": "DẠ",
+   "han_viet_note": null,
+   "meaning_vi": "đêm, ban đêm",
+   "onyomi": [
+    "ヤ"
+   ],
+   "kunyomi": [
+    "よ",
+    "よる"
+   ],
+   "example_words": [
+    {
+     "word": "今夜",
+     "reading": "こんや",
+     "meaning_vi": "tối nay, đêm nay",
+     "vocab_id": null
+    },
+    {
+     "word": "深夜",
+     "reading": "しんや",
+     "meaning_vi": "đêm khuya",
+     "vocab_id": null
+    },
+    {
+     "word": "真夜中",
+     "reading": "まよなか",
+     "meaning_vi": "nửa đêm",
+     "vocab_id": null
+    }
+   ],
+   "stroke_count": 8,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_069",
+   "kanji": "妹",
+   "han_viet": "MUỘI",
+   "han_viet_note": null,
+   "meaning_vi": "em gái",
+   "onyomi": [
+    "マイ"
+   ],
+   "kunyomi": [
+    "いもうと"
+   ],
+   "example_words": [
+    {
+     "word": "妹",
+     "reading": "いもうと",
+     "meaning_vi": "em gái",
+     "vocab_id": null
+    },
+    {
+     "word": "姉妹",
+     "reading": "しまい",
+     "meaning_vi": "chị em gái",
+     "vocab_id": null
+    },
+    {
+     "word": "義妹",
+     "reading": "ぎまい",
+     "meaning_vi": "em dâu, em vợ/chồng",
+     "vocab_id": null
+    }
+   ],
+   "stroke_count": 8,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_070",
+   "kanji": "姉",
+   "han_viet": "TỈ",
+   "han_viet_note": null,
+   "meaning_vi": "chị gái",
+   "onyomi": [
+    "シ"
+   ],
+   "kunyomi": [
+    "あね"
+   ],
+   "example_words": [
+    {
+     "word": "お姉さん",
+     "reading": "おねえさん",
+     "meaning_vi": "chị gái",
+     "vocab_id": null
+    },
+    {
+     "word": "義姉",
+     "reading": "ぎし",
+     "meaning_vi": "chị dâu, chị vợ/chồng",
+     "vocab_id": null
+    },
+    {
+     "word": "兄姉",
+     "reading": "けいし",
+     "meaning_vi": "anh chị",
+     "vocab_id": null
+    }
+   ],
+   "stroke_count": 8,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_071",
+   "kanji": "始",
+   "han_viet": "THỦY",
+   "han_viet_note": null,
+   "meaning_vi": "bắt đầu, khởi đầu",
+   "onyomi": [
+    "シ"
+   ],
+   "kunyomi": [
+    "はじ.める",
+    "はじ.まる"
+   ],
+   "example_words": [
+    {
+     "word": "開始",
+     "reading": "かいし",
+     "meaning_vi": "bắt đầu, khai mạc",
+     "vocab_id": null
+    },
+    {
+     "word": "一部始終",
+     "reading": "いちぶしじゅう",
+     "meaning_vi": "từ đầu đến cuối, đầu đuôi câu chuyện",
+     "vocab_id": null
+    },
+    {
+     "word": "後始末",
+     "reading": "あとしまつ",
+     "meaning_vi": "thu dọn, giải quyết hậu quả",
+     "vocab_id": null
+    }
+   ],
+   "stroke_count": 8,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_072",
+   "kanji": "所",
+   "han_viet": "SỞ",
+   "han_viet_note": null,
+   "meaning_vi": "nơi, chốn, chỗ",
+   "onyomi": [
+    "ショ"
+   ],
+   "kunyomi": [
+    "ところ"
+   ],
+   "example_words": [
+    {
+     "word": "家庭裁判所",
+     "reading": "かていさいばんしょ",
+     "meaning_vi": "tòa án gia đình",
+     "vocab_id": null
+    },
+    {
+     "word": "夏場所",
+     "reading": "なつばしょ",
+     "meaning_vi": "giải đấu sumo mùa hè",
+     "vocab_id": null
+    },
+    {
+     "word": "所が",
+     "reading": "ところが",
+     "meaning_vi": "tuy nhiên, thế mà",
+     "vocab_id": null
+    }
+   ],
+   "stroke_count": 8,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_073",
+   "kanji": "明",
+   "han_viet": "MINH",
+   "han_viet_note": null,
+   "meaning_vi": "sáng, rõ ràng",
+   "onyomi": [
+    "メイ",
+    "ミョウ"
+   ],
+   "kunyomi": [
+    "あか.るい",
+    "あ.ける",
+    "あき.らか"
+   ],
+   "example_words": [
+    {
+     "word": "明白",
+     "reading": "めいはく",
+     "meaning_vi": "minh bạch, rõ ràng",
+     "vocab_id": null
+    },
+    {
+     "word": "明ける",
+     "reading": "あける",
+     "meaning_vi": "sang (ngày/năm mới), tạnh (mùa mưa)",
+     "vocab_id": null
+    },
+    {
+     "word": "解明",
+     "reading": "かいめい",
+     "meaning_vi": "làm sáng tỏ, giải thích rõ",
+     "vocab_id": null
+    }
+   ],
+   "stroke_count": 8,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_074",
+   "kanji": "服",
+   "han_viet": "PHỤC",
+   "han_viet_note": null,
+   "meaning_vi": "quần áo, trang phục, phục tùng",
+   "onyomi": [
+    "フク"
+   ],
+   "kunyomi": [],
+   "example_words": [
+    {
+     "word": "衣服",
+     "reading": "いふく",
+     "meaning_vi": "quần áo, y phục",
+     "vocab_id": null
+    },
+    {
+     "word": "夏服",
+     "reading": "なつふく",
+     "meaning_vi": "quần áo mùa hè",
+     "vocab_id": null
+    },
+    {
+     "word": "軍服",
+     "reading": "ぐんぷく",
+     "meaning_vi": "quân phục",
+     "vocab_id": null
+    }
+   ],
+   "stroke_count": 8,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_075",
+   "kanji": "林",
+   "han_viet": "LÂM",
+   "han_viet_note": null,
+   "meaning_vi": "rừng cây",
+   "onyomi": [
+    "リン"
+   ],
+   "kunyomi": [
+    "はやし"
+   ],
+   "example_words": [
+    {
+     "word": "森林",
+     "reading": "しんりん",
+     "meaning_vi": "rừng rậm",
+     "vocab_id": null
+    },
+    {
+     "word": "松林",
+     "reading": "まつばやし",
+     "meaning_vi": "rừng thông",
+     "vocab_id": null
+    },
+    {
+     "word": "山林",
+     "reading": "さんりん",
+     "meaning_vi": "rừng núi",
+     "vocab_id": null
+    }
+   ],
+   "stroke_count": 8,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_076",
+   "kanji": "歩",
+   "han_viet": "BỘ",
+   "han_viet_note": null,
+   "meaning_vi": "đi bộ, bước đi",
+   "onyomi": [
+    "ホ",
+    "ブ",
+    "フ"
+   ],
+   "kunyomi": [
+    "ある.く",
+    "あゆ.む"
+   ],
+   "example_words": [
+    {
+     "word": "散歩",
+     "reading": "さんぽ",
+     "meaning_vi": "đi dạo",
+     "vocab_id": null
+    },
+    {
+     "word": "横断歩道",
+     "reading": "おうだんほどう",
+     "meaning_vi": "vạch sang đường cho người đi bộ",
+     "vocab_id": null
+    },
+    {
+     "word": "一歩",
+     "reading": "いっぽ",
+     "meaning_vi": "một bước",
+     "vocab_id": null
+    }
+   ],
+   "stroke_count": 8,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_077",
+   "kanji": "注",
+   "han_viet": "CHÚ",
+   "han_viet_note": null,
+   "meaning_vi": "chú ý, rót vào, ghi chú",
+   "onyomi": [
+    "チュウ"
+   ],
+   "kunyomi": [
+    "そそ.ぐ",
+    "つ.ぐ"
+   ],
+   "example_words": [
+    {
+     "word": "注意",
+     "reading": "ちゅうい",
+     "meaning_vi": "chú ý, cẩn thận",
+     "vocab_id": null
+    },
+    {
+     "word": "降り注ぐ",
+     "reading": "ふりそそぐ",
+     "meaning_vi": "đổ xuống, trút xuống",
+     "vocab_id": null
+    },
+    {
+     "word": "外注",
+     "reading": "がいちゅう",
+     "meaning_vi": "thuê ngoài, đặt hàng bên ngoài",
+     "vocab_id": null
+    }
+   ],
+   "stroke_count": 8,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_078",
+   "kanji": "物",
+   "han_viet": "VẬT",
+   "han_viet_note": null,
+   "meaning_vi": "vật, đồ vật, sự vật",
+   "onyomi": [
+    "ブツ",
+    "モツ"
+   ],
+   "kunyomi": [
+    "もの"
+   ],
+   "example_words": [
+    {
+     "word": "安物",
+     "reading": "やすもの",
+     "meaning_vi": "đồ rẻ tiền",
+     "vocab_id": null
+    },
+    {
+     "word": "遺失物",
+     "reading": "いしつぶつ",
+     "meaning_vi": "đồ đánh rơi, đồ thất lạc",
+     "vocab_id": null
+    },
+    {
+     "word": "異物",
+     "reading": "いぶつ",
+     "meaning_vi": "dị vật, vật lạ",
+     "vocab_id": null
+    }
+   ],
+   "stroke_count": 8,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_079",
+   "kanji": "画",
+   "han_viet": "HỌA",
+   "han_viet_note": null,
+   "meaning_vi": "tranh vẽ, nét chữ, hoạch định",
+   "onyomi": [
+    "ガ",
+    "カク"
+   ],
+   "kunyomi": [
+    "えが.く"
+   ],
+   "example_words": [
+    {
+     "word": "映画",
+     "reading": "えいが",
+     "meaning_vi": "phim ảnh, điện ảnh",
+     "vocab_id": null
+    },
+    {
+     "word": "映画館",
+     "reading": "えいがかん",
+     "meaning_vi": "rạp chiếu phim",
+     "vocab_id": null
+    },
+    {
+     "word": "家族計画",
+     "reading": "かぞくけいかく",
+     "meaning_vi": "kế hoạch hóa gia đình",
+     "vocab_id": null
+    }
+   ],
+   "stroke_count": 8,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_080",
+   "kanji": "知",
+   "han_viet": "TRI",
+   "han_viet_note": null,
+   "meaning_vi": "biết, tri thức",
+   "onyomi": [
+    "チ"
+   ],
+   "kunyomi": [
+    "し.る",
+    "し.らせる"
+   ],
+   "example_words": [
+    {
+     "word": "お知らせ",
+     "reading": "おしらせ",
+     "meaning_vi": "thông báo",
+     "vocab_id": null
+    },
+    {
+     "word": "かも知れない",
+     "reading": "かもしれない",
+     "meaning_vi": "có lẽ, biết đâu chừng",
+     "vocab_id": null
+    },
+    {
+     "word": "感知",
+     "reading": "かんち",
+     "meaning_vi": "cảm nhận, phát hiện",
+     "vocab_id": null
+    }
+   ],
+   "stroke_count": 8,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_081",
+   "kanji": "者",
+   "han_viet": "GIẢ",
+   "han_viet_note": null,
+   "meaning_vi": "người (làm nghề hoặc việc gì)",
+   "onyomi": [
+    "シャ"
+   ],
+   "kunyomi": [
+    "もの"
+   ],
+   "example_words": [
+    {
+     "word": "医者",
+     "reading": "いしゃ",
+     "meaning_vi": "bác sĩ",
+     "vocab_id": null
+    },
+    {
+     "word": "悪者",
+     "reading": "わるもの",
+     "meaning_vi": "kẻ xấu",
+     "vocab_id": null
+    },
+    {
+     "word": "応募者",
+     "reading": "おうぼしゃ",
+     "meaning_vi": "người ứng tuyển, thí sinh",
+     "vocab_id": null
+    }
+   ],
+   "stroke_count": 8,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_082",
+   "kanji": "英",
+   "han_viet": "ANH",
+   "han_viet_note": null,
+   "meaning_vi": "nước Anh, tiếng Anh, anh tài",
+   "onyomi": [
+    "エイ"
+   ],
+   "kunyomi": [],
+   "example_words": [
+    {
+     "word": "英語",
+     "reading": "えいご",
+     "meaning_vi": "tiếng Anh",
+     "vocab_id": null
+    },
+    {
+     "word": "英会話",
+     "reading": "えいかいわ",
+     "meaning_vi": "hội thoại tiếng Anh",
+     "vocab_id": null
+    },
+    {
+     "word": "英気",
+     "reading": "えいき",
+     "meaning_vi": "nhuệ khí, tinh thần hăng hái",
+     "vocab_id": null
+    }
+   ],
+   "stroke_count": 8,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_083",
+   "kanji": "門",
+   "han_viet": "MÔN",
+   "han_viet_note": null,
+   "meaning_vi": "cổng, cửa, chuyên môn",
+   "onyomi": [
+    "モン"
+   ],
+   "kunyomi": [
+    "かど",
+    "と"
+   ],
+   "example_words": [
+    {
+     "word": "校門",
+     "reading": "こうもん",
+     "meaning_vi": "cổng trường",
+     "vocab_id": null
+    },
+    {
+     "word": "開門",
+     "reading": "かいもん",
+     "meaning_vi": "mở cổng",
+     "vocab_id": null
+    },
+    {
+     "word": "関門",
+     "reading": "かんもん",
+     "meaning_vi": "cửa ải, rào cản",
+     "vocab_id": null
+    }
+   ],
+   "stroke_count": 8,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_084",
+   "kanji": "青",
+   "han_viet": "THANH",
+   "han_viet_note": null,
+   "meaning_vi": "màu xanh dương, xanh lá",
+   "onyomi": [
+    "セイ",
+    "ショウ"
+   ],
+   "kunyomi": [
+    "あお",
+    "あお.い"
+   ],
+   "example_words": [
+    {
+     "word": "青",
+     "reading": "あお",
+     "meaning_vi": "màu xanh",
+     "vocab_id": null
+    },
+    {
+     "word": "青い",
+     "reading": "あおい",
+     "meaning_vi": "xanh (da trời, lá cây)",
+     "vocab_id": null
+    },
+    {
+     "word": "青空",
+     "reading": "あおぞら",
+     "meaning_vi": "bầu trời xanh",
+     "vocab_id": null
+    }
+   ],
+   "stroke_count": 8,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_085",
+   "kanji": "乗",
+   "han_viet": "THỪA",
+   "han_viet_note": null,
+   "meaning_vi": "lên (xe), cưỡi, nhân (toán)",
+   "onyomi": [
+    "ジョウ"
+   ],
+   "kunyomi": [
+    "の.る",
+    "の.せる"
+   ],
+   "example_words": [
+    {
+     "word": "乗じる",
+     "reading": "じょうじる",
+     "meaning_vi": "nhân (toán), lợi dụng (cơ hội)",
+     "vocab_id": null
+    },
+    {
+     "word": "乗っかる",
+     "reading": "のっかる",
+     "meaning_vi": "leo lên, ngồi lên, hưởng ké",
+     "vocab_id": null
+    },
+    {
+     "word": "一番乗り",
+     "reading": "いちばんのり",
+     "meaning_vi": "người đầu tiên đến/lên",
+     "vocab_id": null
+    }
+   ],
+   "stroke_count": 9,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_086",
+   "kanji": "便",
+   "han_viet": "TIỆN",
+   "han_viet_note": null,
+   "meaning_vi": "thuận tiện, bưu điện, chuyến",
+   "onyomi": [
+    "ベン",
+    "ビン"
+   ],
+   "kunyomi": [
+    "たよ.り"
+   ],
+   "example_words": [
+    {
+     "word": "航空便",
+     "reading": "こうくうびん",
+     "meaning_vi": "thư/hàng gửi đường hàng không",
+     "vocab_id": null
+    },
+    {
+     "word": "船便",
+     "reading": "ふなびん",
+     "meaning_vi": "thư/hàng gửi đường biển",
+     "vocab_id": null
+    },
+    {
+     "word": "簡便",
+     "reading": "かんべん",
+     "meaning_vi": "đơn giản, tiện lợi",
+     "vocab_id": null
+    }
+   ],
+   "stroke_count": 9,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_087",
+   "kanji": "品",
+   "han_viet": "PHẨM",
+   "han_viet_note": null,
+   "meaning_vi": "sản phẩm, hàng hóa, phẩm chất",
+   "onyomi": [
+    "ヒン",
+    "ホン"
+   ],
+   "kunyomi": [
+    "しな"
+   ],
+   "example_words": [
+    {
+     "word": "医薬品",
+     "reading": "いやくひん",
+     "meaning_vi": "dược phẩm",
+     "vocab_id": null
+    },
+    {
+     "word": "遺品",
+     "reading": "いひん",
+     "meaning_vi": "di vật",
+     "vocab_id": null
+    },
+    {
+     "word": "逸品",
+     "reading": "いっぴん",
+     "meaning_vi": "tuyệt phẩm, kiệt tác",
+     "vocab_id": null
+    }
+   ],
+   "stroke_count": 9,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_088",
+   "kanji": "室",
+   "han_viet": "THẤT",
+   "han_viet_note": null,
+   "meaning_vi": "phòng",
+   "onyomi": [
+    "シツ"
+   ],
+   "kunyomi": [
+    "むろ"
+   ],
+   "example_words": [
+    {
+     "word": "教室",
+     "reading": "きょうしつ",
+     "meaning_vi": "phòng học, lớp học",
+     "vocab_id": null
+    },
+    {
+     "word": "会議室",
+     "reading": "かいぎしつ",
+     "meaning_vi": "phòng họp",
+     "vocab_id": null
+    },
+    {
+     "word": "研究室",
+     "reading": "けんきゅうしつ",
+     "meaning_vi": "phòng nghiên cứu",
+     "vocab_id": null
+    }
+   ],
+   "stroke_count": 9,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_089",
+   "kanji": "屋",
+   "han_viet": "ỐC",
+   "han_viet_note": null,
+   "meaning_vi": "mái nhà, cửa hàng",
+   "onyomi": [
+    "オク"
+   ],
+   "kunyomi": [
+    "や"
+   ],
+   "example_words": [
+    {
+     "word": "パン屋",
+     "reading": "パンや",
+     "meaning_vi": "tiệm bánh mì",
+     "vocab_id": null
+    },
+    {
+     "word": "屋上",
+     "reading": "おくじょう",
+     "meaning_vi": "sân thượng",
+     "vocab_id": null
+    },
+    {
+     "word": "屋根",
+     "reading": "やね",
+     "meaning_vi": "mái nhà",
+     "vocab_id": null
+    }
+   ],
+   "stroke_count": 9,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_090",
+   "kanji": "度",
+   "han_viet": "ĐỘ",
+   "han_viet_note": null,
+   "meaning_vi": "độ, lần, mức độ",
+   "onyomi": [
+    "ド",
+    "ト",
+    "タク"
+   ],
+   "kunyomi": [
+    "たび"
+   ],
+   "example_words": [
+    {
+     "word": "度に",
+     "reading": "たびに",
+     "meaning_vi": "mỗi lần, cứ mỗi khi",
+     "vocab_id": null
+    },
+    {
+     "word": "お目出度うございます",
+     "reading": "おめでとうございます",
+     "meaning_vi": "xin chúc mừng",
+     "vocab_id": null
+    },
+    {
+     "word": "の度に",
+     "reading": "のたびに",
+     "meaning_vi": "mỗi lần...",
+     "vocab_id": null
+    }
+   ],
+   "stroke_count": 9,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_091",
+   "kanji": "建",
+   "han_viet": "KIẾN",
+   "han_viet_note": null,
+   "meaning_vi": "xây dựng",
+   "onyomi": [
+    "ケン",
+    "コン"
+   ],
+   "kunyomi": [
+    "た.てる",
+    "た.つ"
+   ],
+   "example_words": [
+    {
+     "word": "建てる",
+     "reading": "たてる",
+     "meaning_vi": "xây dựng, dựng lên",
+     "vocab_id": null
+    },
+    {
+     "word": "建国",
+     "reading": "けんこく",
+     "meaning_vi": "lập quốc, dựng nước",
+     "vocab_id": null
+    },
+    {
+     "word": "一戸建て",
+     "reading": "いっこだて",
+     "meaning_vi": "nhà riêng biệt lập",
+     "vocab_id": null
+    }
+   ],
+   "stroke_count": 9,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_092",
+   "kanji": "待",
+   "han_viet": "ĐÃI",
+   "han_viet_note": null,
+   "meaning_vi": "chờ, đợi",
+   "onyomi": [
+    "タイ"
+   ],
+   "kunyomi": [
+    "ま.つ"
+   ],
+   "example_words": [
+    {
+     "word": "期待",
+     "reading": "きたい",
+     "meaning_vi": "kỳ vọng, mong đợi",
+     "vocab_id": null
+    },
+    {
+     "word": "招待",
+     "reading": "しょうたい",
+     "meaning_vi": "mời, chiêu đãi",
+     "vocab_id": null
+    },
+    {
+     "word": "歓待",
+     "reading": "かんたい",
+     "meaning_vi": "tiếp đón nồng hậu",
+     "vocab_id": null
+    }
+   ],
+   "stroke_count": 9,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_093",
+   "kanji": "思",
+   "han_viet": "TƯ",
+   "han_viet_note": null,
+   "meaning_vi": "suy nghĩ, nghĩ",
+   "onyomi": [
+    "シ"
+   ],
+   "kunyomi": [
+    "おも.う"
+   ],
+   "example_words": [
+    {
+     "word": "意思",
+     "reading": "いし",
+     "meaning_vi": "ý chí, ý định",
+     "vocab_id": null
+    },
+    {
+     "word": "意思決定",
+     "reading": "いしけってい",
+     "meaning_vi": "ra quyết định",
+     "vocab_id": null
+    },
+    {
+     "word": "引っ込み思案",
+     "reading": "ひっこみじあん",
+     "meaning_vi": "nhút nhát, rụt rè",
+     "vocab_id": null
+    }
+   ],
+   "stroke_count": 9,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_094",
+   "kanji": "急",
+   "han_viet": "CẤP",
+   "han_viet_note": null,
+   "meaning_vi": "vội, khẩn cấp, dốc",
+   "onyomi": [
+    "キュウ"
+   ],
+   "kunyomi": [
+    "いそ.ぐ",
+    "いそ.ぎ"
+   ],
+   "example_words": [
+    {
+     "word": "急",
+     "reading": "きゅう",
+     "meaning_vi": "gấp gáp, khẩn cấp, đột ngột",
+     "vocab_id": null
+    },
+    {
+     "word": "急いで",
+     "reading": "いそいで",
+     "meaning_vi": "vội vàng, nhanh lên",
+     "vocab_id": null
+    },
+    {
+     "word": "応急",
+     "reading": "おうきゅう",
+     "meaning_vi": "ứng cứu, sơ cứu",
+     "vocab_id": null
+    }
+   ],
+   "stroke_count": 9,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_095",
+   "kanji": "持",
+   "han_viet": "TRÌ",
+   "han_viet_note": null,
+   "meaning_vi": "cầm, mang, có",
+   "onyomi": [
+    "ジ"
+   ],
+   "kunyomi": [
+    "も.つ",
+    "-も.ち"
+   ],
+   "example_words": [
+    {
+     "word": "維持",
+     "reading": "いじ",
+     "meaning_vi": "duy trì",
+     "vocab_id": null
+    },
+    {
+     "word": "気持ちいい",
+     "reading": "きもちいい",
+     "meaning_vi": "thoải mái, dễ chịu",
+     "vocab_id": null
+    },
+    {
+     "word": "持て成し",
+     "reading": "もてなし",
+     "meaning_vi": "sự tiếp đón, chiêu đãi",
+     "vocab_id": null
+    }
+   ],
+   "stroke_count": 9,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_096",
+   "kanji": "映",
+   "han_viet": "ÁNH",
+   "han_viet_note": null,
+   "meaning_vi": "chiếu, phản chiếu",
+   "onyomi": [
+    "エイ"
+   ],
+   "kunyomi": [
+    "うつ.る",
+    "うつ.す",
+    "は.える"
+   ],
+   "example_words": [
+    {
+     "word": "映画",
+     "reading": "えいが",
+     "meaning_vi": "phim ảnh, điện ảnh",
+     "vocab_id": null
+    },
+    {
+     "word": "映画館",
+     "reading": "えいがかん",
+     "meaning_vi": "rạp chiếu phim",
+     "vocab_id": null
+    },
+    {
+     "word": "映る",
+     "reading": "うつる",
+     "meaning_vi": "phản chiếu, lên hình",
+     "vocab_id": null
+    }
+   ],
+   "stroke_count": 9,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_097",
+   "kanji": "春",
+   "han_viet": "XUÂN",
+   "han_viet_note": null,
+   "meaning_vi": "mùa xuân",
+   "onyomi": [
+    "シュン"
+   ],
+   "kunyomi": [
+    "はる"
+   ],
+   "example_words": [
+    {
+     "word": "春",
+     "reading": "はる",
+     "meaning_vi": "mùa xuân",
+     "vocab_id": null
+    },
+    {
+     "word": "今春",
+     "reading": "こんしゅん",
+     "meaning_vi": "mùa xuân năm nay",
+     "vocab_id": null
+    },
+    {
+     "word": "春夏秋冬",
+     "reading": "しゅんかしゅうとう",
+     "meaning_vi": "xuân hạ thu đông (bốn mùa)",
+     "vocab_id": null
+    }
+   ],
+   "stroke_count": 9,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_098",
+   "kanji": "昼",
+   "han_viet": "TRÚ",
+   "han_viet_note": null,
+   "meaning_vi": "buổi trưa, ban ngày",
+   "onyomi": [
+    "チュウ"
+   ],
+   "kunyomi": [
+    "ひる"
+   ],
+   "example_words": [
+    {
+     "word": "昼",
+     "reading": "ひる",
+     "meaning_vi": "buổi trưa, ban ngày",
+     "vocab_id": null
+    },
+    {
+     "word": "昼休み",
+     "reading": "ひるやすみ",
+     "meaning_vi": "giờ nghỉ trưa",
+     "vocab_id": null
+    },
+    {
+     "word": "昼寝",
+     "reading": "ひるね",
+     "meaning_vi": "giấc ngủ trưa",
+     "vocab_id": null
+    }
+   ],
+   "stroke_count": 9,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_099",
+   "kanji": "洋",
+   "han_viet": "DƯƠNG",
+   "han_viet_note": null,
+   "meaning_vi": "đại dương, phương Tây",
+   "onyomi": [
+    "ヨウ"
+   ],
+   "kunyomi": [],
+   "example_words": [
+    {
+     "word": "海洋",
+     "reading": "かいよう",
+     "meaning_vi": "đại dương, biển cả",
+     "vocab_id": null
+    },
+    {
+     "word": "遠洋",
+     "reading": "えんよう",
+     "meaning_vi": "viễn dương, biển xa",
+     "vocab_id": null
+    },
+    {
+     "word": "巡洋艦",
+     "reading": "じゅんようかん",
+     "meaning_vi": "tuần dương hạm",
+     "vocab_id": null
+    }
+   ],
+   "stroke_count": 9,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_100",
+   "kanji": "洗",
+   "han_viet": "TẨY",
+   "han_viet_note": null,
+   "meaning_vi": "rửa, giặt",
+   "onyomi": [
+    "セン"
+   ],
+   "kunyomi": [
+    "あら.う"
+   ],
+   "example_words": [
+    {
+     "word": "お手洗い",
+     "reading": "おてあらい",
+     "meaning_vi": "nhà vệ sinh",
+     "vocab_id": null
+    },
+    {
+     "word": "手洗い",
+     "reading": "てあらい",
+     "meaning_vi": "rửa tay; nhà vệ sinh",
+     "vocab_id": null
+    },
+    {
+     "word": "皿洗い",
+     "reading": "さらあらい",
+     "meaning_vi": "rửa bát đĩa",
+     "vocab_id": null
+    }
+   ],
+   "stroke_count": 9,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_101",
+   "kanji": "海",
+   "han_viet": "HẢI",
+   "han_viet_note": null,
+   "meaning_vi": "biển, đại dương",
+   "onyomi": [
+    "カイ"
+   ],
+   "kunyomi": [
+    "うみ"
+   ],
+   "example_words": [
+    {
+     "word": "海",
+     "reading": "うみ",
+     "meaning_vi": "biển",
+     "vocab_id": null
+    },
+    {
+     "word": "海域",
+     "reading": "かいいき",
+     "meaning_vi": "vùng biển, hải phận",
+     "vocab_id": null
+    },
+    {
+     "word": "沿海",
+     "reading": "えんかい",
+     "meaning_vi": "ven biển, duyên hải",
+     "vocab_id": null
+    }
+   ],
+   "stroke_count": 9,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_102",
+   "kanji": "界",
+   "han_viet": "GIỚI",
+   "han_viet_note": null,
+   "meaning_vi": "thế giới, ranh giới",
+   "onyomi": [
+    "カイ"
+   ],
+   "kunyomi": [],
+   "example_words": [
+    {
+     "word": "境界",
+     "reading": "きょうかい",
+     "meaning_vi": "ranh giới, biên giới",
+     "vocab_id": null
+    },
+    {
+     "word": "学界",
+     "reading": "がっかい",
+     "meaning_vi": "giới học thuật",
+     "vocab_id": null
+    },
+    {
+     "word": "界隈",
+     "reading": "かいわい",
+     "meaning_vi": "khu vực lân cận, vùng quanh đây",
+     "vocab_id": null
+    }
+   ],
+   "stroke_count": 9,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_103",
+   "kanji": "発",
+   "han_viet": "PHÁT",
+   "han_viet_note": null,
+   "meaning_vi": "phát ra, khởi hành, xuất phát",
+   "onyomi": [
+    "ハツ",
+    "ホツ"
+   ],
+   "kunyomi": [
+    "た.つ",
+    "はな.つ"
+   ],
+   "example_words": [
+    {
+     "word": "開発",
+     "reading": "かいはつ",
+     "meaning_vi": "phát triển, khai phá",
+     "vocab_id": null
+    },
+    {
+     "word": "一発",
+     "reading": "いっぱつ",
+     "meaning_vi": "một phát, một lần",
+     "vocab_id": null
+    },
+    {
+     "word": "一念発起",
+     "reading": "いちねんほっき",
+     "meaning_vi": "quyết tâm làm lại từ đầu",
+     "vocab_id": null
+    }
+   ],
+   "stroke_count": 9,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_104",
+   "kanji": "県",
+   "han_viet": "HUYỆN",
+   "han_viet_note": null,
+   "meaning_vi": "tỉnh (đơn vị hành chính Nhật Bản)",
+   "onyomi": [
+    "ケン"
+   ],
+   "kunyomi": [
+    "か.ける"
+   ],
+   "example_words": [
+    {
+     "word": "県",
+     "reading": "けん",
+     "meaning_vi": "tỉnh",
+     "vocab_id": null
+    },
+    {
+     "word": "県知事",
+     "reading": "けんちじ",
+     "meaning_vi": "thống đốc tỉnh",
+     "vocab_id": null
+    },
+    {
+     "word": "近県",
+     "reading": "きんけん",
+     "meaning_vi": "các tỉnh lân cận",
+     "vocab_id": null
+    }
+   ],
+   "stroke_count": 9,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_105",
+   "kanji": "研",
+   "han_viet": "NGHIÊN",
+   "han_viet_note": null,
+   "meaning_vi": "nghiên cứu, mài giũa",
+   "onyomi": [
+    "ケン"
+   ],
+   "kunyomi": [
+    "と.ぐ"
+   ],
+   "example_words": [
+    {
+     "word": "研究",
+     "reading": "けんきゅう",
+     "meaning_vi": "nghiên cứu",
+     "vocab_id": null
+    },
+    {
+     "word": "研究室",
+     "reading": "けんきゅうしつ",
+     "meaning_vi": "phòng nghiên cứu",
+     "vocab_id": null
+    },
+    {
+     "word": "研修",
+     "reading": "けんしゅう",
+     "meaning_vi": "tu nghiệp, đào tạo",
+     "vocab_id": null
+    }
+   ],
+   "stroke_count": 9,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_106",
+   "kanji": "秋",
+   "han_viet": "THU",
+   "han_viet_note": null,
+   "meaning_vi": "mùa thu",
+   "onyomi": [
+    "シュウ"
+   ],
+   "kunyomi": [
+    "あき"
+   ],
+   "example_words": [
+    {
+     "word": "秋",
+     "reading": "あき",
+     "meaning_vi": "mùa thu",
+     "vocab_id": null
+    },
+    {
+     "word": "秋風",
+     "reading": "あきかぜ",
+     "meaning_vi": "gió thu",
+     "vocab_id": null
+    },
+    {
+     "word": "秋分",
+     "reading": "しゅうぶん",
+     "meaning_vi": "tiết thu phân",
+     "vocab_id": null
+    }
+   ],
+   "stroke_count": 9,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_107",
+   "kanji": "茶",
+   "han_viet": "TRÀ",
+   "han_viet_note": null,
+   "meaning_vi": "trà, chè",
+   "onyomi": [
+    "チャ",
+    "サ"
+   ],
+   "kunyomi": [],
+   "example_words": [
+    {
+     "word": "お茶",
+     "reading": "おちゃ",
+     "meaning_vi": "trà",
+     "vocab_id": null
+    },
+    {
+     "word": "紅茶",
+     "reading": "こうちゃ",
+     "meaning_vi": "hồng trà, trà đen",
+     "vocab_id": null
+    },
+    {
+     "word": "喫茶店",
+     "reading": "きっさてん",
+     "meaning_vi": "quán cà phê, quán trà",
+     "vocab_id": null
+    }
+   ],
+   "stroke_count": 9,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_108",
+   "kanji": "計",
+   "han_viet": "KẾ",
+   "han_viet_note": null,
+   "meaning_vi": "đo đạc, tính toán, kế hoạch",
+   "onyomi": [
+    "ケイ"
+   ],
+   "kunyomi": [
+    "はか.る",
+    "はか.らう"
+   ],
+   "example_words": [
+    {
+     "word": "会計",
+     "reading": "かいけい",
+     "meaning_vi": "kế toán; thanh toán",
+     "vocab_id": null
+    },
+    {
+     "word": "温度計",
+     "reading": "おんどけい",
+     "meaning_vi": "nhiệt kế",
+     "vocab_id": null
+    },
+    {
+     "word": "家計",
+     "reading": "かけい",
+     "meaning_vi": "kinh tế gia đình",
+     "vocab_id": null
+    }
+   ],
+   "stroke_count": 9,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_109",
+   "kanji": "送",
+   "han_viet": "TỐNG",
+   "han_viet_note": null,
+   "meaning_vi": "gửi, tiễn",
+   "onyomi": [
+    "ソウ"
+   ],
+   "kunyomi": [
+    "おく.る"
+   ],
+   "example_words": [
+    {
+     "word": "見送る",
+     "reading": "みおくる",
+     "meaning_vi": "tiễn đưa; bỏ qua",
+     "vocab_id": null
+    },
+    {
+     "word": "回送",
+     "reading": "かいそう",
+     "meaning_vi": "chuyển tiếp, chạy không khách (tàu xe)",
+     "vocab_id": null
+    },
+    {
+     "word": "仕送り",
+     "reading": "しおくり",
+     "meaning_vi": "tiền chu cấp gửi về",
+     "vocab_id": null
+    }
+   ],
+   "stroke_count": 9,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_110",
+   "kanji": "重",
+   "han_viet": "TRỌNG",
+   "han_viet_note": null,
+   "meaning_vi": "nặng, quan trọng, chồng lên",
+   "onyomi": [
+    "ジュウ",
+    "チョウ"
+   ],
+   "kunyomi": [
+    "おも.い",
+    "かさ.ねる",
+    "かさ.なる"
+   ],
+   "example_words": [
+    {
+     "word": "貴重",
+     "reading": "きちょう",
+     "meaning_vi": "quý báu, quý giá",
+     "vocab_id": null
+    },
+    {
+     "word": "貴重品",
+     "reading": "きちょうひん",
+     "meaning_vi": "đồ quý giá",
+     "vocab_id": null
+    },
+    {
+     "word": "厳重",
+     "reading": "げんじゅう",
+     "meaning_vi": "nghiêm ngặt, cẩn mật",
+     "vocab_id": null
+    }
+   ],
+   "stroke_count": 9,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_111",
+   "kanji": "音",
+   "han_viet": "ÂM",
+   "han_viet_note": null,
+   "meaning_vi": "âm thanh, tiếng",
+   "onyomi": [
+    "オン",
+    "イン"
+   ],
+   "kunyomi": [
+    "おと",
+    "ね"
+   ],
+   "example_words": [
+    {
+     "word": "音楽",
+     "reading": "おんがく",
+     "meaning_vi": "âm nhạc",
+     "vocab_id": null
+    },
+    {
+     "word": "音階",
+     "reading": "おんかい",
+     "meaning_vi": "âm giai, thang âm",
+     "vocab_id": null
+    },
+    {
+     "word": "異口同音",
+     "reading": "いくどうおん",
+     "meaning_vi": "đồng thanh, nhất trí",
+     "vocab_id": null
+    }
+   ],
+   "stroke_count": 9,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_112",
+   "kanji": "風",
+   "han_viet": "PHONG",
+   "han_viet_note": null,
+   "meaning_vi": "gió, phong cách",
+   "onyomi": [
+    "フウ",
+    "フ"
+   ],
+   "kunyomi": [
+    "かぜ",
+    "かざ-"
+   ],
+   "example_words": [
+    {
+     "word": "そよ風",
+     "reading": "そよかぜ",
+     "meaning_vi": "gió hiu hiu, gió nhẹ",
+     "vocab_id": null
+    },
+    {
+     "word": "欧風",
+     "reading": "おうふう",
+     "meaning_vi": "phong cách châu Âu",
+     "vocab_id": null
+    },
+    {
+     "word": "一風",
+     "reading": "いっぷう",
+     "meaning_vi": "một phong cách riêng, hơi khác thường",
+     "vocab_id": null
+    }
+   ],
+   "stroke_count": 9,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_113",
+   "kanji": "首",
+   "han_viet": "THỦ",
+   "han_viet_note": null,
+   "meaning_vi": "cổ, đầu",
+   "onyomi": [
+    "シュ"
+   ],
+   "kunyomi": [
+    "くび"
+   ],
+   "example_words": [
+    {
+     "word": "手首",
+     "reading": "てくび",
+     "meaning_vi": "cổ tay",
+     "vocab_id": null
+    },
+    {
+     "word": "元首",
+     "reading": "げんしゅ",
+     "meaning_vi": "nguyên thủ quốc gia",
+     "vocab_id": null
+    },
+    {
+     "word": "首席",
+     "reading": "しゅせき",
+     "meaning_vi": "thủ khoa, vị trí đứng đầu",
+     "vocab_id": null
+    }
+   ],
+   "stroke_count": 9,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_114",
+   "kanji": "借",
+   "han_viet": "TÁ",
+   "han_viet_note": null,
+   "meaning_vi": "mượn, vay, thuê",
+   "onyomi": [
+    "シャク"
+   ],
+   "kunyomi": [
+    "か.りる"
+   ],
+   "example_words": [
+    {
+     "word": "借りる",
+     "reading": "かりる",
+     "meaning_vi": "mượn, vay, thuê",
+     "vocab_id": null
+    },
+    {
+     "word": "借り",
+     "reading": "かり",
+     "meaning_vi": "việc mượn; món nợ",
+     "vocab_id": null
+    },
+    {
+     "word": "間借り",
+     "reading": "まがり",
+     "meaning_vi": "thuê phòng trọ",
+     "vocab_id": null
+    }
+   ],
+   "stroke_count": 10,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_115",
+   "kanji": "勉",
+   "han_viet": "MIỄN",
+   "han_viet_note": null,
+   "meaning_vi": "cố gắng, chăm chỉ, học tập",
+   "onyomi": [
+    "ベン"
+   ],
+   "kunyomi": [
+    "つと.める"
+   ],
+   "example_words": [
+    {
+     "word": "勉強",
+     "reading": "べんきょう",
+     "meaning_vi": "học tập",
+     "vocab_id": null
+    },
+    {
+     "word": "勤勉",
+     "reading": "きんべん",
+     "meaning_vi": "chăm chỉ, cần cù",
+     "vocab_id": null
+    },
+    {
+     "word": "勉学",
+     "reading": "べんがく",
+     "meaning_vi": "việc học hành, nghiên cứu",
+     "vocab_id": null
+    }
+   ],
+   "stroke_count": 10,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_116",
+   "kanji": "員",
+   "han_viet": "VIÊN",
+   "han_viet_note": null,
+   "meaning_vi": "thành viên, nhân viên",
+   "onyomi": [
+    "イン"
+   ],
+   "kunyomi": [],
+   "example_words": [
+    {
+     "word": "委員",
+     "reading": "いいん",
+     "meaning_vi": "ủy viên",
+     "vocab_id": null
+    },
+    {
+     "word": "委員会",
+     "reading": "いいんかい",
+     "meaning_vi": "ủy ban",
+     "vocab_id": null
+    },
+    {
+     "word": "一員",
+     "reading": "いちいん",
+     "meaning_vi": "một thành viên",
+     "vocab_id": null
+    }
+   ],
+   "stroke_count": 10,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_117",
+   "kanji": "夏",
+   "han_viet": "HẠ",
+   "han_viet_note": null,
+   "meaning_vi": "mùa hạ, mùa hè",
+   "onyomi": [
+    "カ",
+    "ゲ"
+   ],
+   "kunyomi": [
+    "なつ"
+   ],
+   "example_words": [
+    {
+     "word": "夏",
+     "reading": "なつ",
+     "meaning_vi": "mùa hè",
+     "vocab_id": null
+    },
+    {
+     "word": "夏休み",
+     "reading": "なつやすみ",
+     "meaning_vi": "kỳ nghỉ hè",
+     "vocab_id": null
+    },
+    {
+     "word": "夏服",
+     "reading": "なつふく",
+     "meaning_vi": "quần áo mùa hè",
+     "vocab_id": null
+    }
+   ],
+   "stroke_count": 10,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_118",
+   "kanji": "家",
+   "han_viet": "GIA",
+   "han_viet_note": null,
+   "meaning_vi": "nhà, gia đình, chuyên gia",
+   "onyomi": [
+    "カ",
+    "ケ"
+   ],
+   "kunyomi": [
+    "いえ",
+    "や",
+    "うち"
+   ],
+   "example_words": [
+    {
+     "word": "家",
+     "reading": "いえ",
+     "meaning_vi": "nhà, ngôi nhà",
+     "vocab_id": null
+    },
+    {
+     "word": "家",
+     "reading": "うち",
+     "meaning_vi": "nhà, gia đình",
+     "vocab_id": null
+    },
+    {
+     "word": "王家",
+     "reading": "おうけ",
+     "meaning_vi": "hoàng gia",
+     "vocab_id": null
+    }
+   ],
+   "stroke_count": 10,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_119",
+   "kanji": "帰",
+   "han_viet": "QUY",
+   "han_viet_note": null,
+   "meaning_vi": "trở về, quay về",
+   "onyomi": [
+    "キ"
+   ],
+   "kunyomi": [
+    "かえ.る",
+    "かえ.す"
+   ],
+   "example_words": [
+    {
+     "word": "お帰りなさい",
+     "reading": "おかえりなさい",
+     "meaning_vi": "chào mừng đã về nhà",
+     "vocab_id": null
+    },
+    {
+     "word": "帰り道",
+     "reading": "かえりみち",
+     "meaning_vi": "đường về",
+     "vocab_id": null
+    },
+    {
+     "word": "帰す",
+     "reading": "かえす",
+     "meaning_vi": "cho về, trả về",
+     "vocab_id": null
+    }
+   ],
+   "stroke_count": 10,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_120",
+   "kanji": "弱",
+   "han_viet": "NHƯỢC",
+   "han_viet_note": null,
+   "meaning_vi": "yếu, yếu ớt",
+   "onyomi": [
+    "ジャク"
+   ],
+   "kunyomi": [
+    "よわ.い",
+    "よわ.る",
+    "よわ.める"
+   ],
+   "example_words": [
+    {
+     "word": "弱い",
+     "reading": "よわい",
+     "meaning_vi": "yếu, yếu ớt",
+     "vocab_id": null
+    },
+    {
+     "word": "強弱",
+     "reading": "きょうじゃく",
+     "meaning_vi": "mạnh yếu, cường độ",
+     "vocab_id": null
+    },
+    {
+     "word": "弱まる",
+     "reading": "よわまる",
+     "meaning_vi": "suy yếu đi, giảm bớt",
+     "vocab_id": null
+    }
+   ],
+   "stroke_count": 10,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_121",
+   "kanji": "料",
+   "han_viet": "LIỆU",
+   "han_viet_note": null,
+   "meaning_vi": "nguyên liệu, phí, món ăn",
+   "onyomi": [
+    "リョウ"
+   ],
+   "kunyomi": [],
+   "example_words": [
+    {
+     "word": "飲料",
+     "reading": "いんりょう",
+     "meaning_vi": "đồ uống, thức uống",
+     "vocab_id": null
+    },
+    {
+     "word": "飲料水",
+     "reading": "いんりょうすい",
+     "meaning_vi": "nước uống",
+     "vocab_id": null
+    },
+    {
+     "word": "衣料",
+     "reading": "いりょう",
+     "meaning_vi": "quần áo, hàng may mặc",
+     "vocab_id": null
+    }
+   ],
+   "stroke_count": 10,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_122",
+   "kanji": "旅",
+   "han_viet": "LỮ",
+   "han_viet_note": null,
+   "meaning_vi": "du lịch, chuyến đi",
+   "onyomi": [
+    "リョ"
+   ],
+   "kunyomi": [
+    "たび"
+   ],
+   "example_words": [
+    {
+     "word": "旅",
+     "reading": "たび",
+     "meaning_vi": "chuyến đi, hành trình",
+     "vocab_id": null
+    },
+    {
+     "word": "旅館",
+     "reading": "りょかん",
+     "meaning_vi": "lữ quán, nhà trọ kiểu Nhật",
+     "vocab_id": null
+    },
+    {
+     "word": "修学旅行",
+     "reading": "しゅうがくりょこう",
+     "meaning_vi": "chuyến đi thực tế của học sinh",
+     "vocab_id": null
+    }
+   ],
+   "stroke_count": 10,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_123",
+   "kanji": "特",
+   "han_viet": "ĐẶC",
+   "han_viet_note": null,
+   "meaning_vi": "đặc biệt",
+   "onyomi": [
+    "トク"
+   ],
+   "kunyomi": [],
+   "example_words": [
+    {
+     "word": "特に",
+     "reading": "とくに",
+     "meaning_vi": "đặc biệt là",
+     "vocab_id": null
+    },
+    {
+     "word": "特技",
+     "reading": "とくぎ",
+     "meaning_vi": "tài lẻ, sở trường",
+     "vocab_id": null
+    },
+    {
+     "word": "超特急",
+     "reading": "ちょうとっきゅう",
+     "meaning_vi": "tàu siêu tốc",
+     "vocab_id": null
+    }
+   ],
+   "stroke_count": 10,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_124",
+   "kanji": "病",
+   "han_viet": "BỆNH",
+   "han_viet_note": null,
+   "meaning_vi": "bệnh, ốm đau",
+   "onyomi": [
+    "ビョウ",
+    "ヘイ"
+   ],
+   "kunyomi": [
+    "や.む",
+    "やまい"
+   ],
+   "example_words": [
+    {
+     "word": "看病",
+     "reading": "かんびょう",
+     "meaning_vi": "chăm sóc người bệnh",
+     "vocab_id": null
+    },
+    {
+     "word": "急病",
+     "reading": "きゅうびょう",
+     "meaning_vi": "bệnh cấp tính, ốm đột ngột",
+     "vocab_id": null
+    },
+    {
+     "word": "臆病",
+     "reading": "おくびょう",
+     "meaning_vi": "hèn nhát, nhút nhát",
+     "vocab_id": null
+    }
+   ],
+   "stroke_count": 10,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_125",
+   "kanji": "真",
+   "han_viet": "CHÂN",
+   "han_viet_note": null,
+   "meaning_vi": "thật, chân thật, chính giữa",
+   "onyomi": [
+    "シン"
+   ],
+   "kunyomi": [
+    "ま",
+    "まこと"
+   ],
+   "example_words": [
+    {
+     "word": "写真",
+     "reading": "しゃしん",
+     "meaning_vi": "ảnh chụp, nhiếp ảnh",
+     "vocab_id": null
+    },
+    {
+     "word": "写真家",
+     "reading": "しゃしんか",
+     "meaning_vi": "nhiếp ảnh gia",
+     "vocab_id": null
+    },
+    {
+     "word": "純真",
+     "reading": "じゅんしん",
+     "meaning_vi": "thuần khiết, ngây thơ",
+     "vocab_id": null
+    }
+   ],
+   "stroke_count": 10,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_126",
+   "kanji": "紙",
+   "han_viet": "CHỈ",
+   "han_viet_note": null,
+   "meaning_vi": "giấy",
+   "onyomi": [
+    "シ"
+   ],
+   "kunyomi": [
+    "かみ"
+   ],
+   "example_words": [
+    {
+     "word": "画用紙",
+     "reading": "がようし",
+     "meaning_vi": "giấy vẽ",
+     "vocab_id": null
+    },
+    {
+     "word": "原稿用紙",
+     "reading": "げんこうようし",
+     "meaning_vi": "giấy viết bản thảo",
+     "vocab_id": null
+    },
+    {
+     "word": "印紙",
+     "reading": "いんし",
+     "meaning_vi": "tem thuế, con dấu",
+     "vocab_id": null
+    }
+   ],
+   "stroke_count": 10,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_127",
+   "kanji": "起",
+   "han_viet": "KHỞI",
+   "han_viet_note": null,
+   "meaning_vi": "thức dậy, xảy ra, khởi đầu",
+   "onyomi": [
+    "キ"
+   ],
+   "kunyomi": [
+    "お.きる",
+    "お.こる",
+    "お.こす"
+   ],
+   "example_words": [
+    {
+     "word": "引き起こす",
+     "reading": "ひきおこす",
+     "meaning_vi": "gây ra, dẫn đến",
+     "vocab_id": null
+    },
+    {
+     "word": "一念発起",
+     "reading": "いちねんほっき",
+     "meaning_vi": "quyết tâm làm lại từ đầu",
+     "vocab_id": null
+    }
+   ],
+   "stroke_count": 10,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_128",
+   "kanji": "通",
+   "han_viet": "THÔNG",
+   "han_viet_note": null,
+   "meaning_vi": "đi qua, thông suốt, đi lại",
+   "onyomi": [
+    "ツウ",
+    "ツ"
+   ],
+   "kunyomi": [
+    "とお.る",
+    "とお.す",
+    "かよ.う"
+   ],
+   "example_words": [
+    {
+     "word": "一方通行",
+     "reading": "いっぽうつうこう",
+     "meaning_vi": "đường một chiều",
+     "vocab_id": null
+    },
+    {
+     "word": "開通",
+     "reading": "かいつう",
+     "meaning_vi": "thông xe, khai thông",
+     "vocab_id": null
+    },
+    {
+     "word": "一通り",
+     "reading": "ひととおり",
+     "meaning_vi": "một lượt, sơ qua",
+     "vocab_id": null
+    }
+   ],
+   "stroke_count": 10,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_129",
+   "kanji": "院",
+   "han_viet": "VIỆN",
+   "han_viet_note": null,
+   "meaning_vi": "viện, học viện, bệnh viện",
+   "onyomi": [
+    "イン"
+   ],
+   "kunyomi": [],
+   "example_words": [
+    {
+     "word": "医院",
+     "reading": "いいん",
+     "meaning_vi": "phòng khám",
+     "vocab_id": null
+    },
+    {
+     "word": "学院",
+     "reading": "がくいん",
+     "meaning_vi": "học viện",
+     "vocab_id": null
+    },
+    {
+     "word": "院長",
+     "reading": "いんちょう",
+     "meaning_vi": "viện trưởng, giám đốc bệnh viện",
+     "vocab_id": null
+    }
+   ],
+   "stroke_count": 10,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_130",
+   "kanji": "動",
+   "han_viet": "ĐỘNG",
+   "han_viet_note": null,
+   "meaning_vi": "chuyển động, di chuyển",
+   "onyomi": [
+    "ドウ"
+   ],
+   "kunyomi": [
+    "うご.く",
+    "うご.かす"
+   ],
+   "example_words": [
+    {
+     "word": "運動",
+     "reading": "うんどう",
+     "meaning_vi": "vận động, thể thao",
+     "vocab_id": null
+    },
+    {
+     "word": "運動会",
+     "reading": "うんどうかい",
+     "meaning_vi": "hội thao, ngày hội thể thao",
+     "vocab_id": null
+    },
+    {
+     "word": "移動",
+     "reading": "いどう",
+     "meaning_vi": "di chuyển",
+     "vocab_id": null
+    }
+   ],
+   "stroke_count": 11,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_131",
+   "kanji": "問",
+   "han_viet": "VẤN",
+   "han_viet_note": null,
+   "meaning_vi": "hỏi, vấn đề",
+   "onyomi": [
+    "モン"
+   ],
+   "kunyomi": [
+    "と.う",
+    "と.い"
+   ],
+   "example_words": [
+    {
+     "word": "学問",
+     "reading": "がくもん",
+     "meaning_vi": "học vấn, khoa học",
+     "vocab_id": null
+    },
+    {
+     "word": "慰問",
+     "reading": "いもん",
+     "meaning_vi": "thăm hỏi, an ủi",
+     "vocab_id": null
+    },
+    {
+     "word": "押し問答",
+     "reading": "おしもんどう",
+     "meaning_vi": "tranh cãi qua lại",
+     "vocab_id": null
+    }
+   ],
+   "stroke_count": 11,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_132",
+   "kanji": "堂",
+   "han_viet": "ĐƯỜNG",
+   "han_viet_note": null,
+   "meaning_vi": "hội trường, giảng đường, sảnh",
+   "onyomi": [
+    "ドウ"
+   ],
+   "kunyomi": [],
+   "example_words": [
+    {
+     "word": "食堂",
+     "reading": "しょくどう",
+     "meaning_vi": "nhà ăn, căng tin",
+     "vocab_id": null
+    },
+    {
+     "word": "講堂",
+     "reading": "こうどう",
+     "meaning_vi": "giảng đường, hội trường",
+     "vocab_id": null
+    },
+    {
+     "word": "国会議事堂",
+     "reading": "こっかいぎじどう",
+     "meaning_vi": "tòa nhà Quốc hội",
+     "vocab_id": null
+    }
+   ],
+   "stroke_count": 11,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_133",
+   "kanji": "強",
+   "han_viet": "CƯỜNG",
+   "han_viet_note": null,
+   "meaning_vi": "mạnh, khỏe, cưỡng ép",
+   "onyomi": [
+    "キョウ",
+    "ゴウ"
+   ],
+   "kunyomi": [
+    "つよ.い",
+    "つよ.まる",
+    "し.いる"
+   ],
+   "example_words": [
+    {
+     "word": "強い",
+     "reading": "つよい",
+     "meaning_vi": "mạnh, khỏe",
+     "vocab_id": null
+    },
+    {
+     "word": "強いる",
+     "reading": "しいる",
+     "meaning_vi": "ép buộc, cưỡng ép",
+     "vocab_id": null
+    },
+    {
+     "word": "頑強",
+     "reading": "がんきょう",
+     "meaning_vi": "ngoan cường, cứng rắn",
+     "vocab_id": null
+    }
+   ],
+   "stroke_count": 11,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_134",
+   "kanji": "悪",
+   "han_viet": "ÁC",
+   "han_viet_note": null,
+   "meaning_vi": "xấu, ác, tệ",
+   "onyomi": [
+    "アク",
+    "オ"
+   ],
+   "kunyomi": [
+    "わる.い",
+    "にく.い"
+   ],
+   "example_words": [
+    {
+     "word": "悪い",
+     "reading": "わるい",
+     "meaning_vi": "xấu, tệ, có lỗi",
+     "vocab_id": null
+    },
+    {
+     "word": "悪意",
+     "reading": "あくい",
+     "meaning_vi": "ác ý, ý xấu",
+     "vocab_id": null
+    },
+    {
+     "word": "悪化",
+     "reading": "あっか",
+     "meaning_vi": "xấu đi, trầm trọng hơn",
+     "vocab_id": null
+    }
+   ],
+   "stroke_count": 11,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_135",
+   "kanji": "教",
+   "han_viet": "GIÁO",
+   "han_viet_note": null,
+   "meaning_vi": "dạy, giáo dục, tôn giáo",
+   "onyomi": [
+    "キョウ"
+   ],
+   "kunyomi": [
+    "おし.える",
+    "おそ.わる"
+   ],
+   "example_words": [
+    {
+     "word": "教える",
+     "reading": "おしえる",
+     "meaning_vi": "dạy, chỉ bảo",
+     "vocab_id": null
+    },
+    {
+     "word": "家庭教師",
+     "reading": "かていきょうし",
+     "meaning_vi": "gia sư",
+     "vocab_id": null
+    },
+    {
+     "word": "義務教育",
+     "reading": "ぎむきょういく",
+     "meaning_vi": "giáo dục bắt buộc",
+     "vocab_id": null
+    }
+   ],
+   "stroke_count": 11,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_136",
+   "kanji": "族",
+   "han_viet": "TỘC",
+   "han_viet_note": null,
+   "meaning_vi": "gia tộc, bộ tộc, họ hàng",
+   "onyomi": [
+    "ゾク"
+   ],
+   "kunyomi": [],
+   "example_words": [
+    {
+     "vocab_id": null,
+     "word": "家族",
+     "reading": "かぞく",
+     "meaning_vi": "gia đình"
+    },
+    {
+     "vocab_id": null,
+     "word": "一族",
+     "reading": "いちぞく",
+     "meaning_vi": "gia tộc, dòng họ"
+    },
+    {
+     "vocab_id": null,
+     "word": "貴族",
+     "reading": "きぞく",
+     "meaning_vi": "quý tộc"
+    }
+   ],
+   "stroke_count": 11,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_137",
+   "kanji": "理",
+   "han_viet": "LÝ",
+   "han_viet_note": null,
+   "meaning_vi": "lý lẽ, nguyên lý, sắp xếp",
+   "onyomi": [
+    "リ"
+   ],
+   "kunyomi": [
+    "ことわり"
+   ],
+   "example_words": [
+    {
+     "vocab_id": null,
+     "word": "管理",
+     "reading": "かんり",
+     "meaning_vi": "quản lý"
+    },
+    {
+     "vocab_id": null,
+     "word": "学理",
+     "reading": "がくり",
+     "meaning_vi": "học lý, nguyên lý khoa học"
+    },
+    {
+     "vocab_id": null,
+     "word": "一理",
+     "reading": "いちり",
+     "meaning_vi": "một lẽ, có phần hợp lý"
+    }
+   ],
+   "stroke_count": 11,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_138",
+   "kanji": "産",
+   "han_viet": "SẢN",
+   "han_viet_note": null,
+   "meaning_vi": "sản xuất, sinh đẻ, sản phẩm",
+   "onyomi": [
+    "サン"
+   ],
+   "kunyomi": [
+    "う.む",
+    "う.まれる",
+    "うぶ-"
+   ],
+   "example_words": [
+    {
+     "vocab_id": null,
+     "word": "お土産",
+     "reading": "おみやげ",
+     "meaning_vi": "quà lưu niệm, quà biếu"
+    },
+    {
+     "vocab_id": null,
+     "word": "遺産",
+     "reading": "いさん",
+     "meaning_vi": "di sản, tài sản thừa kế"
+    },
+    {
+     "vocab_id": null,
+     "word": "お産",
+     "reading": "おさん",
+     "meaning_vi": "việc sinh nở, sinh con"
+    }
+   ],
+   "stroke_count": 11,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_139",
+   "kanji": "終",
+   "han_viet": "CHUNG",
+   "han_viet_note": null,
+   "meaning_vi": "kết thúc, chấm dứt, xong",
+   "onyomi": [
+    "シュウ"
+   ],
+   "kunyomi": [
+    "お.わる",
+    "お.える",
+    "つい.に"
+   ],
+   "example_words": [
+    {
+     "vocab_id": null,
+     "word": "最終",
+     "reading": "さいしゅう",
+     "meaning_vi": "cuối cùng, chót"
+    },
+    {
+     "vocab_id": null,
+     "word": "終える",
+     "reading": "おえる",
+     "meaning_vi": "hoàn thành, làm xong"
+    },
+    {
+     "vocab_id": null,
+     "word": "お終い",
+     "reading": "おしまい",
+     "meaning_vi": "kết thúc, hết rồi"
+    }
+   ],
+   "stroke_count": 11,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_140",
+   "kanji": "習",
+   "han_viet": "TẬP",
+   "han_viet_note": null,
+   "meaning_vi": "học tập, luyện tập, tập quán",
+   "onyomi": [
+    "シュウ"
+   ],
+   "kunyomi": [
+    "なら.う",
+    "なら.い"
+   ],
+   "example_words": [
+    {
+     "vocab_id": null,
+     "word": "学習",
+     "reading": "がくしゅう",
+     "meaning_vi": "học tập"
+    },
+    {
+     "vocab_id": null,
+     "word": "慣習",
+     "reading": "かんしゅう",
+     "meaning_vi": "tập quán, thói quen"
+    },
+    {
+     "vocab_id": null,
+     "word": "見習う",
+     "reading": "みならう",
+     "meaning_vi": "học theo, noi gương"
+    }
+   ],
+   "stroke_count": 11,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_141",
+   "kanji": "菜",
+   "han_viet": "THÁI",
+   "han_viet_note": null,
+   "meaning_vi": "rau xanh, thức ăn kèm",
+   "onyomi": [
+    "サイ"
+   ],
+   "kunyomi": [
+    "な"
+   ],
+   "example_words": [
+    {
+     "vocab_id": null,
+     "word": "菜",
+     "reading": "な",
+     "meaning_vi": "rau xanh, rau cải"
+    },
+    {
+     "vocab_id": null,
+     "word": "山菜",
+     "reading": "さんさい",
+     "meaning_vi": "rau rừng"
+    },
+    {
+     "vocab_id": null,
+     "word": "菜園",
+     "reading": "さいえん",
+     "meaning_vi": "vườn rau"
+    }
+   ],
+   "stroke_count": 11,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_142",
+   "kanji": "転",
+   "han_viet": "CHUYỂN",
+   "han_viet_note": null,
+   "meaning_vi": "chuyển, quay, lăn, ngã",
+   "onyomi": [
+    "テン"
+   ],
+   "kunyomi": [
+    "ころ.がる",
+    "ころ.がす",
+    "ころ.ぶ"
+   ],
+   "example_words": [
+    {
+     "vocab_id": null,
+     "word": "運転",
+     "reading": "うんてん",
+     "meaning_vi": "lái xe, vận hành"
+    },
+    {
+     "vocab_id": null,
+     "word": "移転",
+     "reading": "いてん",
+     "meaning_vi": "di dời, chuyển chỗ"
+    },
+    {
+     "vocab_id": null,
+     "word": "運転手",
+     "reading": "うんてんしゅ",
+     "meaning_vi": "tài xế, người lái xe"
+    }
+   ],
+   "stroke_count": 11,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_143",
+   "kanji": "進",
+   "han_viet": "TIẾN",
+   "han_viet_note": null,
+   "meaning_vi": "tiến lên, tiến triển, thăng tiến",
+   "onyomi": [
+    "シン"
+   ],
+   "kunyomi": [
+    "すす.む",
+    "すす.める"
+   ],
+   "example_words": [
+    {
+     "vocab_id": null,
+     "word": "昇進",
+     "reading": "しょうしん",
+     "meaning_vi": "thăng tiến, thăng chức"
+    },
+    {
+     "vocab_id": null,
+     "word": "行進",
+     "reading": "こうしん",
+     "meaning_vi": "diễu hành, hành quân"
+    },
+    {
+     "vocab_id": null,
+     "word": "後進国",
+     "reading": "こうしんこく",
+     "meaning_vi": "nước kém phát triển"
+    }
+   ],
+   "stroke_count": 11,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_144",
+   "kanji": "都",
+   "han_viet": "ĐÔ",
+   "han_viet_note": null,
+   "meaning_vi": "đô thị, thủ đô, kinh đô",
+   "onyomi": [
+    "ト",
+    "ツ"
+   ],
+   "kunyomi": [
+    "みやこ"
+   ],
+   "example_words": [
+    {
+     "vocab_id": null,
+     "word": "首都",
+     "reading": "しゅと",
+     "meaning_vi": "thủ đô"
+    },
+    {
+     "vocab_id": null,
+     "word": "大都市",
+     "reading": "だいとし",
+     "meaning_vi": "đại đô thị, thành phố lớn"
+    },
+    {
+     "vocab_id": null,
+     "word": "古都",
+     "reading": "こと",
+     "meaning_vi": "cố đô"
+    }
+   ],
+   "stroke_count": 11,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_145",
+   "kanji": "野",
+   "han_viet": "DÃ",
+   "han_viet_note": null,
+   "meaning_vi": "cánh đồng, đồng bằng, hoang dã",
+   "onyomi": [
+    "ヤ"
+   ],
+   "kunyomi": [
+    "の",
+    "の-"
+   ],
+   "example_words": [
+    {
+     "vocab_id": null,
+     "word": "原野",
+     "reading": "げんや",
+     "meaning_vi": "cánh đồng hoang, thảo nguyên"
+    },
+    {
+     "vocab_id": null,
+     "word": "広野",
+     "reading": "こうや",
+     "meaning_vi": "cánh đồng rộng lớn"
+    },
+    {
+     "vocab_id": null,
+     "word": "外野",
+     "reading": "がいや",
+     "meaning_vi": "sân ngoài (bóng chày), người ngoài cuộc"
+    }
+   ],
+   "stroke_count": 11,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_146",
+   "kanji": "鳥",
+   "han_viet": "ĐIỂU",
+   "han_viet_note": null,
+   "meaning_vi": "chim, thịt gà",
+   "onyomi": [
+    "チョウ"
+   ],
+   "kunyomi": [
+    "とり"
+   ],
+   "example_words": [
+    {
+     "vocab_id": null,
+     "word": "鳥肉",
+     "reading": "とりにく",
+     "meaning_vi": "thịt gà, thịt chim"
+    },
+    {
+     "vocab_id": null,
+     "word": "一石二鳥",
+     "reading": "いっせきにちょう",
+     "meaning_vi": "một mũi tên trúng hai đích"
+    },
+    {
+     "vocab_id": null,
+     "word": "愛鳥",
+     "reading": "あいちょう",
+     "meaning_vi": "yêu quý loài chim"
+    }
+   ],
+   "stroke_count": 11,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_147",
+   "kanji": "黒",
+   "han_viet": "HẮC",
+   "han_viet_note": null,
+   "meaning_vi": "màu đen",
+   "onyomi": [
+    "コク"
+   ],
+   "kunyomi": [
+    "くろ",
+    "くろ.い"
+   ],
+   "example_words": [
+    {
+     "vocab_id": null,
+     "word": "黒",
+     "reading": "くろ",
+     "meaning_vi": "màu đen"
+    },
+    {
+     "vocab_id": null,
+     "word": "黒い",
+     "reading": "くろい",
+     "meaning_vi": "đen, tối"
+    },
+    {
+     "vocab_id": null,
+     "word": "黒っぽい",
+     "reading": "くろっぽい",
+     "meaning_vi": "hơi đen, ngả đen"
+    }
+   ],
+   "stroke_count": 11,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_148",
+   "kanji": "場",
+   "han_viet": "TRƯỜNG",
+   "han_viet_note": null,
+   "meaning_vi": "địa điểm, nơi chốn, bãi, sân",
+   "onyomi": [
+    "ジョウ",
+    "チョウ"
+   ],
+   "kunyomi": [
+    "ば"
+   ],
+   "example_words": [
+    {
+     "vocab_id": null,
+     "word": "会場",
+     "reading": "かいじょう",
+     "meaning_vi": "hội trường, địa điểm tổ chức"
+    },
+    {
+     "vocab_id": null,
+     "word": "運動場",
+     "reading": "うんどうじょう",
+     "meaning_vi": "sân vận động, sân thể dục"
+    },
+    {
+     "vocab_id": null,
+     "word": "開場",
+     "reading": "かいじょう",
+     "meaning_vi": "mở cửa (hội trường, sự kiện)"
+    }
+   ],
+   "stroke_count": 12,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_149",
+   "kanji": "寒",
+   "han_viet": "HÀN",
+   "han_viet_note": null,
+   "meaning_vi": "lạnh, rét",
+   "onyomi": [
+    "カン"
+   ],
+   "kunyomi": [
+    "さむ.い"
+   ],
+   "example_words": [
+    {
+     "vocab_id": null,
+     "word": "寒い",
+     "reading": "さむい",
+     "meaning_vi": "lạnh, rét (thời tiết)"
+    },
+    {
+     "vocab_id": null,
+     "word": "寒さ",
+     "reading": "さむさ",
+     "meaning_vi": "cái lạnh, độ lạnh"
+    },
+    {
+     "vocab_id": null,
+     "word": "寒暖計",
+     "reading": "かんだんけい",
+     "meaning_vi": "nhiệt kế"
+    }
+   ],
+   "stroke_count": 12,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_150",
+   "kanji": "暑",
+   "han_viet": "THỬ",
+   "han_viet_note": null,
+   "meaning_vi": "nóng nực, oi bức",
+   "onyomi": [
+    "ショ"
+   ],
+   "kunyomi": [
+    "あつ.い"
+   ],
+   "example_words": [
+    {
+     "vocab_id": null,
+     "word": "暑い",
+     "reading": "あつい",
+     "meaning_vi": "nóng, oi bức (thời tiết)"
+    },
+    {
+     "vocab_id": null,
+     "word": "酷暑",
+     "reading": "こくしょ",
+     "meaning_vi": "nắng nóng gay gắt"
+    },
+    {
+     "vocab_id": null,
+     "word": "残暑",
+     "reading": "ざんしょ",
+     "meaning_vi": "cái nóng cuối hè"
+    }
+   ],
+   "stroke_count": 12,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_151",
+   "kanji": "朝",
+   "han_viet": "TRIÊU",
+   "han_viet_note": null,
+   "meaning_vi": "buổi sáng, triều đại",
+   "onyomi": [
+    "チョウ"
+   ],
+   "kunyomi": [
+    "あさ"
+   ],
+   "example_words": [
+    {
+     "vocab_id": null,
+     "word": "朝",
+     "reading": "あさ",
+     "meaning_vi": "buổi sáng"
+    },
+    {
+     "vocab_id": null,
+     "word": "早朝",
+     "reading": "そうちょう",
+     "meaning_vi": "sáng sớm"
+    },
+    {
+     "vocab_id": null,
+     "word": "朝刊",
+     "reading": "ちょうかん",
+     "meaning_vi": "báo buổi sáng"
+    }
+   ],
+   "stroke_count": 12,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_152",
+   "kanji": "森",
+   "han_viet": "SÂM",
+   "han_viet_note": null,
+   "meaning_vi": "rừng rậm",
+   "onyomi": [
+    "シン"
+   ],
+   "kunyomi": [
+    "もり"
+   ],
+   "example_words": [
+    {
+     "vocab_id": null,
+     "word": "森",
+     "reading": "もり",
+     "meaning_vi": "rừng"
+    },
+    {
+     "vocab_id": null,
+     "word": "森林",
+     "reading": "しんりん",
+     "meaning_vi": "rừng rậm, lâm nghiệp"
+    },
+    {
+     "vocab_id": null,
+     "word": "青森県",
+     "reading": "あおもりけん",
+     "meaning_vi": "tỉnh Aomori"
+    }
+   ],
+   "stroke_count": 12,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_153",
+   "kanji": "着",
+   "han_viet": "TRƯỚC",
+   "han_viet_note": null,
+   "meaning_vi": "mặc (quần áo), đến nơi, chạm tới",
+   "onyomi": [
+    "チャク",
+    "ジャク"
+   ],
+   "kunyomi": [
+    "き.る",
+    "つ.く",
+    "つ.ける"
+   ],
+   "example_words": [
+    {
+     "vocab_id": null,
+     "word": "下着",
+     "reading": "したぎ",
+     "meaning_vi": "đồ lót"
+    },
+    {
+     "vocab_id": null,
+     "word": "古着",
+     "reading": "ふるぎ",
+     "meaning_vi": "quần áo cũ"
+    },
+    {
+     "vocab_id": null,
+     "word": "一着",
+     "reading": "いっちゃく",
+     "meaning_vi": "một bộ (quần áo), về nhất"
+    }
+   ],
+   "stroke_count": 12,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_154",
+   "kanji": "短",
+   "han_viet": "ĐOẢN",
+   "han_viet_note": null,
+   "meaning_vi": "ngắn, khuyết điểm",
+   "onyomi": [
+    "タン"
+   ],
+   "kunyomi": [
+    "みじか.い"
+   ],
+   "example_words": [
+    {
+     "vocab_id": null,
+     "word": "短い",
+     "reading": "みじかい",
+     "meaning_vi": "ngắn"
+    },
+    {
+     "vocab_id": null,
+     "word": "最短",
+     "reading": "さいたん",
+     "meaning_vi": "ngắn nhất"
+    },
+    {
+     "vocab_id": null,
+     "word": "一長一短",
+     "reading": "いっちょういったん",
+     "meaning_vi": "có ưu điểm lẫn nhược điểm"
+    }
+   ],
+   "stroke_count": 12,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_155",
+   "kanji": "答",
+   "han_viet": "ĐÁP",
+   "han_viet_note": null,
+   "meaning_vi": "trả lời, đáp án",
+   "onyomi": [
+    "トウ"
+   ],
+   "kunyomi": [
+    "こた.える",
+    "こた.え"
+   ],
+   "example_words": [
+    {
+     "vocab_id": null,
+     "word": "回答",
+     "reading": "かいとう",
+     "meaning_vi": "trả lời, hồi đáp"
+    },
+    {
+     "vocab_id": null,
+     "word": "解答",
+     "reading": "かいとう",
+     "meaning_vi": "giải đáp, đáp án"
+    },
+    {
+     "vocab_id": null,
+     "word": "応答",
+     "reading": "おうとう",
+     "meaning_vi": "đáp lại, phản hồi"
+    }
+   ],
+   "stroke_count": 12,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_156",
+   "kanji": "貸",
+   "han_viet": "THẢI",
+   "han_viet_note": null,
+   "meaning_vi": "cho mượn, cho vay",
+   "onyomi": [
+    "タイ"
+   ],
+   "kunyomi": [
+    "か.す",
+    "かし-"
+   ],
+   "example_words": [
+    {
+     "vocab_id": null,
+     "word": "貸し出す",
+     "reading": "かしだす",
+     "meaning_vi": "cho mượn, cho vay ra"
+    },
+    {
+     "vocab_id": null,
+     "word": "貸し",
+     "reading": "かし",
+     "meaning_vi": "việc cho mượn, cho thuê"
+    },
+    {
+     "vocab_id": null,
+     "word": "貸し付け",
+     "reading": "かしつけ",
+     "meaning_vi": "việc cho vay"
+    }
+   ],
+   "stroke_count": 12,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_157",
+   "kanji": "軽",
+   "han_viet": "KHINH",
+   "han_viet_note": null,
+   "meaning_vi": "nhẹ, nhẹ nhàng, khinh suất",
+   "onyomi": [
+    "ケイ"
+   ],
+   "kunyomi": [
+    "かる.い",
+    "かろ.やか"
+   ],
+   "example_words": [
+    {
+     "vocab_id": null,
+     "word": "軽い",
+     "reading": "かるい",
+     "meaning_vi": "nhẹ"
+    },
+    {
+     "vocab_id": null,
+     "word": "気軽",
+     "reading": "きがる",
+     "meaning_vi": "thoải mái, nhẹ nhàng, không câu nệ"
+    },
+    {
+     "vocab_id": null,
+     "word": "軽快",
+     "reading": "けいかい",
+     "meaning_vi": "nhẹ nhàng, nhanh nhẹn"
+    }
+   ],
+   "stroke_count": 12,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_158",
+   "kanji": "運",
+   "han_viet": "VẬN",
+   "han_viet_note": null,
+   "meaning_vi": "vận chuyển, mang vác, vận may",
+   "onyomi": [
+    "ウン"
+   ],
+   "kunyomi": [
+    "はこ.ぶ"
+   ],
+   "example_words": [
+    {
+     "vocab_id": null,
+     "word": "運ぶ",
+     "reading": "はこぶ",
+     "meaning_vi": "mang, vác, vận chuyển"
+    },
+    {
+     "vocab_id": null,
+     "word": "運",
+     "reading": "うん",
+     "meaning_vi": "vận may, số phận"
+    },
+    {
+     "vocab_id": null,
+     "word": "運営",
+     "reading": "うんえい",
+     "meaning_vi": "vận hành, điều hành"
+    }
+   ],
+   "stroke_count": 12,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_159",
+   "kanji": "開",
+   "han_viet": "KHAI",
+   "han_viet_note": null,
+   "meaning_vi": "mở, mở ra, khai mở",
+   "onyomi": [
+    "カイ"
+   ],
+   "kunyomi": [
+    "あ.く",
+    "あ.ける",
+    "ひら.く"
+   ],
+   "example_words": [
+    {
+     "vocab_id": null,
+     "word": "開く",
+     "reading": "ひらく",
+     "meaning_vi": "mở, mở ra, tổ chức"
+    },
+    {
+     "vocab_id": null,
+     "word": "開ける",
+     "reading": "あける",
+     "meaning_vi": "mở (cửa, hộp...)"
+    },
+    {
+     "vocab_id": null,
+     "word": "開園",
+     "reading": "かいえん",
+     "meaning_vi": "khai trương công viên, mở cửa vườn"
+    }
+   ],
+   "stroke_count": 12,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_160",
+   "kanji": "集",
+   "han_viet": "TẬP",
+   "han_viet_note": null,
+   "meaning_vi": "tập hợp, tụ họp, thu thập",
+   "onyomi": [
+    "シュウ"
+   ],
+   "kunyomi": [
+    "あつ.まる",
+    "あつ.める",
+    "つど.う"
+   ],
+   "example_words": [
+    {
+     "vocab_id": null,
+     "word": "寄り集まる",
+     "reading": "よりあつまる",
+     "meaning_vi": "tụ tập lại, kéo đến tụ họp"
+    },
+    {
+     "vocab_id": null,
+     "word": "歌集",
+     "reading": "かしゅう",
+     "meaning_vi": "tập thơ (waka)"
+    },
+    {
+     "vocab_id": null,
+     "word": "結集",
+     "reading": "けっしゅう",
+     "meaning_vi": "tập kết, tập hợp lực lượng"
+    }
+   ],
+   "stroke_count": 12,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_161",
+   "kanji": "飯",
+   "han_viet": "PHẠN",
+   "han_viet_note": null,
+   "meaning_vi": "cơm, bữa ăn",
+   "onyomi": [
+    "ハン"
+   ],
+   "kunyomi": [
+    "めし"
+   ],
+   "example_words": [
+    {
+     "vocab_id": null,
+     "word": "ご飯",
+     "reading": "ごはん",
+     "meaning_vi": "cơm, bữa ăn"
+    },
+    {
+     "vocab_id": null,
+     "word": "炊飯器",
+     "reading": "すいはんき",
+     "meaning_vi": "nồi cơm điện"
+    },
+    {
+     "vocab_id": null,
+     "word": "昼飯",
+     "reading": "ひるめし",
+     "meaning_vi": "cơm trưa, bữa trưa"
+    }
+   ],
+   "stroke_count": 12,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_162",
+   "kanji": "働",
+   "han_viet": "ĐỘNG",
+   "han_viet_note": null,
+   "meaning_vi": "làm việc, lao động",
+   "onyomi": [
+    "ドウ"
+   ],
+   "kunyomi": [
+    "はたら.く"
+   ],
+   "example_words": [
+    {
+     "vocab_id": null,
+     "word": "働き",
+     "reading": "はたらき",
+     "meaning_vi": "việc làm, công lao, tác dụng"
+    },
+    {
+     "vocab_id": null,
+     "word": "共働き",
+     "reading": "ともばたらき",
+     "meaning_vi": "hai vợ chồng cùng đi làm"
+    },
+    {
+     "vocab_id": null,
+     "word": "重労働",
+     "reading": "じゅうろうどう",
+     "meaning_vi": "lao động nặng nhọc"
+    }
+   ],
+   "stroke_count": 13,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_163",
+   "kanji": "意",
+   "han_viet": "Ý",
+   "han_viet_note": null,
+   "meaning_vi": "ý nghĩ, ý định, tâm ý",
+   "onyomi": [
+    "イ"
+   ],
+   "kunyomi": [],
+   "example_words": [
+    {
+     "vocab_id": null,
+     "word": "意外",
+     "reading": "いがい",
+     "meaning_vi": "bất ngờ, ngoài dự đoán"
+    },
+    {
+     "vocab_id": null,
+     "word": "悪意",
+     "reading": "あくい",
+     "meaning_vi": "ác ý, ý xấu"
+    },
+    {
+     "vocab_id": null,
+     "word": "意気込む",
+     "reading": "いきごむ",
+     "meaning_vi": "hăng hái, quyết tâm"
+    }
+   ],
+   "stroke_count": 13,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_164",
+   "kanji": "暗",
+   "han_viet": "ÁM",
+   "han_viet_note": null,
+   "meaning_vi": "tối, tối tăm, ám chỉ",
+   "onyomi": [
+    "アン"
+   ],
+   "kunyomi": [
+    "くら.い",
+    "くら.む",
+    "くれ.る"
+   ],
+   "example_words": [
+    {
+     "vocab_id": null,
+     "word": "暗い",
+     "reading": "くらい",
+     "meaning_vi": "tối, u tối"
+    },
+    {
+     "vocab_id": null,
+     "word": "暗闇",
+     "reading": "くらやみ",
+     "meaning_vi": "bóng tối, nơi tối tăm"
+    },
+    {
+     "vocab_id": null,
+     "word": "暗算",
+     "reading": "あんざん",
+     "meaning_vi": "tính nhẩm"
+    }
+   ],
+   "stroke_count": 13,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_165",
+   "kanji": "業",
+   "han_viet": "NGHIỆP",
+   "han_viet_note": null,
+   "meaning_vi": "nghề nghiệp, công việc, kinh doanh",
+   "onyomi": [
+    "ギョウ",
+    "ゴウ"
+   ],
+   "kunyomi": [
+    "わざ"
+   ],
+   "example_words": [
+    {
+     "vocab_id": null,
+     "word": "営業",
+     "reading": "えいぎょう",
+     "meaning_vi": "kinh doanh, giao dịch"
+    },
+    {
+     "vocab_id": null,
+     "word": "営業時間",
+     "reading": "えいぎょうじかん",
+     "meaning_vi": "giờ làm việc, giờ mở cửa"
+    },
+    {
+     "vocab_id": null,
+     "word": "開業",
+     "reading": "かいぎょう",
+     "meaning_vi": "khai trương, mở cửa hàng/phòng khám"
+    }
+   ],
+   "stroke_count": 13,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_166",
+   "kanji": "楽",
+   "han_viet": "LẠC",
+   "han_viet_note": null,
+   "meaning_vi": "vui vẻ, thoải mái, âm nhạc",
+   "onyomi": [
+    "ガク",
+    "ラク"
+   ],
+   "kunyomi": [
+    "たの.しい",
+    "たの.しむ"
+   ],
+   "example_words": [
+    {
+     "vocab_id": null,
+     "word": "音楽",
+     "reading": "おんがく",
+     "meaning_vi": "âm nhạc"
+    },
+    {
+     "vocab_id": null,
+     "word": "安楽",
+     "reading": "あんらく",
+     "meaning_vi": "an nhàn, thoải mái"
+    },
+    {
+     "vocab_id": null,
+     "word": "快楽",
+     "reading": "かいらく",
+     "meaning_vi": "khoái lạc, niềm vui"
+    }
+   ],
+   "stroke_count": 13,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_167",
+   "kanji": "漢",
+   "han_viet": "HÁN",
+   "han_viet_note": null,
+   "meaning_vi": "chữ Hán, Trung Hoa, đàn ông",
+   "onyomi": [
+    "カン"
+   ],
+   "kunyomi": [],
+   "example_words": [
+    {
+     "vocab_id": null,
+     "word": "漢字",
+     "reading": "かんじ",
+     "meaning_vi": "chữ Hán, Kanji"
+    },
+    {
+     "vocab_id": null,
+     "word": "漢語",
+     "reading": "かんご",
+     "meaning_vi": "từ Hán-Nhật, tiếng Hán"
+    },
+    {
+     "vocab_id": null,
+     "word": "漢方薬",
+     "reading": "かんぽうやく",
+     "meaning_vi": "thuốc Đông y, thuốc Bắc"
+    }
+   ],
+   "stroke_count": 13,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_168",
+   "kanji": "試",
+   "han_viet": "THÍ",
+   "han_viet_note": null,
+   "meaning_vi": "thử, thi cử, thử nghiệm",
+   "onyomi": [
+    "シ"
+   ],
+   "kunyomi": [
+    "こころ.みる",
+    "ため.す"
+   ],
+   "example_words": [
+    {
+     "vocab_id": null,
+     "word": "試す",
+     "reading": "ためす",
+     "meaning_vi": "thử, thử nghiệm"
+    },
+    {
+     "vocab_id": null,
+     "word": "試みる",
+     "reading": "こころみる",
+     "meaning_vi": "thử làm, cố gắng thử"
+    },
+    {
+     "vocab_id": null,
+     "word": "試運転",
+     "reading": "しうんてん",
+     "meaning_vi": "chạy thử, vận hành thử"
+    }
+   ],
+   "stroke_count": 13,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_169",
+   "kanji": "遠",
+   "han_viet": "VIỄN",
+   "han_viet_note": null,
+   "meaning_vi": "xa, xa xôi",
+   "onyomi": [
+    "エン",
+    "オン"
+   ],
+   "kunyomi": [
+    "とお.い"
+   ],
+   "example_words": [
+    {
+     "vocab_id": null,
+     "word": "遠い",
+     "reading": "とおい",
+     "meaning_vi": "xa"
+    },
+    {
+     "vocab_id": null,
+     "word": "遠く",
+     "reading": "とおく",
+     "meaning_vi": "nơi xa, phía xa"
+    },
+    {
+     "vocab_id": null,
+     "word": "永遠",
+     "reading": "えいえん",
+     "meaning_vi": "vĩnh viễn, mãi mãi"
+    }
+   ],
+   "stroke_count": 13,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_170",
+   "kanji": "歌",
+   "han_viet": "CA",
+   "han_viet_note": null,
+   "meaning_vi": "bài hát, ca hát",
+   "onyomi": [
+    "カ"
+   ],
+   "kunyomi": [
+    "うた",
+    "うた.う"
+   ],
+   "example_words": [
+    {
+     "vocab_id": null,
+     "word": "歌",
+     "reading": "うた",
+     "meaning_vi": "bài hát, thơ ca"
+    },
+    {
+     "vocab_id": null,
+     "word": "演歌",
+     "reading": "えんか",
+     "meaning_vi": "nhạc Enka (nhạc truyền thống Nhật)"
+    },
+    {
+     "vocab_id": null,
+     "word": "歌曲",
+     "reading": "かきょく",
+     "meaning_vi": "ca khúc, bài hát"
+    }
+   ],
+   "stroke_count": 14,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_171",
+   "kanji": "説",
+   "han_viet": "THUYẾT",
+   "han_viet_note": null,
+   "meaning_vi": "giải thích, thuyết minh, lý thuyết",
+   "onyomi": [
+    "セツ",
+    "ゼイ"
+   ],
+   "kunyomi": [
+    "と.く"
+   ],
+   "example_words": [
+    {
+     "vocab_id": null,
+     "word": "解説",
+     "reading": "かいせつ",
+     "meaning_vi": "giải thích, bình luận"
+    },
+    {
+     "vocab_id": null,
+     "word": "演説",
+     "reading": "えんぜつ",
+     "meaning_vi": "diễn thuyết, phát biểu"
+    },
+    {
+     "vocab_id": null,
+     "word": "学説",
+     "reading": "がくせつ",
+     "meaning_vi": "học thuyết"
+    }
+   ],
+   "stroke_count": 14,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_172",
+   "kanji": "銀",
+   "han_viet": "NGÂN",
+   "han_viet_note": null,
+   "meaning_vi": "bạc, ngân hàng",
+   "onyomi": [
+    "ギン"
+   ],
+   "kunyomi": [
+    "しろがね"
+   ],
+   "example_words": [
+    {
+     "vocab_id": null,
+     "word": "銀行",
+     "reading": "ぎんこう",
+     "meaning_vi": "ngân hàng"
+    },
+    {
+     "vocab_id": null,
+     "word": "金銀",
+     "reading": "きんぎん",
+     "meaning_vi": "vàng bạc"
+    },
+    {
+     "vocab_id": null,
+     "word": "銀河",
+     "reading": "ぎんが",
+     "meaning_vi": "ngân hà, dải Ngân Hà"
+    }
+   ],
+   "stroke_count": 14,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_173",
+   "kanji": "質",
+   "han_viet": "CHẤT",
+   "han_viet_note": null,
+   "meaning_vi": "chất lượng, bản chất, hỏi",
+   "onyomi": [
+    "シツ",
+    "シチ",
+    "チ"
+   ],
+   "kunyomi": [
+    "たち",
+    "ただ.す"
+   ],
+   "example_words": [
+    {
+     "vocab_id": null,
+     "word": "音質",
+     "reading": "おんしつ",
+     "meaning_vi": "chất lượng âm thanh"
+    },
+    {
+     "vocab_id": null,
+     "word": "悪質",
+     "reading": "あくしつ",
+     "meaning_vi": "xấu xa, kém chất lượng, ác ý"
+    },
+    {
+     "vocab_id": null,
+     "word": "気質",
+     "reading": "きしつ",
+     "meaning_vi": "tính khí, khí chất"
+    }
+   ],
+   "stroke_count": 15,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_174",
+   "kanji": "薬",
+   "han_viet": "DƯỢC",
+   "han_viet_note": null,
+   "meaning_vi": "thuốc, dược phẩm",
+   "onyomi": [
+    "ヤク"
+   ],
+   "kunyomi": [
+    "くすり"
+   ],
+   "example_words": [
+    {
+     "vocab_id": null,
+     "word": "飲み薬",
+     "reading": "のみぐすり",
+     "meaning_vi": "thuốc uống"
+    },
+    {
+     "vocab_id": null,
+     "word": "医薬",
+     "reading": "いやく",
+     "meaning_vi": "y dược"
+    },
+    {
+     "vocab_id": null,
+     "word": "火薬",
+     "reading": "かやく",
+     "meaning_vi": "thuốc súng"
+    }
+   ],
+   "stroke_count": 16,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_175",
+   "kanji": "親",
+   "han_viet": "THÂN",
+   "han_viet_note": null,
+   "meaning_vi": "cha mẹ, thân thiết, họ hàng",
+   "onyomi": [
+    "シン"
+   ],
+   "kunyomi": [
+    "おや",
+    "した.しい",
+    "した.しむ"
+   ],
+   "example_words": [
+    {
+     "vocab_id": null,
+     "word": "親",
+     "reading": "おや",
+     "meaning_vi": "cha mẹ"
+    },
+    {
+     "vocab_id": null,
+     "word": "親しい",
+     "reading": "したしい",
+     "meaning_vi": "thân thiết, gần gũi"
+    },
+    {
+     "vocab_id": null,
+     "word": "親愛",
+     "reading": "しんあい",
+     "meaning_vi": "thân ái, yêu mến"
+    }
+   ],
+   "stroke_count": 16,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_176",
+   "kanji": "頭",
+   "han_viet": "ĐẦU",
+   "han_viet_note": null,
+   "meaning_vi": "cái đầu, đứng đầu",
+   "onyomi": [
+    "トウ",
+    "ズ",
+    "ト"
+   ],
+   "kunyomi": [
+    "あたま",
+    "かしら"
+   ],
+   "example_words": [
+    {
+     "vocab_id": null,
+     "word": "街頭",
+     "reading": "がいとう",
+     "meaning_vi": "đường phố, ngoài phố"
+    },
+    {
+     "vocab_id": null,
+     "word": "音頭",
+     "reading": "おんど",
+     "meaning_vi": "nhịp dẫn đầu, bài hát dẫn nhịp"
+    },
+    {
+     "vocab_id": null,
+     "word": "巻頭",
+     "reading": "かんとう",
+     "meaning_vi": "đầu sách, trang đầu"
+    }
+   ],
+   "stroke_count": 16,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_177",
+   "kanji": "館",
+   "han_viet": "QUÁN",
+   "han_viet_note": null,
+   "meaning_vi": "tòa nhà, hội quán, dinh thự",
+   "onyomi": [
+    "カン"
+   ],
+   "kunyomi": [
+    "やかた",
+    "たて"
+   ],
+   "example_words": [
+    {
+     "vocab_id": null,
+     "word": "映画館",
+     "reading": "えいがかん",
+     "meaning_vi": "rạp chiếu phim"
+    },
+    {
+     "vocab_id": null,
+     "word": "公民館",
+     "reading": "こうみんかん",
+     "meaning_vi": "nhà văn hóa cộng đồng"
+    },
+    {
+     "vocab_id": null,
+     "word": "館長",
+     "reading": "かんちょう",
+     "meaning_vi": "giám đốc (bảo tàng, thư viện...)"
+    }
+   ],
+   "stroke_count": 16,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_178",
+   "kanji": "曜",
+   "han_viet": "DIỆU",
+   "han_viet_note": null,
+   "meaning_vi": "ngày trong tuần, thứ",
+   "onyomi": [
+    "ヨウ"
+   ],
+   "kunyomi": [],
+   "example_words": [
+    {
+     "vocab_id": null,
+     "word": "月曜日",
+     "reading": "げつようび",
+     "meaning_vi": "thứ Hai"
+    },
+    {
+     "vocab_id": null,
+     "word": "火曜日",
+     "reading": "かようび",
+     "meaning_vi": "thứ Ba"
+    },
+    {
+     "vocab_id": null,
+     "word": "金曜日",
+     "reading": "きんようび",
+     "meaning_vi": "thứ Sáu"
+    }
+   ],
+   "stroke_count": 18,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_179",
+   "kanji": "題",
+   "han_viet": "ĐỀ",
+   "han_viet_note": null,
+   "meaning_vi": "chủ đề, đề tài, câu hỏi",
+   "onyomi": [
+    "ダイ"
+   ],
+   "kunyomi": [],
+   "example_words": [
+    {
+     "vocab_id": null,
+     "word": "課題",
+     "reading": "かだい",
+     "meaning_vi": "đề tài, bài tập, vấn đề cần giải quyết"
+    },
+    {
+     "vocab_id": null,
+     "word": "議題",
+     "reading": "ぎだい",
+     "meaning_vi": "chương trình nghị sự, đề tài thảo luận"
+    },
+    {
+     "vocab_id": null,
+     "word": "飲み放題",
+     "reading": "のみほうだい",
+     "meaning_vi": "uống thoải mái không giới hạn"
+    }
+   ],
+   "stroke_count": 18,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_180",
+   "kanji": "顔",
+   "han_viet": "NHAN",
+   "han_viet_note": null,
+   "meaning_vi": "khuôn mặt, vẻ mặt",
+   "onyomi": [
+    "ガン"
+   ],
+   "kunyomi": [
+    "かお"
+   ],
+   "example_words": [
+    {
+     "vocab_id": null,
+     "word": "顔",
+     "reading": "かお",
+     "meaning_vi": "khuôn mặt"
+    },
+    {
+     "vocab_id": null,
+     "word": "顔色",
+     "reading": "かおいろ",
+     "meaning_vi": "sắc mặt, nét mặt"
+    },
+    {
+     "vocab_id": null,
+     "word": "横顔",
+     "reading": "よこがお",
+     "meaning_vi": "góc mặt nghiêng"
+    }
+   ],
+   "stroke_count": 18,
+   "confidence": "high",
+   "audited": true
+  },
+  {
+   "id": "KAN_N4_181",
+   "kanji": "験",
+   "han_viet": "NGHIỆM",
+   "han_viet_note": null,
+   "meaning_vi": "kiểm nghiệm, thi cử, kinh nghiệm",
+   "onyomi": [
+    "ケン",
+    "ゲン"
+   ],
+   "kunyomi": [
+    "ため.す",
+    "ためし"
+   ],
+   "example_words": [
+    {
+     "vocab_id": null,
+     "word": "試験",
+     "reading": "しけん",
+     "meaning_vi": "kỳ thi, bài kiểm tra"
+    },
+    {
+     "vocab_id": null,
+     "word": "経験",
+     "reading": "けいけん",
+     "meaning_vi": "kinh nghiệm"
+    },
+    {
+     "vocab_id": null,
+     "word": "経験者",
+     "reading": "けいけんしゃ",
+     "meaning_vi": "người có kinh nghiệm"
+    }
+   ],
+   "stroke_count": 18,
+   "confidence": "high",
+   "audited": true
+  }
+ ]
+}

@@ -42,6 +42,28 @@ def main(argv: list[str]) -> None:
         from .modules.cert import importer
         track = argv[1] if len(argv) > 1 else "AWS_DVA_C03"
         print(json.dumps(importer.import_track(connect(), track), ensure_ascii=False))
+    elif cmd == "n4-check":
+        from .ingestion import knowledge
+        r = knowledge.check_n4()
+        for e in r["errors"]:
+            print("ERROR", e)
+        print(json.dumps(r["counts"], ensure_ascii=False), "errors:", len(r["errors"]))
+    elif cmd == "n4-import":
+        from .ingestion import knowledge
+        print(json.dumps(knowledge.import_n4(connect()), ensure_ascii=False))
+    elif cmd == "en-check":
+        from .modules.english import content
+        r = content.check_vstep()
+        bad = 0
+        for kind in ("cards", "tasks", "questions"):
+            for i, iss in r[kind].items():
+                for code, sev, msg in iss:
+                    bad += sev == "error"
+                    print(f"{sev:<8}{i}  {code}: {msg}")
+        print(json.dumps(r["counts"], ensure_ascii=False), "errors:", bad)
+    elif cmd == "en-import":
+        from .modules.english import importer
+        print(json.dumps(importer.import_vstep(connect()), ensure_ascii=False))
     elif cmd == "report":
         from .reports import write_reports
         print("\n".join(write_reports(connect())))

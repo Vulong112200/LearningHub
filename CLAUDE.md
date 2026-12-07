@@ -85,6 +85,10 @@ cd backend
 .venv/Scripts/python -m hub check-online      # kiểm tra truy cập nguồn online
 .venv/Scripts/python -m hub cert-check        # kiểm luật nội dung chứng chỉ AWS DVA-C03 (ADR-038)
 .venv/Scripts/python -m hub cert-import       # nhập bài học/thẻ SRS/câu hỏi chứng chỉ vào DB (an toàn chạy lại)
+.venv/Scripts/python -m hub n4-check          # kiểm luật nội dung JLPT N4 (ADR-039)
+.venv/Scripts/python -m hub n4-import         # nhập riêng N4 (không đụng N5, không cần data/raw/; sao lưu DB trước)
+.venv/Scripts/python -m hub en-check          # kiểm luật nội dung VSTEP B1 (ADR-040)
+.venv/Scripts/python -m hub en-import         # nhập thẻ/đề/câu VSTEP B1 vào DB
 .venv/Scripts/python -m hub report            # sinh lại 3 báo cáo trong docs/
 .venv/Scripts/python -m pytest tests -q       # toàn bộ test (cần đã build-reference)
 cd ../frontend && npm run build               # tsc + vite build → frontend/dist (server phục vụ)

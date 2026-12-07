@@ -1,0 +1,2202 @@
+[
+  {
+    "id": "AWS_Q_2_1_001",
+    "task_id": "2.1",
+    "skill_ids": ["2.1.1"],
+    "difficulty": 1,
+    "question": {
+      "en": "A developer is building a mobile application for 500,000 external users. Users need to register with an email and password or sign in with Google, verify MFA, call an Amazon API Gateway REST API using JWTs, and upload profile photos directly from the mobile app to an Amazon S3 bucket without managing custom user tables or credential-brokering servers. Which solution meets these requirements with the LEAST operational overhead?",
+      "vi": "Một lập trình viên đang xây dựng ứng dụng di động cho 500.000 người dùng bên ngoài. Người dùng cần đăng ký bằng email/mật khẩu hoặc đăng nhập qua Google, xác minh MFA, gọi Amazon API Gateway REST API bằng JWT và tải ảnh đại diện trực tiếp từ app lên Amazon S3 bucket mà không phải tự quản lý bảng người dùng hay máy chủ cấp phát credentials. Giải pháp nào đáp ứng các yêu cầu này với CHI PHÍ VẬN HÀNH ÍT NHẤT?"
+    },
+    "select_count": 1,
+    "options": [
+      {
+        "id": "A",
+        "en": "Create an IAM user programmatically for each mobile user during sign-up and return long-term access keys to the app.",
+        "vi": "Tạo một IAM user bằng chương trình cho mỗi người dùng di động khi đăng ký và trả về access key dài hạn cho ứng dụng."
+      },
+      {
+        "id": "B",
+        "en": "Use an Amazon Cognito User Pool for user sign-up, Google federation, MFA, and API Gateway JWT authorization, and pair it with a Cognito Identity Pool to issue temporary AWS credentials for S3 uploads.",
+        "vi": "Dùng Amazon Cognito User Pool cho đăng ký/đăng nhập, liên kết Google, MFA và phân quyền JWT trên API Gateway, kết hợp với Cognito Identity Pool để cấp AWS credentials tạm thời cho việc tải lên S3."
+      },
+      {
+        "id": "C",
+        "en": "Use an Amazon Cognito User Pool only and send the User Pool Access token directly in the Authorization header of S3 PutObject requests.",
+        "vi": "Chỉ dùng Amazon Cognito User Pool và gửi trực tiếp User Pool Access token trong header Authorization của các request S3 PutObject."
+      },
+      {
+        "id": "D",
+        "en": "Configure AWS IAM Identity Center with SAML 2.0 federation for all 500,000 mobile consumers and assign permission sets per user.",
+        "vi": "Cấu hình AWS IAM Identity Center với liên kết SAML 2.0 cho toàn bộ 500.000 người dùng di động và gán permission set cho từng người."
+      }
+    ],
+    "answer": ["B"],
+    "option_explanations": {
+      "A": {
+        "en": "Incorrect. Creating IAM users for external application consumers violates AWS best practices, hits IAM user limits at scale, and distributes long-term credentials to client devices.",
+        "vi": "Sai. Tạo IAM user cho người dùng ứng dụng bên ngoài đi ngược lại thực hành tốt của AWS, chạm giới hạn số IAM user khi mở rộng và phát tán credentials dài hạn xuống thiết bị client."
+      },
+      "B": {
+        "en": "Correct. Cognito User Pools handle user directories, social login, MFA, and JWT issuance for API Gateway, while Cognito Identity Pools exchange those tokens for temporary STS AWS credentials to access S3 directly.",
+        "vi": "Đúng. Cognito User Pool xử lý thư mục người dùng, đăng nhập mạng xã hội, MFA và phát hành JWT cho API Gateway, còn Cognito Identity Pool đổi các token đó lấy AWS credentials tạm thời qua STS để truy cập thẳng S3."
+      },
+      "C": {
+        "en": "Incorrect. Amazon S3 APIs require AWS SigV4-signed requests using IAM/STS credentials and do not accept Cognito User Pool JWTs directly.",
+        "vi": "Sai. API của Amazon S3 yêu cầu request ký bằng AWS SigV4 dùng IAM/STS credentials và không chấp nhận trực tiếp JWT của Cognito User Pool."
+      },
+      "D": {
+        "en": "Incorrect. AWS IAM Identity Center is designed for workforce SSO across AWS accounts and business applications, not external consumer app authentication and direct S3 object uploads.",
+        "vi": "Sai. AWS IAM Identity Center được thiết kế cho SSO nhân sự nội bộ trên các tài khoản AWS và ứng dụng doanh nghiệp, không dùng để xác thực hàng trăm nghìn người dùng app bên ngoài."
+      }
+    },
+    "explanation": {
+      "en": "Amazon Cognito separates authentication (User Pools issuing JWTs for directories, social logins, and API Gateway) from AWS credential brokering (Identity Pools exchanging tokens via STS for temporary IAM role credentials to call S3 or DynamoDB).",
+      "vi": "Amazon Cognito tách bạch phần xác thực (User Pool phát hành JWT cho thư mục người dùng, social login và API Gateway) với phần môi giới credentials (Identity Pool đổi token qua STS lấy IAM role credentials tạm thời để gọi S3 hoặc DynamoDB)."
+    },
+    "references": [
+      {
+        "title": "What is Amazon Cognito?",
+        "url": "https://docs.aws.amazon.com/cognito/latest/developerguide/what-is-amazon-cognito.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+  },
+  {
+    "id": "AWS_Q_2_1_002",
+    "task_id": "2.1",
+    "skill_ids": ["2.1.1"],
+    "difficulty": 2,
+    "question": {
+      "en": "A developer is building a web portal backed by Amazon Cognito User Pools and a Cognito Identity Pool. Unauthenticated visitors should have read-only access to a public Amazon S3 prefix, while signed-in users belonging to the \"premium\" User Pool group should receive read/write access to a separate user-scoped S3 prefix where each user can access only their own folder. Which configuration meets these requirements with the FEWEST code changes?",
+      "vi": "Một lập trình viên đang xây dựng cổng web dùng Amazon Cognito User Pool và Cognito Identity Pool. Khách chưa đăng nhập cần quyền chỉ đọc tới một prefix công khai trên Amazon S3, còn người dùng đã đăng nhập thuộc nhóm \"premium\" trong User Pool cần quyền đọc/ghi vào một prefix riêng theo từng người dùng để mỗi người chỉ truy cập được thư mục của mình. Cấu hình nào đáp ứng yêu cầu với ÍT THAY ĐỔI MÃ NGUỒN NHẤT?"
+    },
+    "select_count": 1,
+    "options": [
+      {
+        "id": "A",
+        "en": "Assign all authenticated and guest users to one shared IAM role and deploy an AWS Lambda proxy to inspect S3 object paths on every request.",
+        "vi": "Gán tất cả người dùng đã đăng nhập và khách vào cùng một IAM role và triển khai proxy AWS Lambda để kiểm tra đường dẫn object S3 trên mọi request."
+      },
+      {
+        "id": "B",
+        "en": "Disable unauthenticated access in the Identity Pool and embed a read-only IAM user's static access keys in the frontend JavaScript bundle for guest previews.",
+        "vi": "Tắt quyền truy cập chưa xác thực trong Identity Pool và nhúng access key tĩnh chỉ đọc của một IAM user vào gói JavaScript frontend cho khách xem trước."
+      },
+      {
+        "id": "C",
+        "en": "Enable unauthenticated identities on the Identity Pool mapped to a read-only guest IAM role, and configure RBAC rules mapping the \"premium\" group to an IAM role using the ${cognito-identity.amazonaws.com:sub} policy variable.",
+        "vi": "Bật danh tính chưa xác thực trên Identity Pool ánh xạ tới một guest IAM role chỉ đọc, và cấu hình quy tắc RBAC ánh xạ nhóm \"premium\" tới một IAM role sử dụng biến chính sách ${cognito-identity.amazonaws.com:sub}."
+      },
+      {
+        "id": "D",
+        "en": "Attach an IAM permissions policy directly to the Cognito User Pool group referencing ${aws:username} for S3 bucket prefix isolation.",
+        "vi": "Gắn trực tiếp một IAM permissions policy lên nhóm của Cognito User Pool có tham chiếu ${aws:username} để cô lập prefix trong S3 bucket."
+      }
+    ],
+    "answer": ["C"],
+    "option_explanations": {
+      "A": {
+        "en": "Incorrect. Routing S3 traffic through a custom Lambda proxy adds unnecessary code, latency, and operational overhead when Cognito Identity Pool RBAC handles role mapping natively.",
+        "vi": "Sai. Định tuyến lưu lượng S3 qua proxy Lambda tự viết làm tăng mã nguồn, độ trễ và công vận hành không cần thiết trong khi RBAC của Cognito Identity Pool đã xử lý ánh xạ role sẵn."
+      },
+      "B": {
+        "en": "Incorrect. Embedding static IAM user credentials in frontend JavaScript exposes long-term keys to anyone inspecting the client bundle.",
+        "vi": "Sai. Nhúng credentials tĩnh của IAM user vào JavaScript frontend làm lộ key dài hạn cho bất kỳ ai kiểm tra mã nguồn trình duyệt."
+      },
+      "C": {
+        "en": "Correct. Cognito Identity Pools natively support separate IAM roles for unauthenticated (guest) identities and RBAC rules/group mappings for authenticated users, with ${cognito-identity.amazonaws.com:sub} isolating per-user S3 prefixes.",
+        "vi": "Đúng. Cognito Identity Pool hỗ trợ sẵn IAM role riêng cho danh tính chưa xác thực (guest) và quy tắc RBAC/ánh xạ nhóm cho người dùng đã xác thực, cùng biến ${cognito-identity.amazonaws.com:sub} để cô lập prefix S3 theo từng người dùng."
+      },
+      "D": {
+        "en": "Incorrect. IAM policies cannot be attached directly to Cognito User Pool groups to authorize S3 calls without an Identity Pool role mapping, and ${aws:username} does not evaluate to the Cognito Identity ID.",
+        "vi": "Sai. Không thể gắn trực tiếp IAM policy lên nhóm của Cognito User Pool để cấp quyền S3 mà không qua ánh xạ role của Identity Pool, và ${aws:username} không tương ứng với Cognito Identity ID."
+      }
+    },
+    "explanation": {
+      "en": "Cognito Identity Pools support both unauthenticated guest IAM roles and role-based access control (RBAC) mappings from Cognito User Pool groups or token claims. Using ${cognito-identity.amazonaws.com:sub} in the IAM role policy restricts each authenticated caller to their own S3 prefix.",
+      "vi": "Cognito Identity Pool hỗ trợ cả IAM role cho khách chưa xác thực lẫn ánh xạ kiểm soát truy cập theo vai trò (RBAC) từ nhóm hoặc claim của Cognito User Pool. Dùng biến ${cognito-identity.amazonaws.com:sub} trong IAM role policy giúp giới hạn mỗi người dùng đã xác thực vào đúng prefix S3 của riêng họ."
+    },
+    "references": [
+      {
+        "title": "Using role-based access control (Amazon Cognito)",
+        "url": "https://docs.aws.amazon.com/cognito/latest/developerguide/role-based-access-control.html"
+      },
+      {
+        "title": "IAM roles (Amazon Cognito)",
+        "url": "https://docs.aws.amazon.com/cognito/latest/developerguide/iam-roles.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+  },
+  {
+    "id": "AWS_Q_2_1_003",
+    "task_id": "2.1",
+    "skill_ids": ["2.1.1"],
+    "difficulty": 2,
+    "question": {
+      "en": "A containerized workload running in an external Kubernetes cluster already authenticates with an external OpenID Connect (OIDC) provider and receives a signed OIDC ID token. The application must write records to Amazon DynamoDB without deploying Amazon Cognito or storing static AWS access keys in Kubernetes secrets. Which solution meets these requirements?",
+      "vi": "Một workload container chạy trên cụm Kubernetes bên ngoài đã xác thực với một nhà cung cấp OpenID Connect (OIDC) bên ngoài và nhận được OIDC ID token đã ký. Ứng dụng cần ghi bản ghi vào Amazon DynamoDB mà không triển khai Amazon Cognito hay lưu access key AWS tĩnh trong Kubernetes secret. Giải pháp nào đáp ứng các yêu cầu này?"
+    },
+    "select_count": 1,
+    "options": [
+      {
+        "id": "A",
+        "en": "Create an IAM OIDC identity provider for the external issuer, attach a trust policy allowing sts:AssumeRoleWithWebIdentity to a DynamoDB-scoped IAM role, and have the workload exchange the OIDC ID token via sts:AssumeRoleWithWebIdentity.",
+        "vi": "Tạo một IAM OIDC identity provider cho issuer bên ngoài, gắn trust policy cho phép sts:AssumeRoleWithWebIdentity lên một IAM role có quyền DynamoDB, và để workload đổi OIDC ID token qua sts:AssumeRoleWithWebIdentity."
+      },
+      {
+        "id": "B",
+        "en": "Create an IAM SAML 2.0 identity provider and have the workload exchange the OIDC ID token using sts:AssumeRoleWithSAML.",
+        "vi": "Tạo một IAM SAML 2.0 identity provider và để workload đổi OIDC ID token bằng sts:AssumeRoleWithSAML."
+      },
+      {
+        "id": "C",
+        "en": "Create an IAM user with DynamoDB permissions and pass its access key and secret key via Kubernetes environment variables.",
+        "vi": "Tạo một IAM user có quyền DynamoDB rồi truyền access key và secret key của user đó qua biến môi trường Kubernetes."
+      },
+      {
+        "id": "D",
+        "en": "Send the OIDC ID token to sts:GetSessionToken as the TokenCode parameter to obtain temporary credentials.",
+        "vi": "Gửi OIDC ID token tới sts:GetSessionToken trong tham số TokenCode để lấy thông tin xác thực tạm thời."
+      }
+    ],
+    "answer": ["A"],
+    "option_explanations": {
+      "A": {
+        "en": "Correct. IAM OIDC identity providers allow external OIDC workloads to exchange an OIDC ID token for temporary IAM role credentials by calling sts:AssumeRoleWithWebIdentity.",
+        "vi": "Đúng. IAM OIDC identity provider cho phép workload OIDC bên ngoài đổi OIDC ID token lấy IAM role credentials tạm thời thông qua lời gọi sts:AssumeRoleWithWebIdentity."
+      },
+      "B": {
+        "en": "Incorrect. sts:AssumeRoleWithSAML requires a signed SAML 2.0 XML assertion, not an OIDC JWT ID token.",
+        "vi": "Sai. sts:AssumeRoleWithSAML yêu cầu SAML 2.0 XML assertion đã ký, không dùng được cho OIDC JWT ID token."
+      },
+      "C": {
+        "en": "Incorrect. Using an IAM user's static access keys violates the requirement to avoid storing static AWS access keys.",
+        "vi": "Sai. Dùng access key tĩnh của IAM user vi phạm yêu cầu không lưu trữ access key AWS tĩnh."
+      },
+      "D": {
+        "en": "Incorrect. sts:GetSessionToken is used by IAM users (optionally with a 6-digit MFA TokenCode) and does not validate external OIDC tokens.",
+        "vi": "Sai. sts:GetSessionToken dành cho IAM user (tuỳ chọn kèm mã MFA 6 chữ số TokenCode) và không xác minh token OIDC bên ngoài."
+      }
+    },
+    "explanation": {
+      "en": "To federate external OIDC workloads directly without Amazon Cognito, register the OIDC provider in IAM and configure an IAM role trust policy for sts:AssumeRoleWithWebIdentity so the app exchanges its OIDC ID token for temporary STS credentials.",
+      "vi": "Để liên kết trực tiếp workload OIDC bên ngoài mà không dùng Amazon Cognito, hãy khai báo OIDC provider trong IAM và cấu hình trust policy cho sts:AssumeRoleWithWebIdentity để ứng dụng đổi OIDC ID token lấy credentials tạm thời từ STS."
+    },
+    "references": [
+      {
+        "title": "Creating OpenID Connect (OIDC) identity providers",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_providers_oidc.html"
+      },
+      {
+        "title": "AssumeRoleWithWebIdentity (AWS STS API Reference)",
+        "url": "https://docs.aws.amazon.com/STS/latest/APIReference/API_AssumeRoleWithWebIdentity.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+  },
+  {
+    "id": "AWS_Q_2_1_004",
+    "task_id": "2.1",
+    "skill_ids": ["2.1.1"],
+    "difficulty": 2,
+    "question": {
+      "en": "An enterprise uses an on-premises Active Directory Federation Services (ADFS) server that issues signed SAML 2.0 assertions. A developer is building an internal CLI tool that runs on employee workstations, authenticates against ADFS, and programmatically requests temporary AWS credentials scoped to an IAM role in a single AWS account without using Amazon Cognito or IAM Identity Center. Which IAM and STS setup should the developer use?",
+      "vi": "Một doanh nghiệp dùng máy chủ Active Directory Federation Services (ADFS) nội bộ phát hành SAML 2.0 assertion đã ký. Lập trình viên đang viết công cụ CLI nội bộ chạy trên máy nhân viên, xác thực với ADFS và yêu cầu AWS credentials tạm thời theo chương trình cho một IAM role trong một tài khoản AWS mà không dùng Amazon Cognito hay IAM Identity Center. Lập trình viên nên dùng thiết lập IAM và STS nào?"
+    },
+    "select_count": 1,
+    "options": [
+      {
+        "id": "A",
+        "en": "Configure an IAM OIDC identity provider with the ADFS metadata and call sts:AssumeRoleWithWebIdentity with the SAML assertion.",
+        "vi": "Cấu hình IAM OIDC identity provider với metadata của ADFS và gọi sts:AssumeRoleWithWebIdentity kèm SAML assertion."
+      },
+      {
+        "id": "B",
+        "en": "Pass the ADFS username to sts:GetFederationToken from an IAM user's static credentials stored inside the CLI binary.",
+        "vi": "Truyền tên đăng nhập ADFS vào sts:GetFederationToken bằng credentials tĩnh của một IAM user nhúng trong file thực thi CLI."
+      },
+      {
+        "id": "C",
+        "en": "Create IAM users matching every ADFS account and have the CLI rotate their access keys via sts:GetSessionToken.",
+        "vi": "Tạo IAM user tương ứng với từng tài khoản ADFS và để CLI xoay vòng access key qua sts:GetSessionToken."
+      },
+      {
+        "id": "D",
+        "en": "Create an IAM SAML 2.0 identity provider using the ADFS metadata XML, trust it in the target IAM role's trust policy, and have the CLI exchange the signed SAML assertion via sts:AssumeRoleWithSAML.",
+        "vi": "Tạo IAM SAML 2.0 identity provider bằng file metadata XML của ADFS, tin cậy nó trong trust policy của IAM role đích và để CLI đổi SAML assertion đã ký qua sts:AssumeRoleWithSAML."
+      }
+    ],
+    "answer": ["D"],
+    "option_explanations": {
+      "A": {
+        "en": "Incorrect. OIDC identity providers and sts:AssumeRoleWithWebIdentity handle OIDC/OAuth 2.0 JWT tokens, not SAML 2.0 assertions.",
+        "vi": "Sai. OIDC identity provider và sts:AssumeRoleWithWebIdentity xử lý JWT token OIDC/OAuth 2.0, không xử lý SAML 2.0 assertion."
+      },
+      "B": {
+        "en": "Incorrect. Embedding static IAM user credentials inside a distributed CLI binary is insecure and bypasses SAML assertion verification.",
+        "vi": "Sai. Nhúng credentials tĩnh của IAM user vào file thực thi CLI phân phối cho người dùng là kém bảo mật và bỏ qua bước xác minh SAML assertion."
+      },
+      "C": {
+        "en": "Incorrect. Creating per-employee IAM users duplicates the directory, increases administrative burden, and sts:GetSessionToken does not integrate with ADFS SAML assertions.",
+        "vi": "Sai. Tạo IAM user cho từng nhân viên làm trùng lặp thư mục, tăng gánh nặng quản trị và sts:GetSessionToken không tích hợp với SAML assertion của ADFS."
+      },
+      "D": {
+        "en": "Correct. Creating an IAM SAML 2.0 identity provider with the ADFS metadata and calling sts:AssumeRoleWithSAML validates the signed SAML assertion and returns temporary AWS role credentials.",
+        "vi": "Đúng. Tạo IAM SAML 2.0 identity provider bằng metadata của ADFS và gọi sts:AssumeRoleWithSAML sẽ xác minh SAML assertion đã ký và trả về temporary credentials cho IAM role."
+      }
+    },
+    "explanation": {
+      "en": "When federating directly with an enterprise SAML 2.0 IdP such as ADFS, register the IdP metadata as an IAM SAML 2.0 identity provider and call sts:AssumeRoleWithSAML with the signed assertion to obtain temporary AWS credentials.",
+      "vi": "Khi liên kết trực tiếp với SAML 2.0 IdP doanh nghiệp như ADFS, cần khai báo metadata của IdP làm IAM SAML 2.0 identity provider và gọi sts:AssumeRoleWithSAML kèm assertion đã ký để lấy AWS credentials tạm thời."
+    },
+    "references": [
+      {
+        "title": "Creating SAML identity providers",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_providers_saml.html"
+      },
+      {
+        "title": "AssumeRoleWithSAML (AWS STS API Reference)",
+        "url": "https://docs.aws.amazon.com/STS/latest/APIReference/API_AssumeRoleWithSAML.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+  },
+  {
+    "id": "AWS_Q_2_1_005",
+    "task_id": "2.1",
+    "skill_ids": ["2.1.1"],
+    "difficulty": 3,
+    "question": {
+      "en": "A developer is implementing federation for a B2B web application whose enterprise customers sign in using their corporate SAML 2.0 identity providers (such as Okta or Microsoft Entra ID). Authenticated browser clients must invoke backend APIs through Amazon API Gateway and upload large reports directly to an Amazon S3 bucket under per-user prefixes without managing custom token-exchange code. Which TWO configurations correctly implement this pattern with Amazon Cognito? (Choose TWO.)",
+      "vi": "Một lập trình viên đang triển khai liên kết danh tính cho ứng dụng web B2B, trong đó khách hàng doanh nghiệp đăng nhập bằng nhà cung cấp danh tính SAML 2.0 của công ty (như Okta hoặc Microsoft Entra ID). Trình duyệt sau khi xác thực phải gọi API backend qua Amazon API Gateway và tải báo cáo dung lượng lớn trực tiếp lên Amazon S3 bucket theo prefix riêng từng người dùng mà không tự viết code đổi token. HAI cấu hình nào triển khai đúng mô hình này với Amazon Cognito? (Chọn HAI.)"
+    },
+    "select_count": 2,
+    "options": [
+      {
+        "id": "A",
+        "en": "Configure the corporate SAML 2.0 identity providers in an Amazon Cognito User Pool and attach the User Pool as an authorizer on Amazon API Gateway.",
+        "vi": "Cấu hình các nhà cung cấp danh tính SAML 2.0 doanh nghiệp trong một Amazon Cognito User Pool và gắn User Pool đó làm authorizer trên Amazon API Gateway."
+      },
+      {
+        "id": "B",
+        "en": "Send the raw SAML 2.0 assertion directly in an HTTP header to Amazon S3 PutObject without exchanging it for temporary AWS credentials.",
+        "vi": "Gửi trực tiếp SAML 2.0 assertion thô trong header HTTP tới Amazon S3 PutObject mà không đổi lấy AWS credentials tạm thời."
+      },
+      {
+        "id": "C",
+        "en": "Call sts:GetSessionToken from the browser using the Cognito User Pool Access token to obtain temporary S3 upload credentials.",
+        "vi": "Gọi sts:GetSessionToken từ trình duyệt bằng Cognito User Pool Access token để lấy credentials tạm thời tải lên S3."
+      },
+      {
+        "id": "D",
+        "en": "Configure an Amazon Cognito Identity Pool trusting the Cognito User Pool as an authentication provider and assign an authenticated IAM role scoped with ${cognito-identity.amazonaws.com:sub} on S3.",
+        "vi": "Cấu hình một Amazon Cognito Identity Pool tin cậy Cognito User Pool làm nhà cung cấp xác thực và gán một IAM role đã xác thực có phạm vi theo ${cognito-identity.amazonaws.com:sub} trên S3."
+      },
+      {
+        "id": "E",
+        "en": "Provision an IAM user for every federated corporate employee and reference their email address in an S3 bucket policy.",
+        "vi": "Cấp phát một IAM user cho mỗi nhân viên doanh nghiệp liên kết và tham chiếu địa chỉ email của họ trong S3 bucket policy."
+      }
+    ],
+    "answer": ["A", "D"],
+    "option_explanations": {
+      "A": {
+        "en": "Correct. Cognito User Pools natively federate with SAML 2.0 IdPs and issue JWTs that API Gateway validates natively via a Cognito User Pool authorizer.",
+        "vi": "Đúng. Cognito User Pool hỗ trợ liên kết sẵn với SAML 2.0 IdP và phát hành JWT để API Gateway xác thực trực tiếp qua Cognito User Pool authorizer."
+      },
+      "B": {
+        "en": "Incorrect. Amazon S3 cannot authorize requests using raw SAML assertions; requests must be signed with AWS credentials.",
+        "vi": "Sai. Amazon S3 không thể phân quyền bằng SAML assertion thô; mọi request phải được ký bằng AWS credentials."
+      },
+      "C": {
+        "en": "Incorrect. sts:GetSessionToken requires IAM user or root credentials and cannot exchange Cognito JWTs.",
+        "vi": "Sai. sts:GetSessionToken yêu cầu credentials của IAM user hoặc root và không thể đổi Cognito JWT."
+      },
+      "D": {
+        "en": "Correct. Cognito Identity Pools exchange the User Pool ID token for temporary STS credentials mapped to an IAM role, using ${cognito-identity.amazonaws.com:sub} for per-user S3 isolation.",
+        "vi": "Đúng. Cognito Identity Pool đổi User Pool ID token lấy STS credentials tạm thời gắn với IAM role, dùng ${cognito-identity.amazonaws.com:sub} để cô lập prefix S3 theo từng người dùng."
+      },
+      "E": {
+        "en": "Incorrect. Creating IAM users for federated corporate users defeats identity federation and hits scaling and management limits.",
+        "vi": "Sai. Tạo IAM user cho từng người dùng doanh nghiệp liên kết làm mất ý nghĩa của liên kết danh tính và gặp giới hạn mở rộng, quản lý."
+      }
+    },
+    "explanation": {
+      "en": "A Cognito User Pool federates corporate SAML 2.0 logins and issues JWTs for API Gateway authorization, while a paired Cognito Identity Pool exchanges the User Pool token for temporary IAM credentials scoped with ${cognito-identity.amazonaws.com:sub} for direct S3 uploads.",
+      "vi": "Cognito User Pool liên kết đăng nhập SAML 2.0 doanh nghiệp và cấp JWT để phân quyền API Gateway, còn Cognito Identity Pool đi kèm đổi token của User Pool lấy IAM credentials tạm thời giới hạn theo ${cognito-identity.amazonaws.com:sub} để tải thẳng lên S3."
+    },
+    "references": [
+      {
+        "title": "What is Amazon Cognito?",
+        "url": "https://docs.aws.amazon.com/cognito/latest/developerguide/what-is-amazon-cognito.html"
+      },
+      {
+        "title": "IAM roles (Amazon Cognito)",
+        "url": "https://docs.aws.amazon.com/cognito/latest/developerguide/iam-roles.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+  },
+  {
+    "id": "AWS_Q_2_1_006",
+    "task_id": "2.1",
+    "skill_ids": ["2.1.2"],
+    "difficulty": 2,
+    "question": {
+      "en": "A mobile application stores all user notes in a single Amazon DynamoDB table with a partition key of user_id and a sort key of note_id. Authenticated users obtain temporary AWS credentials from a Cognito Identity Pool and access DynamoDB directly from the client SDK. How should the developer restrict each user so they can read and modify ONLY items matching their own Cognito identity ID with the LEAST operational overhead?",
+      "vi": "Một ứng dụng di động lưu toàn bộ ghi chú của người dùng trong một bảng Amazon DynamoDB duy nhất với partition key là user_id và sort key là note_id. Người dùng đã xác thực nhận AWS credentials tạm thời từ Cognito Identity Pool và gọi DynamoDB trực tiếp qua SDK trên client. Lập trình viên nên giới hạn như thế nào để mỗi người dùng chỉ đọc và sửa được các item khớp với Cognito identity ID của chính họ với CHI PHÍ VẬN HÀNH ÍT NHẤT?"
+    },
+    "select_count": 1,
+    "options": [
+      {
+        "id": "A",
+        "en": "Create a separate DynamoDB table for each user during registration and grant per-table IAM permissions.",
+        "vi": "Tạo một bảng DynamoDB riêng cho mỗi người dùng khi đăng ký và cấp quyền IAM theo từng bảng."
+      },
+      {
+        "id": "B",
+        "en": "Add a ForAllValues:StringEquals condition on dynamodb:LeadingKeys matching ${cognito-identity.amazonaws.com:sub}, and grant dynamodb:Query and dynamodb:Scan so users can search their notes.",
+        "vi": "Thêm điều kiện ForAllValues:StringEquals trên dynamodb:LeadingKeys khớp với ${cognito-identity.amazonaws.com:sub}, đồng thời cấp quyền dynamodb:Query và dynamodb:Scan để người dùng tìm kiếm ghi chú."
+      },
+      {
+        "id": "C",
+        "en": "Add a ForAllValues:StringEquals condition on dynamodb:LeadingKeys matching ${cognito-identity.amazonaws.com:sub} for GetItem, PutItem, UpdateItem, DeleteItem, and Query actions, and omit dynamodb:Scan.",
+        "vi": "Thêm điều kiện ForAllValues:StringEquals trên dynamodb:LeadingKeys khớp với ${cognito-identity.amazonaws.com:sub} cho các thao tác GetItem, PutItem, UpdateItem, DeleteItem và Query, đồng thời không cấp dynamodb:Scan."
+      },
+      {
+        "id": "D",
+        "en": "Use the dynamodb:Attributes condition key set to ${cognito-identity.amazonaws.com:sub} in the Cognito authenticated IAM role.",
+        "vi": "Dùng condition key dynamodb:Attributes đặt bằng ${cognito-identity.amazonaws.com:sub} trong IAM role đã xác thực của Cognito."
+      }
+    ],
+    "answer": ["C"],
+    "option_explanations": {
+      "A": {
+        "en": "Incorrect. Provisioning a separate DynamoDB table per user incurs high management overhead and quickly hits account table quotas.",
+        "vi": "Sai. Cấp phát bảng DynamoDB riêng cho mỗi người dùng tốn nhiều công quản lý và nhanh chóng chạm giới hạn số bảng của tài khoản."
+      },
+      "B": {
+        "en": "Incorrect. Granting dynamodb:Scan allows callers to bypass dynamodb:LeadingKeys because Scan evaluates the entire table.",
+        "vi": "Sai. Cấp quyền dynamodb:Scan cho phép người gọi bỏ qua ràng buộc dynamodb:LeadingKeys vì Scan duyệt toàn bộ bảng."
+      },
+      "C": {
+        "en": "Correct. Using ForAllValues:StringEquals on dynamodb:LeadingKeys with ${cognito-identity.amazonaws.com:sub} restricts item-level actions to the user's partition key, and omitting Scan prevents table-wide reads.",
+        "vi": "Đúng. Dùng ForAllValues:StringEquals trên dynamodb:LeadingKeys với ${cognito-identity.amazonaws.com:sub} giới hạn các thao tác mức item theo partition key của người dùng, và loại bỏ Scan giúp chặn đọc toàn bảng."
+      },
+      "D": {
+        "en": "Incorrect. dynamodb:Attributes restricts which attribute names can be accessed, not which partition key values a caller can read or write.",
+        "vi": "Sai. dynamodb:Attributes chỉ giới hạn tên các thuộc tính được phép truy cập, không giới hạn giá trị partition key mà người gọi có thể đọc hoặc ghi."
+      }
+    },
+    "explanation": {
+      "en": "Fine-grained item-level access control in DynamoDB uses the dynamodb:LeadingKeys IAM condition key with ForAllValues:StringEquals matched against ${cognito-identity.amazonaws.com:sub}. Because dynamodb:Scan bypasses LeadingKeys, Scan must not be granted in user-scoped policies.",
+      "vi": "Kiểm soát truy cập chi tiết mức item trong DynamoDB sử dụng condition key dynamodb:LeadingKeys với ForAllValues:StringEquals đối chiếu với ${cognito-identity.amazonaws.com:sub}. Do dynamodb:Scan bỏ qua LeadingKeys nên không được cấp Scan trong policy giới hạn theo người dùng."
+    },
+    "references": [
+      {
+        "title": "Using IAM policy conditions for fine-grained access control (DynamoDB)",
+        "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/specifying-conditions.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+  },
+  {
+    "id": "AWS_Q_2_1_007",
+    "task_id": "2.1",
+    "skill_ids": ["2.1.2"],
+    "difficulty": 3,
+    "question": {
+      "en": "A developer attached an IAM policy allowing dynamodb:GetItem, dynamodb:Query, dynamodb:PutItem, and dynamodb:Scan with a condition \"ForAllValues:StringEquals\": {\"dynamodb:LeadingKeys\": [\"${aws:userid}\"]} to isolate tenant data in a shared DynamoDB table. During penetration testing, a tenant is able to retrieve items belonging to other tenants. What is the root cause and proper remediation?",
+      "vi": "Một lập trình viên gắn IAM policy cho phép dynamodb:GetItem, dynamodb:Query, dynamodb:PutItem và dynamodb:Scan kèm điều kiện \"ForAllValues:StringEquals\": {\"dynamodb:LeadingKeys\": [\"${aws:userid}\"]} để cô lập dữ liệu giữa các tenant trong một bảng DynamoDB dùng chung. Khi kiểm thử xâm nhập, một tenant vẫn đọc được các item của tenant khác. Nguyên nhân gốc và cách khắc phục đúng là gì?"
+    },
+    "select_count": 1,
+    "options": [
+      {
+        "id": "A",
+        "en": "dynamodb:LeadingKeys only enforces write operations; add dynamodb:EnforceReadKeys to restrict read operations.",
+        "vi": "dynamodb:LeadingKeys chỉ áp dụng cho thao tác ghi; cần thêm dynamodb:EnforceReadKeys để giới hạn thao tác đọc."
+      },
+      {
+        "id": "B",
+        "en": "DynamoDB Scan operations inspect the entire table and bypass dynamodb:LeadingKeys; remove dynamodb:Scan from the tenant-scoped IAM policy.",
+        "vi": "Thao tác DynamoDB Scan duyệt toàn bộ bảng và bỏ qua dynamodb:LeadingKeys; hãy gỡ dynamodb:Scan khỏi IAM policy giới hạn theo tenant."
+      },
+      {
+        "id": "C",
+        "en": "ForAllValues:StringEquals evaluates to true on empty key sets only; change the condition operator to StringLike.",
+        "vi": "ForAllValues:StringEquals chỉ trả về true cho tập rỗng; hãy đổi toán tử điều kiện sang StringLike."
+      },
+      {
+        "id": "D",
+        "en": "Tenant isolation via dynamodb:LeadingKeys is ignored unless the table uses Amazon DynamoDB Accelerator (DAX).",
+        "vi": "Cô lập tenant bằng dynamodb:LeadingKeys bị bỏ qua trừ khi bảng sử dụng Amazon DynamoDB Accelerator (DAX)."
+      }
+    ],
+    "answer": ["B"],
+    "option_explanations": {
+      "A": {
+        "en": "Incorrect. dynamodb:LeadingKeys applies to GetItem, Query, PutItem, UpdateItem, and DeleteItem; there is no dynamodb:EnforceReadKeys condition key.",
+        "vi": "Sai. dynamodb:LeadingKeys áp dụng cho GetItem, Query, PutItem, UpdateItem và DeleteItem; không tồn tại condition key dynamodb:EnforceReadKeys."
+      },
+      "B": {
+        "en": "Correct. According to AWS DynamoDB documentation, Scan operations evaluate the entire table and bypass dynamodb:LeadingKeys restrictions, so Scan must be excluded from fine-grained user policies.",
+        "vi": "Đúng. Theo tài liệu AWS DynamoDB, thao tác Scan duyệt toàn bảng và bỏ qua ràng buộc dynamodb:LeadingKeys, nên phải loại bỏ Scan khỏi policy phân quyền chi tiết cho người dùng."
+      },
+      "C": {
+        "en": "Incorrect. ForAllValues:StringEquals is the documented operator for dynamodb:LeadingKeys; changing to StringLike does not stop Scan from reading all items.",
+        "vi": "Sai. ForAllValues:StringEquals là toán tử chuẩn được khuyến nghị cho dynamodb:LeadingKeys; đổi sang StringLike không ngăn được Scan đọc toàn bộ item."
+      },
+      "D": {
+        "en": "Incorrect. DAX is an in-memory cache and is not required for IAM fine-grained access control in DynamoDB.",
+        "vi": "Sai. DAX là bộ nhớ đệm trong RAM và không phải điều kiện để dùng kiểm soát truy cập chi tiết IAM trên DynamoDB."
+      }
+    },
+    "explanation": {
+      "en": "DynamoDB Scan reads every item in a table without evaluating partition key values against dynamodb:LeadingKeys. Removing dynamodb:Scan from the policy ensures callers can only access items matching their partition key via GetItem or Query.",
+      "vi": "DynamoDB Scan đọc mọi item trong bảng mà không đối chiếu giá trị partition key với dynamodb:LeadingKeys. Gỡ bỏ dynamodb:Scan khỏi policy bảo đảm người gọi chỉ truy cập được các item khớp partition key của mình qua GetItem hoặc Query."
+    },
+    "references": [
+      {
+        "title": "Using IAM policy conditions for fine-grained access control (DynamoDB)",
+        "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/specifying-conditions.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+  },
+  {
+    "id": "AWS_Q_2_1_008",
+    "task_id": "2.1",
+    "skill_ids": ["2.1.2"],
+    "difficulty": 2,
+    "question": {
+      "en": "An organization has 35 engineering teams sharing a single AWS account, and teams frequently provision new Amazon DynamoDB tables and secondary indexes. Security administrators want developers to automatically have read and write access only to the DynamoDB tables owned by their own team without editing IAM policies every time a new table is created or a developer joins a team. Which strategy meets these requirements with the LEAST administrative effort?",
+      "vi": "Một tổ chức có 35 nhóm kỹ thuật dùng chung một tài khoản AWS, và các nhóm thường xuyên tạo mới bảng Amazon DynamoDB cùng các secondary index. Quản trị viên bảo mật muốn lập trình viên tự động chỉ có quyền đọc và ghi các bảng DynamoDB thuộc nhóm mình mà không phải sửa IAM policy mỗi lần tạo bảng mới hay thêm lập trình viên mới. Chiến lược nào đáp ứng yêu cầu với ÍT CÔNG QUẢN TRỊ NHẤT?"
+    },
+    "select_count": 1,
+    "options": [
+      {
+        "id": "A",
+        "en": "Maintain one IAM managed policy per team listing explicit table ARNs and update the policy via manual pull requests whenever a table is added.",
+        "vi": "Duy trì một IAM managed policy cho mỗi nhóm liệt kê tường minh ARN các bảng và cập nhật policy thủ công mỗi khi thêm bảng mới."
+      },
+      {
+        "id": "B",
+        "en": "Use the dynamodb:LeadingKeys condition key matched against ${aws:PrincipalTag/Team} across all tables.",
+        "vi": "Dùng condition key dynamodb:LeadingKeys đối chiếu với ${aws:PrincipalTag/Team} trên tất cả các bảng."
+      },
+      {
+        "id": "C",
+        "en": "Attach IAM permissions boundaries listing every allowed table ARN to each developer role and update them on each deployment.",
+        "vi": "Gắn IAM permissions boundary liệt kê từng ARN bảng được phép lên mỗi role lập trình viên và cập nhật chúng mỗi lần triển khai."
+      },
+      {
+        "id": "D",
+        "en": "Implement Attribute-Based Access Control (ABAC) by tagging IAM principals and DynamoDB tables with a Team tag and matching aws:ResourceTag/Team to ${aws:PrincipalTag/Team} in IAM policies.",
+        "vi": "Triển khai kiểm soát truy cập dựa trên thuộc tính (ABAC) bằng cách gắn tag Team cho IAM principal và các bảng DynamoDB, rồi đối chiếu aws:ResourceTag/Team với ${aws:PrincipalTag/Team} trong IAM policy."
+      }
+    ],
+    "answer": ["D"],
+    "option_explanations": {
+      "A": {
+        "en": "Incorrect. Maintaining explicit ARN lists in IAM policies for 35 teams does not scale and requires constant policy edits as tables are created.",
+        "vi": "Sai. Duy trì danh sách ARN tường minh trong IAM policy cho 35 nhóm không mở rộng tốt và đòi hỏi sửa policy liên tục khi tạo bảng mới."
+      },
+      "B": {
+        "en": "Incorrect. dynamodb:LeadingKeys filters item partition keys inside a table, not which DynamoDB tables a team owns.",
+        "vi": "Sai. dynamodb:LeadingKeys lọc theo partition key của item bên trong bảng, không phân quyền theo bảng DynamoDB mà nhóm sở hữu."
+      },
+      "C": {
+        "en": "Incorrect. Updating ARN lists inside permissions boundaries on every deployment still creates continuous administrative overhead.",
+        "vi": "Sai. Cập nhật danh sách ARN trong permissions boundary mỗi lần triển khai vẫn gây gánh nặng quản trị liên tục."
+      },
+      "D": {
+        "en": "Correct. ABAC dynamically authorizes access by comparing resource tags (aws:ResourceTag/Team) against principal tags (${aws:PrincipalTag/Team}), scaling without modifying IAM policies for new tables or users.",
+        "vi": "Đúng. ABAC cấp quyền động bằng cách so sánh tag tài nguyên (aws:ResourceTag/Team) với tag của principal (${aws:PrincipalTag/Team}), mở rộng dễ dàng mà không phải sửa IAM policy khi có bảng hay user mới."
+      }
+    },
+    "explanation": {
+      "en": "Attribute-Based Access Control (ABAC) grants permissions using tags on principals and AWS resources (such as DynamoDB tables and indexes). Comparing aws:ResourceTag/Team to ${aws:PrincipalTag/Team} eliminates per-resource IAM policy updates as teams and tables grow.",
+      "vi": "Kiểm soát truy cập dựa trên thuộc tính (ABAC) cấp quyền thông qua tag trên principal và tài nguyên AWS (như bảng và index DynamoDB). So khớp aws:ResourceTag/Team với ${aws:PrincipalTag/Team} loại bỏ việc phải sửa IAM policy theo từng tài nguyên khi số nhóm và bảng tăng."
+    },
+    "references": [
+      {
+        "title": "IAM tutorial: Define permissions to access AWS resources based on tags (ABAC)",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/tutorial_attribute-based-access-control.html"
+      },
+      {
+        "title": "Using attribute-based access control with DynamoDB",
+        "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/db-abac.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+  },
+  {
+    "id": "AWS_Q_2_1_009",
+    "task_id": "2.1",
+    "skill_ids": ["2.1.2"],
+    "difficulty": 3,
+    "question": {
+      "en": "A developer wants to prevent any IAM principal from calling ec2:TerminateInstances unless the session was authenticated with Multi-Factor Authentication (MFA). The developer adds an explicit Deny statement for ec2:TerminateInstances with the condition \"Bool\": {\"aws:MultiFactorAuthPresent\": \"false\"}. During testing, an IAM user calling the API with long-term access keys and NO MFA is still able to terminate instances. Why did the condition fail, and how should it be fixed?",
+      "vi": "Một lập trình viên muốn chặn mọi IAM principal gọi ec2:TerminateInstances trừ khi phiên làm việc đã xác thực đa yếu tố (MFA). Lập trình viên thêm câu lệnh Deny tường minh cho ec2:TerminateInstances với điều kiện \"Bool\": {\"aws:MultiFactorAuthPresent\": \"false\"}. Khi kiểm thử, một IAM user gọi API bằng access key dài hạn KHÔNG kèm MFA vẫn chấm dứt được instance. Vì sao điều kiện này thất bại và cần sửa thế nào?"
+    },
+    "select_count": 1,
+    "options": [
+      {
+        "id": "A",
+        "en": "aws:MultiFactorAuthPresent is absent (not false) when using long-term access keys without MFA; change the condition operator from Bool to BoolIfExists.",
+        "vi": "aws:MultiFactorAuthPresent bị vắng mặt (không phải mang giá trị false) khi dùng access key dài hạn không kèm MFA; hãy đổi toán tử điều kiện từ Bool sang BoolIfExists."
+      },
+      {
+        "id": "B",
+        "en": "Change the statement effect from Deny to Allow and set Bool aws:MultiFactorAuthPresent to true in the same policy.",
+        "vi": "Đổi hiệu lực câu lệnh từ Deny sang Allow và đặt Bool aws:MultiFactorAuthPresent thành true trong cùng policy."
+      },
+      {
+        "id": "C",
+        "en": "Replace aws:MultiFactorAuthPresent with aws:MultiFactorAuthAge equal to 0 under a StringEquals condition.",
+        "vi": "Thay aws:MultiFactorAuthPresent bằng aws:MultiFactorAuthAge bằng 0 trong điều kiện StringEquals."
+      },
+      {
+        "id": "D",
+        "en": "Enforce MFA inside an EC2 instance metadata option instead of an IAM policy because EC2 ignores IAM Deny conditions.",
+        "vi": "Áp đặt MFA trong tuỳ chọn metadata của EC2 instance thay vì IAM policy vì EC2 bỏ qua điều kiện Deny của IAM."
+      }
+    ],
+    "answer": ["A"],
+    "option_explanations": {
+      "A": {
+        "en": "Correct. Long-term credentials do not include the aws:MultiFactorAuthPresent key in the request context at all, so a plain Bool check fails to match. BoolIfExists evaluates to true when the key is missing or false, triggering the Deny.",
+        "vi": "Đúng. Credentials dài hạn hoàn toàn không có key aws:MultiFactorAuthPresent trong ngữ cảnh request, nên kiểm tra Bool thường không khớp. BoolIfExists trả về true khi key bị thiếu hoặc bằng false, kích hoạt Deny."
+      },
+      "B": {
+        "en": "Incorrect. Adding an Allow statement does not override other existing Allow statements (such as PowerUserAccess); an explicit Deny with BoolIfExists is required to block non-MFA calls.",
+        "vi": "Sai. Thêm câu lệnh Allow không ghi đè được các Allow đang có (như PowerUserAccess); cần Deny tường minh dùng BoolIfExists để chặn lời gọi không có MFA."
+      },
+      "C": {
+        "en": "Incorrect. aws:MultiFactorAuthAge is also absent on long-term credential requests and measures seconds elapsed since MFA authentication, not a binary check.",
+        "vi": "Sai. aws:MultiFactorAuthAge cũng vắng mặt trên request dùng credentials dài hạn và đo số giây từ lúc xác thực MFA chứ không phải kiểm tra có/không."
+      },
+      "D": {
+        "en": "Incorrect. EC2 APIs honor IAM Deny statements; EC2 instance metadata has no MFA enforcement feature.",
+        "vi": "Sai. API của EC2 tuân thủ các câu lệnh IAM Deny; metadata của EC2 instance không có tính năng bắt buộc MFA."
+      }
+    },
+    "explanation": {
+      "en": "The global condition key aws:MultiFactorAuthPresent is only present in temporary security credential contexts and is absent for long-term IAM access keys. Using BoolIfExists ({\"aws:MultiFactorAuthPresent\": \"false\"}) in a Deny statement ensures missing keys also match and get denied.",
+      "vi": "Global condition key aws:MultiFactorAuthPresent chỉ có mặt trong ngữ cảnh temporary security credentials và vắng mặt khi dùng access key IAM dài hạn. Dùng BoolIfExists ({\"aws:MultiFactorAuthPresent\": \"false\"}) trong câu lệnh Deny bảo đảm trường hợp thiếu key cũng bị chặn."
+    },
+    "references": [
+      {
+        "title": "Secure API access with MFA",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa_control-access-api.html"
+      },
+      {
+        "title": "AWS global condition context keys (aws:MultiFactorAuthPresent)",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-multifactorauthpresent"
+      }
+    ],
+    "audited": true,
+    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+  },
+  {
+    "id": "AWS_Q_2_1_010",
+    "task_id": "2.1",
+    "skill_ids": ["2.1.2"],
+    "difficulty": 2,
+    "question": {
+      "en": "An IAM user needs to run an automated maintenance script using the AWS SDK that calls protected APIs enforced by an explicit Deny policy with \"BoolIfExists\": {\"aws:MultiFactorAuthPresent\": \"false\"}. Running the script directly with the IAM user's long-term access keys fails with AccessDenied. Which TWO steps allow the script to authenticate with MFA and call the protected APIs? (Choose TWO.)",
+      "vi": "Một IAM user cần chạy script bảo trì tự động dùng AWS SDK để gọi các API được bảo vệ bởi policy Deny tường minh với \"BoolIfExists\": {\"aws:MultiFactorAuthPresent\": \"false\"}. Chạy script trực tiếp bằng access key dài hạn của IAM user bị lỗi AccessDenied. HAI bước nào giúp script xác thực MFA và gọi thành công các API được bảo vệ? (Chọn HAI.)"
+    },
+    "select_count": 2,
+    "options": [
+      {
+        "id": "A",
+        "en": "Pass the 6-digit TOTP MFA code in a custom HTTP header on each AWS SDK API call while still signing with the IAM user's long-term keys.",
+        "vi": "Truyền mã TOTP MFA 6 chữ số trong một header HTTP tuỳ chỉnh trên mỗi lời gọi API của AWS SDK trong khi vẫn ký bằng key dài hạn của IAM user."
+      },
+      {
+        "id": "B",
+        "en": "Call sts:GetSessionToken using the IAM user's long-term credentials, supplying the MFA device SerialNumber and current TokenCode.",
+        "vi": "Gọi sts:GetSessionToken bằng credentials dài hạn của IAM user, truyền kèm SerialNumber của thiết bị MFA và TokenCode hiện tại."
+      },
+      {
+        "id": "C",
+        "en": "Call sts:GetCallerIdentity with the MFA TokenCode to attach MFA attributes to the existing long-term access keys.",
+        "vi": "Gọi sts:GetCallerIdentity kèm MFA TokenCode để gắn thuộc tính MFA vào access key dài hạn hiện tại."
+      },
+      {
+        "id": "D",
+        "en": "Request DurationSeconds=172800 (48 hours) from sts:GetSessionToken so the MFA session stays valid across a two-day maintenance window.",
+        "vi": "Yêu cầu DurationSeconds=172800 (48 giờ) từ sts:GetSessionToken để phiên MFA duy trì hiệu lực qua cửa sổ bảo trì hai ngày."
+      },
+      {
+        "id": "E",
+        "en": "Use the temporary AccessKeyId, SecretAccessKey, and SessionToken returned by STS (valid for up to 36 hours for an IAM user) to invoke the protected APIs.",
+        "vi": "Sử dụng AccessKeyId, SecretAccessKey và SessionToken tạm thời do STS trả về (hiệu lực tối đa 36 giờ cho IAM user) để gọi các API được bảo vệ."
+      }
+    ],
+    "answer": ["B", "E"],
+    "option_explanations": {
+      "A": {
+        "en": "Incorrect. General AWS APIs do not populate aws:MultiFactorAuthPresent from an HTTP header on long-term access keys; an STS temporary session is required.",
+        "vi": "Sai. Các API AWS thông thường không tự điền aws:MultiFactorAuthPresent từ header HTTP trên key dài hạn; bắt buộc phải có phiên tạm thời từ STS."
+      },
+      "B": {
+        "en": "Correct. An IAM user calls sts:GetSessionToken with SerialNumber and TokenCode to obtain temporary credentials that carry MFA context.",
+        "vi": "Đúng. IAM user gọi sts:GetSessionToken kèm SerialNumber và TokenCode để lấy temporary credentials mang ngữ cảnh MFA."
+      },
+      "C": {
+        "en": "Incorrect. sts:GetCallerIdentity is read-only identity inspection; it does not accept MFA codes or upgrade credentials.",
+        "vi": "Sai. sts:GetCallerIdentity chỉ dùng để kiểm tra danh tính hiện tại, không nhận mã MFA và không nâng cấp được credentials."
+      },
+      "D": {
+        "en": "Incorrect. For IAM users, sts:GetSessionToken DurationSeconds is capped at 129,600 seconds (36 hours); requesting 48 hours fails validation.",
+        "vi": "Sai. Với IAM user, tham số DurationSeconds của sts:GetSessionToken tối đa là 129.600 giây (36 giờ); yêu cầu 48 giờ sẽ bị lỗi."
+      },
+      "E": {
+        "en": "Correct. Subsequent SDK requests signed with the returned temporary AccessKeyId, SecretAccessKey, and SessionToken include aws:MultiFactorAuthPresent=true for up to 36 hours.",
+        "vi": "Đúng. Các request SDK tiếp theo ký bằng AccessKeyId, SecretAccessKey và SessionToken tạm thời sẽ mang aws:MultiFactorAuthPresent=true với thời hạn tối đa 36 giờ."
+      }
+    },
+    "explanation": {
+      "en": "Long-term IAM user access keys never populate aws:MultiFactorAuthPresent. The user must call sts:GetSessionToken with SerialNumber and TokenCode, then use the returned temporary credentials (max 36 hours for IAM users) for API calls.",
+      "vi": "Access key dài hạn của IAM user không bao giờ mang ngữ cảnh aws:MultiFactorAuthPresent. Người dùng phải gọi sts:GetSessionToken kèm SerialNumber và TokenCode, rồi dùng credentials tạm thời nhận được (tối đa 36 giờ với IAM user) để gọi API."
+    },
+    "references": [
+      {
+        "title": "Secure API access with MFA",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa_control-access-api.html"
+      },
+      {
+        "title": "GetSessionToken (AWS STS API Reference)",
+        "url": "https://docs.aws.amazon.com/STS/latest/APIReference/API_GetSessionToken.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+  },
+  {
+    "id": "AWS_Q_2_1_011",
+    "task_id": "2.1",
+    "skill_ids": ["2.1.3"],
+    "difficulty": 1,
+    "question": {
+      "en": "A developer is deploying a Java Spring Boot application onto Amazon EC2 instances that must read objects from an Amazon S3 bucket. Security policy forbids storing static IAM access keys on instances and requires protection against Server-Side Request Forgery (SSRF) attacks targeting the EC2 metadata endpoint. Which configuration meets these requirements with the LEAST operational overhead?",
+      "vi": "Một lập trình viên đang triển khai ứng dụng Java Spring Boot lên các Amazon EC2 instance cần đọc object từ một Amazon S3 bucket. Chính sách bảo mật cấm lưu access key IAM tĩnh trên instance và yêu cầu bảo vệ trước tấn công Server-Side Request Forgery (SSRF) nhắm vào endpoint metadata của EC2. Cấu hình nào đáp ứng yêu cầu với CHI PHÍ VẬN HÀNH ÍT NHẤT?"
+    },
+    "select_count": 1,
+    "options": [
+      {
+        "id": "A",
+        "en": "Store an IAM user's access key and secret key in /etc/environment on each EC2 instance and rotate them monthly via a cron script.",
+        "vi": "Lưu access key và secret key của một IAM user trong /etc/environment trên mỗi EC2 instance và xoay vòng hàng tháng bằng cron script."
+      },
+      {
+        "id": "B",
+        "en": "Attach an IAM role to the EC2 instances via an instance profile and enforce IMDSv1 only on the metadata endpoint.",
+        "vi": "Gắn một IAM role cho các EC2 instance qua instance profile và chỉ bật IMDSv1 trên endpoint metadata."
+      },
+      {
+        "id": "C",
+        "en": "Attach an IAM role to the EC2 instances via an instance profile, enforce IMDSv2 (requiring session-oriented PUT token requests), and let the AWS SDK load credentials via the default credential provider chain.",
+        "vi": "Gắn một IAM role cho các EC2 instance qua instance profile, bắt buộc dùng IMDSv2 (yêu cầu request PUT lấy session token) và để AWS SDK tự nạp credentials qua default credential provider chain."
+      },
+      {
+        "id": "D",
+        "en": "Run aws configure sso on every EC2 instance and automate browser login prompts to refresh the IAM Identity Center cache.",
+        "vi": "Chạy aws configure sso trên từng EC2 instance và tự động hoá cửa sổ đăng nhập trình duyệt để làm mới cache của IAM Identity Center."
+      }
+    ],
+    "answer": ["C"],
+    "option_explanations": {
+      "A": {
+        "en": "Incorrect. Storing static IAM user keys on EC2 instances violates the security policy and introduces key rotation overhead.",
+        "vi": "Sai. Lưu key IAM user tĩnh trên EC2 instance vi phạm chính sách bảo mật và phát sinh công sức xoay vòng key."
+      },
+      "B": {
+        "en": "Incorrect. IMDSv1 uses simple GET requests and is vulnerable to SSRF attacks, whereas IMDSv2 mitigates SSRF.",
+        "vi": "Sai. IMDSv1 chỉ dùng request GET đơn giản nên dễ bị tấn công SSRF, trong khi IMDSv2 phòng chống SSRF."
+      },
+      "C": {
+        "en": "Correct. An EC2 instance profile provides automatic rotating temporary credentials via IMDS, and enforcing IMDSv2 protects against SSRF with zero credential-management code.",
+        "vi": "Đúng. EC2 instance profile cung cấp credentials tạm thời tự xoay vòng qua IMDS, và bắt buộc IMDSv2 chống lại SSRF mà không cần viết code quản lý credentials."
+      },
+      "D": {
+        "en": "Incorrect. IAM Identity Center SSO profiles are for interactive human developer workstations, not headless EC2 compute instances.",
+        "vi": "Sai. Profile SSO của IAM Identity Center dành cho máy trạm có người dùng tương tác, không dùng cho EC2 instance chạy ứng dụng tự động."
+      }
+    },
+    "explanation": {
+      "en": "Attaching an IAM role to EC2 via an instance profile gives the AWS SDK automatic rotating temporary credentials from the Instance Metadata Service. Enforcing IMDSv2 adds session-oriented PUT token protection against SSRF vulnerabilities.",
+      "vi": "Gắn IAM role cho EC2 qua instance profile giúp AWS SDK tự lấy credentials tạm thời xoay vòng từ Instance Metadata Service. Bắt buộc IMDSv2 bổ sung lớp bảo vệ bằng session token qua PUT để chống lỗ hổng SSRF."
+    },
+    "references": [
+      {
+        "title": "IAM roles for Amazon EC2",
+        "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/iam-roles-for-amazon-ec2.html"
+      },
+      {
+        "title": "Retrieve instance metadata (IMDSv2)",
+        "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instancedata-data-retrieval.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+  },
+  {
+    "id": "AWS_Q_2_1_012",
+    "task_id": "2.1",
+    "skill_ids": ["2.1.3"],
+    "difficulty": 3,
+    "question": {
+      "en": "A developer attaches an IAM role with full Amazon SQS permissions to an Amazon EC2 instance and launches an application using the default AWS SDK client constructor. However, calls to sqs:SendMessage fail with AccessDenied citing an old IAM user ARN from a different test environment. Upon checking the instance, the developer finds AWS_ACCESS_KEY_ID and AWS_SECRET_ACCESS_KEY set in the process environment. Why is the SDK ignoring the EC2 instance profile?",
+      "vi": "Một lập trình viên gắn IAM role có toàn quyền Amazon SQS cho một Amazon EC2 instance và khởi chạy ứng dụng dùng constructor mặc định của AWS SDK client. Tuy nhiên, lời gọi sqs:SendMessage vẫn lỗi AccessDenied kèm ARN của một IAM user cũ từ môi trường test khác. Khi kiểm tra instance, lập trình viên thấy AWS_ACCESS_KEY_ID và AWS_SECRET_ACCESS_KEY được đặt trong biến môi trường của tiến trình. Vì sao SDK bỏ qua EC2 instance profile?"
+    },
+    "select_count": 1,
+    "options": [
+      {
+        "id": "A",
+        "en": "EC2 instance profile roles are ignored unless the application explicitly calls sts:AssumeRole in code.",
+        "vi": "EC2 instance profile role bị bỏ qua trừ khi ứng dụng gọi tường minh sts:AssumeRole trong mã nguồn."
+      },
+      {
+        "id": "B",
+        "en": "In the AWS SDK default credential provider chain, environment variables have higher precedence than EC2 Instance Metadata Service (IMDS) credentials and shadow the instance profile.",
+        "vi": "Trong chuỗi tìm kiếm credentials mặc định (default credential provider chain) của AWS SDK, biến môi trường có độ ưu tiên cao hơn credentials từ EC2 Instance Metadata Service (IMDS) nên đã lấn át instance profile."
+      },
+      {
+        "id": "C",
+        "en": "The EC2 instance profile only works when IMDSv1 is disabled and AWS_PROFILE is explicitly exported as \"default\".",
+        "vi": "EC2 instance profile chỉ hoạt động khi tắt IMDSv1 và export tường minh AWS_PROFILE bằng \"default\"."
+      },
+      {
+        "id": "D",
+        "en": "Environment variables are only read when running Java applications if Java system properties are also configured.",
+        "vi": "Biến môi trường chỉ được đọc khi chạy ứng dụng Java nếu Java system properties cũng được cấu hình."
+      }
+    ],
+    "answer": ["B"],
+    "option_explanations": {
+      "A": {
+        "en": "Incorrect. The AWS SDK default provider chain automatically resolves EC2 instance profile credentials from IMDS without manual sts:AssumeRole calls.",
+        "vi": "Sai. Chuỗi provider mặc định của AWS SDK tự động lấy credentials của EC2 instance profile từ IMDS mà không cần tự gọi sts:AssumeRole."
+      },
+      "B": {
+        "en": "Correct. The default credential provider chain checks environment variables (AWS_ACCESS_KEY_ID / AWS_SECRET_ACCESS_KEY) near the very top, above shared config files, ECS container credentials, and EC2 IMDS.",
+        "vi": "Đúng. Default credential provider chain kiểm tra biến môi trường (AWS_ACCESS_KEY_ID / AWS_SECRET_ACCESS_KEY) ở mức ưu tiên gần cao nhất, đứng trước file config dùng chung, ECS container credentials và EC2 IMDS."
+      },
+      "C": {
+        "en": "Incorrect. Setting AWS_PROFILE=\"default\" searches ~/.aws/credentials or ~/.aws/config, which is not needed for EC2 IMDS.",
+        "vi": "Sai. Đặt AWS_PROFILE=\"default\" sẽ tìm trong ~/.aws/credentials hoặc ~/.aws/config, không cần thiết cho EC2 IMDS."
+      },
+      "D": {
+        "en": "Incorrect. In the AWS SDK for Java, environment variables are checked right after Java system properties and do not depend on system properties being set.",
+        "vi": "Sai. Trong AWS SDK for Java, biến môi trường được kiểm tra ngay sau Java system properties và không phụ thuộc vào việc system properties có được đặt hay không."
+      }
+    },
+    "explanation": {
+      "en": "The AWS SDK default credential provider chain resolves credentials in precedence order, with environment variables sitting higher than shared credentials files, ECS container credentials, and EC2 IMDS. Removing stale AWS_ACCESS_KEY_ID and AWS_SECRET_ACCESS_KEY environment variables allows the SDK to fall through to the EC2 instance profile.",
+      "vi": "Default credential provider chain của AWS SDK tìm credentials theo thứ tự ưu tiên, trong đó biến môi trường đứng cao hơn file credentials dùng chung, ECS container credentials và EC2 IMDS. Xoá bỏ các biến môi trường AWS_ACCESS_KEY_ID và AWS_SECRET_ACCESS_KEY còn sót lại sẽ giúp SDK dùng đúng EC2 instance profile."
+    },
+    "references": [
+      {
+        "title": "Default credential provider chain (AWS SDKs and Tools Reference Guide)",
+        "url": "https://docs.aws.amazon.com/sdk-ref-guides/latest-draft/access-credentials/default-provider-chain.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+  },
+  {
+    "id": "AWS_Q_2_1_013",
+    "task_id": "2.1",
+    "skill_ids": ["2.1.3"],
+    "difficulty": 2,
+    "question": {
+      "en": "A team runs two containerized microservices as separate Amazon ECS tasks on shared Amazon EC2 container instances. Service A must only read from an Amazon DynamoDB table, while Service B must only write to an Amazon S3 bucket. Following the principle of least privilege, how should the developer configure IAM permissions for these tasks?",
+      "vi": "Một nhóm chạy hai microservice dạng container như hai Amazon ECS task riêng biệt trên các Amazon EC2 container instance dùng chung. Service A chỉ được phép đọc một bảng Amazon DynamoDB, còn Service B chỉ được phép ghi vào một Amazon S3 bucket. Tuân theo nguyên tắc đặc quyền tối thiểu, lập trình viên nên cấu hình quyền IAM cho các task này như thế nào?"
+    },
+    "select_count": 1,
+    "options": [
+      {
+        "id": "A",
+        "en": "Grant both DynamoDB and S3 permissions to the ECS task execution role (executionRoleArn) used by both task definitions.",
+        "vi": "Cấp cả quyền DynamoDB lẫn S3 cho ECS task execution role (executionRoleArn) dùng chung bởi cả hai task definition."
+      },
+      {
+        "id": "B",
+        "en": "Attach a combined IAM role with both DynamoDB and S3 permissions to the underlying EC2 container instances' instance profile.",
+        "vi": "Gắn một IAM role gộp cả quyền DynamoDB và S3 vào instance profile của các EC2 container instance bên dưới."
+      },
+      {
+        "id": "C",
+        "en": "Bake separate IAM user access keys into each service's Docker image stored in Amazon ECR.",
+        "vi": "Đóng gói access key của từng IAM user riêng vào trong Docker image của mỗi dịch vụ lưu trên Amazon ECR."
+      },
+      {
+        "id": "D",
+        "en": "Assign a separate IAM task role (taskRoleArn) to each ECS task definition with only that service's required permissions so the SDK reads credentials from AWS_CONTAINER_CREDENTIALS_RELATIVE_URI.",
+        "vi": "Gán một IAM task role (taskRoleArn) riêng cho từng ECS task definition chỉ chứa quyền mà dịch vụ đó cần, để SDK đọc credentials từ AWS_CONTAINER_CREDENTIALS_RELATIVE_URI."
+      }
+    ],
+    "answer": ["D"],
+    "option_explanations": {
+      "A": {
+        "en": "Incorrect. The ECS task execution role is used by the ECS container agent (for pulling ECR images and sending logs to CloudWatch), not by application code inside the container, and sharing both permissions breaks least privilege.",
+        "vi": "Sai. ECS task execution role dành cho ECS container agent (kéo image ECR và đẩy log lên CloudWatch), không phải cho mã ứng dụng bên trong container, và dùng chung cả hai quyền cũng vi phạm đặc quyền tối thiểu."
+      },
+      "B": {
+        "en": "Incorrect. Placing application permissions on the underlying EC2 instance profile exposes both services' permissions to every container running on that host.",
+        "vi": "Sai. Đặt quyền ứng dụng lên EC2 instance profile bên dưới khiến mọi container chạy trên host đó đều thừa hưởng quyền của cả hai dịch vụ."
+      },
+      "C": {
+        "en": "Incorrect. Baking long-term IAM user keys into container images creates severe credential leakage risk.",
+        "vi": "Sai. Đưa key IAM user dài hạn vào container image gây rủi ro lộ lọt thông tin xác thực nghiêm trọng."
+      },
+      "D": {
+        "en": "Correct. An ECS task IAM role (taskRoleArn) isolates temporary credentials per task via the container credentials endpoint (AWS_CONTAINER_CREDENTIALS_RELATIVE_URI), enforcing least privilege.",
+        "vi": "Đúng. ECS task IAM role (taskRoleArn) cô lập credentials tạm thời cho riêng từng task qua container credentials endpoint (AWS_CONTAINER_CREDENTIALS_RELATIVE_URI), bảo đảm đặc quyền tối thiểu."
+      }
+    },
+    "explanation": {
+      "en": "In Amazon ECS, assign a dedicated task IAM role (taskRoleArn) to each task definition so application code receives least-privilege temporary credentials via AWS_CONTAINER_CREDENTIALS_RELATIVE_URI, keeping the task execution role (for ECR/logs) and EC2 instance role separate.",
+      "vi": "Trong Amazon ECS, hãy gán một task IAM role (taskRoleArn) riêng cho từng task definition để mã ứng dụng nhận credentials tạm thời đúng quyền tối thiểu qua AWS_CONTAINER_CREDENTIALS_RELATIVE_URI, tách biệt với task execution role (cho ECR/log) và EC2 instance role."
+    },
+    "references": [
+      {
+        "title": "IAM roles for tasks (Amazon ECS)",
+        "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task-iam-roles.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+  },
+  {
+    "id": "AWS_Q_2_1_014",
+    "task_id": "2.1",
+    "skill_ids": ["2.1.3"],
+    "difficulty": 2,
+    "question": {
+      "en": "A company uses AWS IAM Identity Center for workforce access and prohibits creating long-term IAM user access keys. A developer needs to configure their local laptop so both the AWS CLI and local AWS SDK integration tests authenticate using short-term credentials. Which TWO steps should the developer take? (Choose TWO.)",
+      "vi": "Một công ty sử dụng AWS IAM Identity Center cho quyền truy cập nhân sự và cấm tạo access key dài hạn của IAM user. Lập trình viên cần cấu hình máy tính cá nhân để cả AWS CLI lẫn các bài test tích hợp AWS SDK cục bộ đều xác thực bằng credentials ngắn hạn. Lập trình viên nên thực hiện HAI bước nào? (Chọn HAI.)"
+    },
+    "select_count": 2,
+    "options": [
+      {
+        "id": "A",
+        "en": "Run aws configure and store static AWS_ACCESS_KEY_ID and AWS_SECRET_ACCESS_KEY values in ~/.aws/credentials.",
+        "vi": "Chạy aws configure và lưu giá trị AWS_ACCESS_KEY_ID và AWS_SECRET_ACCESS_KEY tĩnh trong ~/.aws/credentials."
+      },
+      {
+        "id": "B",
+        "en": "Call sts:GetSessionToken once and commit the returned AWS_SESSION_TOKEN into the repository's .env file.",
+        "vi": "Gọi sts:GetSessionToken một lần rồi commit giá trị AWS_SESSION_TOKEN vào file .env của repository."
+      },
+      {
+        "id": "C",
+        "en": "Run aws configure sso to write an [sso-session] and named [profile] configuration into ~/.aws/config.",
+        "vi": "Chạy aws configure sso để ghi cấu hình [sso-session] và [profile] có tên vào ~/.aws/config."
+      },
+      {
+        "id": "D",
+        "en": "Set AWS_EC2_METADATA_DISABLED=false and query 169.254.169.254 from the local laptop to fetch IAM Identity Center tokens.",
+        "vi": "Đặt AWS_EC2_METADATA_DISABLED=false và truy vấn 169.254.169.254 từ máy tính cá nhân để lấy token của IAM Identity Center."
+      },
+      {
+        "id": "E",
+        "en": "Run aws sso login --profile <name> to cache the SSO bearer token under ~/.aws/sso/cache/ and set AWS_PROFILE so the CLI and SDKs automatically obtain and refresh short-term credentials.",
+        "vi": "Chạy aws sso login --profile <tên> để lưu cache SSO bearer token tại ~/.aws/sso/cache/ và đặt AWS_PROFILE để CLI lẫn SDK tự động lấy và làm mới credentials ngắn hạn."
+      }
+    ],
+    "answer": ["C", "E"],
+    "option_explanations": {
+      "A": {
+        "en": "Incorrect. Static IAM user keys in ~/.aws/credentials violate the company policy prohibiting long-term access keys.",
+        "vi": "Sai. Dùng key IAM user tĩnh trong ~/.aws/credentials vi phạm chính sách cấm access key dài hạn của công ty."
+      },
+      "B": {
+        "en": "Incorrect. sts:GetSessionToken requires IAM user keys, expires quickly, and committing credentials to a repository is a security violation.",
+        "vi": "Sai. sts:GetSessionToken đòi hỏi key của IAM user, nhanh hết hạn và commit credentials vào repository là lỗi bảo mật nghiêm trọng."
+      },
+      "C": {
+        "en": "Correct. aws configure sso sets up the [sso-session] and named [profile] in ~/.aws/config for IAM Identity Center.",
+        "vi": "Đúng. aws configure sso thiết lập [sso-session] và [profile] trong ~/.aws/config cho IAM Identity Center."
+      },
+      "D": {
+        "en": "Incorrect. The EC2 Instance Metadata Service (169.254.169.254) only exists inside EC2 instances, not on a developer's local laptop.",
+        "vi": "Sai. EC2 Instance Metadata Service (169.254.169.254) chỉ tồn tại bên trong EC2 instance, không có trên máy tính cá nhân."
+      },
+      "E": {
+        "en": "Correct. aws sso login caches the short-lived bearer token in ~/.aws/sso/cache/, which both the AWS CLI and AWS SDKs use via the SSO credential provider when AWS_PROFILE is set.",
+        "vi": "Đúng. aws sso login lưu cache bearer token ngắn hạn trong ~/.aws/sso/cache/, giúp cả AWS CLI và AWS SDK tự động lấy credentials qua SSO credential provider khi đặt AWS_PROFILE."
+      }
+    },
+    "explanation": {
+      "en": "For local CLI and SDK workflows with AWS IAM Identity Center, run aws configure sso to define the [sso-session] and [profile] in ~/.aws/config, then run aws sso login --profile <name> and set AWS_PROFILE so tools automatically fetch and refresh short-term credentials.",
+      "vi": "Để dùng CLI và SDK cục bộ với AWS IAM Identity Center, chạy aws configure sso để khai báo [sso-session] và [profile] trong ~/.aws/config, sau đó chạy aws sso login --profile <tên> và đặt biến AWS_PROFILE để công cụ tự lấy và làm mới credentials ngắn hạn."
+    },
+    "references": [
+      {
+        "title": "Configure the AWS CLI to use AWS IAM Identity Center",
+        "url": "https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-sso.html"
+      },
+      {
+        "title": "IAM Identity Center credential provider",
+        "url": "https://docs.aws.amazon.com/sdk-ref-guides/latest-draft/access-credentials/sso-credential-provider.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+  },
+  {
+    "id": "AWS_Q_2_1_015",
+    "task_id": "2.1",
+    "skill_ids": ["2.1.4"],
+    "difficulty": 1,
+    "question": {
+      "en": "A web application must allow authenticated end users to upload raw video files up to 4 GB directly from their browsers into a private Amazon S3 bucket. The upload authorization must expire after 10 minutes, end users must not receive AWS IAM credentials, and binary file payloads must not pass through backend compute servers. Which solution meets these requirements with the LEAST backend overhead?",
+      "vi": "Một ứng dụng web cần cho phép người dùng cuối đã xác thực tải lên các file video thô dung lượng tới 4 GB trực tiếp từ trình duyệt vào một Amazon S3 bucket riêng tư. Quyền tải lên phải hết hạn sau 10 phút, người dùng cuối không được nhận AWS IAM credentials, và dữ liệu file nhị phân không được đi qua máy chủ backend. Giải pháp nào đáp ứng các yêu cầu này với CHI PHÍ VẬN HÀNH BACKEND ÍT NHẤT?"
+    },
+    "select_count": 1,
+    "options": [
+      {
+        "id": "A",
+        "en": "Have the backend generate a time-limited Amazon S3 presigned PutObject URL with a 600-second expiration and return it to the browser for direct upload.",
+        "vi": "Để backend tạo một Amazon S3 presigned PutObject URL có thời hạn 600 giây và trả về cho trình duyệt để tải thẳng lên S3."
+      },
+      {
+        "id": "B",
+        "en": "Stream the 4 GB upload through Amazon API Gateway and an AWS Lambda function into S3 using base64 encoding.",
+        "vi": "Truyền luồng file 4 GB qua Amazon API Gateway và một hàm AWS Lambda vào S3 bằng mã hoá base64."
+      },
+      {
+        "id": "C",
+        "en": "Make the S3 bucket publicly writable and rely on an asynchronous Lambda trigger to delete unauthorized uploads.",
+        "vi": "Mở quyền ghi công khai cho S3 bucket và dùng trigger Lambda bất đồng bộ để xoá các file tải lên trái phép."
+      },
+      {
+        "id": "D",
+        "en": "Create a temporary IAM user per upload, send its access keys to the browser, and delete the IAM user after 10 minutes.",
+        "vi": "Tạo một IAM user tạm thời cho mỗi lượt tải lên, gửi access key xuống trình duyệt và xoá IAM user sau 10 phút."
+      }
+    ],
+    "answer": ["A"],
+    "option_explanations": {
+      "A": {
+        "en": "Correct. An S3 presigned PutObject URL grants temporary, time-limited upload access to a single object key without exposing the bucket publicly, proxying binary payloads, or distributing AWS credentials.",
+        "vi": "Đúng. S3 presigned PutObject URL cấp quyền tải lên tạm thời, có thời hạn cho đúng một object key mà không cần công khai bucket, chuyển tiếp dữ liệu qua backend hay phát tán AWS credentials."
+      },
+      "B": {
+        "en": "Incorrect. API Gateway and Lambda have strict payload size limits (10 MB and 6 MB respectively) and route all binary traffic through backend compute.",
+        "vi": "Sai. API Gateway và Lambda có giới hạn payload rất nhỏ (lần lượt 10 MB và 6 MB) và làm toàn bộ dữ liệu phải đi qua backend."
+      },
+      "C": {
+        "en": "Incorrect. Making an S3 bucket publicly writable exposes the account to abuse, unauthorized storage costs, and security breaches.",
+        "vi": "Sai. Cho phép ghi công khai vào S3 bucket khiến tài khoản bị lạm dụng, tốn chi phí lưu trữ trái phép và rò rỉ bảo mật."
+      },
+      "D": {
+        "en": "Incorrect. Creating and deleting IAM users per upload adds massive overhead, risks hitting IAM limits, and distributes IAM credentials to browsers.",
+        "vi": "Sai. Tạo và xoá IAM user cho mỗi lượt tải lên gây quá tải quản lý, dễ chạm giới hạn IAM và lộ IAM credentials ra trình duyệt."
+      }
+    },
+    "explanation": {
+      "en": "Amazon S3 presigned URLs let a backend service grant temporary, time-limited PUT or GET permission for a single S3 object so clients can transfer large payloads directly with S3 while keeping the bucket private.",
+      "vi": "Amazon S3 presigned URL cho phép backend cấp quyền PUT hoặc GET tạm thời, có thời hạn cho một object S3 cụ thể để client truyền trực tiếp dữ liệu lớn với S3 mà vẫn giữ bucket ở trạng thái riêng tư."
+    },
+    "references": [
+      {
+        "title": "Download and upload objects with presigned URLs (Amazon S3)",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-urls.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+  },
+  {
+    "id": "AWS_Q_2_1_016",
+    "task_id": "2.1",
+    "skill_ids": ["2.1.4"],
+    "difficulty": 3,
+    "question": {
+      "en": "An AWS Lambda function generates Amazon S3 presigned GetObject URLs using the AWS SDK with ExpiresIn set to 604800 seconds (7 days) so customers can download purchased reports all week. However, customers report that every generated link fails with an ExpiredToken or AccessDenied error just a few hours after generation. What is causing these presigned URLs to expire early?",
+      "vi": "Một hàm AWS Lambda tạo Amazon S3 presigned GetObject URL bằng AWS SDK với ExpiresIn đặt là 604.800 giây (7 ngày) để khách hàng tải báo cáo đã mua suốt cả tuần. Tuy nhiên, khách hàng phản ánh mọi đường link đều lỗi ExpiredToken hoặc AccessDenied chỉ sau vài giờ kể từ lúc tạo. Nguyên nhân nào khiến các presigned URL này hết hạn sớm?"
+    },
+    "select_count": 1,
+    "options": [
+      {
+        "id": "A",
+        "en": "S3 presigned URLs generated inside AWS Lambda are strictly limited to the function's maximum 15-minute execution timeout.",
+        "vi": "S3 presigned URL tạo bên trong AWS Lambda bị giới hạn cứng bằng timeout tối đa 15 phút của hàm."
+      },
+      {
+        "id": "B",
+        "en": "S3 presigned URLs created via any AWS SDK are capped at 12 hours, whereas the S3 Console supports up to 7 days.",
+        "vi": "S3 presigned URL tạo qua mọi AWS SDK đều bị giới hạn 12 giờ, còn S3 Console hỗ trợ tối đa 7 ngày."
+      },
+      {
+        "id": "C",
+        "en": "The Lambda execution role uses temporary STS security credentials, and an S3 presigned URL becomes invalid as soon as the signer's underlying STS credentials expire—even if ExpiresIn was set to 7 days.",
+        "vi": "Lambda execution role sử dụng temporary security credentials của STS, và S3 presigned URL sẽ mất hiệu lực ngay khi STS credentials gốc của người ký hết hạn—kể cả khi ExpiresIn được đặt là 7 ngày."
+      },
+      {
+        "id": "D",
+        "en": "Signature Version 4 only supports 7-day expirations for PutObject requests; GetObject presigned URLs always expire after 1 hour.",
+        "vi": "Signature Version 4 chỉ hỗ trợ thời hạn 7 ngày cho PutObject; presigned URL cho GetObject luôn hết hạn sau 1 giờ."
+      }
+    ],
+    "answer": ["C"],
+    "option_explanations": {
+      "A": {
+        "en": "Incorrect. Presigned URL validity depends on the expiration of the signing credentials and ExpiresIn, not the 15-minute Lambda invocation timeout.",
+        "vi": "Sai. Hiệu lực của presigned URL phụ thuộc vào hạn của credentials dùng để ký và tham số ExpiresIn, không phụ thuộc timeout 15 phút của Lambda."
+      },
+      "B": {
+        "en": "Incorrect. The reverse is true: S3 Console presigned URLs are capped at 12 hours, whereas AWS SDK/CLI URLs signed with long-term IAM user credentials can last up to 7 days.",
+        "vi": "Sai. Thực tế ngược lại: presigned URL tạo từ S3 Console tối đa 12 giờ, còn tạo qua AWS SDK/CLI bằng IAM user credentials dài hạn có thể tới 7 ngày."
+      },
+      "C": {
+        "en": "Correct. When an S3 presigned URL is signed with temporary STS credentials (such as a Lambda execution role, EC2 instance profile, or AssumeRole), S3 rejects the URL as soon as those STS credentials expire.",
+        "vi": "Đúng. Khi S3 presigned URL được ký bằng temporary credentials của STS (như Lambda execution role, EC2 instance profile hoặc AssumeRole), S3 sẽ từ chối URL ngay khi STS credentials đó hết hạn."
+      },
+      "D": {
+        "en": "Incorrect. Signature Version 4 supports up to 7 days for both GetObject and PutObject when signed with long-term IAM user credentials.",
+        "vi": "Sai. Signature Version 4 hỗ trợ tối đa 7 ngày cho cả GetObject lẫn PutObject nếu ký bằng IAM user credentials dài hạn."
+      }
+    },
+    "explanation": {
+      "en": "An S3 presigned URL cannot outlive the credentials that signed it. Because a Lambda execution role uses temporary STS credentials that expire after a few hours, the presigned URL expires early regardless of the 7-day ExpiresIn parameter; use on-demand short-lived URLs or CloudFront signed URLs instead.",
+      "vi": "S3 presigned URL không thể có hiệu lực lâu hơn credentials đã ký nó. Do Lambda execution role dùng STS credentials tạm thời hết hạn sau vài giờ, presigned URL sẽ hết hiệu lực sớm bất chấp tham số ExpiresIn 7 ngày; hãy sinh URL ngắn hạn theo yêu cầu hoặc dùng CloudFront signed URL."
+    },
+    "references": [
+      {
+        "title": "Download and upload objects with presigned URLs (Amazon S3)",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-urls.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+  },
+  {
+    "id": "AWS_Q_2_1_017",
+    "task_id": "2.1",
+    "skill_ids": ["2.1.4"],
+    "difficulty": 2,
+    "question": {
+      "en": "An online video platform streams paid HLS courses (each containing an .m3u8 manifest and hundreds of .ts media segment files) stored in a private Amazon S3 bucket behind Amazon CloudFront. Subscribers must be authorized to stream all segments of a course after signing in without the backend generating a separate signed URL for every .ts file, and users must be blocked from reading S3 directly. Which solution meets these requirements?",
+      "vi": "Một nền tảng video trực tuyến phát các khoá học HLS trả phí (mỗi khoá gồm một file manifest .m3u8 và hàng trăm file phân đoạn media .ts) lưu trong một Amazon S3 bucket riêng tư phía sau Amazon CloudFront. Học viên cần được cấp quyền phát mọi phân đoạn của khoá học sau khi đăng nhập mà backend không phải tạo signed URL riêng cho từng file .ts, đồng thời người dùng phải bị chặn truy cập thẳng S3. Giải pháp nào đáp ứng các yêu cầu này?"
+    },
+    "select_count": 1,
+    "options": [
+      {
+        "id": "A",
+        "en": "Issue an Amazon S3 presigned URL for the .m3u8 playlist file and configure a bucket policy making all .ts objects publicly readable.",
+        "vi": "Cấp một Amazon S3 presigned URL cho file playlist .m3u8 và cấu hình bucket policy cho phép đọc công khai toàn bộ các object .ts."
+      },
+      {
+        "id": "B",
+        "en": "Issue a CloudFront signed URL using a canned policy for the .m3u8 file, which automatically authorizes all .ts segments under the same prefix.",
+        "vi": "Cấp một CloudFront signed URL dùng canned policy cho file .m3u8, qua đó tự động cấp quyền cho mọi phân đoạn .ts cùng prefix."
+      },
+      {
+        "id": "C",
+        "en": "Enable Amazon S3 Static Website Hosting and pass the user's Cognito JWT in a custom cookie directly to the S3 website endpoint.",
+        "vi": "Bật Amazon S3 Static Website Hosting và gửi Cognito JWT của người dùng trong một cookie tuỳ chỉnh trực tiếp tới website endpoint của S3."
+      },
+      {
+        "id": "D",
+        "en": "Lock down the S3 bucket using CloudFront Origin Access Control (OAC) and issue CloudFront signed cookies (CloudFront-Policy, CloudFront-Signature, CloudFront-Key-Pair-Id) backed by a custom policy with a wildcard path for the course directory.",
+        "vi": "Khoá chặt S3 bucket bằng CloudFront Origin Access Control (OAC) và cấp CloudFront signed cookie (CloudFront-Policy, CloudFront-Signature, CloudFront-Key-Pair-Id) dùng custom policy với đường dẫn wildcard cho thư mục khoá học."
+      }
+    ],
+    "answer": ["D"],
+    "option_explanations": {
+      "A": {
+        "en": "Incorrect. Making the .ts video segments publicly readable exposes paid content directly through S3 without authentication.",
+        "vi": "Sai. Công khai quyền đọc các phân đoạn video .ts làm lộ nội dung trả phí trực tiếp qua S3 mà không cần xác thực."
+      },
+      "B": {
+        "en": "Incorrect. A CloudFront canned policy only grants access to a single exact URL (no wildcards) and does not authorize subsequent .ts segment URLs.",
+        "vi": "Sai. CloudFront canned policy chỉ cấp quyền cho đúng một URL chính xác (không có wildcard) và không cấp quyền cho các URL phân đoạn .ts tiếp theo."
+      },
+      "C": {
+        "en": "Incorrect. S3 Static Website Hosting does not validate Cognito JWT cookies and requires public object read access.",
+        "vi": "Sai. S3 Static Website Hosting không xác thực cookie chứa Cognito JWT và đòi hỏi object phải cho phép đọc công khai."
+      },
+      "D": {
+        "en": "Correct. CloudFront OAC blocks direct S3 access, and CloudFront signed cookies with a custom policy wildcard authorize the manifest and all .ts segments without modifying segment URLs.",
+        "vi": "Đúng. CloudFront OAC chặn truy cập thẳng S3, còn CloudFront signed cookie kèm custom policy có wildcard cấp quyền cho cả manifest lẫn mọi phân đoạn .ts mà không cần đổi URL từng file."
+      }
+    },
+    "explanation": {
+      "en": "CloudFront signed cookies are designed for granting access to multiple restricted files—such as HLS/DASH video segments—using a custom policy with a wildcard resource path, while Origin Access Control (OAC) ensures users cannot bypass CloudFront to access S3 directly.",
+      "vi": "CloudFront signed cookie được thiết kế để cấp quyền truy cập nhiều file riêng tư—như các phân đoạn video HLS/DASH—bằng custom policy có đường dẫn wildcard, trong khi Origin Access Control (OAC) bảo đảm người dùng không thể đi vòng qua CloudFront để đọc thẳng S3."
+    },
+    "references": [
+      {
+        "title": "Use signed cookies (CloudFront)",
+        "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-signed-cookies.html"
+      },
+      {
+        "title": "Restrict access to an Amazon S3 origin (OAC)",
+        "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+  },
+  {
+    "id": "AWS_Q_2_1_018",
+    "task_id": "2.1",
+    "skill_ids": ["2.1.4"],
+    "difficulty": 2,
+    "question": {
+      "en": "A developer must distribute confidential PDF reports via Amazon CloudFront from a private S3 origin. Access links must become valid only after a future embargo timestamp, remain valid for 14 days, and only work from the client's corporate IP CIDR range. Additionally, the team wants to manage and rotate CloudFront public signing keys via IAM and the AWS CLI without using the AWS account root user. Which TWO configurations meet these requirements? (Choose TWO.)",
+      "vi": "Một lập trình viên phải phân phối các báo cáo PDF mật qua Amazon CloudFront từ S3 origin riêng tư. Đường link truy cập chỉ được có hiệu lực sau một mốc thời gian công bố trong tương lai, kéo dài 14 ngày và chỉ hoạt động từ dải IP CIDR công ty của khách hàng. Ngoài ra, nhóm muốn quản lý và xoay vòng public signing key của CloudFront qua IAM và AWS CLI mà không cần dùng root user của tài khoản AWS. HAI cấu hình nào đáp ứng các yêu cầu này? (Chọn HAI.)"
+    },
+    "select_count": 2,
+    "options": [
+      {
+        "id": "A",
+        "en": "Use a CloudFront canned policy on the signed URL to enforce the future start timestamp and client IP CIDR restriction.",
+        "vi": "Dùng CloudFront canned policy trên signed URL để áp đặt mốc thời gian bắt đầu trong tương lai và giới hạn IP CIDR của client."
+      },
+      {
+        "id": "B",
+        "en": "Use a CloudFront custom policy (base64-encoded Policy parameter) specifying DateGreaterThan, DateLessThan, and IpAddress.",
+        "vi": "Dùng CloudFront custom policy (tham số Policy mã hoá base64) chỉ định DateGreaterThan, DateLessThan và IpAddress."
+      },
+      {
+        "id": "C",
+        "en": "Generate a 14-day Amazon S3 presigned URL from an EC2 instance profile role instead of using CloudFront.",
+        "vi": "Tạo Amazon S3 presigned URL thời hạn 14 ngày từ một EC2 instance profile role thay cho việc dùng CloudFront."
+      },
+      {
+        "id": "D",
+        "en": "Register the CloudFront public key in a CloudFront trusted key group and configure the distribution's cache behavior to trust that key group.",
+        "vi": "Đăng ký public key của CloudFront vào một CloudFront trusted key group và cấu hình cache behavior của distribution tin cậy key group đó."
+      },
+      {
+        "id": "E",
+        "en": "Create legacy CloudFront key pairs using an IAM administrator user in the AWS Management Console.",
+        "vi": "Tạo CloudFront key pair kiểu cũ bằng một IAM administrator user trong AWS Management Console."
+      }
+    ],
+    "answer": ["B", "D"],
+    "option_explanations": {
+      "A": {
+        "en": "Incorrect. A CloudFront canned policy only supports an expiration time (Expires) and exact single URL; it does not support DateGreaterThan or IpAddress.",
+        "vi": "Sai. CloudFront canned policy chỉ hỗ trợ thời điểm hết hạn (Expires) cho một URL chính xác; không hỗ trợ DateGreaterThan hay IpAddress."
+      },
+      "B": {
+        "en": "Correct. A CloudFront custom policy supports start time (DateGreaterThan), end time (DateLessThan), client IP/CIDR filtering (IpAddress), and wildcard paths.",
+        "vi": "Đúng. CloudFront custom policy hỗ trợ thời điểm bắt đầu (DateGreaterThan), thời điểm kết thúc (DateLessThan), lọc IP/CIDR của client (IpAddress) và đường dẫn wildcard."
+      },
+      "C": {
+        "en": "Incorrect. S3 presigned URLs are capped at 7 days for IAM users and expire even earlier when signed by an EC2 instance profile's temporary STS credentials; S3 presigned URLs also lack CloudFront edge caching.",
+        "vi": "Sai. S3 presigned URL tối đa 7 ngày với IAM user và còn hết hạn sớm hơn khi ký bằng STS credentials tạm thời của EC2 instance profile."
+      },
+      "D": {
+        "en": "Correct. CloudFront trusted key groups are managed via IAM, CLI, and APIs without needing the root user (unlike legacy CloudFront key pairs).",
+        "vi": "Đúng. CloudFront trusted key group quản lý được qua IAM, CLI và API mà không cần đến root user (khác với CloudFront key pair cũ)."
+      },
+      "E": {
+        "en": "Incorrect. Legacy CloudFront key pairs can only be created and managed by the AWS account root user, not an IAM user.",
+        "vi": "Sai. CloudFront key pair kiểu cũ chỉ do root user của tài khoản AWS tạo và quản lý được, không dùng được IAM user."
+      }
+    },
+    "explanation": {
+      "en": "CloudFront custom policies support DateGreaterThan, DateLessThan, and IpAddress restrictions that canned policies cannot express, and CloudFront trusted key groups allow IAM principals to manage signing public keys programmatically via CLI/APIs instead of relying on the root user.",
+      "vi": "CloudFront custom policy hỗ trợ ràng buộc DateGreaterThan, DateLessThan và IpAddress mà canned policy không có, còn CloudFront trusted key group cho phép IAM principal quản lý public key ký qua CLI/API thay vì phụ thuộc vào root user."
+    },
+    "references": [
+      {
+        "title": "Use signed URLs (CloudFront)",
+        "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-signed-urls.html"
+      },
+      {
+        "title": "Serve private content with signed URLs and signed cookies (CloudFront)",
+        "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/PrivateContent.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+  },
+  {
+    "id": "AWS_Q_2_1_019",
+    "task_id": "2.1",
+    "skill_ids": ["2.1.4"],
+    "difficulty": 3,
+    "question": {
+      "en": "A developer must provide external partners with time-limited download links to individual private archive files stored in Amazon S3. Partners need each link to remain valid for 10 days after issuance without modifying the S3 bucket to allow public reads. Which TWO statements accurately guide the architectural choice between S3 presigned URLs and CloudFront signed URLs? (Choose TWO.)",
+      "vi": "Một lập trình viên phải cung cấp cho đối tác bên ngoài đường link tải xuống có thời hạn tới từng file lưu trữ riêng lẻ trong Amazon S3. Đối tác cần mỗi đường link có hiệu lực 10 ngày sau khi phát hành mà không sửa S3 bucket thành đọc công khai. HAI phát biểu nào định hướng chính xác lựa chọn giữa S3 presigned URL và CloudFront signed URL? (Chọn HAI.)"
+    },
+    "select_count": 2,
+    "options": [
+      {
+        "id": "A",
+        "en": "S3 presigned URLs created via the AWS SDK or CLI with Signature Version 4 and long-term IAM user credentials have a maximum expiration of 7 days (604,800 seconds), which cannot satisfy the 10-day requirement.",
+        "vi": "S3 presigned URL tạo qua AWS SDK hoặc CLI với Signature Version 4 và IAM user credentials dài hạn có thời hạn tối đa 7 ngày (604.800 giây), không đáp ứng được yêu cầu 10 ngày."
+      },
+      {
+        "id": "B",
+        "en": "S3 presigned URLs generated directly from the Amazon S3 Console can be configured with a 30-day expiration.",
+        "vi": "S3 presigned URL tạo trực tiếp từ Amazon S3 Console có thể cấu hình thời hạn lên tới 30 ngày."
+      },
+      {
+        "id": "C",
+        "en": "Amazon CloudFront signed URLs support expiration times longer than 7 days while keeping the S3 origin private via Origin Access Control (OAC).",
+        "vi": "Amazon CloudFront signed URL hỗ trợ thời hạn dài hơn 7 ngày trong khi vẫn giữ S3 origin riêng tư thông qua Origin Access Control (OAC)."
+      },
+      {
+        "id": "D",
+        "en": "An S3 presigned URL grants download access to every object in the bucket as long as the caller keeps the URL secret.",
+        "vi": "Một S3 presigned URL cấp quyền tải xuống cho mọi object trong bucket miễn là người gọi giữ bí mật URL."
+      },
+      {
+        "id": "E",
+        "en": "CloudFront signed URLs require every external partner to be provisioned with an AWS IAM user in the hosting account.",
+        "vi": "CloudFront signed URL yêu cầu mỗi đối tác bên ngoài phải được cấp một AWS IAM user trong tài khoản lưu trữ."
+      }
+    ],
+    "answer": ["A", "C"],
+    "option_explanations": {
+      "A": {
+        "en": "Correct. Even with long-term IAM user credentials and SigV4, S3 presigned URLs cannot exceed 7 days (604,800 seconds).",
+        "vi": "Đúng. Ngay cả khi dùng IAM user credentials dài hạn với SigV4, S3 presigned URL không thể vượt quá 7 ngày (604.800 giây)."
+      },
+      "B": {
+        "en": "Incorrect. S3 presigned URLs generated in the Amazon S3 Console are capped at 12 hours, not 30 days.",
+        "vi": "Sai. S3 presigned URL tạo trên Amazon S3 Console bị giới hạn tối đa 12 giờ, không phải 30 ngày."
+      },
+      "C": {
+        "en": "Correct. CloudFront signed URLs have no 7-day cap and work seamlessly with private S3 origins locked down by CloudFront OAC.",
+        "vi": "Đúng. CloudFront signed URL không bị trần 7 ngày và hoạt động tốt với S3 origin riêng tư đã khoá bằng CloudFront OAC."
+      },
+      "D": {
+        "en": "Incorrect. An S3 presigned URL is scoped strictly to a single specific S3 object key and action, not the entire bucket.",
+        "vi": "Sai. S3 presigned URL chỉ áp dụng cho duy nhất một object key và thao tác cụ thể, không áp dụng cho cả bucket."
+      },
+      "E": {
+        "en": "Incorrect. Anyone holding a valid CloudFront signed URL can download the authorized file without any AWS account or IAM user.",
+        "vi": "Sai. Bất kỳ ai giữ CloudFront signed URL hợp lệ đều tải được file được cấp quyền mà không cần tài khoản AWS hay IAM user."
+      }
+    },
+    "explanation": {
+      "en": "Amazon S3 presigned URLs max out at 7 days (604,800 seconds) via SDK/CLI (and 12 hours via the S3 Console). When expiration windows longer than 7 days are required, serve the private S3 objects through CloudFront with Origin Access Control (OAC) and issue CloudFront signed URLs.",
+      "vi": "Amazon S3 presigned URL tối đa chỉ đạt 7 ngày (604.800 giây) qua SDK/CLI (và 12 giờ qua S3 Console). Khi cần thời hạn dài hơn 7 ngày, hãy phân phối object S3 riêng tư qua CloudFront với Origin Access Control (OAC) và cấp CloudFront signed URL."
+    },
+    "references": [
+      {
+        "title": "Download and upload objects with presigned URLs (Amazon S3)",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-urls.html"
+      },
+      {
+        "title": "Serve private content with signed URLs and signed cookies (CloudFront)",
+        "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/PrivateContent.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+  },
+  {
+    "id": "AWS_Q_2_1_020",
+    "task_id": "2.1",
+    "skill_ids": ["2.1.5"],
+    "difficulty": 2,
+    "question": {
+      "en": "A developer implements a custom HTTP client (without an AWS SDK) to invoke an AWS service API using temporary credentials returned by sts:AssumeRole. The client computes the AWS Signature Version 4 (SigV4) HMAC-SHA256 signature over the host and x-amz-date headers and attaches X-Amz-Security-Token to the outgoing HTTP request headers, yet AWS rejects every request with 403 Forbidden / SignatureDoesNotMatch. What is the MOST likely cause?",
+      "vi": "Một lập trình viên tự viết HTTP client (không dùng AWS SDK) để gọi API dịch vụ AWS bằng temporary credentials nhận từ sts:AssumeRole. Client tính chữ ký AWS Signature Version 4 (SigV4) HMAC-SHA256 trên hai header host và x-amz-date rồi gắn X-Amz-Security-Token vào HTTP header gửi đi, nhưng AWS vẫn từ chối mọi request với lỗi 403 Forbidden / SignatureDoesNotMatch. Nguyên nhân có khả năng cao nhất là gì?"
+    },
+    "select_count": 1,
+    "options": [
+      {
+        "id": "A",
+        "en": "Temporary STS credentials require AWS Signature Version 2 rather than Signature Version 4.",
+        "vi": "Temporary credentials của STS yêu cầu AWS Signature Version 2 thay vì Signature Version 4."
+      },
+      {
+        "id": "B",
+        "en": "When signing manually with temporary STS credentials, x-amz-security-token must also be included in both CanonicalHeaders and SignedHeaders (in alphabetical order), not just sent as an HTTP header.",
+        "vi": "Khi tự ký thủ công bằng temporary credentials của STS, x-amz-security-token bắt buộc phải có mặt trong cả CanonicalHeaders lẫn SignedHeaders (theo thứ tự bảng chữ cái), không chỉ gửi kèm như HTTP header."
+      },
+      {
+        "id": "C",
+        "en": "X-Amz-Security-Token can only be passed as a query string parameter and is ignored when sent in an HTTP header.",
+        "vi": "X-Amz-Security-Token chỉ được truyền qua tham số query string và bị bỏ qua nếu gửi trong HTTP header."
+      },
+      {
+        "id": "D",
+        "en": "SigV4 requires including the assumed IAM role ARN in CanonicalHeaders instead of X-Amz-Security-Token.",
+        "vi": "SigV4 yêu cầu đưa ARN của IAM role được assume vào CanonicalHeaders thay cho X-Amz-Security-Token."
+      }
+    ],
+    "answer": ["B"],
+    "option_explanations": {
+      "A": {
+        "en": "Incorrect. AWS APIs use Signature Version 4 (SigV4) for both long-term and temporary STS credentials.",
+        "vi": "Sai. Các API AWS sử dụng Signature Version 4 (SigV4) cho cả credentials dài hạn lẫn temporary credentials của STS."
+      },
+      "B": {
+        "en": "Correct. AWS SigV4 requires that X-Amz-Security-Token be both transmitted and signed inside CanonicalHeaders and SignedHeaders when using temporary STS credentials; omitting it from either causes SignatureDoesNotMatch.",
+        "vi": "Đúng. AWS SigV4 bắt buộc X-Amz-Security-Token vừa phải được gửi đi vừa phải được đưa vào CanonicalHeaders và SignedHeaders khi dùng temporary credentials của STS; thiếu ở một trong hai chỗ sẽ gây lỗi SignatureDoesNotMatch."
+      },
+      "C": {
+        "en": "Incorrect. X-Amz-Security-Token is commonly sent as an HTTP header when signing requests with Authorization headers (and as a query parameter only for presigned query-signed requests).",
+        "vi": "Sai. X-Amz-Security-Token thường được gửi qua HTTP header khi ký request bằng header Authorization (chỉ truyền qua query string khi tạo request ký qua query)."
+      },
+      "D": {
+        "en": "Incorrect. The IAM role ARN is never placed in SigV4 CanonicalHeaders; AWS validates the signed X-Amz-Security-Token instead.",
+        "vi": "Sai. ARN của IAM role không bao giờ được đặt trong CanonicalHeaders của SigV4; AWS xác minh dựa trên X-Amz-Security-Token đã ký."
+      }
+    },
+    "explanation": {
+      "en": "When manually constructing SigV4 signatures with temporary STS credentials, you must send X-Amz-Security-Token AND include x-amz-security-token (alphabetically sorted) in both CanonicalHeaders and SignedHeaders. Using an official AWS SDK handles this signing automatically.",
+      "vi": "Khi tự tạo chữ ký SigV4 với temporary credentials của STS, bạn phải gửi X-Amz-Security-Token VÀ đưa x-amz-security-token (sắp xếp theo bảng chữ cái) vào cả CanonicalHeaders lẫn SignedHeaders. Dùng AWS SDK chính thức sẽ tự động lo phần ký này."
+    },
+    "references": [
+      {
+        "title": "Create a signed AWS API request",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/create-signed-request.html"
+      },
+      {
+        "title": "AWS Signature Version 4 for API requests",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+  },
+  {
+    "id": "AWS_Q_2_1_021",
+    "task_id": "2.1",
+    "skill_ids": ["2.1.5"],
+    "difficulty": 1,
+    "question": {
+      "en": "An internal microservice running on AWS Lambda must invoke an Amazon API Gateway REST API owned by another team within the organization. Only approved IAM roles should be permitted to call specific API methods, and the team wants to enforce authorization without writing or maintaining custom authorizer code. Which API Gateway authorization option should the team configure?",
+      "vi": "Một microservice nội bộ chạy trên AWS Lambda phải gọi một Amazon API Gateway REST API thuộc sở hữu của nhóm khác trong tổ chức. Chỉ những IAM role được phê duyệt mới được phép gọi các phương thức API cụ thể, và nhóm muốn áp đặt phân quyền mà không phải viết hay bảo trì mã nguồn authorizer tuỳ chỉnh. Nhóm nên cấu hình tuỳ chọn phân quyền nào trên API Gateway?"
+    },
+    "select_count": 1,
+    "options": [
+      {
+        "id": "A",
+        "en": "Configure AWS_IAM authorization on the API Gateway methods, grant execute-api:Invoke to the calling Lambda execution roles, and have the Lambda function sign requests with SigV4 for service execute-api.",
+        "vi": "Cấu hình phân quyền AWS_IAM trên các phương thức API Gateway, cấp quyền execute-api:Invoke cho execution role của hàm Lambda gọi API, và để hàm Lambda ký request bằng SigV4 cho dịch vụ execute-api."
+      },
+      {
+        "id": "B",
+        "en": "Configure an Amazon Cognito User Pool authorizer and register each calling Lambda function as a Cognito user with a static password.",
+        "vi": "Cấu hình Amazon Cognito User Pool authorizer và đăng ký mỗi hàm Lambda gọi API như một người dùng Cognito có mật khẩu tĩnh."
+      },
+      {
+        "id": "C",
+        "en": "Use API Gateway API keys in a usage plan as the sole authentication and authorization control for the REST API.",
+        "vi": "Dùng API key của API Gateway trong usage plan làm cơ chế xác thực và phân quyền duy nhất cho REST API."
+      },
+      {
+        "id": "D",
+        "en": "Deploy a custom Lambda authorizer that parses a shared secret header across internal microservices.",
+        "vi": "Triển khai một Lambda authorizer tuỳ chỉnh để kiểm tra header chứa chuỗi bí mật dùng chung giữa các microservice nội bộ."
+      }
+    ],
+    "answer": ["A"],
+    "option_explanations": {
+      "A": {
+        "en": "Correct. AWS_IAM authorization on API Gateway verifies SigV4-signed requests against IAM policies granting execute-api:Invoke, making it ideal for AWS service-to-service calls with zero custom authorizer code.",
+        "vi": "Đúng. Phân quyền AWS_IAM trên API Gateway xác minh request ký SigV4 dựa theo IAM policy cấp quyền execute-api:Invoke, rất phù hợp cho giao tiếp giữa các dịch vụ AWS mà không cần viết code authorizer."
+      },
+      "B": {
+        "en": "Incorrect. Cognito User Pools are intended for human/external user authentication, not IAM-authenticated Lambda-to-API Gateway calls.",
+        "vi": "Sai. Cognito User Pool dành cho xác thực người dùng, không phù hợp cho giao tiếp giữa các dịch vụ AWS như Lambda gọi API Gateway vốn đã có IAM role."
+      },
+      "C": {
+        "en": "Incorrect. AWS explicitly warns against using API Gateway API keys as an authentication or authorization mechanism; they are meant for throttling and usage tracking.",
+        "vi": "Sai. AWS khuyến cáo không dùng API Gateway API key làm cơ chế xác thực hay phân quyền; chúng chỉ phục vụ giới hạn tốc độ và theo dõi mức dùng."
+      },
+      "D": {
+        "en": "Incorrect. Writing a custom Lambda authorizer with a shared secret requires custom code maintenance and is less secure than native SigV4 IAM authentication.",
+        "vi": "Sai. Viết Lambda authorizer tuỳ chỉnh với chuỗi bí mật dùng chung phải bảo trì code và kém bảo mật hơn xác thực SigV4 IAM có sẵn."
+      }
+    },
+    "explanation": {
+      "en": "For service-to-service or cross-account calls to Amazon API Gateway from AWS compute such as Lambda or EC2, AWS_IAM authorization uses SigV4 signatures (service execute-api) and IAM execute-api:Invoke policies with no custom authorizer code.",
+      "vi": "Đối với các lời gọi giữa dịch vụ hoặc cross-account tới Amazon API Gateway từ Lambda hoặc EC2, phân quyền AWS_IAM dùng chữ ký SigV4 (dịch vụ execute-api) và IAM policy execute-api:Invoke mà không cần viết code authorizer."
+    },
+    "references": [
+      {
+        "title": "Control access to REST APIs with IAM permissions (API Gateway)",
+        "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/permissions.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+  },
+  {
+    "id": "AWS_Q_2_1_022",
+    "task_id": "2.1",
+    "skill_ids": ["2.1.5"],
+    "difficulty": 1,
+    "question": {
+      "en": "A developer adds a startup check in a deployment script to print the active AWS account ID and IAM ARN by calling sts:GetCallerIdentity before modifying any resources. To test restrictive guardrails, an administrator attaches an explicit Deny policy for the sts:GetCallerIdentity action to the developer's IAM role. What is the result when the script executes sts:GetCallerIdentity?",
+      "vi": "Một lập trình viên thêm bước kiểm tra lúc khởi chạy trong script triển khai để in ra AWS account ID và IAM ARN đang hoạt động bằng cách gọi sts:GetCallerIdentity trước khi chỉnh sửa tài nguyên. Để kiểm thử rào chắn hạn chế, quản trị viên gắn một policy Deny tường minh đối với hành động sts:GetCallerIdentity vào IAM role của lập trình viên. Kết quả sẽ thế nào khi script gọi sts:GetCallerIdentity?"
+    },
+    "select_count": 1,
+    "options": [
+      {
+        "id": "A",
+        "en": "sts:GetCallerIdentity succeeds and returns Account, Arn, and UserId because no IAM permissions are required and it cannot be blocked by an explicit Deny.",
+        "vi": "sts:GetCallerIdentity thành công và trả về Account, Arn, UserId vì không cần bất kỳ quyền IAM nào và không thể bị chặn bởi Explicit Deny."
+      },
+      {
+        "id": "B",
+        "en": "sts:GetCallerIdentity fails with AccessDenied because an explicit Deny always overrides every STS operation.",
+        "vi": "sts:GetCallerIdentity thất bại với lỗi AccessDenied vì Explicit Deny luôn ghi đè mọi thao tác trong STS."
+      },
+      {
+        "id": "C",
+        "en": "sts:GetCallerIdentity returns only the Account ID while redacting Arn and UserId due to the explicit Deny.",
+        "vi": "sts:GetCallerIdentity chỉ trả về Account ID còn Arn và UserId bị che đi do có Explicit Deny."
+      },
+      {
+        "id": "D",
+        "en": "sts:GetCallerIdentity fails for assumed IAM roles and only succeeds when invoked with long-term IAM user access keys.",
+        "vi": "sts:GetCallerIdentity thất bại với các IAM role được assume và chỉ thành công khi gọi bằng access key dài hạn của IAM user."
+      }
+    ],
+    "answer": ["A"],
+    "option_explanations": {
+      "A": {
+        "en": "Correct. AWS STS documentation explicitly states that no permissions are required to call sts:GetCallerIdentity, and it succeeds even if an administrator attaches a policy explicitly denying sts:GetCallerIdentity.",
+        "vi": "Đúng. Tài liệu AWS STS nêu rõ không cần quyền IAM để gọi sts:GetCallerIdentity, và lệnh vẫn thành công ngay cả khi quản trị viên gắn policy Deny tường minh đối với sts:GetCallerIdentity."
+      },
+      "B": {
+        "en": "Incorrect. sts:GetCallerIdentity is a documented exception where explicit Deny does not prevent the call from returning caller identity metadata.",
+        "vi": "Sai. sts:GetCallerIdentity là ngoại lệ được tài liệu AWS nêu rõ, trong đó Explicit Deny không ngăn được lệnh trả về thông tin danh tính người gọi."
+      },
+      "C": {
+        "en": "Incorrect. sts:GetCallerIdentity returns all three fields—Account, Arn, and UserId—normally.",
+        "vi": "Sai. sts:GetCallerIdentity trả về đầy đủ cả ba trường Account, Arn và UserId như bình thường."
+      },
+      "D": {
+        "en": "Incorrect. sts:GetCallerIdentity works for any valid AWS credentials, including IAM users, assumed roles, federated sessions, and root.",
+        "vi": "Sai. sts:GetCallerIdentity hoạt động với mọi AWS credentials hợp lệ, bao gồm IAM user, role được assume, phiên liên kết và tài khoản root."
+      }
+    },
+    "explanation": {
+      "en": "Calling sts:GetCallerIdentity returns the caller's Account, Arn, and UserId without requiring any IAM permissions, and AWS evaluates it successfully even when an explicit Deny targets sts:GetCallerIdentity.",
+      "vi": "Gọi sts:GetCallerIdentity trả về Account, Arn và UserId của người gọi mà không cần quyền IAM nào, và AWS vẫn cho phép thành công ngay cả khi có câu lệnh Deny tường minh nhắm vào sts:GetCallerIdentity."
+    },
+    "references": [
+      {
+        "title": "GetCallerIdentity (AWS STS API Reference)",
+        "url": "https://docs.aws.amazon.com/STS/latest/APIReference/API_GetCallerIdentity.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+  },
+  {
+    "id": "AWS_Q_2_1_023",
+    "task_id": "2.1",
+    "skill_ids": ["2.1.5"],
+    "difficulty": 2,
+    "question": {
+      "en": "A developer is securing an Amazon API Gateway REST API with two distinct route groups: (1) customer-facing web endpoints where users sign in via Amazon Cognito and send JWTs with minimal custom authorizer maintenance, and (2) partner callback endpoints where external systems send custom opaque OAuth 2.0 bearer tokens issued by a third-party identity provider that must be validated against the partner's introspection endpoint. Which TWO API Gateway authorizer mechanisms should the developer select? (Choose TWO.)",
+      "vi": "Một lập trình viên đang bảo mật một Amazon API Gateway REST API có hai nhóm route tách biệt: (1) các endpoint web cho khách hàng đăng nhập qua Amazon Cognito và gửi JWT với công bảo trì authorizer tuỳ chỉnh ít nhất, và (2) các endpoint callback cho đối tác gửi opaque OAuth 2.0 bearer token tuỳ chỉnh do bên thứ ba phát hành cần kiểm tra qua endpoint introspection của đối tác. Lập trình viên nên chọn HAI cơ chế authorizer nào của API Gateway? (Chọn HAI.)"
+    },
+    "select_count": 2,
+    "options": [
+      {
+        "id": "A",
+        "en": "Use AWS_IAM authorization for the customer-facing web endpoints so browsers sign every call with SigV4.",
+        "vi": "Dùng phân quyền AWS_IAM cho các endpoint web khách hàng để trình duyệt tự ký mọi lời gọi bằng SigV4."
+      },
+      {
+        "id": "B",
+        "en": "Use API Gateway usage plan API keys as the sole authentication mechanism for the partner callback endpoints.",
+        "vi": "Dùng API key trong usage plan của API Gateway làm cơ chế xác thực duy nhất cho các endpoint callback của đối tác."
+      },
+      {
+        "id": "C",
+        "en": "Use an Amazon Cognito User Pool authorizer for the customer-facing web endpoints so API Gateway validates Cognito JWTs natively without custom code.",
+        "vi": "Dùng Amazon Cognito User Pool authorizer cho các endpoint web khách hàng để API Gateway tự xác minh Cognito JWT mà không cần viết code tuỳ chỉnh."
+      },
+      {
+        "id": "D",
+        "en": "Use an API Gateway Lambda authorizer for the partner callback endpoints to validate the third-party bearer token and return an IAM policy.",
+        "vi": "Dùng API Gateway Lambda authorizer cho các endpoint callback của đối tác để xác minh bearer token bên thứ ba và trả về một IAM policy."
+      },
+      {
+        "id": "E",
+        "en": "Configure sts:GetCallerIdentity directly as an API Gateway authorizer to validate the partner's opaque OAuth 2.0 bearer tokens.",
+        "vi": "Cấu hình trực tiếp sts:GetCallerIdentity làm authorizer của API Gateway để xác minh opaque OAuth 2.0 bearer token của đối tác."
+      }
+    ],
+    "answer": ["C", "D"],
+    "option_explanations": {
+      "A": {
+        "en": "Incorrect. AWS_IAM requires SigV4-signed AWS credentials rather than Cognito User Pool JWTs directly on the REST API method.",
+        "vi": "Sai. AWS_IAM yêu cầu AWS credentials ký bằng SigV4 chứ không xác thực trực tiếp JWT của Cognito User Pool trên phương thức REST API."
+      },
+      "B": {
+        "en": "Incorrect. API keys identify client usage plans for throttling and billing, not strong authentication or OAuth token introspection.",
+        "vi": "Sai. API key dùng để nhận diện usage plan phục vụ giới hạn lưu lượng và đo lường, không thay thế được xác thực và kiểm tra OAuth token."
+      },
+      "C": {
+        "en": "Correct. A Cognito User Pool authorizer validates Cognito JWTs natively inside API Gateway without requiring any Lambda code.",
+        "vi": "Đúng. Cognito User Pool authorizer tự xác minh JWT của Cognito ngay trong API Gateway mà không cần viết mã Lambda."
+      },
+      "D": {
+        "en": "Correct. A Lambda authorizer runs custom code to validate external/opaque bearer tokens (such as calling a third-party introspection endpoint) and returns an IAM policy authorizing the route.",
+        "vi": "Đúng. Lambda authorizer chạy mã tuỳ chỉnh để xác minh bearer token bên ngoài/opaque (như gọi endpoint introspection bên thứ ba) và trả về IAM policy cho phép truy cập route."
+      },
+      "E": {
+        "en": "Incorrect. sts:GetCallerIdentity validates AWS IAM/STS SigV4 calls, not third-party OAuth 2.0 bearer tokens, and cannot act as a REST API authorizer.",
+        "vi": "Sai. sts:GetCallerIdentity chỉ kiểm tra lời gọi SigV4 của AWS IAM/STS, không xử lý OAuth 2.0 bearer token bên thứ ba và không làm REST API authorizer được."
+      }
+    },
+    "explanation": {
+      "en": "API Gateway Cognito User Pool authorizers validate Cognito JWTs natively with zero custom code, while Lambda authorizers handle custom authentication logic—such as introspecting third-party opaque OAuth 2.0 bearer tokens—and return an IAM policy.",
+      "vi": "Cognito User Pool authorizer của API Gateway tự xác minh Cognito JWT mà không cần code tuỳ chỉnh, còn Lambda authorizer xử lý logic xác thực riêng—như kiểm tra opaque OAuth 2.0 bearer token bên thứ ba—và trả về IAM policy."
+    },
+    "references": [
+      {
+        "title": "Control access to REST APIs using Amazon Cognito user pools",
+        "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-integrate-with-cognito.html"
+      },
+      {
+        "title": "Use API Gateway Lambda authorizers",
+        "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-use-lambda-authorizers.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+  },
+  {
+    "id": "AWS_Q_2_1_024",
+    "task_id": "2.1",
+    "skill_ids": ["2.1.6"],
+    "difficulty": 2,
+    "question": {
+      "en": "Inside a single AWS account, an EC2 instance role has an identity-based policy allowing s3:GetObject on bucket app-data. The app-data bucket has a resource-based bucket policy granting s3:PutObject to that same EC2 role, plus a second statement explicitly denying s3:* on app-data/* whenever aws:SecureTransport is false. What are the effective S3 permissions for the EC2 role over HTTPS and over plain HTTP?",
+      "vi": "Trong cùng một tài khoản AWS, một EC2 instance role có identity-based policy cho phép s3:GetObject trên bucket app-data. Bucket app-data lại có resource-based bucket policy cấp quyền s3:PutObject cho chính EC2 role đó, kèm một câu lệnh thứ hai từ chối tường minh (Explicit Deny) s3:* trên app-data/* bất cứ khi nào aws:SecureTransport là false. Quyền S3 hiệu lực của EC2 role khi gọi qua HTTPS và qua HTTP thường là gì?"
+    },
+    "select_count": 1,
+    "options": [
+      {
+        "id": "A",
+        "en": "Over HTTPS, only s3:PutObject is allowed because same-account identity and resource policies combine as an intersection; over HTTP, both are denied.",
+        "vi": "Qua HTTPS, chỉ s3:PutObject được phép vì identity policy và resource policy trong cùng tài khoản kết hợp theo phép giao; qua HTTP, cả hai bị từ chối."
+      },
+      {
+        "id": "B",
+        "en": "Over HTTPS, only s3:GetObject is allowed because bucket policies cannot grant permissions to IAM roles in the same account; over HTTP, both are denied.",
+        "vi": "Qua HTTPS, chỉ s3:GetObject được phép vì bucket policy không thể cấp quyền cho IAM role cùng tài khoản; qua HTTP, cả hai bị từ chối."
+      },
+      {
+        "id": "C",
+        "en": "Over HTTPS, both s3:GetObject and s3:PutObject are allowed because same-account identity and resource policies combine as a union; over HTTP, both are denied because an explicit Deny overrides every Allow.",
+        "vi": "Qua HTTPS, cả s3:GetObject và s3:PutObject đều được phép vì identity policy và resource policy cùng tài khoản kết hợp theo phép hợp (union); qua HTTP, cả hai bị từ chối vì Explicit Deny thắng mọi Allow."
+      },
+      {
+        "id": "D",
+        "en": "Over HTTPS, both s3:GetObject and s3:PutObject are allowed; over HTTP, s3:GetObject still succeeds because the identity-based policy does not check aws:SecureTransport.",
+        "vi": "Qua HTTPS, cả s3:GetObject và s3:PutObject đều được phép; qua HTTP, s3:GetObject vẫn thành công vì identity-based policy không kiểm tra aws:SecureTransport."
+      }
+    ],
+    "answer": ["C"],
+    "option_explanations": {
+      "A": {
+        "en": "Incorrect. Within a single account, identity-based and resource-based policies evaluate as a union (an Allow in either grants access unless explicitly denied).",
+        "vi": "Sai. Trong cùng một tài khoản, identity-based policy và resource-based policy kết hợp theo phép hợp (chỉ cần một bên Allow là được phép nếu không có Deny)."
+      },
+      "B": {
+        "en": "Incorrect. S3 bucket policies (resource-based policies) can grant permissions to IAM principals within the same account.",
+        "vi": "Sai. S3 bucket policy (resource-based policy) hoàn toàn có thể cấp quyền cho IAM principal trong cùng tài khoản."
+      },
+      "C": {
+        "en": "Correct. Within a single account, permissions from identity-based and resource-based policies form a union (granting both GetObject and PutObject over HTTPS), while an explicit Deny in any applicable policy overrides all Allows (blocking HTTP).",
+        "vi": "Đúng. Trong cùng tài khoản, quyền từ identity-based và resource-based policy tạo thành phép hợp (cho phép cả GetObject và PutObject qua HTTPS), còn Explicit Deny ở bất kỳ policy áp dụng nào luôn thắng mọi Allow (chặn HTTP)."
+      },
+      "D": {
+        "en": "Incorrect. An explicit Deny in the bucket policy applies to the principal's requests even when an identity-based policy contains an Allow.",
+        "vi": "Sai. Explicit Deny trong bucket policy vẫn chặn request của principal ngay cả khi identity-based policy có Allow."
+      }
+    },
+    "explanation": {
+      "en": "Within a single AWS account, identity-based policies and resource-based policies combine as a union when no explicit Deny exists. However, an explicit Deny in any applicable policy always overrides every Allow across the account.",
+      "vi": "Trong cùng một tài khoản AWS, identity-based policy và resource-based policy kết hợp theo phép hợp nếu không có Explicit Deny. Tuy nhiên, một Explicit Deny trong bất kỳ policy áp dụng nào luôn ghi đè mọi Allow."
+    },
+    "references": [
+      {
+        "title": "Evaluating policies within a single account",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-single-account.html"
+      },
+      {
+        "title": "Policy evaluation logic (AWS IAM)",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+  },
+  {
+    "id": "AWS_Q_2_1_025",
+    "task_id": "2.1",
+    "skill_ids": ["2.1.6"],
+    "difficulty": 3,
+    "question": {
+      "en": "An application running with an IAM role (AppRole) in Account A must read objects from an Amazon S3 bucket in Account B. Objects in Account B's bucket are encrypted with a customer managed AWS KMS key (SSE-KMS) in Account B. The developer updated Account B's S3 bucket policy to allow AppRole to call s3:GetObject, and verified that AppRole's identity policy in Account A allows both s3:GetObject and kms:Decrypt. However, reading the encrypted objects still fails with AccessDenied. What is missing?",
+      "vi": "Một ứng dụng chạy với IAM role (AppRole) trong Account A cần đọc các object từ một Amazon S3 bucket ở Account B. Các object trong bucket của Account B được mã hoá bằng customer managed AWS KMS key (SSE-KMS) thuộc Account B. Lập trình viên đã cập nhật S3 bucket policy ở Account B để cho phép AppRole gọi s3:GetObject và kiểm tra identity policy của AppRole ở Account A đã cho phép cả s3:GetObject lẫn kms:Decrypt. Tuy nhiên, việc đọc object mã hoá vẫn lỗi AccessDenied. Phần nào còn thiếu?"
+    },
+    "select_count": 1,
+    "options": [
+      {
+        "id": "A",
+        "en": "Customer managed KMS keys cannot decrypt data cross-account; Account B must copy the objects to an unencrypted bucket.",
+        "vi": "Customer managed KMS key không thể giải mã dữ liệu chéo tài khoản; Account B phải sao chép object sang một bucket không mã hoá."
+      },
+      {
+        "id": "B",
+        "en": "The KMS key policy in Account B must also explicitly grant kms:Decrypt to Account A or AppRole, because cross-account access requires both the caller's identity policy and each resource-based policy in the trusting account to allow the action.",
+        "vi": "KMS key policy ở Account B cũng phải cấp quyền kms:Decrypt tường minh cho Account A hoặc AppRole, vì truy cập cross-account đòi hỏi cả identity policy của người gọi lẫn từng resource-based policy ở tài khoản sở hữu tài nguyên đều phải cho phép hành động."
+      },
+      {
+        "id": "C",
+        "en": "AppRole's identity policy in Account A must additionally include kms:CreateKey on Account B's key ARN.",
+        "vi": "Identity policy của AppRole ở Account A phải bổ sung thêm quyền kms:CreateKey trên ARN của key ở Account B."
+      },
+      {
+        "id": "D",
+        "en": "Granting s3:GetObject in Account B's S3 bucket policy automatically delegates kms:Decrypt on any SSE-KMS key; AppRole only lacks s3:ListBucket.",
+        "vi": "Cấp s3:GetObject trong S3 bucket policy của Account B tự động uỷ quyền kms:Decrypt trên mọi SSE-KMS key; AppRole chỉ thiếu s3:ListBucket."
+      }
+    ],
+    "answer": ["B"],
+    "option_explanations": {
+      "A": {
+        "en": "Incorrect. Customer managed KMS keys fully support cross-account decryption when both the KMS key policy and the external principal's identity policy grant permission.",
+        "vi": "Sai. Customer managed KMS key hoàn toàn hỗ trợ giải mã cross-account khi cả KMS key policy lẫn identity policy của principal bên ngoài đều cấp quyền."
+      },
+      "B": {
+        "en": "Correct. For cross-account access, AWS evaluates an AND across both accounts: AppRole's identity policy in Account A AND the resource-based policies (both the S3 bucket policy and the KMS key policy) in Account B must allow their respective actions.",
+        "vi": "Đúng. Với truy cập cross-account, AWS đánh giá theo phép VÀ giữa hai tài khoản: identity policy của AppRole ở Account A VÀ các resource-based policy (cả S3 bucket policy lẫn KMS key policy) ở Account B đều phải cho phép hành động tương ứng."
+      },
+      "C": {
+        "en": "Incorrect. kms:CreateKey is an administrative key-creation action, not required for reading encrypted S3 objects.",
+        "vi": "Sai. kms:CreateKey là quyền quản trị để tạo key mới, không cần để đọc object S3 đã mã hoá."
+      },
+      "D": {
+        "en": "Incorrect. S3 bucket policies do not delegate KMS key permissions; the KMS key policy in Account B must explicitly allow the cross-account principal.",
+        "vi": "Sai. S3 bucket policy không tự uỷ quyền cho KMS key; KMS key policy ở Account B phải cho phép tường minh principal ở tài khoản khác."
+      }
+    },
+    "explanation": {
+      "en": "Cross-account access requires an AND between the caller's identity-based policy in Account A and the trusting resource-based policies in Account B. For SSE-KMS encrypted S3 objects, both the S3 bucket policy (s3:GetObject) and the KMS key policy (kms:Decrypt) in Account B must allow AppRole.",
+      "vi": "Truy cập cross-account đòi hỏi phép VÀ giữa identity-based policy ở Account A và các resource-based policy ở Account B. Với object S3 mã hoá SSE-KMS, cả S3 bucket policy (s3:GetObject) lẫn KMS key policy (kms:Decrypt) ở Account B đều phải cho phép AppRole."
+    },
+    "references": [
+      {
+        "title": "Cross-account policy evaluation logic (AWS IAM)",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic-cross-account.html"
+      },
+      {
+        "title": "Allowing users in other accounts to use a KMS key",
+        "url": "https://docs.aws.amazon.com/kms/latest/developerguide/key-policies.html#key-policy-cross-account"
+      }
+    ],
+    "audited": true,
+    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+  },
+  {
+    "id": "AWS_Q_2_1_026",
+    "task_id": "2.1",
+    "skill_ids": ["2.1.6"],
+    "difficulty": 2,
+    "question": {
+      "en": "A platform security team wants to let application developers create their own AWS Lambda execution roles in a shared development account without filing security tickets for every new function. However, developers must never be able to create a role whose effective permissions can modify IAM users/policies or access production billing, even if a developer attaches AdministratorAccess to the new role. Which IAM mechanism enforces this constraint?",
+      "vi": "Đội bảo mật nền tảng muốn cho phép lập trình viên tự tạo AWS Lambda execution role trong tài khoản phát triển dùng chung mà không cần mở ticket bảo mật cho mỗi hàm mới. Tuy nhiên, lập trình viên không bao giờ được phép tạo một role có quyền hiệu lực để chỉnh sửa IAM user/policy hoặc truy cập dữ liệu thanh toán sản xuất, ngay cả khi lập trình viên gắn AdministratorAccess vào role mới đó. Cơ chế IAM nào áp đặt ràng buộc này?"
+    },
+    "select_count": 1,
+    "options": [
+      {
+        "id": "A",
+        "en": "Attach a resource-based policy to the lambda.amazonaws.com service principal denying IAM and billing actions.",
+        "vi": "Gắn một resource-based policy lên service principal lambda.amazonaws.com để từ chối các hành động IAM và thanh toán."
+      },
+      {
+        "id": "B",
+        "en": "Grant developers iam:CreateRole and iam:AttachRolePolicy without conditions and rely on implicit deny to stop privilege escalation.",
+        "vi": "Cấp cho lập trình viên iam:CreateRole và iam:AttachRolePolicy không kèm điều kiện và dựa vào implicit deny để chặn leo thang đặc quyền."
+      },
+      {
+        "id": "C",
+        "en": "Pass an STS session policy when developers sign in to the AWS Console, which automatically caps permissions of any new IAM roles they create later.",
+        "vi": "Truyền một STS session policy khi lập trình viên đăng nhập AWS Console, kỳ vọng nó tự động giới hạn trần quyền cho mọi IAM role mới mà họ tạo sau đó."
+      },
+      {
+        "id": "D",
+        "en": "Require developers via an iam:PermissionsBoundary condition on iam:CreateRole to attach a predefined IAM permissions boundary to every Lambda role they create, capping effective permissions to the intersection.",
+        "vi": "Bắt buộc lập trình viên qua điều kiện iam:PermissionsBoundary trên iam:CreateRole phải gắn một IAM permissions boundary định sẵn vào mọi Lambda role họ tạo, giới hạn quyền hiệu lực theo phép giao."
+      }
+    ],
+    "answer": ["D"],
+    "option_explanations": {
+      "A": {
+        "en": "Incorrect. AWS service principals do not accept customer resource-based policies to cap roles created in an account.",
+        "vi": "Sai. Service principal của AWS không nhận resource-based policy do khách hàng tự gắn để giới hạn quyền các role trong tài khoản."
+      },
+      "B": {
+        "en": "Incorrect. Without a permissions boundary condition, a developer with iam:CreateRole and iam:AttachRolePolicy can attach AdministratorAccess to a new role and escalate privileges.",
+        "vi": "Sai. Nếu không có điều kiện permissions boundary, lập trình viên có iam:CreateRole và iam:AttachRolePolicy có thể gắn AdministratorAccess vào role mới và leo thang đặc quyền."
+      },
+      "C": {
+        "en": "Incorrect. An STS session policy limits only the caller's temporary session, not the policies of new IAM roles created by that session.",
+        "vi": "Sai. STS session policy chỉ giới hạn phiên tạm thời của người gọi, không giới hạn policy của các IAM role mới do phiên đó tạo ra."
+      },
+      "D": {
+        "en": "Correct. IAM permissions boundaries set the maximum permissions an IAM role can ever have (intersection with identity policies), and requiring iam:PermissionsBoundary on iam:CreateRole ensures safe self-service role creation.",
+        "vi": "Đúng. IAM permissions boundary đặt trần quyền tối đa mà một IAM role có thể có (phép giao với identity policy), và bắt buộc điều kiện iam:PermissionsBoundary trên iam:CreateRole bảo đảm việc tự tạo role diễn ra an toàn."
+      }
+    },
+    "explanation": {
+      "en": "An IAM permissions boundary acts as an intersection guardrail capping the maximum effective permissions of an IAM user or role regardless of attached identity policies. Enforcing its attachment via the iam:PermissionsBoundary condition on iam:CreateRole safely delegates role creation.",
+      "vi": "IAM permissions boundary hoạt động như rào chắn phép giao giới hạn quyền hiệu lực tối đa của IAM user hoặc role bất kể identity policy gắn vào là gì. Bắt buộc gắn boundary qua điều kiện iam:PermissionsBoundary trên iam:CreateRole giúp uỷ quyền tạo role an toàn."
+    },
+    "references": [
+      {
+        "title": "Permissions boundaries for IAM entities",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+  },
+  {
+    "id": "AWS_Q_2_1_027",
+    "task_id": "2.1",
+    "skill_ids": ["2.1.6"],
+    "difficulty": 2,
+    "question": {
+      "en": "A developer configures an IAM service role trust policy allowing an AWS service (such as Amazon EventBridge) to assume the role and invoke resources in the developer's account, or configures an S3 bucket policy allowing an AWS service principal to deliver logs. To prevent the cross-service confused deputy problem—where a resource in another AWS account tricks the AWS service into acting on this account's resources—which global condition keys should the developer add?",
+      "vi": "Một lập trình viên cấu hình trust policy của IAM service role cho phép một dịch vụ AWS (như Amazon EventBridge) assume role và gọi tài nguyên trong tài khoản của mình, hoặc cấu hình S3 bucket policy cho phép một service principal AWS ghi log. Để phòng chống lỗ hổng confused deputy liên dịch vụ—nơi tài nguyên ở tài khoản AWS khác đánh lừa dịch vụ AWS tác động vào tài nguyên của tài khoản này—lập trình viên nên thêm các global condition key nào?"
+    },
+    "select_count": 1,
+    "options": [
+      {
+        "id": "A",
+        "en": "Add aws:SourceArn and aws:SourceAccount condition keys to restrict access to the specific source resource ARN and owning AWS account.",
+        "vi": "Thêm các condition key aws:SourceArn và aws:SourceAccount để giới hạn quyền truy cập theo đúng ARN tài nguyên nguồn và tài khoản AWS sở hữu."
+      },
+      {
+        "id": "B",
+        "en": "Add aws:MultiFactorAuthPresent set to true on the AWS service principal trust policy.",
+        "vi": "Thêm aws:MultiFactorAuthPresent đặt bằng true vào trust policy của AWS service principal."
+      },
+      {
+        "id": "C",
+        "en": "Add aws:RequestedRegion restricted to a single AWS Region without specifying any source account or ARN.",
+        "vi": "Thêm aws:RequestedRegion giới hạn một AWS Region duy nhất mà không chỉ định tài khoản hoặc ARN nguồn."
+      },
+      {
+        "id": "D",
+        "en": "Convert the IAM service role into a service-linked role and attach an aws:PrincipalTag condition.",
+        "vi": "Chuyển IAM service role thành service-linked role và gắn thêm điều kiện aws:PrincipalTag."
+      }
+    ],
+    "answer": ["A"],
+    "option_explanations": {
+      "A": {
+        "en": "Correct. AWS recommends using aws:SourceArn and aws:SourceAccount global condition keys in resource-based and service role trust policies to prevent the cross-service confused deputy problem.",
+        "vi": "Đúng. AWS khuyến nghị dùng các global condition key aws:SourceArn và aws:SourceAccount trong resource-based policy và trust policy của service role để chống lỗ hổng confused deputy liên dịch vụ."
+      },
+      "B": {
+        "en": "Incorrect. AWS service principals do not authenticate with human MFA devices, so requiring aws:MultiFactorAuthPresent breaks the service integration.",
+        "vi": "Sai. Service principal của AWS không xác thực bằng thiết bị MFA của con người, nên yêu cầu aws:MultiFactorAuthPresent sẽ làm hỏng tích hợp dịch vụ."
+      },
+      "C": {
+        "en": "Incorrect. Another AWS account operating in the same AWS Region would still satisfy aws:RequestedRegion, leaving the confused deputy vulnerability open.",
+        "vi": "Sai. Tài khoản AWS khác hoạt động trong cùng Region vẫn thoả mãn aws:RequestedRegion, khiến lỗ hổng confused deputy vẫn tồn tại."
+      },
+      "D": {
+        "en": "Incorrect. Customers cannot arbitrarily convert custom IAM service roles into predefined service-linked roles or edit service-linked role trust policies.",
+        "vi": "Sai. Khách hàng không thể tuỳ ý chuyển IAM service role tự tạo thành service-linked role hay tự sửa trust policy của service-linked role."
+      }
+    },
+    "explanation": {
+      "en": "To prevent the cross-service confused deputy problem when an AWS service acts on your behalf, restrict the resource-based policy or service role trust policy using the aws:SourceArn and aws:SourceAccount global condition keys.",
+      "vi": "Để ngăn lỗ hổng confused deputy liên dịch vụ khi một dịch vụ AWS hành động thay bạn, hãy ràng buộc resource-based policy hoặc trust policy của service role bằng các global condition key aws:SourceArn và aws:SourceAccount."
+    },
+    "references": [
+      {
+        "title": "The confused deputy problem (AWS IAM)",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/confused-deputy.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+  },
+  {
+    "id": "AWS_Q_2_1_028",
+    "task_id": "2.1",
+    "skill_ids": ["2.1.6"],
+    "difficulty": 3,
+    "question": {
+      "en": "A developer is debugging why an IAM role (DevRole) in Account A receives AccessDenied when calling dynamodb:DeleteItem on a DynamoDB table in Account A, even though DevRole's attached identity-based policy explicitly allows dynamodb:* on *. Which TWO factors could explain why the action is denied? (Choose TWO.)",
+      "vi": "Một lập trình viên đang gỡ lỗi vì sao một IAM role (DevRole) ở Account A bị lỗi AccessDenied khi gọi dynamodb:DeleteItem trên một bảng DynamoDB ở Account A, mặc dù identity-based policy gắn cho DevRole cho phép tường minh dynamodb:* trên *. HAI nguyên nhân nào có thể giải thích vì sao hành động này bị từ chối? (Chọn HAI.)"
+    },
+    "select_count": 2,
+    "options": [
+      {
+        "id": "A",
+        "en": "The DynamoDB table lacks a resource-based policy, which is mandatory for any same-account identity-based policy to grant access.",
+        "vi": "Bảng DynamoDB thiếu resource-based policy, vốn là điều kiện bắt buộc để bất kỳ identity-based policy nào trong cùng tài khoản có hiệu lực."
+      },
+      {
+        "id": "B",
+        "en": "An IAM permissions boundary attached to DevRole allows dynamodb:GetItem and dynamodb:PutItem but omits dynamodb:DeleteItem.",
+        "vi": "Một IAM permissions boundary gắn lên DevRole chỉ cho phép dynamodb:GetItem và dynamodb:PutItem nhưng không có dynamodb:DeleteItem."
+      },
+      {
+        "id": "C",
+        "en": "DevRole is an AWS service-linked role, and service-linked roles are permanently prohibited from calling DynamoDB APIs.",
+        "vi": "DevRole là một AWS service-linked role, và service-linked role vĩnh viễn bị cấm gọi các API của DynamoDB."
+      },
+      {
+        "id": "D",
+        "en": "The application used the official AWS SDK without manually adding the X-Amz-Security-Token header to DynamoDB requests.",
+        "vi": "Ứng dụng dùng AWS SDK chính thức mà không tự thêm thủ công header X-Amz-Security-Token vào các request DynamoDB."
+      },
+      {
+        "id": "E",
+        "en": "An AWS Organizations Service Control Policy (SCP) applied to Account A explicitly denies or omits dynamodb:DeleteItem.",
+        "vi": "Một AWS Organizations Service Control Policy (SCP) áp dụng cho Account A từ chối tường minh hoặc bỏ sót quyền dynamodb:DeleteItem."
+      }
+    ],
+    "answer": ["B", "E"],
+    "option_explanations": {
+      "A": {
+        "en": "Incorrect. Within the same account, an identity-based policy alone is sufficient unless blocked by a Deny or guardrail policy.",
+        "vi": "Sai. Trong cùng tài khoản, chỉ riêng identity-based policy là đủ cấp quyền trừ khi bị chặn bởi Deny hoặc policy rào chắn."
+      },
+      "B": {
+        "en": "Correct. IAM permissions boundaries act as an intersection with identity policies; if dynamodb:DeleteItem is not allowed by the boundary, the action is implicitly denied.",
+        "vi": "Đúng. IAM permissions boundary hoạt động theo phép giao với identity policy; nếu dynamodb:DeleteItem không có trong boundary, hành động sẽ bị từ chối ngầm."
+      },
+      "C": {
+        "en": "Incorrect. Service-linked roles are defined by an AWS service with fixed policies for that service (and cannot be assumed arbitrarily by developer code), rather than having a blanket ban on DynamoDB.",
+        "vi": "Sai. Service-linked role được dịch vụ AWS định nghĩa sẵn quyền cố định cho dịch vụ đó chứ không có lệnh cấm chung đối với DynamoDB."
+      },
+      "D": {
+        "en": "Incorrect. Official AWS SDKs automatically attach and sign X-Amz-Security-Token when using temporary IAM role credentials.",
+        "vi": "Sai. AWS SDK chính thức tự động gắn và ký X-Amz-Security-Token khi sử dụng credentials tạm thời của IAM role."
+      },
+      "E": {
+        "en": "Correct. AWS Organizations SCPs also act as an intersection guardrail; any action omitted from or explicitly denied by an SCP is denied for all principals in the account.",
+        "vi": "Đúng. AWS Organizations SCP cũng đóng vai trò rào chắn phép giao; mọi hành động bị bỏ sót hoặc bị Deny tường minh trong SCP đều bị từ chối với mọi principal trong tài khoản."
+      }
+    },
+    "explanation": {
+      "en": "Both IAM permissions boundaries and AWS Organizations SCPs act as intersections rather than granting permissions. Even when an identity-based policy allows dynamodb:*, an action must also be allowed by every applicable boundary and SCP (and not explicitly denied).",
+      "vi": "Cả IAM permissions boundary lẫn AWS Organizations SCP đều hoạt động theo phép giao chứ không tự cấp quyền. Dù identity-based policy cho phép dynamodb:*, hành động vẫn phải được mọi boundary và SCP áp dụng cho phép (và không bị Explicit Deny)."
+    },
+    "references": [
+      {
+        "title": "Policy evaluation logic (AWS IAM)",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html"
+      },
+      {
+        "title": "Permissions boundaries for IAM entities",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+  },
+  {
+    "id": "AWS_Q_2_1_029",
+    "task_id": "2.1",
+    "skill_ids": ["2.1.7"],
+    "difficulty": 1,
+    "question": {
+      "en": "An AWS Lambda function in Account A must assume an IAM role (ReadOrdersRole) in Account B to query an Amazon RDS/DynamoDB resource in Account B. The developer updated the Lambda execution role's identity policy in Account A to allow sts:AssumeRole on ReadOrdersRole's ARN, and granted ReadOrdersRole the needed read permissions in Account B. When the Lambda function invokes sts:AssumeRole, the call fails with AccessDenied. What is missing?",
+      "vi": "Một hàm AWS Lambda ở Account A cần assume một IAM role (ReadOrdersRole) ở Account B để truy vấn tài nguyên ở Account B. Lập trình viên đã cập nhật identity policy của Lambda execution role ở Account A để cho phép sts:AssumeRole lên ARN của ReadOrdersRole, và đã cấp các quyền đọc cần thiết cho ReadOrdersRole ở Account B. Khi hàm Lambda gọi sts:AssumeRole, lời gọi thất bại với lỗi AccessDenied. Phần nào còn thiếu?"
+    },
+    "select_count": 1,
+    "options": [
+      {
+        "id": "A",
+        "en": "Add sts:AssumeRole permission to ReadOrdersRole's own identity-based permissions policy in Account B.",
+        "vi": "Thêm quyền sts:AssumeRole vào identity-based permissions policy của chính ReadOrdersRole ở Account B."
+      },
+      {
+        "id": "B",
+        "en": "Grant sts:GetCallerIdentity on Account B's root user inside the Lambda execution role policy.",
+        "vi": "Cấp quyền sts:GetCallerIdentity lên root user của Account B trong policy của Lambda execution role."
+      },
+      {
+        "id": "C",
+        "en": "Update ReadOrdersRole's trust policy in Account B to allow Account A (or the Lambda execution role ARN) as a Principal for sts:AssumeRole.",
+        "vi": "Cập nhật trust policy của ReadOrdersRole ở Account B để cho phép Account A (hoặc ARN của Lambda execution role) làm Principal thực hiện sts:AssumeRole."
+      },
+      {
+        "id": "D",
+        "en": "Replace sts:AssumeRole with sts:GetSessionToken in the Lambda function code.",
+        "vi": "Thay sts:AssumeRole bằng sts:GetSessionToken trong mã nguồn hàm Lambda."
+      }
+    ],
+    "answer": ["C"],
+    "option_explanations": {
+      "A": {
+        "en": "Incorrect. The target role's permissions policy defines what the role can do after being assumed; it does not control who is allowed to assume the role.",
+        "vi": "Sai. Permissions policy của role đích quy định những gì role làm được sau khi được assume, không quy định ai được phép assume role đó."
+      },
+      "B": {
+        "en": "Incorrect. sts:GetCallerIdentity does not grant cross-account role assumption permissions.",
+        "vi": "Sai. sts:GetCallerIdentity không liên quan đến quyền assume role chéo tài khoản."
+      },
+      "C": {
+        "en": "Correct. Assuming an IAM role requires two matching configurations: the caller's identity policy must allow sts:AssumeRole on the target role ARN, AND the target role's trust policy (resource-based policy) must trust the caller's account or principal.",
+        "vi": "Đúng. Việc assume một IAM role đòi hỏi hai phía khớp nhau: identity policy của caller phải cho phép sts:AssumeRole lên ARN role đích, VÀ trust policy (resource-based policy) của role đích phải tin cậy tài khoản hoặc principal của caller."
+      },
+      "D": {
+        "en": "Incorrect. sts:GetSessionToken is for IAM users (typically to add MFA context) and cannot assume a cross-account IAM role.",
+        "vi": "Sai. sts:GetSessionToken dành cho IAM user (thường để kèm MFA) và không thể assume một IAM role cross-account."
+      }
+    },
+    "explanation": {
+      "en": "Cross-account role assumption requires permission on both sides: the caller's identity-based policy must allow sts:AssumeRole on the target role ARN, and the target role's trust policy must list the caller's account or role ARN as a trusted Principal.",
+      "vi": "Assume role chéo tài khoản yêu cầu quyền ở cả hai phía: identity-based policy của người gọi phải cho phép sts:AssumeRole lên ARN của role đích, và trust policy của role đích phải liệt kê tài khoản hoặc role ARN của người gọi làm Principal tin cậy."
+    },
+    "references": [
+      {
+        "title": "Using IAM roles (AWS IAM)",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use.html"
+      },
+      {
+        "title": "AssumeRole (AWS STS API Reference)",
+        "url": "https://docs.aws.amazon.com/STS/latest/APIReference/API_AssumeRole.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+  },
+  {
+    "id": "AWS_Q_2_1_030",
+    "task_id": "2.1",
+    "skill_ids": ["2.1.7"],
+    "difficulty": 2,
+    "question": {
+      "en": "A company integrates a third-party SaaS analytics vendor whose platform runs in the vendor's own AWS account. The vendor needs read-only access to specific CloudWatch metrics and S3 billing exports in the company's AWS account by assuming a cross-account IAM role. How should the developer configure the IAM role to protect against the confused deputy problem if another customer of the SaaS vendor guesses or obtains the role ARN?",
+      "vi": "Một công ty tích hợp với nhà cung cấp SaaS phân tích bên thứ ba có hệ thống chạy trong tài khoản AWS riêng của nhà cung cấp đó. Nhà cung cấp cần quyền chỉ đọc tới một số CloudWatch metric và dữ liệu S3 export trong tài khoản AWS của công ty bằng cách assume một IAM role cross-account. Lập trình viên nên cấu hình IAM role như thế nào để phòng chống lỗ hổng confused deputy nếu một khách hàng khác của nhà cung cấp SaaS đó đoán hoặc biết được ARN của role?"
+    },
+    "select_count": 1,
+    "options": [
+      {
+        "id": "A",
+        "en": "Add an aws:MultiFactorAuthPresent condition to the role's trust policy and share a hardware MFA token serial with the vendor.",
+        "vi": "Thêm điều kiện aws:MultiFactorAuthPresent vào trust policy của role và chia sẻ mã serial thiết bị MFA phần cứng với nhà cung cấp."
+      },
+      {
+        "id": "B",
+        "en": "Require a unique, vendor-assigned sts:ExternalId StringEquals condition in the role's trust policy so the vendor must supply that exact ExternalId when calling sts:AssumeRole.",
+        "vi": "Yêu cầu một điều kiện StringEquals với sts:ExternalId duy nhất do nhà cung cấp cấp trong trust policy của role để nhà cung cấp phải truyền đúng ExternalId đó khi gọi sts:AssumeRole."
+      },
+      {
+        "id": "C",
+        "en": "Create an IAM user inside the company's account for the SaaS vendor and rotate its static access keys quarterly.",
+        "vi": "Tạo một IAM user ngay trong tài khoản của công ty cho nhà cung cấp SaaS và xoay vòng access key tĩnh hàng quý."
+      },
+      {
+        "id": "D",
+        "en": "Set the trust policy Principal to \"*\" and restrict access using only aws:SourceIp matching the vendor's NAT gateway.",
+        "vi": "Đặt Principal trong trust policy là \"*\" và chỉ giới hạn truy cập bằng aws:SourceIp khớp với NAT gateway của nhà cung cấp."
+      }
+    ],
+    "answer": ["B"],
+    "option_explanations": {
+      "A": {
+        "en": "Incorrect. Automated SaaS backend processes cannot interactively supply human MFA codes on every sts:AssumeRole call, and sharing MFA devices is insecure.",
+        "vi": "Sai. Các tiến trình backend tự động của SaaS không thể nhập mã MFA thủ công ở mỗi lần gọi sts:AssumeRole, và chia sẻ thiết bị MFA cũng không an toàn."
+      },
+      "B": {
+        "en": "Correct. Requiring a unique sts:ExternalId condition in the cross-account role's trust policy prevents another tenant of the third-party vendor from tricking the vendor into assuming your role (the confused deputy problem).",
+        "vi": "Đúng. Yêu cầu điều kiện sts:ExternalId duy nhất trong trust policy của role cross-account ngăn một khách hàng khác của bên thứ ba lừa nhà cung cấp assume nhầm role của bạn (lỗ hổng confused deputy)."
+      },
+      "C": {
+        "en": "Incorrect. Creating static IAM user access keys for third parties violates AWS cross-account role best practices and increases credential exposure.",
+        "vi": "Sai. Tạo access key IAM user tĩnh cho bên thứ ba đi ngược lại thực hành tốt cross-account role của AWS và làm tăng rủi ro lộ key."
+      },
+      "D": {
+        "en": "Incorrect. Using Principal \"*\" allows any AWS account sharing that NAT IP (or any tenant inside the vendor's NAT) to assume the role without tenant-level verification.",
+        "vi": "Sai. Dùng Principal \"*\" không ngăn được các tenant khác dùng chung hạ tầng hoặc dải NAT của nhà cung cấp assume nhầm role."
+      }
+    },
+    "explanation": {
+      "en": "When granting a third-party vendor cross-account access via an IAM role, require a unique sts:ExternalId condition in the role's trust policy. The vendor passes that ExternalId in sts:AssumeRole, preventing other customers from abusing your role ARN through the vendor.",
+      "vi": "Khi cấp quyền cross-account cho bên thứ ba thông qua IAM role, hãy yêu cầu điều kiện sts:ExternalId duy nhất trong trust policy của role. Nhà cung cấp phải truyền đúng ExternalId khi gọi sts:AssumeRole, giúp ngăn khách hàng khác lợi dụng ARN role của bạn qua nhà cung cấp đó."
+    },
+    "references": [
+      {
+        "title": "How to use an external ID when granting access to your AWS resources to a third party",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create_for-user_externalid.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+  },
+  {
+    "id": "AWS_Q_2_1_031",
+    "task_id": "2.1",
+    "skill_ids": ["2.1.7"],
+    "difficulty": 3,
+    "question": {
+      "en": "A deployment runner on an Amazon EC2 instance authenticates with an EC2 instance profile (RoleA), which has a Maximum session duration of 12 hours. The runner calls sts:AssumeRole to assume RoleB (also configured with a Maximum session duration of 12 hours) and passes DurationSeconds=7200 (2 hours) because its build job takes 90 minutes. The sts:AssumeRole API call immediately fails with a validation error. Why did the request fail, and how should the developer resolve it?",
+      "vi": "Một runner triển khai chạy trên Amazon EC2 instance xác thực bằng EC2 instance profile (RoleA) có Maximum session duration cấu hình là 12 giờ. Runner gọi sts:AssumeRole để assume RoleB (cũng cấu hình Maximum session duration 12 giờ) và truyền DurationSeconds=7200 (2 giờ) vì tác vụ build chạy mất 90 phút. Lời gọi API sts:AssumeRole lập tức thất bại với lỗi validation. Vì sao request bị lỗi và lập trình viên nên xử lý thế nào?"
+    },
+    "select_count": 1,
+    "options": [
+      {
+        "id": "A",
+        "en": "sts:AssumeRole always caps DurationSeconds at 900 seconds (15 minutes) whenever called from an EC2 instance profile.",
+        "vi": "sts:AssumeRole luôn giới hạn cứng DurationSeconds ở 900 giây (15 phút) bất cứ khi nào được gọi từ EC2 instance profile."
+      },
+      {
+        "id": "B",
+        "en": "EC2 instances must call sts:AssumeRoleWithWebIdentity instead of sts:AssumeRole to request a session longer than 1 hour.",
+        "vi": "EC2 instance phải gọi sts:AssumeRoleWithWebIdentity thay cho sts:AssumeRole mới xin được phiên dài hơn 1 giờ."
+      },
+      {
+        "id": "C",
+        "en": "Passing DurationSeconds above 3,600 requires attaching an IAM permissions boundary to RoleB explicitly allowing extended sessions.",
+        "vi": "Truyền DurationSeconds lớn hơn 3.600 đòi hỏi phải gắn một IAM permissions boundary vào RoleB cho phép gia hạn phiên."
+      },
+      {
+        "id": "D",
+        "en": "Using temporary credentials from RoleA to assume RoleB is role chaining, which caps DurationSeconds at 1 hour (3,600 seconds) regardless of each role's configured maximum; pass DurationSeconds<=3600 and refresh credentials if needed (or assume RoleB directly without chaining).",
+        "vi": "Dùng temporary credentials của RoleA để assume RoleB là role chaining, bị giới hạn cứng DurationSeconds tối đa 1 giờ (3.600 giây) bất kể cấu hình tối đa của từng role; hãy truyền DurationSeconds<=3600 và làm mới credentials khi cần (hoặc assume trực tiếp RoleB không qua chaining)."
+      }
+    ],
+    "answer": ["D"],
+    "option_explanations": {
+      "A": {
+        "en": "Incorrect. 900 seconds is the minimum DurationSeconds value for sts:AssumeRole, not the maximum.",
+        "vi": "Sai. 900 giây là giá trị tối thiểu của tham số DurationSeconds trong sts:AssumeRole, không phải mức tối đa."
+      },
+      "B": {
+        "en": "Incorrect. sts:AssumeRoleWithWebIdentity is for external OIDC/web identity tokens and does not accept EC2 IAM role credentials.",
+        "vi": "Sai. sts:AssumeRoleWithWebIdentity dành cho OIDC/web identity token bên ngoài và không nhận credentials của EC2 IAM role."
+      },
+      "C": {
+        "en": "Incorrect. IAM permissions boundaries cannot override AWS STS's hard 1-hour limit on role chaining.",
+        "vi": "Sai. IAM permissions boundary không thể vượt qua giới hạn cứng 1 giờ của AWS STS đối với role chaining."
+      },
+      "D": {
+        "en": "Correct. AWS enforces a strict 1-hour (3,600 seconds) maximum session duration for role chaining (using temporary credentials from one role to assume a second role via API/CLI).",
+        "vi": "Đúng. AWS áp đặt giới hạn cứng tối đa 1 giờ (3.600 giây) cho role chaining (dùng temporary credentials của một role để assume tiếp role thứ hai qua API/CLI)."
+      }
+    },
+    "explanation": {
+      "en": "Role chaining occurs when temporary credentials from one role are used to call sts:AssumeRole for another role. AWS strictly caps role-chained sessions at 3,600 seconds (1 hour) regardless of either role's Maximum session duration setting.",
+      "vi": "Role chaining xảy ra khi temporary credentials của một role được dùng để gọi sts:AssumeRole sang role khác. AWS giới hạn cứng phiên role chaining tối đa 3.600 giây (1 giờ) bất kể cấu hình Maximum session duration của hai role là bao nhiêu."
+    },
+    "references": [
+      {
+        "title": "Using IAM roles (AWS IAM)",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use.html"
+      },
+      {
+        "title": "AssumeRole (AWS STS API Reference)",
+        "url": "https://docs.aws.amazon.com/STS/latest/APIReference/API_AssumeRole.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+  },
+  {
+    "id": "AWS_Q_2_1_032",
+    "task_id": "2.1",
+    "skill_ids": ["2.1.7"],
+    "difficulty": 2,
+    "question": {
+      "en": "A microservice assumes a shared IAM role (SharedOpsRole, which has broad S3 and DynamoDB permissions) via sts:AssumeRole to execute a specific read-only reporting job. The developer passes an inline session policy in the sts:AssumeRole request allowing only s3:GetObject on a single reporting bucket. Which TWO statements accurately describe the resulting temporary session? (Choose TWO.)",
+      "vi": "Một microservice assume một IAM role dùng chung (SharedOpsRole, có nhiều quyền S3 và DynamoDB rộng) qua sts:AssumeRole để chạy một tác vụ báo cáo chỉ đọc cụ thể. Lập trình viên truyền một inline session policy trong lời gọi sts:AssumeRole chỉ cho phép s3:GetObject trên duy nhất một bucket báo cáo. HAI phát biểu nào mô tả đúng phiên làm việc tạm thời thu được? (Chọn HAI.)"
+    },
+    "select_count": 2,
+    "options": [
+      {
+        "id": "A",
+        "en": "The session's effective permissions are the intersection of SharedOpsRole's identity policies and the passed Policy (or PolicyArns) session policy, restricting the job to s3:GetObject on that bucket.",
+        "vi": "Quyền hiệu lực của phiên là phép giao giữa identity policy của SharedOpsRole và session policy Policy (hoặc PolicyArns) được truyền vào, thu hẹp tác vụ về đúng quyền s3:GetObject trên bucket đó."
+      },
+      {
+        "id": "B",
+        "en": "Passing an inline session policy can grant additional permissions—such as sqs:SendMessage—that are not already permitted by SharedOpsRole's own policies.",
+        "vi": "Truyền inline session policy có thể cấp thêm quyền mới—như sqs:SendMessage—mà các policy của SharedOpsRole chưa cho phép."
+      },
+      {
+        "id": "C",
+        "en": "The returned credentials merge with the microservice's original IAM permissions so the process holds both its original role permissions and SharedOpsRole's permissions simultaneously.",
+        "vi": "Credentials trả về gộp chung với quyền IAM ban đầu của microservice nên tiến trình đồng thời có cả quyền của role cũ lẫn quyền của SharedOpsRole."
+      },
+      {
+        "id": "D",
+        "en": "The inline session policy modifies SharedOpsRole permanently for all other callers until the session expires.",
+        "vi": "Inline session policy làm thay đổi SharedOpsRole vĩnh viễn đối với mọi caller khác cho đến khi phiên hết hạn."
+      },
+      {
+        "id": "E",
+        "en": "The sts:AssumeRole response returns temporary AccessKeyId, SecretAccessKey, SessionToken, and Expiration values that temporarily replace the caller's permissions for that session.",
+        "vi": "Phản hồi của sts:AssumeRole trả về AccessKeyId, SecretAccessKey, SessionToken và Expiration tạm thời, tạm thời thay thế quyền của caller trong suốt phiên đó."
+      }
+    ],
+    "answer": ["A", "E"],
+    "option_explanations": {
+      "A": {
+        "en": "Correct. Session policies (Policy or PolicyArns) passed to sts:AssumeRole intersect with the assumed role's identity policies to narrow effective permissions for that session.",
+        "vi": "Đúng. Session policy (Policy hoặc PolicyArns) truyền vào sts:AssumeRole giao với identity policy của role được assume để thu hẹp quyền hiệu lực cho phiên đó."
+      },
+      "B": {
+        "en": "Incorrect. Session policies can only restrict permissions; they cannot grant any permissions beyond what the assumed role already allows.",
+        "vi": "Sai. Session policy chỉ có thể thu hẹp quyền, không thể cấp thêm bất kỳ quyền nào vượt quá những gì role được assume đã cho phép."
+      },
+      "C": {
+        "en": "Incorrect. Calling sts:AssumeRole temporarily replaces the caller's permissions with the assumed role's permissions rather than merging both sets.",
+        "vi": "Sai. Gọi sts:AssumeRole tạm thời thay thế quyền của caller bằng quyền của role được assume chứ không cộng dồn hai tập quyền."
+      },
+      "D": {
+        "en": "Incorrect. A session policy is scoped strictly to the individual STS session and never alters the underlying IAM role for other callers.",
+        "vi": "Sai. Session policy chỉ áp dụng riêng cho phiên STS đó và không bao giờ làm thay đổi IAM role gốc đối với những caller khác."
+      },
+      "E": {
+        "en": "Correct. sts:AssumeRole returns temporary AccessKeyId, SecretAccessKey, SessionToken, and Expiration credentials that temporarily replace the caller's permissions.",
+        "vi": "Đúng. sts:AssumeRole trả về bộ AccessKeyId, SecretAccessKey, SessionToken và Expiration tạm thời, tạm thời thay thế quyền của caller."
+      }
+    },
+    "explanation": {
+      "en": "When you call sts:AssumeRole, AWS returns temporary security credentials (AccessKeyId, SecretAccessKey, SessionToken, Expiration) that temporarily replace the caller's permissions. Passing an optional session policy (Policy or PolicyArns) narrows that single session's permissions to the intersection with the role's policies.",
+      "vi": "Khi gọi sts:AssumeRole, AWS trả về bộ temporary security credentials (AccessKeyId, SecretAccessKey, SessionToken, Expiration) tạm thời thay thế quyền của người gọi. Truyền thêm session policy (Policy hoặc PolicyArns) sẽ thu hẹp quyền của riêng phiên đó theo phép giao với policy của role."
+    },
+    "references": [
+      {
+        "title": "AssumeRole (AWS STS API Reference)",
+        "url": "https://docs.aws.amazon.com/STS/latest/APIReference/API_AssumeRole.html"
+      },
+      {
+        "title": "Session policies (AWS IAM)",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_session-policies.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+  }
+]

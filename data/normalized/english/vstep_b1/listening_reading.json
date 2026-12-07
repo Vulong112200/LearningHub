@@ -1,0 +1,2655 @@
+{
+  "passages": [
+    {
+      "passage_id": "EN_P_01",
+      "part": 1,
+      "text": "[1] Over the past five years, remote and hybrid models have reshaped how software engineering teams operate. Initially praised for eliminating long commutes and allowing companies to hire talent from wider regions, flexible work arrangements also introduced unexpected coordination friction. Teams that once resolved quick technical questions across a desk suddenly needed clearer ways to stay aligned without filling every hour of the day with exhausting video calls. Leaders soon realized that deciding which updates belonged in quick chat threads versus permanent records was crucial for daily focus.\n\n[2] Research and industry surveys suggest that developers complete deep coding tasks efficiently at home when interruptions are kept low, provided their teams invest in asynchronous documentation. Recording architecture decisions, interface updates, and bug histories in shared wikis enables engineers in different time zones to make steady progress without waiting for a live meeting. Assigning clear page owners and following concise writing templates further helps keep those resources trustworthy during rapid product cycles. However, poorly maintained notes quickly become outdated, forcing colleagues to interrupt one another to verify basic facts.\n\n[3] Mentoring and onboarding present a subtler challenge in fully remote environments. Without casual conversations near a whiteboard or chances to sit beside an experienced programmer, junior developers often feel hesitant to ask foundational questions because they worry that sending direct messages might disturb busy teammates. To close this gap, many technology firms now establish structured buddy programs, predictable weekly office hours, and guided code-review sessions on shared in-office days. Pairing these reviews with brief screen-sharing walkthroughs also helps newcomers absorb unwritten engineering standards faster.\n\n[4] Consequently, hybrid schedules—typically combining two or three collaborative days in the office with remote focus days—have emerged as a practical compromise for many organizations. Teams that review employee feedback quarterly can fine-tune their meeting calendars and protect uninterrupted coding blocks. While no single policy suits every engineering group, companies that pair flexible locations with explicit communication norms generally retain staff longer and maintain reliable software delivery.",
+      "translation_vi": "[1] Trong năm năm qua, mô hình làm việc từ xa và làm việc kết hợp (hybrid) đã định hình lại cách các nhóm kỹ thuật phần mềm vận hành. Ban đầu được ca ngợi vì loại bỏ việc đi lại tốn thời gian và cho phép các công ty tuyển dụng nhân tài từ nhiều khu vực rộng lớn hơn, các sắp xếp công việc linh hoạt cũng làm nảy sinh những trục trặc phối hợp ngoài dự đoán. Những nhóm từng giải quyết nhanh các câu hỏi kỹ thuật ngay tại bàn làm việc bỗng nhiên cần những cách rõ ràng hơn để giữ sự đồng bộ mà không lấp đầy mọi giờ trong ngày bằng những cuộc gọi video gây mệt mỏi. Các trưởng nhóm sớm nhận ra rằng việc quyết định thông tin nào thuộc về luồng chat nhanh và thông tin nào cần lưu trữ lâu dài là yếu tố then chốt cho sự tập trung hàng ngày.\n\n[2] Các nghiên cứu và khảo sát trong ngành cho thấy lập trình viên hoàn thành hiệu quả các nhiệm vụ lập trình chuyên sâu ở nhà khi ít bị gián đoạn, miễn là nhóm của họ đầu tư vào tài liệu bất đồng bộ. Việc ghi lại các quyết định kiến trúc, cập nhật giao diện và lịch sử lỗi trên các trang wiki dùng chung giúp kỹ sư ở các múi giờ khác nhau duy trì tiến độ ổn định mà không phải chờ cuộc họp trực tiếp. Việc chỉ định người phụ trách rõ ràng cho từng trang và tuân theo mẫu viết ngắn gọn còn giúp giữ cho nguồn tài liệu đó đáng tin cậy trong những chu kỳ sản phẩm nhanh. Tuy nhiên, những ghi chú không được bảo trì tốt sẽ nhanh chóng lỗi thời, buộc đồng nghiệp phải làm phiền nhau để xác minh lại các thông tin cơ bản.\n\n[3] Hướng dẫn (mentoring) và hội nhập nhân sự mới đặt ra một thách thức tinh tế hơn trong môi trường làm việc hoàn toàn từ xa. Nếu thiếu những cuộc trò chuyện ngẫu nhiên bên bảng trắng hay cơ hội ngồi cạnh một lập trình viên dày dạn kinh nghiệm, các lập trình viên trẻ thường cảm thấy ngần ngại khi đặt những câu hỏi nền tảng vì họ lo rằng việc nhắn tin trực tiếp có thể làm phiền đồng đội đang bận. Để thu hẹp khoảng cách này, nhiều công ty công nghệ hiện thiết lập các chương trình bạn đồng hành có cấu trúc, khung giờ hỗ trợ cố định hàng tuần và các buổi xem lại mã nguồn có hướng dẫn vào những ngày làm việc chung tại văn phòng. Việc kết hợp các buổi đánh giá này với phần hướng dẫn chia sẻ màn hình ngắn cũng giúp người mới tiếp thu các tiêu chuẩn kỹ thuật ngầm hiểu nhanh hơn.\n\n[4] Do đó, lịch làm việc kết hợp — thường gồm hai hoặc ba ngày hợp tác tại văn phòng cùng các ngày tập trung làm việc từ xa — đã nổi lên như một giải pháp dung hòa thiết thực đối với nhiều tổ chức. Những nhóm đánh giá phản hồi của nhân viên theo quý có thể tinh chỉnh lịch họp và bảo vệ các khoảng thời gian lập trình không bị gián đoạn. Dù không có một chính sách duy nhất nào phù hợp với mọi nhóm kỹ thuật, các công ty kết hợp địa điểm linh hoạt với quy chuẩn giao tiếp rõ ràng nhìn chung giữ chân nhân sự lâu hơn và duy trì việc bàn giao phần mềm ổn định."
+    },
+    {
+      "passage_id": "EN_P_02",
+      "part": 2,
+      "text": "[1] In densely populated cities, summer temperatures are often noticeably higher than in surrounding countryside areas, a pattern known as the urban heat-island effect. Concrete towers, dark rooftops, and asphalt streets absorb solar radiation throughout the day and release it slowly after sunset. Because large open plots of land are scarce and costly in crowded districts, urban planners are increasingly transforming narrow vacant lots, wide sidewalks, and neglected corners into micro-parks. Even small patches of greenery help break up heat-trapping concrete corridors across busy residential blocks.\n\n[2] Despite their modest footprint—frequently smaller than a single tennis court—well-designed micro-parks deliver measurable environmental benefits. Canopy shade from mature trees prevents direct sunlight from baking nearby pavement, while moisture evaporated through leaves cools the surrounding air. In addition, permeable soil beds and native shrubs absorb heavy downpours, reducing pressure on overwhelmed street drains during sudden summer storms. Flowering local plants also attract helpful pollinators such as bees and butterflies, bringing modest bursts of biodiversity back into concrete neighborhoods.\n\n[3] Beyond physical cooling, neighborhood pocket parks play a meaningful role in residents' mental wellbeing. Brief daily visits to shaded benches help office workers recover from attention fatigue and lower everyday stress levels, while offering older adults and parents with strollers a welcoming spot to rest during errands. Because these small green spaces sit right along ordinary walking routes, they also encourage casual greetings among neighbors of different generations, gradually building social trust in busy districts where people rarely converse.\n\n[4] Nevertheless, keeping micro-parks clean and inviting requires sustained care long after ribbon-cutting ceremonies end. City maintenance budgets often favor major destination parks, leaving smaller sites vulnerable to litter, broken benches, or dry plants. Districts with the healthiest micro-parks address this risk by partnering with local schools, volunteer groups, and nearby shopkeepers who adopt flower beds, report repairs promptly, and organize seasonal clean-up mornings. Clear care guidelines and shared gardening tools further ensure that neighborhood volunteers can maintain each site consistently across changing seasons.",
+      "translation_vi": "[1] Tại các thành phố đông dân cư, nhiệt độ mùa hè thường cao hơn rõ rệt so với vùng nông thôn lân cận, một hiện tượng được gọi là hiệu ứng đảo nhiệt đô thị. Các tòa tháp bê tông, mái nhà tối màu và đường nhựa hấp thụ bức xạ mặt trời suốt ban ngày và giải phóng nhiệt chậm rãi sau khi mặt trời lặn. Vì những khu đất trống rộng lớn vừa khan hiếm vừa đắt đỏ ở các quận đông đúc, các nhà quy hoạch đô thị ngày càng chuyển đổi những lô đất trống hẹp, vỉa hè rộng và các góc phố bị bỏ quên thành công viên siêu nhỏ (micro-park). Ngay cả những mảng xanh nhỏ cũng góp phần chia cắt các hành lang bê tông tích nhiệt xuyên qua những khu dân cư đông đúc.\n\n[2] Dù có diện tích khiêm tốn — thường nhỏ hơn một sân quần vợt — các công viên siêu nhỏ được thiết kế tốt vẫn mang lại những lợi ích môi trường có thể đo lường được. Bóng râm từ tán cây trưởng thành ngăn ánh nắng trực tiếp nung nóng mặt đường lân cận, trong khi hơi ẩm bay hơi qua lá làm mát không khí xung quanh. Ngoài ra, các lớp đất thấm nước và bụi cây bản địa hấp thụ những trận mưa lớn, giảm áp lực lên hệ thống cống đường phố bị quá tải trong các cơn giông mùa hè bất chợt. Các loài cây ra hoa địa phương cũng thu hút những loài thụ phấn có ích như ong và bướm, mang lại sự đa dạng sinh học ở quy mô nhỏ trở lại các khu phố bê tông.\n\n[3] Ngoài việc làm mát vật lý, các công viên bỏ túi trong khu dân cư còn đóng vai trò quan trọng đối với sức khỏe tinh thần của cư dân. Những lần ghé thăm ngắn hàng ngày tới các băng ghế râm mát giúp nhân viên văn phòng phục hồi sau sự mệt mỏi về chú ý và giảm mức độ căng thẳng thường nhật, đồng thời mang đến cho người cao tuổi và phụ huynh đẩy xe nôi một điểm dừng chân dễ chịu khi đi việc vặt. Vì những không gian xanh nhỏ này nằm ngay dọc theo các tuyến đi bộ quen thuộc, chúng cũng khuyến khích những lời chào hỏi tự nhiên giữa hàng xóm thuộc các thế hệ khác nhau, dần xây dựng niềm tin xã hội ở những khu phố bận rộn nơi mọi người hiếm khi trò chuyện.\n\n[4] Tuy nhiên, việc giữ cho các công viên siêu nhỏ luôn sạch sẽ và hấp dẫn đòi hỏi sự chăm sóc bền bỉ rất lâu sau khi lễ khánh thành kết thúc. Ngân sách bảo trì của thành phố thường ưu tiên các công viên lớn mang tính điểm nhấn, khiến những khu nhỏ hơn dễ bị xả rác, hỏng ghế đá hoặc khô héo cây trồng. Những quận có công viên siêu nhỏ phát triển tốt nhất giải quyết rủi ro này bằng cách hợp tác với các trường học địa phương, nhóm tình nguyện và chủ cửa hàng gần đó — những người nhận chăm sóc bồn hoa, báo cáo sửa chữa kịp thời và tổ chức các buổi sáng dọn dẹp theo mùa. Hướng dẫn chăm sóc rõ ràng và dụng cụ làm vườn dùng chung còn giúp tình nguyện viên khu phố duy trì từng điểm xanh ổn định qua các mùa thay đổi."
+    },
+    {
+      "passage_id": "EN_P_03",
+      "part": 3,
+      "text": "[1] Many learners launch an ambitious study schedule with high enthusiasm, only to abandon it a few weeks later when initial excitement fades. Behavioral psychologists explain that reliable daily habits depend less on sheer willpower and more on a three-part loop: cue, routine, and reward. When a consistent trigger—such as opening a notebook right after morning tea—prompts a short learning activity followed by an immediate sense of accomplishment, the brain gradually turns the behavior into an automatic response. Keeping the reward simple, like ticking off a tracker or enjoying a favorite song, reinforces the loop without complicated planning.\n\n[2] Building the habit is only half the equation; how material is reviewed determines whether knowledge lasts. Over a century ago, memory researcher Hermann Ebbinghaus demonstrated through the forgetting curve that newly learned details fade rapidly unless revisited at strategic moments. Cramming vocabulary lists for three hours in a single night creates an illusion of mastery, yet most of those items vanish within days. By contrast, spaced practice—reviewing concepts at expanding intervals such as one day, three days, and one week—forces the brain to reconstruct memories and signals that the information remains useful for future tasks.\n\n[3] Combining small habit loops with spaced practice offers a sustainable path for busy students and working adults. Rather than attempting exhausting two-hour marathons, learners who commit to fifteen focused minutes daily avoid mental resistance and keep their streak intact. Placing study materials in plain sight on a desk also reduces friction when the daily cue arrives. Simple paper checklists or digital flashcard tools can then handle review scheduling automatically, freeing learners to concentrate on active recall instead of wasting energy deciding what to revise next.\n\n[4] Even well-structured study routines face interruptions from travel, illness, or sudden deadlines. When a day is missed, researchers warn against compensating with overly heavy catch-up sessions, because they frequently leave learners discouraged and tempted to quit altogether. Tracking weekly consistency rather than demanding perfection helps people recover smoothly after busy periods. Returning calmly to the regular fifteen-minute routine the following day preserves the underlying habit cue and keeps steady progress alive.",
+      "translation_vi": "[1] Nhiều người học bắt đầu một lịch học đầy tham vọng với sự hào hứng cao độ, nhưng rồi lại bỏ cuộc vài tuần sau đó khi niềm phấn khích ban đầu phai nhạt. Các nhà tâm lý học hành vi giải thích rằng những thói quen hàng ngày đáng tin cậy phụ thuộc ít hơn vào ý chí thuần túy và nhiều hơn vào một vòng lặp ba phần: tín hiệu (cue), thói quen thực hiện (routine) và phần thưởng (reward). Khi một tác nhân kích hoạt nhất quán — chẳng hạn như mở sổ tay ngay sau tách trà sáng — thúc đẩy một hoạt động học ngắn đi kèm cảm giác hoàn thành tức thì, bộ não sẽ dần biến hành vi đó thành phản xạ tự động. Giữ phần thưởng đơn giản, như đánh dấu vào bảng theo dõi hoặc thưởng thức một bài hát yêu thích, sẽ củng cố vòng lặp mà không cần lên kế hoạch phức tạp.\n\n[2] Xây dựng thói quen mới chỉ là một nửa phương trình; cách ôn tập kiến thức quyết định liệu thông tin có lưu giữ lâu dài hay không. Hơn một thế kỷ trước, nhà nghiên cứu trí nhớ Hermann Ebbinghaus đã chứng minh thông qua đường cong quên lãng rằng các chi tiết mới học phai mờ rất nhanh trừ khi được xem lại vào những thời điểm chiến lược. Nhồi nhét danh sách từ vựng suốt ba giờ trong một đêm tạo ra ảo giác thành thạo, nhưng phần lớn các mục đó biến mất chỉ sau vài ngày. Ngược lại, luyện tập giãn cách — ôn lại kiến thức theo các khoảng thời gian giãn rộng như một ngày, ba ngày và một tuần — buộc não phải tái tạo ký ức và phát tín hiệu rằng thông tin đó vẫn hữu ích cho các nhiệm vụ tương lai.\n\n[3] Kết hợp vòng lặp thói quen nhỏ với luyện tập giãn cách mang lại một lộ trình bền vững cho học sinh bận rộn và người đi làm. Thay vì cố gắng chạy đua những buổi học kiệt sức kéo dài hai giờ, người học cam kết dành mười lăm phút tập trung mỗi ngày sẽ tránh được sự phản kháng tâm lý và giữ được chuỗi duy trì liên tục. Đặt tài liệu học ở nơi dễ thấy trên bàn cũng giảm bớt trở ngại khi tín hiệu hàng ngày xuất hiện. Danh sách kiểm tra bằng giấy đơn giản hoặc công cụ thẻ ghi nhớ kỹ thuật số sau đó có thể tự động sắp xếp lịch ôn tập, giúp người học rảnh tâm trí tập trung vào việc chủ động gợi nhớ thay vì tốn năng lượng quyết định xem tiếp theo nên ôn gì.\n\n[4] Ngay cả những thói quen học tập được sắp xếp tốt cũng gặp gián đoạn do đi công tác, ốm đau hoặc các hạn chót đột xuất. Khi lỡ mất một ngày, các nhà nghiên cứu cảnh báo không nên bù đắp bằng những buổi học dồn quá nặng, bởi chúng thường khiến người học nản lòng và dễ bỏ cuộc hoàn toàn. Việc theo dõi sự đều đặn theo tuần thay vì đòi hỏi sự hoàn hảo giúp mọi người phục hồi nhịp học suôn sẻ sau những giai đoạn bận rộn. Bình tĩnh quay lại lịch trình mười lăm phút thường lệ vào ngày hôm sau sẽ bảo toàn tín hiệu thói quen cốt lõi và giữ cho tiến bộ ổn định tiếp tục."
+    },
+    {
+      "passage_id": "EN_P_04",
+      "part": 4,
+      "text": "[1] Contactless cards, mobile wallets, and instant bank transfers have made everyday transactions faster and more convenient than ever before. Consumers now pay for groceries, transit tickets, and utility bills with a single tap on a smartphone screen, even at small neighborhood market stalls. Yet this rapid shift toward cashless living has also created new opportunities for online fraud, making the combination of technical safeguards and informed consumer habits essential.\n\n[2] Behind the scenes, modern payment platforms rely on layered security tools to protect financial data. Two-factor authentication requires users to confirm their identity with a second factor—such as a fingerprint scan or a temporary verification code—in addition to a password, stopping criminals who obtain stolen login credentials. Meanwhile, tokenization replaces sensitive sixteen-digit card numbers with unique digital tokens during checkout, ensuring that intercepted transaction records cannot be reused to make unauthorized purchases elsewhere. Combining biometric checks with tokenization greatly narrows the window in which stolen data holds any value.\n\n[3] Because strong encryption is difficult to break directly, scammers increasingly rely on social engineering to trick users into handing over access voluntarily. Phishing messages often imitate trusted banks, parcel couriers, or tax offices, inventing urgent problems such as a suspended account or an unpaid delivery fee to pressure recipients into clicking deceptive links. Fraudsters even copy official logos and seasonal tax deadlines so fake alerts blend seamlessly into ordinary inbox traffic. Once a victim types personal passwords or one-time passcodes onto a counterfeit webpage, attackers gain immediate control over the real account.\n\n[4] To strengthen consumer protection, financial regulators and banks have expanded automated fraud monitoring, customizable spending caps, and clearer dispute procedures for unauthorized transfers. Enabling instant transaction alerts also allows cardholders to notice suspicious charges within seconds rather than weeks later. Even so, cybersecurity specialists stress that technical defenses alone cannot protect individuals who share verification codes or act hastily on unverified alerts. Checking account notices directly inside an official banking application rather than following links in text messages remains one of the safest habits consumers can adopt.",
+      "translation_vi": "[1] Thẻ không chạm, ví điện tử trên di động và chuyển khoản ngân hàng tức thời đã giúp các giao dịch hàng ngày trở nên nhanh chóng và thuận tiện hơn bao giờ hết. Người tiêu dùng hiện thanh toán tiền thực phẩm, vé giao thông và hóa đơn tiện ích chỉ bằng một cú chạm trên màn hình điện thoại thông minh, ngay cả tại các sạp chợ nhỏ trong khu dân cư. Tuy vậy, sự chuyển dịch nhanh chóng sang đời sống không tiền mặt này cũng tạo ra những cơ hội mới cho gian lận trực tuyến, khiến sự kết hợp giữa các biện pháp bảo vệ kỹ thuật và thói quen hiểu biết của người tiêu dùng trở nên thiết yếu.\n\n[2] Ở tầng kỹ thuật phía sau, các nền tảng thanh toán hiện đại dựa vào những công cụ bảo mật nhiều lớp để bảo vệ dữ liệu tài chính. Xác thực hai yếu tố yêu cầu người dùng xác nhận danh tính bằng yếu tố thứ hai — chẳng hạn như quét vân tay hoặc mã xác minh tạm thời — bên cạnh mật khẩu, giúp ngăn chặn tội phạm có được thông tin đăng nhập bị đánh cắp. Trong khi đó, mã hóa token thay thế số thẻ mười sáu chữ số nhạy cảm bằng các mã token kỹ thuật số duy nhất khi thanh toán, đảm bảo rằng dữ liệu giao dịch bị chặn giữa đường không thể bị tái sử dụng để mua hàng trái phép ở nơi khác. Việc kết hợp kiểm tra sinh trắc học với mã hóa token giúp thu hẹp đáng kể khoảng thời gian mà dữ liệu bị đánh cắp còn giá trị sử dụng.\n\n[3] Vì mã hóa mạnh rất khó bị phá vỡ trực tiếp, kẻ lừa đảo ngày càng dựa vào kỹ nghệ xã hội (social engineering) để đánh lừa người dùng tự nguyện trao quyền truy cập. Các tin nhắn lừa đảo (phishing) thường giả mạo ngân hàng uy tín, đơn vị giao nhận bưu kiện hoặc cơ quan thuế, bịa ra những vấn đề khẩn cấp như tài khoản bị khóa hay phí giao hàng chưa thanh toán để gây áp lực buộc người nhận nhấp vào liên kết giả mạo. Kẻ gian thậm chí sao chép biểu tượng chính thức và các mốc thời hạn thuế theo mùa để cảnh báo giả hòa lẫn tự nhiên vào hộp thư thông thường. Một khi nạn nhân nhập mật khẩu cá nhân hoặc mã dùng một lần lên trang web giả, kẻ tấn công sẽ chiếm quyền kiểm soát ngay lập tức đối với tài khoản thật.\n\n[4] Nhằm tăng cường bảo vệ người tiêu dùng, các cơ quan quản lý tài chính và ngân hàng đã mở rộng hệ thống giám sát gian lận tự động, hạn mức chi tiêu tùy chỉnh và quy trình khiếu nại rõ ràng hơn đối với các giao dịch chuyển tiền trái phép. Bật thông báo giao dịch tức thời cũng giúp chủ thẻ phát hiện các khoản phí đáng ngờ chỉ trong vài giây thay vì nhiều tuần sau đó. Dù vậy, các chuyên gia an ninh mạng nhấn mạnh rằng chỉ riêng hàng rào kỹ thuật không thể bảo vệ những cá nhân chia sẻ mã xác minh hoặc hành động vội vàng trước các cảnh báo chưa được kiểm chứng. Kiểm tra thông báo tài khoản trực tiếp bên trong ứng dụng ngân hàng chính thức thay vì đi theo liên kết trong tin nhắn văn bản vẫn là một trong những thói quen an toàn nhất mà người tiêu dùng có thể áp dụng."
+    }
+  ],
+  "questions": [
+    {
+      "id": "EN_Q_L_001",
+      "section": "listening",
+      "part": 1,
+      "skill_tag": "detail",
+      "question_en": "Where will the afternoon IT security briefing take place?",
+      "options": [
+        {
+          "id": "A",
+          "en": "In Conference Room B on the second floor"
+        },
+        {
+          "id": "B",
+          "en": "In the main auditorium on the ground floor"
+        },
+        {
+          "id": "C",
+          "en": "In the third-floor training center"
+        },
+        {
+          "id": "D",
+          "en": "Online through a live video meeting"
+        }
+      ],
+      "answer": "B",
+      "transcript": "Attention all engineering staff. Today's 3:00 PM IT security briefing was originally scheduled for Conference Room B on the second floor. However, because more than sixty colleagues registered, we have moved the session to the main auditorium on the ground floor. Please bring your employee badge so security can scan you in at the entrance.",
+      "explanation_vi": "Thông báo nêu rõ buổi họp ban đầu đặt ở Conference Room B tầng 2, nhưng vì có hơn 60 đồng nghiệp đăng ký nên đã chuyển xuống hội trường chính ở tầng trệt (main auditorium on the ground floor).",
+      "option_explanations": {
+        "A": "Sai: đây là phòng đặt ban đầu trước khi đổi địa điểm.",
+        "B": "Đúng: hội trường chính ở tầng trệt là địa điểm mới.",
+        "C": "Sai: trung tâm đào tạo tầng 3 không được nhắc tới.",
+        "D": "Sai: nhân viên phải mang thẻ tới cửa vào để quét, không phải họp trực tuyến."
+      },
+      "audited": true
+    },
+    {
+      "id": "EN_Q_L_002",
+      "section": "listening",
+      "part": 1,
+      "skill_tag": "purpose",
+      "question_en": "Why is the caller leaving this voicemail for Mr. Tan?",
+      "options": [
+        {
+          "id": "A",
+          "en": "To cancel his appointment because Dr. Patel is away"
+        },
+        {
+          "id": "B",
+          "en": "To ask him to pay an overdue late fee by phone"
+        },
+        {
+          "id": "C",
+          "en": "To move his teeth cleaning from Thursday to Friday"
+        },
+        {
+          "id": "D",
+          "en": "To confirm his dental visit and remind him to come early"
+        }
+      ],
+      "answer": "D",
+      "transcript": "Hello, this is Maya calling from Riverview Dental Clinic for Mr. Tan. I'm calling to confirm your routine teeth cleaning tomorrow, Thursday, at 10:15 AM with Dr. Patel. Please remember to arrive ten minutes early to update your insurance form at the front desk. If you need to change your appointment, call us back before 5:00 PM today so we can avoid charging a late fee.",
+      "explanation_vi": "Maya gọi từ phòng khám nha khoa để xác nhận lịch lấy cao răng lúc 10:15 sáng thứ Năm và nhắc ông Tân đến sớm 10 phút để cập nhật giấy bảo hiểm.",
+      "option_explanations": {
+        "A": "Sai: lịch hẹn không bị hủy và bác sĩ Patel vẫn làm việc.",
+        "B": "Sai: phí trễ chỉ áp dụng nếu đổi lịch sau 5:00 chiều nay, không phải đòi nợ quá hạn.",
+        "C": "Sai: lịch vẫn là ngày mai (thứ Năm), không chuyển sang thứ Sáu.",
+        "D": "Đúng: người gọi xác nhận lịch khám và nhắc đến sớm 10 phút."
+      },
+      "audited": true
+    },
+    {
+      "id": "EN_Q_L_003",
+      "section": "listening",
+      "part": 1,
+      "skill_tag": "detail",
+      "question_en": "Which platform should passengers go to for the 4:40 PM train to Da Nang?",
+      "options": [
+        {
+          "id": "A",
+          "en": "Platform 6"
+        },
+        {
+          "id": "B",
+          "en": "Platform 3"
+        },
+        {
+          "id": "C",
+          "en": "Platform 4"
+        },
+        {
+          "id": "D",
+          "en": "Platform 15"
+        }
+      ],
+      "answer": "A",
+      "transcript": "May I have your attention, please. The 4:40 PM express train to Da Nang, originally departing from Platform 3, will now leave from Platform 6 due to track maintenance. Boarding will begin fifteen minutes before departure, at 4:25 PM. Passengers with heavy luggage are advised to use the central elevator near the ticket office.",
+      "explanation_vi": "Thông báo ở ga tàu cho biết chuyến tàu 4:40 chiều đi Đà Nẵng ban đầu ở sân ga số 3 nhưng nay đổi sang sân ga số 6 (Platform 6) do bảo trì đường ray.",
+      "option_explanations": {
+        "A": "Đúng: chuyến tàu đã được chuyển sang Platform 6.",
+        "B": "Sai: Platform 3 là sân ga dự kiến ban đầu trước khi thay đổi.",
+        "C": "Sai: số 4 nằm trong giờ khởi hành (4:40 PM), không phải số sân ga.",
+        "D": "Sai: 15 là số phút trước giờ chạy để bắt đầu lên tàu."
+      },
+      "audited": true
+    },
+    {
+      "id": "EN_Q_L_004",
+      "section": "listening",
+      "part": 1,
+      "skill_tag": "detail",
+      "question_en": "Why is GreenMart Supermarket closing earlier than usual tonight?",
+      "options": [
+        {
+          "id": "A",
+          "en": "Because of a public holiday schedule"
+        },
+        {
+          "id": "B",
+          "en": "Because the bakery counter has sold out"
+        },
+        {
+          "id": "C",
+          "en": "Because staff need to conduct monthly inventory checks"
+        },
+        {
+          "id": "D",
+          "en": "Because the front checkout lanes are under repair"
+        }
+      ],
+      "answer": "C",
+      "transcript": "Good evening, shoppers, and welcome to GreenMart Supermarket. As a quick reminder, our store will close tonight at 9:30 PM instead of our usual 10:00 PM closing time for monthly inventory checks. Meanwhile, all fresh pastries and bread at the bakery counter are now fifty percent off until closing. Please bring your items to the checkout lanes at the front of the store by 9:20 PM.",
+      "explanation_vi": "Siêu thị đóng cửa lúc 9:30 tối thay vì 10:00 tối như thường lệ để kiểm kê hàng hóa định kỳ hằng tháng (monthly inventory checks).",
+      "option_explanations": {
+        "A": "Sai: không đề cập đến ngày nghỉ lễ.",
+        "B": "Sai: quầy bánh đang giảm giá 50% chứ không phải hết hàng.",
+        "C": "Đúng: đóng cửa sớm để kiểm kê hàng hóa hằng tháng.",
+        "D": "Sai: các quầy thanh toán phía trước vẫn hoạt động bình thường đến 9:20 tối."
+      },
+      "audited": true
+    },
+    {
+      "id": "EN_Q_L_005",
+      "section": "listening",
+      "part": 1,
+      "skill_tag": "detail",
+      "question_en": "What will happen to passengers whose carry-on bags are too large for the size frame?",
+      "options": [
+        {
+          "id": "A",
+          "en": "They will have to pay an extra baggage fee"
+        },
+        {
+          "id": "B",
+          "en": "Their bags will be checked at no cost"
+        },
+        {
+          "id": "C",
+          "en": "They must return to the main check-in counter"
+        },
+        {
+          "id": "D",
+          "en": "They will be moved to a later flight"
+        }
+      ],
+      "answer": "B",
+      "transcript": "Attention passengers traveling on Pacific Air flight PA 218 to Singapore. Your flight has been reassigned from Gate 14 to Gate 22 in the West Concourse. Boarding for priority passengers will start in twenty minutes, and all standard carry-on bags must fit inside the metal size frame at the gate. Passengers holding oversized bags will be asked to check them free of charge before boarding.",
+      "explanation_vi": "Thông báo ở sân bay nói rõ hành khách có hành lý xách tay quá khổ sẽ được yêu cầu ký gửi miễn phí (check them free of charge) trước khi lên máy bay.",
+      "option_explanations": {
+        "A": "Sai: hành lý quá khổ được ký gửi miễn phí, không thu thêm phí.",
+        "B": "Đúng: hành lý sẽ được ký gửi không mất phí trước khi lên máy bay.",
+        "C": "Sai: việc ký gửi thực hiện ngay tại cửa lên máy bay, không cần quay lại quầy thủ tục chính.",
+        "D": "Sai: không có thông tin đổi sang chuyến bay sau."
+      },
+      "audited": true
+    },
+    {
+      "id": "EN_Q_L_006",
+      "section": "listening",
+      "part": 1,
+      "skill_tag": "detail",
+      "question_en": "What are visitors allowed to do inside the permanent collection rooms?",
+      "options": [
+        {
+          "id": "A",
+          "en": "Take photographs without using a flash"
+        },
+        {
+          "id": "B",
+          "en": "Use flash photography on ceramic items"
+        },
+        {
+          "id": "C",
+          "en": "Stay inside until 5:30 PM after closing"
+        },
+        {
+          "id": "D",
+          "en": "Carry large umbrellas into the galleries"
+        }
+      ],
+      "answer": "A",
+      "transcript": "Welcome to the National History Museum. Please note that the special Ancient Ceramics exhibition in Gallery 4 closes at 4:30 PM today, half an hour before the main building closes. Flash photography is strictly prohibited inside all galleries to protect delicate artifacts, though photos without flash are welcome in the permanent collection rooms. Lockers for backpacks and umbrellas are available free of charge beside the main coat check.",
+      "explanation_vi": "Thông báo bảo tàng nêu rõ chụp ảnh không đèn flash được cho phép trong các phòng trưng bày cố định (photos without flash are welcome in the permanent collection rooms).",
+      "option_explanations": {
+        "A": "Đúng: khách được phép chụp ảnh không bật đèn flash.",
+        "B": "Sai: nghiêm cấm dùng đèn flash ở mọi phòng trưng bày.",
+        "C": "Sai: khu trưng bày chuyên đề đóng lúc 4:30, tòa nhà chính đóng lúc 5:00 chứ không mở đến 5:30.",
+        "D": "Sai: ba lô và ô nên gửi ở tủ khóa miễn phí bên cạnh quầy gửi áo."
+      },
+      "audited": true
+    },
+    {
+      "id": "EN_Q_L_007",
+      "section": "listening",
+      "part": 1,
+      "skill_tag": "detail",
+      "question_en": "When will elevator number two be unavailable for use?",
+      "options": [
+        {
+          "id": "A",
+          "en": "Throughout the entire day on Wednesday"
+        },
+        {
+          "id": "B",
+          "en": "From 12:00 PM to 1:00 PM during lunch"
+        },
+        {
+          "id": "C",
+          "en": "All morning until 1:00 PM"
+        },
+        {
+          "id": "D",
+          "en": "From 1:00 PM to 3:30 PM on Wednesday"
+        }
+      ],
+      "answer": "D",
+      "transcript": "Attention all tenants of Horizon Tower. Elevator number two will be out of service for routine inspection from 1:00 PM to 3:30 PM this Wednesday. During this period, elevators one and three will operate as normal, though waiting times may be slightly longer during the lunch rush. As an apology for any inconvenience, the second-floor cafe is offering free coffee refills with any sandwich purchase all afternoon.",
+      "explanation_vi": "Thông báo tòa nhà cho biết thang máy số 2 sẽ ngừng hoạt động để kiểm tra định kỳ từ 1:00 chiều đến 3:30 chiều thứ Tư tuần này.",
+      "option_explanations": {
+        "A": "Sai: thang máy chỉ tạm ngừng vào buổi chiều trong khung giờ bảo trì.",
+        "B": "Sai: thời gian bảo trì bắt đầu lúc 1:00 chiều, không phải từ 12:00 đến 1:00.",
+        "C": "Sai: buổi sáng thang máy số 2 vẫn hoạt động bình thường.",
+        "D": "Đúng: từ 1:00 PM đến 3:30 PM ngày thứ Tư."
+      },
+      "audited": true
+    },
+    {
+      "id": "EN_Q_L_008",
+      "section": "listening",
+      "part": 1,
+      "skill_tag": "detail",
+      "question_en": "What do members need to bring to tonight's beginner yoga class?",
+      "options": [
+        {
+          "id": "A",
+          "en": "Their own yoga mat and running shoes"
+        },
+        {
+          "id": "B",
+          "en": "A sweater and a large bath towel"
+        },
+        {
+          "id": "C",
+          "en": "A water bottle and a small hand towel"
+        },
+        {
+          "id": "D",
+          "en": "A membership card for Studio A"
+        }
+      ],
+      "answer": "C",
+      "transcript": "Hello, CityFit members! Please note that tonight's 6:30 PM beginner yoga class has been moved from Studio A to the rooftop terrace because of the pleasant weather. Instructor Leo will provide extra mats, so you only need to bring a water bottle and a small hand towel. For safety reasons, outdoor running shoes are not permitted on the terrace mats.",
+      "explanation_vi": "Huấn luyện viên sẽ chuẩn bị sẵn thảm tập, vì vậy hội viên chỉ cần mang theo bình nước và một chiếc khăn tay nhỏ (a water bottle and a small hand towel).",
+      "option_explanations": {
+        "A": "Sai: không cần mang thảm và cấm đi giày chạy bộ ngoài trời lên thảm tập.",
+        "B": "Sai: không nhắc đến áo len hay khăn tắm lớn.",
+        "C": "Đúng: người tham gia chỉ cần mang bình nước và khăn tay nhỏ.",
+        "D": "Sai: lớp học đã chuyển từ Studio A lên sân thượng và không yêu cầu thẻ riêng cho Studio A."
+      },
+      "audited": true
+    },
+    {
+      "id": "EN_Q_L_009",
+      "section": "listening",
+      "part": 2,
+      "skill_tag": "detail",
+      "question_en": "Why was the software training workshop moved from Tuesday morning?",
+      "options": [
+        {
+          "id": "A",
+          "en": "It clashed with the quarterly finance review."
+        },
+        {
+          "id": "B",
+          "en": "The fifth-floor media lab was under renovation."
+        },
+        {
+          "id": "C",
+          "en": "Most colleagues preferred a morning schedule."
+        },
+        {
+          "id": "D",
+          "en": "The IT trainer was unavailable until Friday."
+        }
+      ],
+      "answer": "A",
+      "transcript": "Hana: Hey David, have you checked your email this morning? The Excel data-analysis workshop has changed again.\nDavid: Wait, really? I thought it was still on Tuesday morning in Room 304.\nHana: That was the original plan, yes. But IT just sent a message saying Tuesday conflicts with the quarterly finance review. So they moved the workshop to Thursday afternoon, from two to four-thirty.\nDavid: Oh, that actually works much better for me. Is it still in Room 304?\nHana: No, too many people signed up—twenty-eight instead of fifteen—so we're now in the fifth-floor media lab, which has desktop computers for everyone.\nDavid: Nice! Do we need to install the new spreadsheet add-on on our laptops first?\nHana: No need. Since we're using the lab desktops, IT already pre-installed everything. Just bring a notebook and a pen, and make sure you download the sample sales file from the shared drive before two o'clock.",
+      "explanation_vi": "Hana giải thích rằng bộ phận IT thông báo lịch sáng thứ Ba bị trùng với buổi họp rà soát tài chính hằng quý (conflicts with the quarterly finance review).",
+      "option_explanations": {
+        "A": "Đúng: lịch cũ bị trùng với cuộc họp rà soát tài chính hằng quý.",
+        "B": "Sai: phòng máy tầng 5 chính là địa điểm mới đang hoạt động bình thường.",
+        "C": "Sai: buổi tập huấn chuyển từ sáng thứ Ba sang chiều thứ Năm.",
+        "D": "Sai: không nhắc đến việc giảng viên bận đến thứ Sáu."
+      },
+      "audited": true
+    },
+    {
+      "id": "EN_Q_L_010",
+      "section": "listening",
+      "part": 2,
+      "skill_tag": "detail",
+      "question_en": "When will the workshop now take place?",
+      "options": [
+        {
+          "id": "A",
+          "en": "On Tuesday morning from nine to eleven-thirty"
+        },
+        {
+          "id": "B",
+          "en": "On Tuesday afternoon from two to four-thirty"
+        },
+        {
+          "id": "C",
+          "en": "On Thursday afternoon from two to four-thirty"
+        },
+        {
+          "id": "D",
+          "en": "On Thursday morning before the finance review"
+        }
+      ],
+      "answer": "C",
+      "transcript": "Hana: Hey David, have you checked your email this morning? The Excel data-analysis workshop has changed again.\nDavid: Wait, really? I thought it was still on Tuesday morning in Room 304.\nHana: That was the original plan, yes. But IT just sent a message saying Tuesday conflicts with the quarterly finance review. So they moved the workshop to Thursday afternoon, from two to four-thirty.\nDavid: Oh, that actually works much better for me. Is it still in Room 304?\nHana: No, too many people signed up—twenty-eight instead of fifteen—so we're now in the fifth-floor media lab, which has desktop computers for everyone.\nDavid: Nice! Do we need to install the new spreadsheet add-on on our laptops first?\nHana: No need. Since we're using the lab desktops, IT already pre-installed everything. Just bring a notebook and a pen, and make sure you download the sample sales file from the shared drive before two o'clock.",
+      "explanation_vi": "Hana nói rõ buổi tập huấn đã được dời sang chiều thứ Năm, từ 2:00 đến 4:30 (Thursday afternoon, from two to four-thirty).",
+      "option_explanations": {
+        "A": "Sai: sáng thứ Ba là lịch dự kiến ban đầu.",
+        "B": "Sai: không diễn ra vào chiều thứ Ba.",
+        "C": "Đúng: chiều thứ Năm từ 2:00 đến 4:30.",
+        "D": "Sai: không phải sáng thứ Năm và buổi họp tài chính nằm vào thứ Ba."
+      },
+      "audited": true
+    },
+    {
+      "id": "EN_Q_L_011",
+      "section": "listening",
+      "part": 2,
+      "skill_tag": "detail",
+      "question_en": "Why did the organizers switch the venue to the fifth-floor media lab?",
+      "options": [
+        {
+          "id": "A",
+          "en": "Room 304 did not have a working projector."
+        },
+        {
+          "id": "B",
+          "en": "The finance team needed Room 304 for its meeting."
+        },
+        {
+          "id": "C",
+          "en": "Fifteen attendees asked to join online instead."
+        },
+        {
+          "id": "D",
+          "en": "Twenty-eight people registered, exceeding the original room's capacity."
+        }
+      ],
+      "answer": "D",
+      "transcript": "Hana: Hey David, have you checked your email this morning? The Excel data-analysis workshop has changed again.\nDavid: Wait, really? I thought it was still on Tuesday morning in Room 304.\nHana: That was the original plan, yes. But IT just sent a message saying Tuesday conflicts with the quarterly finance review. So they moved the workshop to Thursday afternoon, from two to four-thirty.\nDavid: Oh, that actually works much better for me. Is it still in Room 304?\nHana: No, too many people signed up—twenty-eight instead of fifteen—so we're now in the fifth-floor media lab, which has desktop computers for everyone.\nDavid: Nice! Do we need to install the new spreadsheet add-on on our laptops first?\nHana: No need. Since we're using the lab desktops, IT already pre-installed everything. Just bring a notebook and a pen, and make sure you download the sample sales file from the shared drive before two o'clock.",
+      "explanation_vi": "Số người đăng ký tăng lên 28 người thay vì 15 như dự kiến, nên ban tổ chức chuyển sang phòng lab đa phương tiện ở tầng 5 có đủ máy tính cho mọi người.",
+      "option_explanations": {
+        "A": "Sai: không nhắc đến máy chiếu bị hỏng ở phòng 304.",
+        "B": "Sai: đội tài chính họp vào thứ Ba, không phải lý do đổi phòng sang tầng 5.",
+        "C": "Sai: 15 là số lượng dự kiến ban đầu, không phải số người học trực tuyến.",
+        "D": "Đúng: 28 người đăng ký vượt quá quy mô dự kiến ban đầu."
+      },
+      "audited": true
+    },
+    {
+      "id": "EN_Q_L_012",
+      "section": "listening",
+      "part": 2,
+      "skill_tag": "detail",
+      "question_en": "What should participants do before arriving at the workshop?",
+      "options": [
+        {
+          "id": "A",
+          "en": "Install a new spreadsheet add-on on their personal laptops"
+        },
+        {
+          "id": "B",
+          "en": "Download the sample sales file from the shared drive"
+        },
+        {
+          "id": "C",
+          "en": "Print out twenty-eight copies of the quarterly report"
+        },
+        {
+          "id": "D",
+          "en": "Reserve a desktop computer through the IT helpdesk"
+        }
+      ],
+      "answer": "B",
+      "transcript": "Hana: Hey David, have you checked your email this morning? The Excel data-analysis workshop has changed again.\nDavid: Wait, really? I thought it was still on Tuesday morning in Room 304.\nHana: That was the original plan, yes. But IT just sent a message saying Tuesday conflicts with the quarterly finance review. So they moved the workshop to Thursday afternoon, from two to four-thirty.\nDavid: Oh, that actually works much better for me. Is it still in Room 304?\nHana: No, too many people signed up—twenty-eight instead of fifteen—so we're now in the fifth-floor media lab, which has desktop computers for everyone.\nDavid: Nice! Do we need to install the new spreadsheet add-on on our laptops first?\nHana: No need. Since we're using the lab desktops, IT already pre-installed everything. Just bring a notebook and a pen, and make sure you download the sample sales file from the shared drive before two o'clock.",
+      "explanation_vi": "Ở cuối hội thoại, Hana dặn David mang sổ bút và tải tệp dữ liệu bán hàng mẫu từ ổ đĩa dùng chung trước 2 giờ (download the sample sales file from the shared drive).",
+      "option_explanations": {
+        "A": "Sai: Hana nói không cần cài trên laptop cá nhân vì máy tính ở phòng lab đã cài sẵn.",
+        "B": "Đúng: cần tải tệp dữ liệu bán hàng mẫu từ ổ đĩa chung trước 2 giờ.",
+        "C": "Sai: không có yêu cầu in 28 bản báo cáo quý.",
+        "D": "Sai: phòng lab đã có sẵn máy tính cho mọi người, không cần đặt trước."
+      },
+      "audited": true
+    },
+    {
+      "id": "EN_Q_L_013",
+      "section": "listening",
+      "part": 2,
+      "skill_tag": "detail",
+      "question_en": "Why was the customer's laptop not delivered yesterday?",
+      "options": [
+        {
+          "id": "A",
+          "en": "The laptop model was temporarily out of stock."
+        },
+        {
+          "id": "B",
+          "en": "Nobody was at the building when the courier called."
+        },
+        {
+          "id": "C",
+          "en": "The shipping label was missing the complete street number."
+        },
+        {
+          "id": "D",
+          "en": "The tracking system accidentally canceled order TD-4092."
+        }
+      ],
+      "answer": "C",
+      "transcript": "Rachel: Good afternoon, TechDirect Customer Support. My name is Rachel. How can I help you today?\nMinh: Hi Rachel. I ordered a laptop five days ago, order number TD-4092, and it was supposed to arrive yesterday. The tracking page hasn't updated since Monday.\nRachel: I'm very sorry about that delay, sir. Let me check your order... Ah, I see the issue. Our courier tried to deliver it yesterday afternoon, but the package was flagged because the street number on your shipping label appears incomplete.\nMinh: Oh no! I typed 48 Nguyen Trai Street, Apartment 5B, when I checked out. Maybe the apartment number got cut off.\nRachel: Yes, only the street name is showing here. Let me update your full address in the system right away. Would you prefer redelivery tomorrow between nine and noon, or between two and five?\nMinh: Tomorrow afternoon between two and five works best, since I'll be at work in the morning.\nRachel: Done. And because of the inconvenience, I'm adding a ten-dollar store credit to your account.",
+      "explanation_vi": "Nhân viên Rachel kiểm tra đơn hàng và cho biết đơn vị giao hàng đã thử giao hôm qua nhưng kiện hàng bị giữ lại vì số nhà trên nhãn vận chuyển không đầy đủ.",
+      "option_explanations": {
+        "A": "Sai: máy đã được chuyển đi chứ không phải hết hàng.",
+        "B": "Sai: vấn đề nằm ở nhãn địa chỉ thiếu thông tin, không phải do gọi không có người nghe.",
+        "C": "Đúng: nhãn vận chuyển bị thiếu số nhà/số căn hộ đầy đủ.",
+        "D": "Sai: đơn hàng chỉ bị đình lại chứ không bị hủy."
+      },
+      "audited": true
+    },
+    {
+      "id": "EN_Q_L_014",
+      "section": "listening",
+      "part": 2,
+      "skill_tag": "detail",
+      "question_en": "What information got left off the shipping label?",
+      "options": [
+        {
+          "id": "A",
+          "en": "The customer's phone number"
+        },
+        {
+          "id": "B",
+          "en": "The building and apartment numbers"
+        },
+        {
+          "id": "C",
+          "en": "The name of the street"
+        },
+        {
+          "id": "D",
+          "en": "The order reference code"
+        }
+      ],
+      "answer": "B",
+      "transcript": "Rachel: Good afternoon, TechDirect Customer Support. My name is Rachel. How can I help you today?\nMinh: Hi Rachel. I ordered a laptop five days ago, order number TD-4092, and it was supposed to arrive yesterday. The tracking page hasn't updated since Monday.\nRachel: I'm very sorry about that delay, sir. Let me check your order... Ah, I see the issue. Our courier tried to deliver it yesterday afternoon, but the package was flagged because the street number on your shipping label appears incomplete.\nMinh: Oh no! I typed 48 Nguyen Trai Street, Apartment 5B, when I checked out. Maybe the apartment number got cut off.\nRachel: Yes, only the street name is showing here. Let me update your full address in the system right away. Would you prefer redelivery tomorrow between nine and noon, or between two and five?\nMinh: Tomorrow afternoon between two and five works best, since I'll be at work in the morning.\nRachel: Done. And because of the inconvenience, I'm adding a ten-dollar store credit to your account.",
+      "explanation_vi": "Minh đã nhập số 48 đường Nguyễn Trãi, căn hộ 5B, nhưng Rachel xác nhận trên hệ thống chỉ hiện tên đường nên số nhà và số căn hộ đã bị thiếu.",
+      "option_explanations": {
+        "A": "Sai: không đề cập đến số điện thoại bị thiếu.",
+        "B": "Đúng: hệ thống chỉ hiện tên đường, thiếu số nhà và số căn hộ.",
+        "C": "Sai: tên đường (Nguyen Trai Street) vẫn hiển thị trên hệ thống.",
+        "D": "Sai: mã đơn hàng TD-4092 vẫn tra cứu được bình thường."
+      },
+      "audited": true
+    },
+    {
+      "id": "EN_Q_L_015",
+      "section": "listening",
+      "part": 2,
+      "skill_tag": "detail",
+      "question_en": "When will the redelivery take place tomorrow?",
+      "options": [
+        {
+          "id": "A",
+          "en": "Between two and five in the afternoon"
+        },
+        {
+          "id": "B",
+          "en": "Between nine and twelve in the morning"
+        },
+        {
+          "id": "C",
+          "en": "At the same time the order was placed"
+        },
+        {
+          "id": "D",
+          "en": "Immediately after work at six o'clock"
+        }
+      ],
+      "answer": "A",
+      "transcript": "Rachel: Good afternoon, TechDirect Customer Support. My name is Rachel. How can I help you today?\nMinh: Hi Rachel. I ordered a laptop five days ago, order number TD-4092, and it was supposed to arrive yesterday. The tracking page hasn't updated since Monday.\nRachel: I'm very sorry about that delay, sir. Let me check your order... Ah, I see the issue. Our courier tried to deliver it yesterday afternoon, but the package was flagged because the street number on your shipping label appears incomplete.\nMinh: Oh no! I typed 48 Nguyen Trai Street, Apartment 5B, when I checked out. Maybe the apartment number got cut off.\nRachel: Yes, only the street name is showing here. Let me update your full address in the system right away. Would you prefer redelivery tomorrow between nine and noon, or between two and five?\nMinh: Tomorrow afternoon between two and five works best, since I'll be at work in the morning.\nRachel: Done. And because of the inconvenience, I'm adding a ten-dollar store credit to your account.",
+      "explanation_vi": "Minh chọn khung giờ chiều mai từ 2:00 đến 5:00 (between two and five) vì buổi sáng anh đi làm.",
+      "option_explanations": {
+        "A": "Đúng: khách hàng chọn khung giờ giao lại từ 2 đến 5 giờ chiều mai.",
+        "B": "Sai: khung giờ 9 đến 12 giờ sáng là lựa chọn khác mà Minh từ chối.",
+        "C": "Sai: không giao theo giờ đặt hàng.",
+        "D": "Sai: không có khung giờ 6 giờ tối."
+      },
+      "audited": true
+    },
+    {
+      "id": "EN_Q_L_016",
+      "section": "listening",
+      "part": 2,
+      "skill_tag": "detail",
+      "question_en": "What does Rachel offer the customer for the delay?",
+      "options": [
+        {
+          "id": "A",
+          "en": "A free laptop carrying case"
+        },
+        {
+          "id": "B",
+          "en": "Express overnight air shipping"
+        },
+        {
+          "id": "C",
+          "en": "A full refund of the shipping fee"
+        },
+        {
+          "id": "D",
+          "en": "A ten-dollar credit for future store purchases"
+        }
+      ],
+      "answer": "D",
+      "transcript": "Rachel: Good afternoon, TechDirect Customer Support. My name is Rachel. How can I help you today?\nMinh: Hi Rachel. I ordered a laptop five days ago, order number TD-4092, and it was supposed to arrive yesterday. The tracking page hasn't updated since Monday.\nRachel: I'm very sorry about that delay, sir. Let me check your order... Ah, I see the issue. Our courier tried to deliver it yesterday afternoon, but the package was flagged because the street number on your shipping label appears incomplete.\nMinh: Oh no! I typed 48 Nguyen Trai Street, Apartment 5B, when I checked out. Maybe the apartment number got cut off.\nRachel: Yes, only the street name is showing here. Let me update your full address in the system right away. Would you prefer redelivery tomorrow between nine and noon, or between two and five?\nMinh: Tomorrow afternoon between two and five works best, since I'll be at work in the morning.\nRachel: Done. And because of the inconvenience, I'm adding a ten-dollar store credit to your account.",
+      "explanation_vi": "Để xin lỗi vì sự bất tiện, Rachel cộng thêm khoản tín dụng mua sắm 10 đô la (ten-dollar store credit) vào tài khoản của Minh.",
+      "option_explanations": {
+        "A": "Sai: không tặng túi đựng laptop.",
+        "B": "Sai: không nhắc đến giao hàng đường hàng không qua đêm.",
+        "C": "Sai: không phải hoàn tiền phí vận chuyển.",
+        "D": "Đúng: Rachel tặng khoản tín dụng 10 đô la vào tài khoản cửa hàng."
+      },
+      "audited": true
+    },
+    {
+      "id": "EN_Q_L_017",
+      "section": "listening",
+      "part": 2,
+      "skill_tag": "detail",
+      "question_en": "When is the group presentation due?",
+      "options": [
+        {
+          "id": "A",
+          "en": "This Sunday night"
+        },
+        {
+          "id": "B",
+          "en": "Next Friday evening"
+        },
+        {
+          "id": "C",
+          "en": "Tomorrow before class"
+        },
+        {
+          "id": "D",
+          "en": "Next Wednesday"
+        }
+      ],
+      "answer": "D",
+      "transcript": "Elena: Hi Sam, glad we could meet after evening class. We only have until next Wednesday to prepare our twelve-minute presentation on renewable energy.\nSam: Right! Professor Park said each team member should speak for about four minutes, and then leave time for questions. How should we split the topics?\nElena: Well, I've already gathered strong statistics on solar power costs in Southeast Asia, so I can cover solar energy. Would you like to handle wind power or battery storage?\nSam: Let's go with battery storage. I read two great case studies last week about grid-scale batteries reducing blackouts. What about the introduction and conclusion?\nElena: I can open with a short two-minute overview of why fossil fuels are declining, and you can wrap up with policy recommendations at the end.\nSam: Sounds fair. Should we use the standard class slide template?\nElena: Yes, Professor Park specifically asked for dark text on a white background so it's readable from the back row. Let's upload our draft slides by Sunday night.",
+      "explanation_vi": "Elena mở đầu bằng câu nhắc rằng cả hai chỉ còn thời gian đến thứ Tư tuần sau (until next Wednesday) để chuẩn bị bài thuyết trình.",
+      "option_explanations": {
+        "A": "Sai: tối Chủ nhật là hạn hai bạn hẹn nhau tải bản nháp slide lên.",
+        "B": "Sai: không nhắc tới tối thứ Sáu tuần sau.",
+        "C": "Sai: không phải ngày mai trước giờ học.",
+        "D": "Đúng: hạn thuyết trình là thứ Tư tuần tới."
+      },
+      "audited": true
+    },
+    {
+      "id": "EN_Q_L_018",
+      "section": "listening",
+      "part": 2,
+      "skill_tag": "detail",
+      "question_en": "Which topic does Sam choose to focus on for his main section?",
+      "options": [
+        {
+          "id": "A",
+          "en": "Battery storage systems"
+        },
+        {
+          "id": "B",
+          "en": "Offshore wind power"
+        },
+        {
+          "id": "C",
+          "en": "Solar power costs in Southeast Asia"
+        },
+        {
+          "id": "D",
+          "en": "The decline of fossil fuels"
+        }
+      ],
+      "answer": "A",
+      "transcript": "Elena: Hi Sam, glad we could meet after evening class. We only have until next Wednesday to prepare our twelve-minute presentation on renewable energy.\nSam: Right! Professor Park said each team member should speak for about four minutes, and then leave time for questions. How should we split the topics?\nElena: Well, I've already gathered strong statistics on solar power costs in Southeast Asia, so I can cover solar energy. Would you like to handle wind power or battery storage?\nSam: Let's go with battery storage. I read two great case studies last week about grid-scale batteries reducing blackouts. What about the introduction and conclusion?\nElena: I can open with a short two-minute overview of why fossil fuels are declining, and you can wrap up with policy recommendations at the end.\nSam: Sounds fair. Should we use the standard class slide template?\nElena: Yes, Professor Park specifically asked for dark text on a white background so it's readable from the back row. Let's upload our draft slides by Sunday night.",
+      "explanation_vi": "Khi Elena hỏi Sam chọn điện gió hay lưu trữ pin, Sam chọn lưu trữ pin (Let's go with battery storage).",
+      "option_explanations": {
+        "A": "Đúng: Sam chọn trình bày về hệ thống lưu trữ pin.",
+        "B": "Sai: điện gió là phương án được gợi ý nhưng Sam không chọn.",
+        "C": "Sai: năng lượng mặt trời là phần của Elena.",
+        "D": "Sai: phần mở đầu về nhiên liệu hóa thạch suy giảm do Elena phụ trách."
+      },
+      "audited": true
+    },
+    {
+      "id": "EN_Q_L_019",
+      "section": "listening",
+      "part": 2,
+      "skill_tag": "detail",
+      "question_en": "Who will deliver the closing policy recommendations?",
+      "options": [
+        {
+          "id": "A",
+          "en": "Professor Park"
+        },
+        {
+          "id": "B",
+          "en": "Elena"
+        },
+        {
+          "id": "C",
+          "en": "Sam"
+        },
+        {
+          "id": "D",
+          "en": "Both speakers together"
+        }
+      ],
+      "answer": "C",
+      "transcript": "Elena: Hi Sam, glad we could meet after evening class. We only have until next Wednesday to prepare our twelve-minute presentation on renewable energy.\nSam: Right! Professor Park said each team member should speak for about four minutes, and then leave time for questions. How should we split the topics?\nElena: Well, I've already gathered strong statistics on solar power costs in Southeast Asia, so I can cover solar energy. Would you like to handle wind power or battery storage?\nSam: Let's go with battery storage. I read two great case studies last week about grid-scale batteries reducing blackouts. What about the introduction and conclusion?\nElena: I can open with a short two-minute overview of why fossil fuels are declining, and you can wrap up with policy recommendations at the end.\nSam: Sounds fair. Should we use the standard class slide template?\nElena: Yes, Professor Park specifically asked for dark text on a white background so it's readable from the back row. Let's upload our draft slides by Sunday night.",
+      "explanation_vi": "Elena đề xuất mình sẽ nói phần mở đầu còn Sam sẽ kết bài bằng các khuyến nghị chính sách (you can wrap up with policy recommendations at the end), và Sam đồng ý.",
+      "option_explanations": {
+        "A": "Sai: Giáo sư Park là giảng viên giao bài, không thuyết trình.",
+        "B": "Sai: Elena phụ trách phần mở đầu.",
+        "C": "Đúng: Sam đảm nhận phần kết thúc với các khuyến nghị chính sách.",
+        "D": "Sai: phần kết được giao riêng cho Sam."
+      },
+      "audited": true
+    },
+    {
+      "id": "EN_Q_L_020",
+      "section": "listening",
+      "part": 2,
+      "skill_tag": "detail",
+      "question_en": "What slide design requirement did Professor Park specify?",
+      "options": [
+        {
+          "id": "A",
+          "en": "Including at least two video clips on the slides"
+        },
+        {
+          "id": "B",
+          "en": "Using dark text against a white background"
+        },
+        {
+          "id": "C",
+          "en": "Limiting the presentation to four slides total"
+        },
+        {
+          "id": "D",
+          "en": "Using a colorful custom template instead of the class one"
+        }
+      ],
+      "answer": "B",
+      "transcript": "Elena: Hi Sam, glad we could meet after evening class. We only have until next Wednesday to prepare our twelve-minute presentation on renewable energy.\nSam: Right! Professor Park said each team member should speak for about four minutes, and then leave time for questions. How should we split the topics?\nElena: Well, I've already gathered strong statistics on solar power costs in Southeast Asia, so I can cover solar energy. Would you like to handle wind power or battery storage?\nSam: Let's go with battery storage. I read two great case studies last week about grid-scale batteries reducing blackouts. What about the introduction and conclusion?\nElena: I can open with a short two-minute overview of why fossil fuels are declining, and you can wrap up with policy recommendations at the end.\nSam: Sounds fair. Should we use the standard class slide template?\nElena: Yes, Professor Park specifically asked for dark text on a white background so it's readable from the back row. Let's upload our draft slides by Sunday night.",
+      "explanation_vi": "Elena nhắc rằng Giáo sư Park yêu cầu dùng mẫu slide chuẩn với chữ tối trên nền trắng (dark text on a white background) để hàng ghế sau dễ đọc.",
+      "option_explanations": {
+        "A": "Sai: không có yêu cầu chèn video clip.",
+        "B": "Đúng: dùng chữ màu tối trên nền trắng.",
+        "C": "Sai: 4 phút là thời lượng nói mỗi người, không phải giới hạn 4 slide.",
+        "D": "Sai: hai bạn thống nhất dùng mẫu slide chuẩn của lớp."
+      },
+      "audited": true
+    },
+    {
+      "id": "EN_Q_L_021",
+      "section": "listening",
+      "part": 3,
+      "skill_tag": "main_idea",
+      "question_en": "What is the main purpose of this talk?",
+      "options": [
+        {
+          "id": "A",
+          "en": "To recommend the best brand of ergonomic office chairs"
+        },
+        {
+          "id": "B",
+          "en": "To explain practical ways to reduce physical and eye strain at a computer desk"
+        },
+        {
+          "id": "C",
+          "en": "To warn employees against working more than six hours a day"
+        },
+        {
+          "id": "D",
+          "en": "To demonstrate stretches for outdoor running injuries"
+        }
+      ],
+      "answer": "B",
+      "transcript": "Good morning, everyone, and thank you for joining today's workplace wellness talk. If you spend six to eight hours a day in front of a computer, small adjustments to your desk setup can prevent long-term neck, back, and eye strain. Let's start with your chair and desk height. Adjust your chair so your feet rest flat on the floor and your knees form roughly a ninety-degree angle. Your elbows should stay close to your sides when typing, rather than reaching forward toward the keyboard. Next, check your monitor position. The top edge of your screen should sit at or slightly below eye level, about an arm's length away. Placing a screen too high forces your chin upward and tightens your shoulder muscles. Finally, protect your vision using the simple twenty-twenty-twenty rule: every twenty minutes, look away from your screen at an object at least twenty feet—or six meters—away for twenty seconds. Blinking consciously during these short breaks also keeps your eyes moist. Remember, even the most expensive ergonomic chair cannot replace movement, so try standing up to stretch or walk for two minutes every hour.",
+      "explanation_vi": "Bài nói chia sẻ những điều chỉnh đơn giản về tư thế ngồi, độ cao màn hình và cách nghỉ mắt để phòng tránh đau cổ, đau lưng và mỏi mắt khi làm việc với máy tính.",
+      "option_explanations": {
+        "A": "Sai: bài nói không quảng cáo thương hiệu ghế nào.",
+        "B": "Đúng: trình bày các cách thực tế để giảm mỏi cơ thể và mỏi mắt tại bàn máy tính.",
+        "C": "Sai: diễn giả chỉ nêu thực tế nhiều người làm 6–8 tiếng mỗi ngày, không cấm làm việc.",
+        "D": "Sai: nội dung nói về môi trường văn phòng, không phải chấn thương chạy bộ."
+      },
+      "audited": true
+    },
+    {
+      "id": "EN_Q_L_022",
+      "section": "listening",
+      "part": 3,
+      "skill_tag": "detail",
+      "question_en": "According to the speaker, how should your legs be positioned while seated?",
+      "options": [
+        {
+          "id": "A",
+          "en": "Crossed comfortably under the desk"
+        },
+        {
+          "id": "B",
+          "en": "Stretched straight out onto a footrest"
+        },
+        {
+          "id": "C",
+          "en": "Raised slightly above hip level"
+        },
+        {
+          "id": "D",
+          "en": "With feet flat on the floor and knees at about ninety degrees"
+        }
+      ],
+      "answer": "D",
+      "transcript": "Good morning, everyone, and thank you for joining today's workplace wellness talk. If you spend six to eight hours a day in front of a computer, small adjustments to your desk setup can prevent long-term neck, back, and eye strain. Let's start with your chair and desk height. Adjust your chair so your feet rest flat on the floor and your knees form roughly a ninety-degree angle. Your elbows should stay close to your sides when typing, rather than reaching forward toward the keyboard. Next, check your monitor position. The top edge of your screen should sit at or slightly below eye level, about an arm's length away. Placing a screen too high forces your chin upward and tightens your shoulder muscles. Finally, protect your vision using the simple twenty-twenty-twenty rule: every twenty minutes, look away from your screen at an object at least twenty feet—or six meters—away for twenty seconds. Blinking consciously during these short breaks also keeps your eyes moist. Remember, even the most expensive ergonomic chair cannot replace movement, so try standing up to stretch or walk for two minutes every hour.",
+      "explanation_vi": "Diễn giả hướng dẫn điều chỉnh ghế sao cho bàn chân đặt phẳng trên sàn và đầu gối tạo góc khoảng 90 độ (feet rest flat on the floor and your knees form roughly a ninety-degree angle).",
+      "option_explanations": {
+        "A": "Sai: không khuyên bắt chéo chân dưới bàn.",
+        "B": "Sai: không nói duỗi thẳng chân lên gác chân.",
+        "C": "Sai: không khuyên nâng đầu gối cao hơn hông.",
+        "D": "Đúng: bàn chân đặt phẳng trên sàn và đầu gối gập góc khoảng 90 độ."
+      },
+      "audited": true
+    },
+    {
+      "id": "EN_Q_L_023",
+      "section": "listening",
+      "part": 3,
+      "skill_tag": "detail",
+      "question_en": "What problem can happen if a computer monitor is positioned too high?",
+      "options": [
+        {
+          "id": "A",
+          "en": "It tilts the chin up and causes shoulder tension."
+        },
+        {
+          "id": "B",
+          "en": "It forces the user's elbows too close to the sides."
+        },
+        {
+          "id": "C",
+          "en": "It reduces the brightness of the screen."
+        },
+        {
+          "id": "D",
+          "en": "It makes typing speed drop noticeably."
+        }
+      ],
+      "answer": "A",
+      "transcript": "Good morning, everyone, and thank you for joining today's workplace wellness talk. If you spend six to eight hours a day in front of a computer, small adjustments to your desk setup can prevent long-term neck, back, and eye strain. Let's start with your chair and desk height. Adjust your chair so your feet rest flat on the floor and your knees form roughly a ninety-degree angle. Your elbows should stay close to your sides when typing, rather than reaching forward toward the keyboard. Next, check your monitor position. The top edge of your screen should sit at or slightly below eye level, about an arm's length away. Placing a screen too high forces your chin upward and tightens your shoulder muscles. Finally, protect your vision using the simple twenty-twenty-twenty rule: every twenty minutes, look away from your screen at an object at least twenty feet—or six meters—away for twenty seconds. Blinking consciously during these short breaks also keeps your eyes moist. Remember, even the most expensive ergonomic chair cannot replace movement, so try standing up to stretch or walk for two minutes every hour.",
+      "explanation_vi": "Bài nói nêu rõ đặt màn hình quá cao sẽ khiến cằm phải ngẩng lên và làm căng cứng cơ vai (forces your chin upward and tightens your shoulder muscles).",
+      "option_explanations": {
+        "A": "Đúng: làm cằm ngẩng lên và gây căng cơ vai.",
+        "B": "Sai: giữ khuỷu tay sát hông là tư thế đúng khi gõ phím, không phải hậu quả của màn hình cao.",
+        "C": "Sai: không liên quan đến độ sáng màn hình.",
+        "D": "Sai: bài nói không đề cập đến tốc độ gõ phím."
+      },
+      "audited": true
+    },
+    {
+      "id": "EN_Q_L_024",
+      "section": "listening",
+      "part": 3,
+      "skill_tag": "detail",
+      "question_en": "In the twenty-twenty-twenty rule, what should you do every twenty minutes?",
+      "options": [
+        {
+          "id": "A",
+          "en": "Close your eyes tightly for twenty seconds"
+        },
+        {
+          "id": "B",
+          "en": "Walk around the office for twenty steps"
+        },
+        {
+          "id": "C",
+          "en": "Look at something twenty feet away for twenty seconds"
+        },
+        {
+          "id": "D",
+          "en": "Drink a glass of water and adjust your chair"
+        }
+      ],
+      "answer": "C",
+      "transcript": "Good morning, everyone, and thank you for joining today's workplace wellness talk. If you spend six to eight hours a day in front of a computer, small adjustments to your desk setup can prevent long-term neck, back, and eye strain. Let's start with your chair and desk height. Adjust your chair so your feet rest flat on the floor and your knees form roughly a ninety-degree angle. Your elbows should stay close to your sides when typing, rather than reaching forward toward the keyboard. Next, check your monitor position. The top edge of your screen should sit at or slightly below eye level, about an arm's length away. Placing a screen too high forces your chin upward and tightens your shoulder muscles. Finally, protect your vision using the simple twenty-twenty-twenty rule: every twenty minutes, look away from your screen at an object at least twenty feet—or six meters—away for twenty seconds. Blinking consciously during these short breaks also keeps your eyes moist. Remember, even the most expensive ergonomic chair cannot replace movement, so try standing up to stretch or walk for two minutes every hour.",
+      "explanation_vi": "Quy tắc 20-20-20 yêu cầu cứ sau 20 phút lại nhìn ra xa khỏi màn hình vào một vật cách ít nhất 20 feet (6 mét) trong vòng 20 giây.",
+      "option_explanations": {
+        "A": "Sai: bài nói khuyên chớp mắt có ý thức chứ không nhắm chặt mắt.",
+        "B": "Sai: không có quy định đi 20 bước mỗi 20 phút.",
+        "C": "Đúng: nhìn một vật cách 20 feet trong 20 giây.",
+        "D": "Sai: uống nước và chỉnh ghế không nằm trong quy tắc 20-20-20."
+      },
+      "audited": true
+    },
+    {
+      "id": "EN_Q_L_025",
+      "section": "listening",
+      "part": 3,
+      "skill_tag": "inference",
+      "question_en": "What does the speaker emphasize at the end of the talk?",
+      "options": [
+        {
+          "id": "A",
+          "en": "Buying an expensive chair solves all back problems."
+        },
+        {
+          "id": "B",
+          "en": "Regular movement and short hourly breaks remain essential."
+        },
+        {
+          "id": "C",
+          "en": "Standing desks are always better than sitting desks."
+        },
+        {
+          "id": "D",
+          "en": "Eye drops are more effective than blinking during breaks."
+        }
+      ],
+      "answer": "B",
+      "transcript": "Good morning, everyone, and thank you for joining today's workplace wellness talk. If you spend six to eight hours a day in front of a computer, small adjustments to your desk setup can prevent long-term neck, back, and eye strain. Let's start with your chair and desk height. Adjust your chair so your feet rest flat on the floor and your knees form roughly a ninety-degree angle. Your elbows should stay close to your sides when typing, rather than reaching forward toward the keyboard. Next, check your monitor position. The top edge of your screen should sit at or slightly below eye level, about an arm's length away. Placing a screen too high forces your chin upward and tightens your shoulder muscles. Finally, protect your vision using the simple twenty-twenty-twenty rule: every twenty minutes, look away from your screen at an object at least twenty feet—or six meters—away for twenty seconds. Blinking consciously during these short breaks also keeps your eyes moist. Remember, even the most expensive ergonomic chair cannot replace movement, so try standing up to stretch or walk for two minutes every hour.",
+      "explanation_vi": "Câu kết của diễn giả nhấn mạnh rằng dù ghế công thái học đắt tiền đến đâu cũng không thể thay thế vận động, nên cần đứng dậy vươn vai hoặc đi lại 2 phút mỗi giờ.",
+      "option_explanations": {
+        "A": "Sai: ngược lại, diễn giả khẳng định ghế đắt tiền không thể thay thế việc vận động.",
+        "B": "Đúng: vận động thường xuyên và nghỉ ngắn mỗi giờ là điều không thể thiếu.",
+        "C": "Sai: bài nói không so sánh bàn đứng với bàn ngồi.",
+        "D": "Sai: không đề cập đến thuốc nhỏ mắt."
+      },
+      "audited": true
+    },
+    {
+      "id": "EN_Q_L_026",
+      "section": "listening",
+      "part": 3,
+      "skill_tag": "detail",
+      "question_en": "Why did Amsterdam's 1965 public bicycle experiment fail?",
+      "options": [
+        {
+          "id": "A",
+          "en": "The bicycles were too expensive for residents to rent."
+        },
+        {
+          "id": "B",
+          "en": "City officials banned bicycles from downtown streets."
+        },
+        {
+          "id": "C",
+          "en": "Most bicycles were stolen or damaged due to a lack of tracking."
+        },
+        {
+          "id": "D",
+          "en": "Smartphone apps were not reliable enough in the 1960s."
+        }
+      ],
+      "answer": "C",
+      "transcript": "In today's urban planning seminar, we'll examine how city bike-sharing programs evolved from a small experiment into a global transport solution. The earliest public bike program began in Amsterdam in 1965, when activists painted fifty bicycles white and left them unlocked around the city for anyone to borrow. Unfortunately, without tracking or user registration, most of those bikes were quickly stolen or damaged. Bike sharing only became practical in the late nineteen-nineties, when cities like Copenhagen introduced coin-deposit docks, and later smart-card stations in the mid-2000s. Today, modern systems use smartphone apps and GPS locks, allowing commuters to pick up a bike near a train station and drop it off close to their office. Research shows that bike sharing offers two major urban benefits. First, it solves the 'last-mile problem'—helping residents bridge the short gap between transit stops and final destinations without driving. Second, replacing even short car trips reduces traffic congestion and lowers street-level air pollution. However, city planners still face challenges, especially balancing bike supply during morning rush hour when riders all travel from residential neighborhoods into downtown districts. Therefore, many successful cities pair bike-sharing networks with protected bike lanes to keep new riders safe.",
+      "explanation_vi": "Bài giảng cho biết thí nghiệm năm 1965 ở Amsterdam để xe không khóa và không có đăng ký hay theo dõi nên phần lớn xe nhanh chóng bị mất cắp hoặc hư hỏng.",
+      "option_explanations": {
+        "A": "Sai: xe được để miễn phí cho bất kỳ ai mượn.",
+        "B": "Sai: chính quyền không cấm xe đạp trong bài nói.",
+        "C": "Đúng: thiếu theo dõi và đăng ký khiến phần lớn xe bị trộm hoặc hỏng.",
+        "D": "Sai: ứng dụng điện thoại thông minh thuộc về hệ thống hiện đại ngày nay."
+      },
+      "audited": true
+    },
+    {
+      "id": "EN_Q_L_027",
+      "section": "listening",
+      "part": 3,
+      "skill_tag": "detail",
+      "question_en": "What innovation made bike sharing practical in the late 1990s?",
+      "options": [
+        {
+          "id": "A",
+          "en": "Coin-deposit docking stations"
+        },
+        {
+          "id": "B",
+          "en": "Free unlocked white bicycles"
+        },
+        {
+          "id": "C",
+          "en": "Electric-assist mountain bikes"
+        },
+        {
+          "id": "D",
+          "en": "Automatic credit card kiosks on buses"
+        }
+      ],
+      "answer": "A",
+      "transcript": "In today's urban planning seminar, we'll examine how city bike-sharing programs evolved from a small experiment into a global transport solution. The earliest public bike program began in Amsterdam in 1965, when activists painted fifty bicycles white and left them unlocked around the city for anyone to borrow. Unfortunately, without tracking or user registration, most of those bikes were quickly stolen or damaged. Bike sharing only became practical in the late nineteen-nineties, when cities like Copenhagen introduced coin-deposit docks, and later smart-card stations in the mid-2000s. Today, modern systems use smartphone apps and GPS locks, allowing commuters to pick up a bike near a train station and drop it off close to their office. Research shows that bike sharing offers two major urban benefits. First, it solves the 'last-mile problem'—helping residents bridge the short gap between transit stops and final destinations without driving. Second, replacing even short car trips reduces traffic congestion and lowers street-level air pollution. However, city planners still face challenges, especially balancing bike supply during morning rush hour when riders all travel from residential neighborhoods into downtown districts. Therefore, many successful cities pair bike-sharing networks with protected bike lanes to keep new riders safe.",
+      "explanation_vi": "Cuối thập niên 1990, mô hình chia sẻ xe đạp mới trở nên khả thi khi các thành phố như Copenhagen đưa vào sử dụng trạm khóa đặt cọc bằng tiền xu (coin-deposit docks).",
+      "option_explanations": {
+        "A": "Đúng: trạm khóa xe đặt cọc bằng tiền xu vào cuối những năm 1990.",
+        "B": "Sai: xe đạp trắng không khóa là mô hình thất bại năm 1965.",
+        "C": "Sai: không đề cập đến xe đạp leo núi trợ lực điện.",
+        "D": "Sai: không nhắc đến ki-ốt thẻ tín dụng trên xe buýt."
+      },
+      "audited": true
+    },
+    {
+      "id": "EN_Q_L_028",
+      "section": "listening",
+      "part": 3,
+      "skill_tag": "vocabulary",
+      "question_en": "In the talk, what does the 'last-mile problem' refer to?",
+      "options": [
+        {
+          "id": "A",
+          "en": "The high cost of repairing worn-out bicycle tires"
+        },
+        {
+          "id": "B",
+          "en": "Long-distance highway commutes between neighboring cities"
+        },
+        {
+          "id": "C",
+          "en": "Waiting in line at busy train ticket counters"
+        },
+        {
+          "id": "D",
+          "en": "Traveling the short distance between a transit stop and a final destination"
+        }
+      ],
+      "answer": "D",
+      "transcript": "In today's urban planning seminar, we'll examine how city bike-sharing programs evolved from a small experiment into a global transport solution. The earliest public bike program began in Amsterdam in 1965, when activists painted fifty bicycles white and left them unlocked around the city for anyone to borrow. Unfortunately, without tracking or user registration, most of those bikes were quickly stolen or damaged. Bike sharing only became practical in the late nineteen-nineties, when cities like Copenhagen introduced coin-deposit docks, and later smart-card stations in the mid-2000s. Today, modern systems use smartphone apps and GPS locks, allowing commuters to pick up a bike near a train station and drop it off close to their office. Research shows that bike sharing offers two major urban benefits. First, it solves the 'last-mile problem'—helping residents bridge the short gap between transit stops and final destinations without driving. Second, replacing even short car trips reduces traffic congestion and lowers street-level air pollution. However, city planners still face challenges, especially balancing bike supply during morning rush hour when riders all travel from residential neighborhoods into downtown districts. Therefore, many successful cities pair bike-sharing networks with protected bike lanes to keep new riders safe.",
+      "explanation_vi": "Diễn giả định nghĩa trực tiếp 'last-mile problem' là việc nối khoảng cách ngắn giữa trạm giao thông công cộng và điểm đến cuối cùng mà không cần lái ô tô.",
+      "option_explanations": {
+        "A": "Sai: không liên quan đến chi phí sửa lốp xe.",
+        "B": "Sai: đây là chặng ngắn trong thành phố, không phải đi đường dài liên tỉnh.",
+        "C": "Sai: không nói về việc xếp hàng mua vé tàu.",
+        "D": "Đúng: di chuyển quãng ngắn từ điểm dừng phương tiện công cộng tới nơi cần đến."
+      },
+      "audited": true
+    },
+    {
+      "id": "EN_Q_L_029",
+      "section": "listening",
+      "part": 3,
+      "skill_tag": "detail",
+      "question_en": "What operational challenge do city planners still struggle with?",
+      "options": [
+        {
+          "id": "A",
+          "en": "Persuading commuters to download GPS apps"
+        },
+        {
+          "id": "B",
+          "en": "Keeping enough bikes available across neighborhoods during rush hour"
+        },
+        {
+          "id": "C",
+          "en": "Finding enough white paint for city bicycles"
+        },
+        {
+          "id": "D",
+          "en": "Reducing the speed of downtown trains"
+        }
+      ],
+      "answer": "B",
+      "transcript": "In today's urban planning seminar, we'll examine how city bike-sharing programs evolved from a small experiment into a global transport solution. The earliest public bike program began in Amsterdam in 1965, when activists painted fifty bicycles white and left them unlocked around the city for anyone to borrow. Unfortunately, without tracking or user registration, most of those bikes were quickly stolen or damaged. Bike sharing only became practical in the late nineteen-nineties, when cities like Copenhagen introduced coin-deposit docks, and later smart-card stations in the mid-2000s. Today, modern systems use smartphone apps and GPS locks, allowing commuters to pick up a bike near a train station and drop it off close to their office. Research shows that bike sharing offers two major urban benefits. First, it solves the 'last-mile problem'—helping residents bridge the short gap between transit stops and final destinations without driving. Second, replacing even short car trips reduces traffic congestion and lowers street-level air pollution. However, city planners still face challenges, especially balancing bike supply during morning rush hour when riders all travel from residential neighborhoods into downtown districts. Therefore, many successful cities pair bike-sharing networks with protected bike lanes to keep new riders safe.",
+      "explanation_vi": "Thách thức được nêu là việc cân bằng nguồn cung xe đạp vào giờ cao điểm sáng khi mọi người đều đi một chiều từ khu dân cư vào trung tâm.",
+      "option_explanations": {
+        "A": "Sai: không nói người dân ngại tải ứng dụng GPS.",
+        "B": "Đúng: khó khăn là cân bằng lượng xe có sẵn giữa các khu vực trong giờ cao điểm.",
+        "C": "Sai: chi tiết sơn trắng chỉ xuất hiện ở thí nghiệm năm 1965.",
+        "D": "Sai: không nhắc đến tốc độ tàu hỏa nội đô."
+      },
+      "audited": true
+    },
+    {
+      "id": "EN_Q_L_030",
+      "section": "listening",
+      "part": 3,
+      "skill_tag": "detail",
+      "question_en": "What do successful cities often build alongside bike-sharing programs?",
+      "options": [
+        {
+          "id": "A",
+          "en": "Protected lanes specifically for cyclists"
+        },
+        {
+          "id": "B",
+          "en": "Underground parking garages for scooters"
+        },
+        {
+          "id": "C",
+          "en": "Free public repair shops at train stations"
+        },
+        {
+          "id": "D",
+          "en": "Wider highway lanes for delivery trucks"
+        }
+      ],
+      "answer": "A",
+      "transcript": "In today's urban planning seminar, we'll examine how city bike-sharing programs evolved from a small experiment into a global transport solution. The earliest public bike program began in Amsterdam in 1965, when activists painted fifty bicycles white and left them unlocked around the city for anyone to borrow. Unfortunately, without tracking or user registration, most of those bikes were quickly stolen or damaged. Bike sharing only became practical in the late nineteen-nineties, when cities like Copenhagen introduced coin-deposit docks, and later smart-card stations in the mid-2000s. Today, modern systems use smartphone apps and GPS locks, allowing commuters to pick up a bike near a train station and drop it off close to their office. Research shows that bike sharing offers two major urban benefits. First, it solves the 'last-mile problem'—helping residents bridge the short gap between transit stops and final destinations without driving. Second, replacing even short car trips reduces traffic congestion and lowers street-level air pollution. However, city planners still face challenges, especially balancing bike supply during morning rush hour when riders all travel from residential neighborhoods into downtown districts. Therefore, many successful cities pair bike-sharing networks with protected bike lanes to keep new riders safe.",
+      "explanation_vi": "Câu cuối bài giảng nói rằng nhiều thành phố thành công kết hợp mạng lưới xe đạp công cộng với làn đường riêng có rào bảo vệ cho xe đạp (protected bike lanes) để giữ an toàn cho người mới đi.",
+      "option_explanations": {
+        "A": "Đúng: làn đường bảo vệ dành riêng cho người đi xe đạp.",
+        "B": "Sai: không nhắc đến bãi đỗ xe máy ngầm.",
+        "C": "Sai: không nói tới tiệm sửa xe miễn phí tại ga tàu.",
+        "D": "Sai: không liên quan đến làn đường cho xe tải giao hàng."
+      },
+      "audited": true
+    },
+    {
+      "id": "EN_Q_L_031",
+      "section": "listening",
+      "part": 3,
+      "skill_tag": "main_idea",
+      "question_en": "According to the speaker, what is the main reason many adult learners struggle with vocabulary?",
+      "options": [
+        {
+          "id": "A",
+          "en": "Adult brains naturally lose the ability to store new words."
+        },
+        {
+          "id": "B",
+          "en": "Language textbooks contain too many technical terms."
+        },
+        {
+          "id": "C",
+          "en": "Fifty flashcards is too small a goal for one week."
+        },
+        {
+          "id": "D",
+          "en": "They use ineffective study habits rather than having a weaker memory."
+        }
+      ],
+      "answer": "D",
+      "transcript": "Welcome back to our adult learning workshop. Many adults worry that learning vocabulary in a new language becomes harder after college, yet cognitive science shows the real problem is usually how we study, not our age. Most learners rely on cramming—reviewing fifty flashcards in one long Sunday session and then ignoring them all week. While cramming creates an illusion of quick progress, memory research dating back to Hermann Ebbinghaus proves that we forget most newly learned words within forty-eight hours unless we review them at strategic intervals. This technique is called spaced repetition. Instead of studying a word ten times in one evening, you review it after one day, then three days, then one week, and finally a month. Each time you struggle slightly to recall a word before seeing the answer, your brain strengthens the neural pathway. Even better, combine spaced repetition with context: write a short personal sentence using the new word, or say it aloud rather than silently reading a translation list. Just fifteen minutes of focused daily review consistently outperforms two hours of weekend cramming. Start small with ten new words a day, and let consistency do the heavy lifting.",
+      "explanation_vi": "Diễn giả khẳng định khoa học nhận thức cho thấy vấn đề thực sự nằm ở cách học (thói quen học nhồi nhét) chứ không phải do tuổi tác hay trí nhớ kém đi.",
+      "option_explanations": {
+        "A": "Sai: diễn giả bác bỏ suy nghĩ rằng tuổi tác làm mất khả năng ghi nhớ từ vựng.",
+        "B": "Sai: bài nói không bàn về giáo trình nhiều thuật ngữ.",
+        "C": "Sai: 50 thẻ học dồn vào Chủ nhật là ví dụ cho việc học nhồi nhét, không phải mục tiêu quá nhỏ.",
+        "D": "Đúng: vấn đề nằm ở phương pháp học kém hiệu quả chứ không phải trí nhớ yếu."
+      },
+      "audited": true
+    },
+    {
+      "id": "EN_Q_L_032",
+      "section": "listening",
+      "part": 3,
+      "skill_tag": "detail",
+      "question_en": "What happens when learners rely on weekend cramming?",
+      "options": [
+        {
+          "id": "A",
+          "en": "They remember all fifty words permanently after one session."
+        },
+        {
+          "id": "B",
+          "en": "They improve their pronunciation faster than daily learners."
+        },
+        {
+          "id": "C",
+          "en": "They forget most of the words within two days."
+        },
+        {
+          "id": "D",
+          "en": "They feel discouraged and stop reading translation lists."
+        }
+      ],
+      "answer": "C",
+      "transcript": "Welcome back to our adult learning workshop. Many adults worry that learning vocabulary in a new language becomes harder after college, yet cognitive science shows the real problem is usually how we study, not our age. Most learners rely on cramming—reviewing fifty flashcards in one long Sunday session and then ignoring them all week. While cramming creates an illusion of quick progress, memory research dating back to Hermann Ebbinghaus proves that we forget most newly learned words within forty-eight hours unless we review them at strategic intervals. This technique is called spaced repetition. Instead of studying a word ten times in one evening, you review it after one day, then three days, then one week, and finally a month. Each time you struggle slightly to recall a word before seeing the answer, your brain strengthens the neural pathway. Even better, combine spaced repetition with context: write a short personal sentence using the new word, or say it aloud rather than silently reading a translation list. Just fifteen minutes of focused daily review consistently outperforms two hours of weekend cramming. Start small with ten new words a day, and let consistency do the heavy lifting.",
+      "explanation_vi": "Nghiên cứu trí nhớ của Hermann Ebbinghaus cho thấy nếu học nhồi nhét mà không ôn lại theo khoảng cách hợp lý, người học sẽ quên hầu hết từ mới trong vòng 48 giờ (tức 2 ngày).",
+      "option_explanations": {
+        "A": "Sai: học nhồi nhét chỉ tạo ảo giác tiến bộ nhanh chứ không nhớ vĩnh viễn.",
+        "B": "Sai: không nói học cuối tuần giúp phát âm tốt hơn.",
+        "C": "Đúng: quên phần lớn từ mới trong vòng 48 giờ (hai ngày).",
+        "D": "Sai: bài nói không nêu kết quả này."
+      },
+      "audited": true
+    },
+    {
+      "id": "EN_Q_L_033",
+      "section": "listening",
+      "part": 3,
+      "skill_tag": "detail",
+      "question_en": "How does spaced repetition schedule word reviews?",
+      "options": [
+        {
+          "id": "A",
+          "en": "Over gradually increasing gaps such as one day, three days, and a week"
+        },
+        {
+          "id": "B",
+          "en": "By repeating the same word ten times in a single evening"
+        },
+        {
+          "id": "C",
+          "en": "Only on weekends when learners have two free hours"
+        },
+        {
+          "id": "D",
+          "en": "Every hour until the learner passes a written exam"
+        }
+      ],
+      "answer": "A",
+      "transcript": "Welcome back to our adult learning workshop. Many adults worry that learning vocabulary in a new language becomes harder after college, yet cognitive science shows the real problem is usually how we study, not our age. Most learners rely on cramming—reviewing fifty flashcards in one long Sunday session and then ignoring them all week. While cramming creates an illusion of quick progress, memory research dating back to Hermann Ebbinghaus proves that we forget most newly learned words within forty-eight hours unless we review them at strategic intervals. This technique is called spaced repetition. Instead of studying a word ten times in one evening, you review it after one day, then three days, then one week, and finally a month. Each time you struggle slightly to recall a word before seeing the answer, your brain strengthens the neural pathway. Even better, combine spaced repetition with context: write a short personal sentence using the new word, or say it aloud rather than silently reading a translation list. Just fifteen minutes of focused daily review consistently outperforms two hours of weekend cramming. Start small with ten new words a day, and let consistency do the heavy lifting.",
+      "explanation_vi": "Kỹ thuật lặp lại ngắt quãng (spaced repetition) ôn lại từ theo các khoảng thời gian giãn dần: sau 1 ngày, rồi 3 ngày, 1 tuần và cuối cùng là 1 tháng.",
+      "option_explanations": {
+        "A": "Đúng: ôn lại theo khoảng cách tăng dần như 1 ngày, 3 ngày và 1 tuần.",
+        "B": "Sai: lặp lại 10 lần trong một buổi tối là điều diễn giả khuyên nên thay thế.",
+        "C": "Sai: học 2 tiếng vào cuối tuần là thói quen nhồi nhét không hiệu quả.",
+        "D": "Sai: không phải ôn mỗi giờ một lần để thi viết."
+      },
+      "audited": true
+    },
+    {
+      "id": "EN_Q_L_034",
+      "section": "listening",
+      "part": 3,
+      "skill_tag": "detail",
+      "question_en": "What additional habit does the speaker recommend alongside spaced repetition?",
+      "options": [
+        {
+          "id": "A",
+          "en": "Memorizing long lists of silent translations"
+        },
+        {
+          "id": "B",
+          "en": "Creating a personal sentence with the word or speaking it aloud"
+        },
+        {
+          "id": "C",
+          "en": "Studying for two uninterrupted hours every Sunday"
+        },
+        {
+          "id": "D",
+          "en": "Avoiding flashcards that feel slightly difficult to recall"
+        }
+      ],
+      "answer": "B",
+      "transcript": "Welcome back to our adult learning workshop. Many adults worry that learning vocabulary in a new language becomes harder after college, yet cognitive science shows the real problem is usually how we study, not our age. Most learners rely on cramming—reviewing fifty flashcards in one long Sunday session and then ignoring them all week. While cramming creates an illusion of quick progress, memory research dating back to Hermann Ebbinghaus proves that we forget most newly learned words within forty-eight hours unless we review them at strategic intervals. This technique is called spaced repetition. Instead of studying a word ten times in one evening, you review it after one day, then three days, then one week, and finally a month. Each time you struggle slightly to recall a word before seeing the answer, your brain strengthens the neural pathway. Even better, combine spaced repetition with context: write a short personal sentence using the new word, or say it aloud rather than silently reading a translation list. Just fifteen minutes of focused daily review consistently outperforms two hours of weekend cramming. Start small with ten new words a day, and let consistency do the heavy lifting.",
+      "explanation_vi": "Diễn giả khuyên kết hợp lặp lại ngắt quãng với ngữ cảnh bằng cách tự viết một câu ngắn gắn với bản thân hoặc đọc to từ đó lên (write a short personal sentence... or say it aloud).",
+      "option_explanations": {
+        "A": "Sai: diễn giả khuyên tránh chỉ đọc thầm danh sách dịch nghĩa.",
+        "B": "Đúng: đặt câu cá nhân với từ mới hoặc đọc to thành tiếng.",
+        "C": "Sai: học 2 tiếng liên tục ngày Chủ nhật là thói quen nhồi nhét.",
+        "D": "Sai: việc hơi gắng sức nhớ lại trước khi xem đáp án thực ra giúp củng cố đường dẫn thần kinh."
+      },
+      "audited": true
+    },
+    {
+      "id": "EN_Q_L_035",
+      "section": "listening",
+      "part": 3,
+      "skill_tag": "detail",
+      "question_en": "How much daily study time does the speaker suggest can beat two hours of weekend cramming?",
+      "options": [
+        {
+          "id": "A",
+          "en": "Five minutes twice a month"
+        },
+        {
+          "id": "B",
+          "en": "Forty-eight minutes every other day"
+        },
+        {
+          "id": "C",
+          "en": "Fifteen minutes of focused daily review"
+        },
+        {
+          "id": "D",
+          "en": "One full hour before bedtime"
+        }
+      ],
+      "answer": "C",
+      "transcript": "Welcome back to our adult learning workshop. Many adults worry that learning vocabulary in a new language becomes harder after college, yet cognitive science shows the real problem is usually how we study, not our age. Most learners rely on cramming—reviewing fifty flashcards in one long Sunday session and then ignoring them all week. While cramming creates an illusion of quick progress, memory research dating back to Hermann Ebbinghaus proves that we forget most newly learned words within forty-eight hours unless we review them at strategic intervals. This technique is called spaced repetition. Instead of studying a word ten times in one evening, you review it after one day, then three days, then one week, and finally a month. Each time you struggle slightly to recall a word before seeing the answer, your brain strengthens the neural pathway. Even better, combine spaced repetition with context: write a short personal sentence using the new word, or say it aloud rather than silently reading a translation list. Just fifteen minutes of focused daily review consistently outperforms two hours of weekend cramming. Start small with ten new words a day, and let consistency do the heavy lifting.",
+      "explanation_vi": "Bài nói khẳng định chỉ cần 15 phút ôn tập tập trung mỗi ngày (fifteen minutes of focused daily review) luôn hiệu quả hơn hai tiếng học nhồi nhét cuối tuần.",
+      "option_explanations": {
+        "A": "Sai: không có mốc 5 phút hai lần mỗi tháng.",
+        "B": "Sai: 48 là số giờ quên từ trong nghiên cứu, không phải 48 phút học.",
+        "C": "Đúng: 15 phút ôn tập tập trung hằng ngày.",
+        "D": "Sai: không đề cập đến một giờ trước khi đi ngủ."
+      },
+      "audited": true
+    },
+    {
+      "id": "EN_Q_R_001",
+      "section": "reading",
+      "part": 1,
+      "passage_id": "EN_P_01",
+      "skill_tag": "main_idea",
+      "question_en": "What is the main topic of the passage about software engineering teams?",
+      "options": [
+        {
+          "id": "A",
+          "en": "Why software engineers earn higher salaries when working from home"
+        },
+        {
+          "id": "B",
+          "en": "How remote and hybrid work models affect collaboration and how teams adapt"
+        },
+        {
+          "id": "C",
+          "en": "Which video conferencing tools are most popular among technology firms"
+        },
+        {
+          "id": "D",
+          "en": "Why companies are returning permanently to five-day office schedules"
+        }
+      ],
+      "answer": "B",
+      "explanation_vi": "Toàn bài viết phân tích những lợi ích, khó khăn phối hợp, thách thức hướng dẫn nhân sự mới của mô hình làm việc từ xa/kết hợp và cách các nhóm phần mềm thích nghi (tài liệu bất đồng bộ, buddy program, lịch hybrid).",
+      "option_explanations": {
+        "A": "Sai vì bài đọc không đề cập đến mức lương của kỹ sư phần mềm.",
+        "B": "Đúng vì cả bốn đoạn đều xoay quanh tác động của mô hình làm việc từ xa/kết hợp và giải pháp thích ứng của nhóm phần mềm.",
+        "C": "Sai vì bài đọc chỉ nhắc tới việc tránh quá nhiều cuộc gọi video, không so sánh công cụ họp trực tuyến.",
+        "D": "Sai vì đoạn [4] nói lịch hybrid (2–3 ngày ở văn phòng) là giải pháp dung hòa phổ biến, không phải quay lại hoàn toàn 5 ngày."
+      },
+      "audited": true
+    },
+    {
+      "id": "EN_Q_R_002",
+      "section": "reading",
+      "part": 1,
+      "passage_id": "EN_P_01",
+      "skill_tag": "negative_detail",
+      "question_en": "Which of the following is NOT mentioned in paragraph [1] as an effect of remote and hybrid work?",
+      "options": [
+        {
+          "id": "A",
+          "en": "Removing long daily commutes for employees"
+        },
+        {
+          "id": "B",
+          "en": "Enabling recruitment from broader geographic areas"
+        },
+        {
+          "id": "C",
+          "en": "Creating unexpected difficulties in team coordination"
+        },
+        {
+          "id": "D",
+          "en": "Lowering office electricity and heating expenses"
+        }
+      ],
+      "answer": "D",
+      "explanation_vi": "Đoạn [1] nhắc đến việc loại bỏ thời gian đi lại (A), tuyển nhân tài từ khu vực rộng hơn (B) và trục trặc phối hợp ngoài dự đoán (C). Chi phí điện và sưởi văn phòng (D) không được đề cập.",
+      "option_explanations": {
+        "A": "Có nêu ở đoạn [1]: 'eliminating long commutes'.",
+        "B": "Có nêu ở đoạn [1]: 'hire talent from wider regions'.",
+        "C": "Có nêu ở đoạn [1]: 'unexpected coordination friction'.",
+        "D": "Đúng (không được nhắc tới trong đoạn [1])."
+      },
+      "audited": true
+    },
+    {
+      "id": "EN_Q_R_003",
+      "section": "reading",
+      "part": 1,
+      "passage_id": "EN_P_01",
+      "skill_tag": "vocabulary",
+      "question_en": "The word \"aligned\" in paragraph [1] is closest in meaning to ______.",
+      "options": [
+        {
+          "id": "A",
+          "en": "coordinated"
+        },
+        {
+          "id": "B",
+          "en": "exhausted"
+        },
+        {
+          "id": "C",
+          "en": "isolated"
+        },
+        {
+          "id": "D",
+          "en": "replaced"
+        }
+      ],
+      "answer": "A",
+      "explanation_vi": "Trong đoạn [1], 'stay aligned' nói về việc các thành viên giữ sự đồng bộ, thống nhất với nhau trong công việc, gần nghĩa nhất với 'coordinated' (phối hợp đồng bộ).",
+      "option_explanations": {
+        "A": "Đúng: 'aligned' trong ngữ cảnh làm việc nhóm nghĩa là đồng bộ, phối hợp ăn ý ('coordinated').",
+        "B": "Sai: 'exhausted' nghĩa là kiệt sức (mô tả cuộc gọi video ở câu trước).",
+        "C": "Sai: 'isolated' nghĩa là bị cô lập.",
+        "D": "Sai: 'replaced' nghĩa là bị thay thế."
+      },
+      "audited": true
+    },
+    {
+      "id": "EN_Q_R_004",
+      "section": "reading",
+      "part": 1,
+      "passage_id": "EN_P_01",
+      "skill_tag": "detail",
+      "question_en": "According to paragraph [2], what happens when shared documentation is poorly maintained?",
+      "options": [
+        {
+          "id": "A",
+          "en": "Developers refuse to work across different time zones"
+        },
+        {
+          "id": "B",
+          "en": "Companies delete their internal wikis and return to paper notes"
+        },
+        {
+          "id": "C",
+          "en": "Team members have to interrupt each other to confirm basic details"
+        },
+        {
+          "id": "D",
+          "en": "Software bugs disappear automatically without live meetings"
+        }
+      ],
+      "answer": "C",
+      "explanation_vi": "Câu cuối đoạn [2] nêu rõ: 'poorly maintained notes quickly become outdated, forcing colleagues to interrupt one another to verify basic facts.'",
+      "option_explanations": {
+        "A": "Sai vì đoạn [2] không nói lập trình viên từ chối làm việc khác múi giờ.",
+        "B": "Sai vì bài đọc không đề cập đến việc xóa wiki hay quay lại ghi chú giấy.",
+        "C": "Đúng: ghi chú lỗi thời buộc đồng nghiệp phải làm phiền nhau để xác minh lại thông tin cơ bản.",
+        "D": "Sai vì lỗi phần mềm không thể tự biến mất."
+      },
+      "audited": true
+    },
+    {
+      "id": "EN_Q_R_005",
+      "section": "reading",
+      "part": 1,
+      "passage_id": "EN_P_01",
+      "skill_tag": "detail",
+      "question_en": "In paragraph [2], what condition helps developers perform deep coding tasks efficiently at home?",
+      "options": [
+        {
+          "id": "A",
+          "en": "Holding daily three-hour video discussions"
+        },
+        {
+          "id": "B",
+          "en": "Avoiding all written records of interface updates"
+        },
+        {
+          "id": "C",
+          "en": "Working strictly during the exact same office hours"
+        },
+        {
+          "id": "D",
+          "en": "Minimizing interruptions and keeping asynchronous documentation"
+        }
+      ],
+      "answer": "D",
+      "explanation_vi": "Câu đầu đoạn [2] nêu: 'when interruptions are kept low, provided their teams invest in asynchronous documentation.'",
+      "option_explanations": {
+        "A": "Sai vì đoạn [1] và [2] đều tránh việc họp video liên miên.",
+        "B": "Sai vì đoạn [2] khuyến khích ghi lại cập nhật giao diện trong wiki.",
+        "C": "Sai vì đoạn [2] nhấn mạnh kỹ sư ở các múi giờ khác nhau vẫn làm việc nhờ tài liệu.",
+        "D": "Đúng: ít bị gián đoạn kết hợp với đầu tư tài liệu bất đồng bộ."
+      },
+      "audited": true
+    },
+    {
+      "id": "EN_Q_R_006",
+      "section": "reading",
+      "part": 1,
+      "passage_id": "EN_P_01",
+      "skill_tag": "reference",
+      "question_en": "In the passage on software teams, the word \"they\" in paragraph [3] refers to ______.",
+      "options": [
+        {
+          "id": "A",
+          "en": "junior developers"
+        },
+        {
+          "id": "B",
+          "en": "casual conversations"
+        },
+        {
+          "id": "C",
+          "en": "foundational questions"
+        },
+        {
+          "id": "D",
+          "en": "technology firms"
+        }
+      ],
+      "answer": "A",
+      "explanation_vi": "Trong câu 'junior developers often feel hesitant to ask foundational questions because they worry that sending direct messages might disturb busy teammates', đại từ 'they' chỉ chủ ngữ 'junior developers'.",
+      "option_explanations": {
+        "A": "Đúng: 'junior developers' là người do dự hỏi và lo sợ làm phiền đồng đội.",
+        "B": "Sai: những cuộc trò chuyện ngẫu nhiên không thể lo lắng hay gửi tin nhắn.",
+        "C": "Sai: câu hỏi nền tảng là đối tượng được hỏi, không phải chủ thể cảm thấy lo lắng.",
+        "D": "Sai: 'technology firms' xuất hiện ở câu tiếp theo sau 'they'."
+      },
+      "audited": true
+    },
+    {
+      "id": "EN_Q_R_007",
+      "section": "reading",
+      "part": 1,
+      "passage_id": "EN_P_01",
+      "skill_tag": "vocabulary",
+      "question_en": "The word \"hesitant\" in paragraph [3] is closest in meaning to ______.",
+      "options": [
+        {
+          "id": "A",
+          "en": "confident"
+        },
+        {
+          "id": "B",
+          "en": "impatient"
+        },
+        {
+          "id": "C",
+          "en": "reluctant"
+        },
+        {
+          "id": "D",
+          "en": "grateful"
+        }
+      ],
+      "answer": "C",
+      "explanation_vi": "Trong đoạn [3], lập trình viên trẻ 'feel hesitant to ask foundational questions' vì sợ làm phiền người khác, nghĩa là ngần ngại, do dự ('reluctant').",
+      "option_explanations": {
+        "A": "Sai: 'confident' (tự tin) trái nghĩa với trạng thái ngại hỏi.",
+        "B": "Sai: 'impatient' nghĩa là thiếu kiên nhẫn.",
+        "C": "Đúng: 'reluctant' nghĩa là ngần ngại, do dự.",
+        "D": "Sai: 'grateful' nghĩa là biết ơn."
+      },
+      "audited": true
+    },
+    {
+      "id": "EN_Q_R_008",
+      "section": "reading",
+      "part": 1,
+      "passage_id": "EN_P_01",
+      "skill_tag": "purpose",
+      "question_en": "Why does the author mention \"buddy programs\" and \"predictable weekly office hours\" in paragraph [3]?",
+      "options": [
+        {
+          "id": "A",
+          "en": "To illustrate solutions companies use to help remote junior staff get support"
+        },
+        {
+          "id": "B",
+          "en": "To criticize managers who spend too little time writing code"
+        },
+        {
+          "id": "C",
+          "en": "To argue that junior programmers should never work from home"
+        },
+        {
+          "id": "D",
+          "en": "To prove that code reviews are unnecessary during in-office days"
+        }
+      ],
+      "answer": "A",
+      "explanation_vi": "Đoạn [3] bắt đầu cụm giải pháp bằng 'To close this gap, many technology firms now establish structured buddy programs, predictable weekly office hours...', nhằm minh họa cách công ty hỗ trợ nhân sự mới.",
+      "option_explanations": {
+        "A": "Đúng: đây là các biện pháp cụ thể để thu hẹp khoảng cách hướng dẫn cho nhân sự trẻ.",
+        "B": "Sai vì đoạn văn không chỉ trích quản lý.",
+        "C": "Sai vì tác giả không cấm nhân sự trẻ làm việc từ xa mà nêu cách hỗ trợ họ.",
+        "D": "Sai vì ngược lại, tác giả nhấn mạnh các buổi xem lại mã nguồn có hướng dẫn."
+      },
+      "audited": true
+    },
+    {
+      "id": "EN_Q_R_009",
+      "section": "reading",
+      "part": 1,
+      "passage_id": "EN_P_01",
+      "skill_tag": "inference",
+      "question_en": "What can be inferred from paragraph [4] about workplace policies for software teams?",
+      "options": [
+        {
+          "id": "A",
+          "en": "A single universal schedule works identically for every engineering team"
+        },
+        {
+          "id": "B",
+          "en": "Clear communication expectations matter alongside location flexibility"
+        },
+        {
+          "id": "C",
+          "en": "Hybrid workers always quit sooner than fully in-office employees"
+        },
+        {
+          "id": "D",
+          "en": "Remote focus days should never be combined with office collaboration days"
+        }
+      ],
+      "answer": "B",
+      "explanation_vi": "Đoạn [4] nêu: 'companies that pair flexible locations with explicit communication norms generally retain staff longer and maintain reliable software delivery', cho thấy quy chuẩn giao tiếp rõ ràng quan trọng song hành với tính linh hoạt địa điểm.",
+      "option_explanations": {
+        "A": "Sai vì đoạn [4] khẳng định 'no single policy suits every engineering group'.",
+        "B": "Đúng: sự linh hoạt cần đi kèm các quy chuẩn giao tiếp rõ ràng.",
+        "C": "Sai vì bài đọc nói công ty áp dụng hợp lý thường giữ chân nhân viên lâu hơn.",
+        "D": "Sai vì mô hình hybrid chính là sự kết hợp cả hai loại ngày này."
+      },
+      "audited": true
+    },
+    {
+      "id": "EN_Q_R_010",
+      "section": "reading",
+      "part": 1,
+      "passage_id": "EN_P_01",
+      "skill_tag": "detail",
+      "question_en": "According to paragraph [4], how is a typical hybrid schedule structured?",
+      "options": [
+        {
+          "id": "A",
+          "en": "One office day per month combined with weekend coding shifts"
+        },
+        {
+          "id": "B",
+          "en": "Five full days in the office followed by optional evening calls"
+        },
+        {
+          "id": "C",
+          "en": "Two or three in-office collaboration days paired with remote focus days"
+        },
+        {
+          "id": "D",
+          "en": "Alternate years spent working completely abroad and at headquarters"
+        }
+      ],
+      "answer": "C",
+      "explanation_vi": "Câu đầu đoạn [4] mô tả rõ: 'typically combining two or three collaborative days in the office with remote focus days'.",
+      "option_explanations": {
+        "A": "Sai: bài không nói mỗi tháng một ngày hay làm cuối tuần.",
+        "B": "Sai: không phải năm ngày ở văn phòng.",
+        "C": "Đúng: khớp chính xác thông tin trong đoạn [4].",
+        "D": "Sai: không đề cập việc luân phiên theo năm."
+      },
+      "audited": true
+    },
+    {
+      "id": "EN_Q_R_011",
+      "section": "reading",
+      "part": 2,
+      "passage_id": "EN_P_02",
+      "skill_tag": "main_idea",
+      "question_en": "What is the best title for the passage on micro-parks?",
+      "options": [
+        {
+          "id": "A",
+          "en": "Why Large Rural Farms Are Disappearing Near Modern Cities"
+        },
+        {
+          "id": "B",
+          "en": "Small Urban Green Spaces: Benefits and Community Care"
+        },
+        {
+          "id": "C",
+          "en": "How Tennis Courts Replace Public Parks in Crowded Districts"
+        },
+        {
+          "id": "D",
+          "en": "The History of Concrete Architecture in Summer Climates"
+        }
+      ],
+      "answer": "B",
+      "explanation_vi": "Bài đọc trình bày lý do xuất hiện công viên siêu nhỏ ở đô thị (đoạn [1]), lợi ích làm mát & thoát nước (đoạn [2]), lợi ích tinh thần & gắn kết cộng đồng (đoạn [3]) và cách cộng đồng cùng bảo trì (đoạn [4]).",
+      "option_explanations": {
+        "A": "Sai vì nông thôn chỉ được nhắc để so sánh nhiệt độ ở đoạn [1].",
+        "B": "Đúng: bao quát đầy đủ các lợi ích và việc chung tay chăm sóc không gian xanh nhỏ.",
+        "C": "Sai vì sân quần vợt chỉ được dùng để ví von kích thước nhỏ ở đoạn [2].",
+        "D": "Sai vì bê tông chỉ là nguyên nhân gây hiệu ứng đảo nhiệt, không phải lịch sử kiến trúc."
+      },
+      "audited": true
+    },
+    {
+      "id": "EN_Q_R_012",
+      "section": "reading",
+      "part": 2,
+      "passage_id": "EN_P_02",
+      "skill_tag": "detail",
+      "question_en": "According to paragraph [1], why do city planners turn small vacant lots into micro-parks?",
+      "options": [
+        {
+          "id": "A",
+          "en": "Dark rooftops reflect too much cold air onto asphalt streets"
+        },
+        {
+          "id": "B",
+          "en": "Rural residents refuse to visit major city parks during summer"
+        },
+        {
+          "id": "C",
+          "en": "Large open plots of land are rare and expensive in crowded districts"
+        },
+        {
+          "id": "D",
+          "en": "City laws forbid planting trees along wide sidewalks"
+        }
+      ],
+      "answer": "C",
+      "explanation_vi": "Đoạn [1] nêu rõ: 'Because large open plots of land are scarce and costly in crowded districts, urban planners are increasingly transforming narrow vacant lots, wide sidewalks, and neglected corners into micro-parks.'",
+      "option_explanations": {
+        "A": "Sai: mái nhà tối màu hấp thụ nhiệt và tỏa nhiệt chậm, không phản xạ khí lạnh.",
+        "B": "Sai: không đề cập cư dân nông thôn từ chối thăm công viên.",
+        "C": "Đúng: đất rộng vừa khan hiếm ('scarce') vừa đắt đỏ ('costly').",
+        "D": "Sai: ngược lại, vỉa hè rộng được biến thành không gian xanh."
+      },
+      "audited": true
+    },
+    {
+      "id": "EN_Q_R_013",
+      "section": "reading",
+      "part": 2,
+      "passage_id": "EN_P_02",
+      "skill_tag": "vocabulary",
+      "question_en": "The word \"scarce\" in paragraph [1] is closest in meaning to ______.",
+      "options": [
+        {
+          "id": "A",
+          "en": "polluted"
+        },
+        {
+          "id": "B",
+          "en": "noisy"
+        },
+        {
+          "id": "C",
+          "en": "temporary"
+        },
+        {
+          "id": "D",
+          "en": "rare"
+        }
+      ],
+      "answer": "D",
+      "explanation_vi": "Trong cụm 'large open plots of land are scarce and costly in crowded districts', 'scarce' nghĩa là khan hiếm, ít có, đồng nghĩa với 'rare'.",
+      "option_explanations": {
+        "A": "Sai: 'polluted' nghĩa là bị ô nhiễm.",
+        "B": "Sai: 'noisy' nghĩa là ồn ào.",
+        "C": "Sai: 'temporary' nghĩa là tạm thời.",
+        "D": "Đúng: 'scarce' nghĩa là khan hiếm ('rare')."
+      },
+      "audited": true
+    },
+    {
+      "id": "EN_Q_R_014",
+      "section": "reading",
+      "part": 2,
+      "passage_id": "EN_P_02",
+      "skill_tag": "negative_detail",
+      "question_en": "Which environmental benefit of micro-parks is NOT mentioned in paragraph [2]?",
+      "options": [
+        {
+          "id": "A",
+          "en": "Tree shade stopping sunlight from overheating pavement"
+        },
+        {
+          "id": "B",
+          "en": "Moisture from leaves cooling nearby air"
+        },
+        {
+          "id": "C",
+          "en": "Soil and shrubs soaking up heavy rain to ease drain load"
+        },
+        {
+          "id": "D",
+          "en": "Solar panels on park benches generating street lighting power"
+        }
+      ],
+      "answer": "D",
+      "explanation_vi": "Đoạn [2] nhắc đến bóng cây che nắng mặt đường (A), hơi ẩm từ lá làm mát không khí (B), đất thấm và cây bụi hút nước mưa giảm tải cống (C). Không hề có pin mặt trời trên ghế đá (D).",
+      "option_explanations": {
+        "A": "Có trong đoạn [2]: 'Canopy shade from mature trees prevents direct sunlight from baking nearby pavement'.",
+        "B": "Có trong đoạn [2]: 'moisture evaporated through leaves cools the surrounding air'.",
+        "C": "Có trong đoạn [2]: 'permeable soil beds and native shrubs absorb heavy downpours, reducing pressure on overwhelmed street drains'.",
+        "D": "Đúng: chi tiết pin mặt trời không có trong bài."
+      },
+      "audited": true
+    },
+    {
+      "id": "EN_Q_R_015",
+      "section": "reading",
+      "part": 2,
+      "passage_id": "EN_P_02",
+      "skill_tag": "vocabulary",
+      "question_en": "The word \"modest\" in paragraph [2] is closest in meaning to ______.",
+      "options": [
+        {
+          "id": "A",
+          "en": "small"
+        },
+        {
+          "id": "B",
+          "en": "dangerous"
+        },
+        {
+          "id": "C",
+          "en": "industrial"
+        },
+        {
+          "id": "D",
+          "en": "expensive"
+        }
+      ],
+      "answer": "A",
+      "explanation_vi": "Cụm 'Despite their modest footprint—frequently smaller than a single tennis court' cho thấy 'modest' mô tả quy mô, diện tích nhỏ bé ('small').",
+      "option_explanations": {
+        "A": "Đúng: 'modest footprint' nghĩa là diện tích khiêm tốn, nhỏ ('small').",
+        "B": "Sai: 'dangerous' nghĩa là nguy hiểm.",
+        "C": "Sai: 'industrial' nghĩa là thuộc về công nghiệp.",
+        "D": "Sai: 'expensive' nghĩa là đắt đỏ."
+      },
+      "audited": true
+    },
+    {
+      "id": "EN_Q_R_016",
+      "section": "reading",
+      "part": 2,
+      "passage_id": "EN_P_02",
+      "skill_tag": "reference",
+      "question_en": "In the passage on micro-parks, the word \"they\" in paragraph [3] refers to ______.",
+      "options": [
+        {
+          "id": "A",
+          "en": "office workers"
+        },
+        {
+          "id": "B",
+          "en": "small green spaces"
+        },
+        {
+          "id": "C",
+          "en": "ordinary walking routes"
+        },
+        {
+          "id": "D",
+          "en": "different generations"
+        }
+      ],
+      "answer": "B",
+      "explanation_vi": "Trong câu 'Because these small green spaces sit right along ordinary walking routes, they also encourage casual greetings among neighbors...', 'they' thay cho chủ ngữ 'these small green spaces'.",
+      "option_explanations": {
+        "A": "Sai: 'office workers' xuất hiện ở câu trước đó.",
+        "B": "Đúng: 'these small green spaces' là chủ ngữ của mệnh đề đầu và được thay thế bằng 'they'.",
+        "C": "Sai: 'ordinary walking routes' là vị trí nơi các không gian xanh tọa lạc.",
+        "D": "Sai: 'different generations' là tân ngữ phía sau động từ 'encourage'."
+      },
+      "audited": true
+    },
+    {
+      "id": "EN_Q_R_017",
+      "section": "reading",
+      "part": 2,
+      "passage_id": "EN_P_02",
+      "skill_tag": "detail",
+      "question_en": "According to paragraph [3], how do pocket parks benefit office workers?",
+      "options": [
+        {
+          "id": "A",
+          "en": "They provide quiet indoor rooms for formal business meetings"
+        },
+        {
+          "id": "B",
+          "en": "They offer free wireless internet along major highways"
+        },
+        {
+          "id": "C",
+          "en": "Short visits to shaded benches help them recover from attention fatigue"
+        },
+        {
+          "id": "D",
+          "en": "They replace the need for lunch breaks during the workday"
+        }
+      ],
+      "answer": "C",
+      "explanation_vi": "Đoạn [3] nêu: 'Brief daily visits to shaded benches help office workers recover from attention fatigue and lower everyday stress levels'.",
+      "option_explanations": {
+        "A": "Sai: công viên bỏ túi là không gian xanh ngoài trời, không phải phòng họp trong nhà.",
+        "B": "Sai: bài đọc không nhắc tới wifi miễn phí hay đường cao tốc.",
+        "C": "Đúng: khớp thông tin ở câu thứ hai đoạn [3].",
+        "D": "Sai: bài đọc không nói chúng thay thế giờ nghỉ trưa."
+      },
+      "audited": true
+    },
+    {
+      "id": "EN_Q_R_018",
+      "section": "reading",
+      "part": 2,
+      "passage_id": "EN_P_02",
+      "skill_tag": "purpose",
+      "question_en": "Why does the author mention \"ribbon-cutting ceremonies\" in paragraph [4]?",
+      "options": [
+        {
+          "id": "A",
+          "en": "To emphasize that opening a park is only the beginning of keeping it healthy"
+        },
+        {
+          "id": "B",
+          "en": "To complain that city officials spend too much money on opening events"
+        },
+        {
+          "id": "C",
+          "en": "To explain how local shopkeepers design the entrance gates of parks"
+        },
+        {
+          "id": "D",
+          "en": "To show that micro-parks are closed to the public after their first year"
+        }
+      ],
+      "answer": "A",
+      "explanation_vi": "Cụm 'keeping micro-parks clean and inviting requires sustained care long after ribbon-cutting ceremonies end' nhấn mạnh việc chăm sóc phải kéo dài lâu sau ngày khánh thành.",
+      "option_explanations": {
+        "A": "Đúng: tác giả đối chiếu thời điểm khánh thành ngắn ngủi với nhu cầu bảo trì lâu dài.",
+        "B": "Sai: không có sự phàn nàn về chi phí tổ chức lễ khánh thành.",
+        "C": "Sai: chủ cửa hàng không thiết kế cổng công viên mà tham gia chăm sóc bồn hoa/dọn dẹp.",
+        "D": "Sai: không hề nói công viên bị đóng cửa sau năm đầu."
+      },
+      "audited": true
+    },
+    {
+      "id": "EN_Q_R_019",
+      "section": "reading",
+      "part": 2,
+      "passage_id": "EN_P_02",
+      "skill_tag": "detail",
+      "question_en": "According to paragraph [4], why are smaller parks at risk of neglect?",
+      "options": [
+        {
+          "id": "A",
+          "en": "Volunteers refuse to work alongside local schools"
+        },
+        {
+          "id": "B",
+          "en": "Heavy downpours wash away every bench every winter"
+        },
+        {
+          "id": "C",
+          "en": "Residents prefer concrete towers over shaded walking paths"
+        },
+        {
+          "id": "D",
+          "en": "City maintenance budgets tend to prioritize large destination parks"
+        }
+      ],
+      "answer": "D",
+      "explanation_vi": "Đoạn [4] nêu: 'City maintenance budgets often favor major destination parks, leaving smaller sites vulnerable to litter, broken benches, or dry plants.'",
+      "option_explanations": {
+        "A": "Sai: thực tế tình nguyện viên hợp tác cùng trường học địa phương.",
+        "B": "Sai: bài không nói mưa cuốn trôi hết ghế đá mỗi mùa đông.",
+        "C": "Sai: bài không nói cư dân thích tháp bê tông hơn.",
+        "D": "Đúng: ngân sách thành phố thường ưu tiên công viên lớn."
+      },
+      "audited": true
+    },
+    {
+      "id": "EN_Q_R_020",
+      "section": "reading",
+      "part": 2,
+      "passage_id": "EN_P_02",
+      "skill_tag": "inference",
+      "question_en": "What can be inferred from paragraph [4] about maintaining micro-parks successfully?",
+      "options": [
+        {
+          "id": "A",
+          "en": "Micro-parks should never include flowers because they dry out quickly"
+        },
+        {
+          "id": "B",
+          "en": "Local community involvement plays a key role alongside municipal support"
+        },
+        {
+          "id": "C",
+          "en": "Only professional engineers are allowed to report broken benches"
+        },
+        {
+          "id": "D",
+          "en": "Neighborhood shops usually oppose having green corners nearby"
+        }
+      ],
+      "answer": "B",
+      "explanation_vi": "Đoạn [4] cho thấy những quận có công viên siêu nhỏ khỏe mạnh nhất nhờ hợp tác với trường học, tình nguyện viên và chủ cửa hàng địa phương — suy ra sự tham gia của cộng đồng giữ vai trò then chốt.",
+      "option_explanations": {
+        "A": "Sai: người dân nhận chăm sóc bồn hoa ('adopt flower beds'), không phải loại bỏ hoa.",
+        "B": "Đúng: sự chung tay của cư dân, trường học và hộ kinh doanh giúp duy trì công viên tốt.",
+        "C": "Sai: cư dân và chủ cửa hàng cũng báo cáo sửa chữa kịp thời.",
+        "D": "Sai: chủ cửa hàng tham gia tích cực vào việc chăm sóc và dọn dẹp."
+      },
+      "audited": true
+    },
+    {
+      "id": "EN_Q_R_021",
+      "section": "reading",
+      "part": 3,
+      "passage_id": "EN_P_03",
+      "skill_tag": "main_idea",
+      "question_en": "What is the main idea of the passage on study habits and memory?",
+      "options": [
+        {
+          "id": "A",
+          "en": "Why morning tea improves exam scores more than afternoon coffee"
+        },
+        {
+          "id": "B",
+          "en": "How combining habit loops with spaced practice supports lasting learning"
+        },
+        {
+          "id": "C",
+          "en": "Why digital flashcard apps are less accurate than paper notebooks"
+        },
+        {
+          "id": "D",
+          "en": "How students can memorize entire textbooks in a single three-hour night"
+        }
+      ],
+      "answer": "B",
+      "explanation_vi": "Bài đọc giải thích cơ chế vòng lặp thói quen (đoạn [1]), nguyên lý luyện tập giãn cách chống quên lãng (đoạn [2]), cách kết hợp cả hai thành thói quen 15 phút bền vững (đoạn [3]) và cách xử lý khi gián đoạn (đoạn [4]).",
+      "option_explanations": {
+        "A": "Sai: trà sáng chỉ là một ví dụ về tín hiệu kích hoạt thói quen ở đoạn [1].",
+        "B": "Đúng: nêu trọn vẹn trọng tâm kết hợp vòng lặp thói quen và luyện tập giãn cách.",
+        "C": "Sai: đoạn [3] xem giấy và ứng dụng thẻ ghi nhớ đều là công cụ hữu ích.",
+        "D": "Sai: đoạn [2] phê phán việc học nhồi nhét ba giờ trong một đêm."
+      },
+      "audited": true
+    },
+    {
+      "id": "EN_Q_R_022",
+      "section": "reading",
+      "part": 3,
+      "passage_id": "EN_P_03",
+      "skill_tag": "negative_detail",
+      "question_en": "Which of the following is NOT one of the three parts of the habit loop in paragraph [1]?",
+      "options": [
+        {
+          "id": "A",
+          "en": "Cue"
+        },
+        {
+          "id": "B",
+          "en": "Routine"
+        },
+        {
+          "id": "C",
+          "en": "Reward"
+        },
+        {
+          "id": "D",
+          "en": "Punishment"
+        }
+      ],
+      "answer": "D",
+      "explanation_vi": "Đoạn [1] nêu rõ vòng lặp ba phần là 'cue, routine, and reward' (tín hiệu, thói quen thực hiện và phần thưởng). 'Punishment' (hình phạt) không có trong mô hình này.",
+      "option_explanations": {
+        "A": "Có trong đoạn [1]: 'cue'.",
+        "B": "Có trong đoạn [1]: 'routine'.",
+        "C": "Có trong đoạn [1]: 'reward'.",
+        "D": "Đúng: hình phạt không được nhắc tới."
+      },
+      "audited": true
+    },
+    {
+      "id": "EN_Q_R_023",
+      "section": "reading",
+      "part": 3,
+      "passage_id": "EN_P_03",
+      "skill_tag": "vocabulary",
+      "question_en": "The word \"abandon\" in paragraph [1] is closest in meaning to ______.",
+      "options": [
+        {
+          "id": "A",
+          "en": "quit"
+        },
+        {
+          "id": "B",
+          "en": "expand"
+        },
+        {
+          "id": "C",
+          "en": "celebrate"
+        },
+        {
+          "id": "D",
+          "en": "memorize"
+        }
+      ],
+      "answer": "A",
+      "explanation_vi": "Trong câu 'launch an ambitious study schedule with high enthusiasm, only to abandon it a few weeks later', 'abandon' nghĩa là từ bỏ ('quit').",
+      "option_explanations": {
+        "A": "Đúng: 'abandon' nghĩa là từ bỏ ('quit').",
+        "B": "Sai: 'expand' nghĩa là mở rộng.",
+        "C": "Sai: 'celebrate' nghĩa là ăn mừng.",
+        "D": "Sai: 'memorize' nghĩa là ghi nhớ."
+      },
+      "audited": true
+    },
+    {
+      "id": "EN_Q_R_024",
+      "section": "reading",
+      "part": 3,
+      "passage_id": "EN_P_03",
+      "skill_tag": "detail",
+      "question_en": "According to paragraph [2], what is the problem with cramming vocabulary for three hours in one night?",
+      "options": [
+        {
+          "id": "A",
+          "en": "It permanently blocks the brain from learning new words"
+        },
+        {
+          "id": "B",
+          "en": "It requires expanding intervals of one day, three days, and one week"
+        },
+        {
+          "id": "C",
+          "en": "It creates a false sense of mastery while most items are quickly forgotten"
+        },
+        {
+          "id": "D",
+          "en": "It takes longer than reading Hermann Ebbinghaus's original book"
+        }
+      ],
+      "answer": "C",
+      "explanation_vi": "Đoạn [2] nêu rõ: 'Cramming vocabulary lists for three hours in a single night creates an illusion of mastery, yet most of those items vanish within days.'",
+      "option_explanations": {
+        "A": "Sai: không có ý nói não bị chặn vĩnh viễn.",
+        "B": "Sai: các khoảng thời gian giãn rộng là đặc điểm của 'spaced practice', không phải 'cramming'.",
+        "C": "Đúng: tạo ảo giác thành thạo nhưng phần lớn kiến thức biến mất sau vài ngày.",
+        "D": "Sai: chi tiết không có trong bài."
+      },
+      "audited": true
+    },
+    {
+      "id": "EN_Q_R_025",
+      "section": "reading",
+      "part": 3,
+      "passage_id": "EN_P_03",
+      "skill_tag": "vocabulary",
+      "question_en": "The word \"vanish\" in paragraph [2] is closest in meaning to ______.",
+      "options": [
+        {
+          "id": "A",
+          "en": "improve"
+        },
+        {
+          "id": "B",
+          "en": "multiply"
+        },
+        {
+          "id": "C",
+          "en": "disappear"
+        },
+        {
+          "id": "D",
+          "en": "connect"
+        }
+      ],
+      "answer": "C",
+      "explanation_vi": "Trong ngữ cảnh 'yet most of those items vanish within days', từ 'vanish' nói về việc thông tin mới học biến mất khỏi trí nhớ ('disappear').",
+      "option_explanations": {
+        "A": "Sai: 'improve' nghĩa là cải thiện.",
+        "B": "Sai: 'multiply' nghĩa là nhân lên.",
+        "C": "Đúng: 'vanish' nghĩa là biến mất ('disappear').",
+        "D": "Sai: 'connect' nghĩa là kết nối."
+      },
+      "audited": true
+    },
+    {
+      "id": "EN_Q_R_026",
+      "section": "reading",
+      "part": 3,
+      "passage_id": "EN_P_03",
+      "skill_tag": "detail",
+      "question_en": "According to paragraph [3], how do paper checklists or digital flashcard tools help learners?",
+      "options": [
+        {
+          "id": "A",
+          "en": "They automatically handle review scheduling so learners can focus on active recall"
+        },
+        {
+          "id": "B",
+          "en": "They replace fifteen-minute sessions with two-hour study marathons"
+        },
+        {
+          "id": "C",
+          "en": "They remove the need to remember any vocabulary at all"
+        },
+        {
+          "id": "D",
+          "en": "They prevent busy adults from facing travel or work deadlines"
+        }
+      ],
+      "answer": "A",
+      "explanation_vi": "Câu cuối đoạn [3] viết: 'Simple paper checklists or digital flashcard tools can then handle review scheduling automatically, freeing learners to concentrate on active recall instead of wasting energy deciding what to revise next.'",
+      "option_explanations": {
+        "A": "Đúng: tự động sắp xếp lịch ôn tập để người học tập trung vào chủ động gợi nhớ.",
+        "B": "Sai: đoạn [3] khuyên tránh các buổi học kiệt sức hai giờ.",
+        "C": "Sai: người học vẫn cần chủ động gợi nhớ từ vựng/kiến thức.",
+        "D": "Sai: công cụ học không ngăn được lịch đi công tác hay hạn chót công việc."
+      },
+      "audited": true
+    },
+    {
+      "id": "EN_Q_R_027",
+      "section": "reading",
+      "part": 3,
+      "passage_id": "EN_P_03",
+      "skill_tag": "inference",
+      "question_en": "What can be inferred from paragraph [3] about two-hour study marathons?",
+      "options": [
+        {
+          "id": "A",
+          "en": "They are easier to maintain during busy workweeks than short sessions"
+        },
+        {
+          "id": "B",
+          "en": "They are more likely to trigger mental resistance and break study streaks"
+        },
+        {
+          "id": "C",
+          "en": "They are recommended by psychologists for beginners lacking motivation"
+        },
+        {
+          "id": "D",
+          "en": "They require no planning because active recall happens naturally"
+        }
+      ],
+      "answer": "B",
+      "explanation_vi": "Đoạn [3] đối chiếu: 'Rather than attempting exhausting two-hour marathons, learners who commit to fifteen focused minutes daily avoid mental resistance and keep their streak intact' — suy ra học dồn hai giờ dễ gây phản kháng tâm lý và đứt quãng.",
+      "option_explanations": {
+        "A": "Sai: trái ngược với thông điệp buổi 15 phút bền vững hơn cho người bận rộn.",
+        "B": "Đúng: suy ra trực tiếp từ phép đối chiếu giữa 2 giờ kiệt sức và 15 phút hàng ngày.",
+        "C": "Sai: không được khuyến nghị.",
+        "D": "Sai: không có ý này trong đoạn [3]."
+      },
+      "audited": true
+    },
+    {
+      "id": "EN_Q_R_028",
+      "section": "reading",
+      "part": 3,
+      "passage_id": "EN_P_03",
+      "skill_tag": "reference",
+      "question_en": "In the passage on study habits, the word \"they\" in paragraph [4] refers to ______.",
+      "options": [
+        {
+          "id": "A",
+          "en": "sudden deadlines"
+        },
+        {
+          "id": "B",
+          "en": "behavioral researchers"
+        },
+        {
+          "id": "C",
+          "en": "overly heavy catch-up sessions"
+        },
+        {
+          "id": "D",
+          "en": "missed days"
+        }
+      ],
+      "answer": "C",
+      "explanation_vi": "Trong câu 'researchers warn against compensating with overly heavy catch-up sessions, because they frequently leave learners discouraged and tempted to quit altogether', 'they' chỉ 'overly heavy catch-up sessions'.",
+      "option_explanations": {
+        "A": "Sai: 'sudden deadlines' nằm ở câu trước đó.",
+        "B": "Sai: 'researchers' là người đưa ra lời cảnh báo.",
+        "C": "Đúng: chính những buổi học bù quá nặng khiến người học nản lòng.",
+        "D": "Sai: câu nói về hậu quả của việc học bù quá nặng sau khi lỡ một ngày."
+      },
+      "audited": true
+    },
+    {
+      "id": "EN_Q_R_029",
+      "section": "reading",
+      "part": 3,
+      "passage_id": "EN_P_03",
+      "skill_tag": "purpose",
+      "question_en": "Why does the author mention \"travel, illness, or sudden deadlines\" in paragraph [4]?",
+      "options": [
+        {
+          "id": "A",
+          "en": "To give realistic examples of events that can interrupt a study routine"
+        },
+        {
+          "id": "B",
+          "en": "To suggest that only unemployed people can build lasting habits"
+        },
+        {
+          "id": "C",
+          "en": "To prove that fifteen minutes of study cannot prevent illness"
+        },
+        {
+          "id": "D",
+          "en": "To explain why Ebbinghaus stopped studying memory curves"
+        }
+      ],
+      "answer": "A",
+      "explanation_vi": "Đoạn [4] nêu 'face interruptions from travel, illness, or sudden deadlines' để đưa ra ví dụ thực tế về những yếu tố có thể làm gián đoạn thói quen học.",
+      "option_explanations": {
+        "A": "Đúng: liệt kê các tình huống đời thực gây gián đoạn lịch học.",
+        "B": "Sai: đoạn [3] đã nói mô hình này phù hợp cả với người đi làm bận rộn.",
+        "C": "Sai: bài không bàn về việc học để phòng bệnh.",
+        "D": "Sai: Ebbinghaus không được nhắc trong đoạn [4]."
+      },
+      "audited": true
+    },
+    {
+      "id": "EN_Q_R_030",
+      "section": "reading",
+      "part": 3,
+      "passage_id": "EN_P_03",
+      "skill_tag": "detail",
+      "question_en": "According to paragraph [4], what should a learner do after missing a day of study?",
+      "options": [
+        {
+          "id": "A",
+          "en": "Double the study time for the rest of the month"
+        },
+        {
+          "id": "B",
+          "en": "Wait until the next holiday to restart the habit"
+        },
+        {
+          "id": "C",
+          "en": "Change the study topic completely every week"
+        },
+        {
+          "id": "D",
+          "en": "Return calmly to the normal fifteen-minute routine the next day"
+        }
+      ],
+      "answer": "D",
+      "explanation_vi": "Câu cuối đoạn [4] khuyên: 'Returning calmly to the regular fifteen-minute routine the following day preserves the underlying habit cue and keeps steady progress alive.'",
+      "option_explanations": {
+        "A": "Sai: đoạn [4] cảnh báo không nên bù đắp bằng các buổi học dồn quá nặng.",
+        "B": "Sai: nên quay lại ngay vào ngày hôm sau.",
+        "C": "Sai: không khuyên đổi chủ đề hàng tuần.",
+        "D": "Đúng: khớp chính xác lời khuyên ở câu cuối đoạn [4]."
+      },
+      "audited": true
+    },
+    {
+      "id": "EN_Q_R_031",
+      "section": "reading",
+      "part": 4,
+      "passage_id": "EN_P_04",
+      "skill_tag": "main_idea",
+      "question_en": "What is the primary purpose of the passage on digital payment security?",
+      "options": [
+        {
+          "id": "A",
+          "en": "To persuade shoppers to stop using mobile wallets and return to cash"
+        },
+        {
+          "id": "B",
+          "en": "To explain key technical payment defenses, common scams, and safe user habits"
+        },
+        {
+          "id": "C",
+          "en": "To advertise a specific smartphone brand with fingerprint scanning"
+        },
+        {
+          "id": "D",
+          "en": "To criticize parcel couriers for charging high delivery fees"
+        }
+      ],
+      "answer": "B",
+      "explanation_vi": "Bài đọc trình bày tổng quan về giao dịch không tiền mặt (đoạn [1]), lớp bảo mật 2FA và tokenization (đoạn [2]), chiêu trò lừa đảo phishing (đoạn [3]) và trách nhiệm chung cùng thói quen an toàn của người dùng (đoạn [4]).",
+      "option_explanations": {
+        "A": "Sai: bài không kêu gọi bỏ ví điện tử để quay lại tiền mặt.",
+        "B": "Đúng: bao quát đầy đủ bảo mật kỹ thuật, chiêu trò lừa đảo và thói quen an toàn.",
+        "C": "Sai: không quảng cáo thương hiệu điện thoại nào.",
+        "D": "Sai: đơn vị giao hàng chỉ được nhắc vì kẻ gian hay giả mạo họ trong tin nhắn phishing."
+      },
+      "audited": true
+    },
+    {
+      "id": "EN_Q_R_032",
+      "section": "reading",
+      "part": 4,
+      "passage_id": "EN_P_04",
+      "skill_tag": "detail",
+      "question_en": "According to paragraph [1], what is required to protect consumers in a cashless society?",
+      "options": [
+        {
+          "id": "A",
+          "en": "Limiting smartphone use to grocery store checkouts"
+        },
+        {
+          "id": "B",
+          "en": "Paying utility bills exclusively with paper banknotes"
+        },
+        {
+          "id": "C",
+          "en": "Removing contactless chips from all retail bank cards"
+        },
+        {
+          "id": "D",
+          "en": "Both technical safeguards and well-informed user habits"
+        }
+      ],
+      "answer": "D",
+      "explanation_vi": "Câu cuối đoạn [1] nêu rõ: 'making the combination of technical safeguards and informed consumer habits essential.'",
+      "option_explanations": {
+        "A": "Sai: không giới hạn điện thoại chỉ ở siêu thị.",
+        "B": "Sai: không yêu cầu quay lại dùng tiền giấy.",
+        "C": "Sai: không đề xuất bỏ chip không chạm.",
+        "D": "Đúng: kết hợp các biện pháp kỹ thuật và thói quen hiểu biết của người tiêu dùng."
+      },
+      "audited": true
+    },
+    {
+      "id": "EN_Q_R_033",
+      "section": "reading",
+      "part": 4,
+      "passage_id": "EN_P_04",
+      "skill_tag": "detail",
+      "question_en": "How does tokenization protect a customer's card details in paragraph [2]?",
+      "options": [
+        {
+          "id": "A",
+          "en": "It hides the checkout screen so store clerks cannot read prices"
+        },
+        {
+          "id": "B",
+          "en": "It replaces the sixteen-digit card number with a unique digital token"
+        },
+        {
+          "id": "C",
+          "en": "It deletes the customer's bank account immediately after each payment"
+        },
+        {
+          "id": "D",
+          "en": "It sends a paper receipt by mail before every online purchase"
+        }
+      ],
+      "answer": "B",
+      "explanation_vi": "Đoạn [2] giải thích: 'tokenization replaces sensitive sixteen-digit card numbers with unique digital tokens during checkout, ensuring that intercepted transaction records cannot be reused'.",
+      "option_explanations": {
+        "A": "Sai: không liên quan đến việc che giá tiền trên màn hình.",
+        "B": "Đúng: thay số thẻ 16 chữ số bằng mã token kỹ thuật số duy nhất.",
+        "C": "Sai: tài khoản ngân hàng không bị xóa sau khi thanh toán.",
+        "D": "Sai: không nhắc tới biên lai giấy qua bưu điện."
+      },
+      "audited": true
+    },
+    {
+      "id": "EN_Q_R_034",
+      "section": "reading",
+      "part": 4,
+      "passage_id": "EN_P_04",
+      "skill_tag": "vocabulary",
+      "question_en": "The word \"intercepted\" in paragraph [2] is closest in meaning to ______.",
+      "options": [
+        {
+          "id": "A",
+          "en": "printed"
+        },
+        {
+          "id": "B",
+          "en": "approved"
+        },
+        {
+          "id": "C",
+          "en": "captured"
+        },
+        {
+          "id": "D",
+          "en": "refunded"
+        }
+      ],
+      "answer": "C",
+      "explanation_vi": "Trong cụm 'intercepted transaction records cannot be reused to make unauthorized purchases', 'intercepted' nghĩa là bị chặn thu/lấy cắp trên đường truyền ('captured').",
+      "option_explanations": {
+        "A": "Sai: 'printed' nghĩa là được in ra.",
+        "B": "Sai: 'approved' nghĩa là được phê duyệt.",
+        "C": "Đúng: 'intercepted' trong bảo mật mạng nghĩa là bị chặn bắt, thu giữ trái phép ('captured').",
+        "D": "Sai: 'refunded' nghĩa là được hoàn tiền."
+      },
+      "audited": true
+    },
+    {
+      "id": "EN_Q_R_035",
+      "section": "reading",
+      "part": 4,
+      "passage_id": "EN_P_04",
+      "skill_tag": "negative_detail",
+      "question_en": "Which of the following is NOT mentioned in paragraph [3] as an organization imitated by phishing scammers?",
+      "options": [
+        {
+          "id": "A",
+          "en": "Trusted banks"
+        },
+        {
+          "id": "B",
+          "en": "Parcel couriers"
+        },
+        {
+          "id": "C",
+          "en": "Tax offices"
+        },
+        {
+          "id": "D",
+          "en": "Grocery supermarkets"
+        }
+      ],
+      "answer": "D",
+      "explanation_vi": "Đoạn [3] nêu: 'Phishing messages often imitate trusted banks, parcel couriers, or tax offices'. Siêu thị thực phẩm (D) chỉ xuất hiện ở đoạn [1] như nơi thanh toán thông thường, không có trong đoạn [3].",
+      "option_explanations": {
+        "A": "Có trong đoạn [3]: 'trusted banks'.",
+        "B": "Có trong đoạn [3]: 'parcel couriers'.",
+        "C": "Có trong đoạn [3]: 'tax offices'.",
+        "D": "Đúng: không được nhắc tới như đối tượng bị giả mạo trong đoạn [3]."
+      },
+      "audited": true
+    },
+    {
+      "id": "EN_Q_R_036",
+      "section": "reading",
+      "part": 4,
+      "passage_id": "EN_P_04",
+      "skill_tag": "vocabulary",
+      "question_en": "The word \"counterfeit\" in paragraph [3] is closest in meaning to ______.",
+      "options": [
+        {
+          "id": "A",
+          "en": "fake"
+        },
+        {
+          "id": "B",
+          "en": "official"
+        },
+        {
+          "id": "C",
+          "en": "reliable"
+        },
+        {
+          "id": "D",
+          "en": "ancient"
+        }
+      ],
+      "answer": "A",
+      "explanation_vi": "Cụm 'counterfeit webpage' chỉ trang web giả mạo mà kẻ lừa đảo dựng lên để đánh cắp mật khẩu, đồng nghĩa với 'fake'.",
+      "option_explanations": {
+        "A": "Đúng: 'counterfeit' nghĩa là giả mạo ('fake').",
+        "B": "Sai: 'official' (chính thức) trái nghĩa với trang lừa đảo.",
+        "C": "Sai: 'reliable' (đáng tin cậy) trái nghĩa với ngữ cảnh.",
+        "D": "Sai: 'ancient' nghĩa là cổ xưa."
+      },
+      "audited": true
+    },
+    {
+      "id": "EN_Q_R_037",
+      "section": "reading",
+      "part": 4,
+      "passage_id": "EN_P_04",
+      "skill_tag": "purpose",
+      "question_en": "Why do scammers create false urgency about suspended accounts or unpaid fees in paragraph [3]?",
+      "options": [
+        {
+          "id": "A",
+          "en": "To help bank customers update their phone numbers faster"
+        },
+        {
+          "id": "B",
+          "en": "To test whether strong encryption software is working properly"
+        },
+        {
+          "id": "C",
+          "en": "To pressure victims into clicking deceptive links without thinking carefully"
+        },
+        {
+          "id": "D",
+          "en": "To remind parcel companies to lower their shipping prices"
+        }
+      ],
+      "answer": "C",
+      "explanation_vi": "Đoạn [3] nêu: 'inventing urgent problems such as a suspended account or an unpaid delivery fee to pressure recipients into clicking deceptive links.'",
+      "option_explanations": {
+        "A": "Sai: kẻ gian không nhằm giúp khách hàng.",
+        "B": "Sai: chúng dùng kỹ nghệ xã hội chứ không kiểm thử phần mềm mã hóa.",
+        "C": "Đúng: tạo áp lực khẩn cấp giả tạo để nạn nhân vội vã bấm vào liên kết lừa đảo.",
+        "D": "Sai: không liên quan đến giá vận chuyển."
+      },
+      "audited": true
+    },
+    {
+      "id": "EN_Q_R_038",
+      "section": "reading",
+      "part": 4,
+      "passage_id": "EN_P_04",
+      "skill_tag": "reference",
+      "question_en": "The phrase \"Even so\" in paragraph [4] refers back to ______.",
+      "options": [
+        {
+          "id": "A",
+          "en": "banks and regulators expanding automated security and dispute protections"
+        },
+        {
+          "id": "B",
+          "en": "consumers checking notifications inside official banking apps"
+        },
+        {
+          "id": "C",
+          "en": "criminals avoiding encryption by using text messages"
+        },
+        {
+          "id": "D",
+          "en": "retailers refusing to accept contactless cards"
+        }
+      ],
+      "answer": "A",
+      "explanation_vi": "Hai câu đầu đoạn [4] nói cơ quan quản lý và ngân hàng đã tăng cường giám sát gian lận tự động, hạn mức chi tiêu, quy trình khiếu nại và cảnh báo giao dịch tức thời; câu tiếp theo mở đầu bằng 'Even so' ('Dù vậy') để nhấn mạnh giới hạn của các biện pháp đó nếu người dùng bất cẩn.",
+      "option_explanations": {
+        "A": "Đúng: 'Even so' nối tiếp và nhượng bộ cho các biện pháp tăng cường ở ngay các câu trước đó.",
+        "B": "Sai: hành động kiểm tra ứng dụng chính thức nằm ở câu cuối đoạn [4].",
+        "C": "Sai: nội dung về kẻ gian nằm ở đoạn [3].",
+        "D": "Sai: không có ý nhà bán lẻ từ chối thẻ không chạm."
+      },
+      "audited": true
+    },
+    {
+      "id": "EN_Q_R_039",
+      "section": "reading",
+      "part": 4,
+      "passage_id": "EN_P_04",
+      "skill_tag": "inference",
+      "question_en": "What can be inferred from paragraph [4] if a user gives away a one-time verification code to a caller?",
+      "options": [
+        {
+          "id": "A",
+          "en": "Tokenization will automatically recover the stolen password"
+        },
+        {
+          "id": "B",
+          "en": "Automated banking defenses may fail to prevent unauthorized access"
+        },
+        {
+          "id": "C",
+          "en": "Spending caps are always increased without user permission"
+        },
+        {
+          "id": "D",
+          "en": "Official banking applications will permanently disable fingerprint scans"
+        }
+      ],
+      "answer": "B",
+      "explanation_vi": "Đoạn [4] nhấn mạnh: 'technical defenses alone cannot protect individuals who share verification codes or act hastily on unverified alerts', suy ra hàng rào kỹ thuật có thể không ngăn được truy cập trái phép nếu người dùng tự chia sẻ mã.",
+      "option_explanations": {
+        "A": "Sai: tokenization bảo vệ số thẻ khi thanh toán chứ không khôi phục mật khẩu bị lộ.",
+        "B": "Đúng: suy ra trực tiếp từ cảnh báo của chuyên gia an ninh mạng ở đoạn [4].",
+        "C": "Sai: hạn mức chi tiêu là tính năng tùy chỉnh bảo vệ người dùng.",
+        "D": "Sai: không có thông tin ứng dụng khóa quét vân tay vĩnh viễn."
+      },
+      "audited": true
+    },
+    {
+      "id": "EN_Q_R_040",
+      "section": "reading",
+      "part": 4,
+      "passage_id": "EN_P_04",
+      "skill_tag": "detail",
+      "question_en": "According to paragraph [4], what is one of the safest habits consumers can adopt?",
+      "options": [
+        {
+          "id": "A",
+          "en": "Using the exact same password for every mobile wallet"
+        },
+        {
+          "id": "B",
+          "en": "Sharing temporary verification codes only with parcel delivery drivers"
+        },
+        {
+          "id": "C",
+          "en": "Disabling automated fraud monitoring when traveling abroad"
+        },
+        {
+          "id": "D",
+          "en": "Opening account alerts inside an official banking app instead of clicking text links"
+        }
+      ],
+      "answer": "D",
+      "explanation_vi": "Câu cuối đoạn [4] khẳng định: 'Checking account notices directly inside an official banking application rather than following links in text messages remains one of the safest habits consumers can adopt.'",
+      "option_explanations": {
+        "A": "Sai: bài không khuyên dùng chung một mật khẩu.",
+        "B": "Sai: không bao giờ được chia sẻ mã xác minh tạm thời.",
+        "C": "Sai: không nên tắt giám sát gian lận tự động.",
+        "D": "Đúng: kiểm tra thông báo trực tiếp trong ứng dụng ngân hàng chính thức thay vì bấm liên kết trong tin nhắn."
+      },
+      "audited": true
+    }
+  ]
+}

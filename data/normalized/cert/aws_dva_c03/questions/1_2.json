@@ -1,0 +1,1753 @@
+[
+  {
+    "id": "AWS_Q_1_2_001",
+    "task_id": "1.2",
+    "skill_ids": ["1.2.1"],
+    "difficulty": 2,
+    "question": {
+      "en": "A developer is building an AWS Lambda function that queries a private Amazon RDS for PostgreSQL database inside a VPC and reads reference files from Amazon S3. Company policy prohibits database traffic from traversing the public internet, and the team wants to avoid recurring hourly and data-processing charges for VPC networking components. Which configuration meets these requirements in the MOST cost-effective way?",
+      "vi": "Một lập trình viên đang xây dựng hàm AWS Lambda truy vấn cơ sở dữ liệu Amazon RDS for PostgreSQL riêng tư trong VPC và đọc các tệp tham chiếu từ Amazon S3. Chính sách công ty cấm lưu lượng cơ sở dữ liệu đi qua internet công cộng, đồng thời nhóm muốn tránh chi phí theo giờ và phí xử lý dữ liệu phát sinh định kỳ cho các thành phần mạng VPC. Cấu hình nào đáp ứng các yêu cầu này theo cách TIẾT KIỆM CHI PHÍ NHẤT?"
+    },
+    "select_count": 1,
+    "options": [
+      {
+        "id": "A",
+        "en": "Attach the Lambda function to private subnets and route outbound traffic through a NAT Gateway in a public subnet.",
+        "vi": "Gắn hàm Lambda vào các private subnet và định tuyến lưu lượng outbound qua một NAT Gateway đặt trong public subnet."
+      },
+      {
+        "id": "B",
+        "en": "Attach the Lambda function to private subnets with security group access to RDS, and configure a Gateway VPC endpoint for Amazon S3.",
+        "vi": "Gắn hàm Lambda vào các private subnet có quyền security group tới RDS, và cấu hình một Gateway VPC endpoint cho Amazon S3."
+      },
+      {
+        "id": "C",
+        "en": "Attach the Lambda function to public subnets with an Internet Gateway so it can reach Amazon S3 without a NAT Gateway.",
+        "vi": "Gắn hàm Lambda vào các public subnet có Internet Gateway để hàm truy cập được Amazon S3 mà không cần NAT Gateway."
+      },
+      {
+        "id": "D",
+        "en": "Keep the Lambda function outside the VPC and enable public accessibility on the Amazon RDS instance with a restrictive security group.",
+        "vi": "Giữ hàm Lambda bên ngoài VPC và bật public accessibility trên instance Amazon RDS kèm security group hạn chế."
+      }
+    ],
+    "answer": ["B"],
+    "option_explanations": {
+      "A": {
+        "en": "Incorrect. A NAT Gateway incurs hourly and per-GB data-processing charges, which violates the requirement to avoid recurring VPC networking charges.",
+        "vi": "Sai. NAT Gateway phát sinh phí theo giờ và phí xử lý theo GB dữ liệu, không đáp ứng yêu cầu tránh chi phí mạng VPC định kỳ."
+      },
+      "B": {
+        "en": "Correct. Placing Lambda in private subnets grants private access to RDS via security groups, and an S3 Gateway VPC endpoint routes S3 traffic over the AWS network at no hourly or data-processing cost.",
+        "vi": "Đúng. Đặt Lambda trong private subnet giúp truy cập riêng tư tới RDS qua security group, còn S3 Gateway VPC endpoint định tuyến lưu lượng S3 qua mạng nội bộ AWS mà không tốn phí theo giờ hay phí xử lý dữ liệu."
+      },
+      "C": {
+        "en": "Incorrect. VPC-connected Lambda functions do not receive public IP addresses and cannot use an Internet Gateway directly, even when placed in a public subnet.",
+        "vi": "Sai. Hàm Lambda kết nối VPC không được cấp địa chỉ IP công khai và không thể đi qua Internet Gateway trực tiếp, kể cả khi đặt trong public subnet."
+      },
+      "D": {
+        "en": "Incorrect. Making the RDS instance publicly accessible violates the company policy prohibiting database traffic from traversing the public internet.",
+        "vi": "Sai. Bật truy cập công khai cho RDS vi phạm chính sách công ty cấm lưu lượng cơ sở dữ liệu đi qua internet công cộng."
+      }
+    },
+    "explanation": {
+      "en": "A VPC-connected Lambda function reaches private RDS instances over private subnets and reaches Amazon S3 privately without NAT Gateway charges by using a Gateway VPC endpoint. Gateway endpoints for Amazon S3 and DynamoDB have no hourly or data-processing fees.",
+      "vi": "Hàm Lambda trong VPC truy cập RDS riêng qua private subnet và truy cập Amazon S3 riêng tư không tốn phí NAT Gateway bằng cách dùng Gateway VPC endpoint. Gateway endpoint cho Amazon S3 và DynamoDB không thu phí theo giờ hay phí xử lý dữ liệu."
+    },
+    "references": [
+      {
+        "title": "Configure Lambda functions to access VPC resources",
+        "url": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-vpc.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+  },
+  {
+    "id": "AWS_Q_1_2_002",
+    "task_id": "1.2",
+    "skill_ids": ["1.2.1"],
+    "difficulty": 2,
+    "question": {
+      "en": "An e-commerce application uses an AWS Lambda function inside a VPC to query an Amazon Aurora MySQL DB cluster. During flash sales, Lambda scales to thousands of concurrent executions and the database rejects new connections with 'Too many connections' errors. Which solution resolves this issue with the LEAST operational overhead and minimal code changes?",
+      "vi": "Một ứng dụng thương mại điện tử dùng hàm AWS Lambda trong VPC để truy vấn cụm Amazon Aurora MySQL. Trong các đợt flash sale, Lambda mở rộng lên hàng nghìn thực thi đồng thời khiến cơ sở dữ liệu từ chối kết nối mới với lỗi 'Too many connections'. Giải pháp nào xử lý vấn đề này với ÍT CÔNG VẬN HÀNH NHẤT và thay đổi mã nguồn tối thiểu?"
+    },
+    "select_count": 1,
+    "options": [
+      {
+        "id": "A",
+        "en": "Deploy a PgBouncer connection pooler on an Amazon EC2 Auto Scaling group inside the VPC and point Lambda to the EC2 instances.",
+        "vi": "Triển khai connection pooler PgBouncer trên một nhóm Amazon EC2 Auto Scaling trong VPC và trỏ Lambda tới các EC2 instance đó."
+      },
+      {
+        "id": "B",
+        "en": "Increase the max_connections parameter in the Aurora DB cluster parameter group to 100,000.",
+        "vi": "Tăng tham số max_connections trong DB cluster parameter group của Aurora lên 100.000."
+      },
+      {
+        "id": "C",
+        "en": "Create an Amazon RDS Proxy in the VPC, store database credentials in AWS Secrets Manager, and update the Lambda function's database endpoint.",
+        "vi": "Tạo Amazon RDS Proxy trong VPC, lưu thông tin đăng nhập cơ sở dữ liệu trong AWS Secrets Manager và cập nhật endpoint cơ sở dữ liệu của hàm Lambda."
+      },
+      {
+        "id": "D",
+        "en": "Close and reopen the database connection inside the Lambda handler function on every invocation.",
+        "vi": "Đóng và mở lại kết nối cơ sở dữ liệu bên trong hàm handler của Lambda ở mỗi lần gọi."
+      }
+    ],
+    "answer": ["C"],
+    "option_explanations": {
+      "A": {
+        "en": "Incorrect. Self-managing EC2 instances for connection pooling adds significant operational overhead, and PgBouncer is for PostgreSQL rather than MySQL.",
+        "vi": "Sai. Tự quản lý EC2 để pool kết nối tốn nhiều công vận hành, hơn nữa PgBouncer dành cho PostgreSQL chứ không phải MySQL."
+      },
+      "B": {
+        "en": "Incorrect. Raising max_connections without pooling consumes excessive DB memory per connection and does not prevent exhaustion or slow handshakes under sudden Lambda bursts.",
+        "vi": "Sai. Tăng max_connections mà không pool sẽ tiêu tốn nhiều bộ nhớ DB trên mỗi kết nối và không ngăn được cạn kiệt hay chậm handshake khi Lambda tăng đột biến."
+      },
+      "C": {
+        "en": "Correct. Amazon RDS Proxy is a fully managed database proxy that pools and shares established DB connections across concurrent Lambda environments, requiring only an endpoint change and Secrets Manager integration.",
+        "vi": "Đúng. Amazon RDS Proxy là proxy cơ sở dữ liệu được quản lý hoàn toàn giúp gộp và chia sẻ kết nối DB qua các môi trường Lambda đồng thời, chỉ cần đổi endpoint và tích hợp Secrets Manager."
+      },
+      "D": {
+        "en": "Incorrect. Opening a new connection per invocation adds TCP/TLS handshake latency and can worsen connection churn and exhaustion during high concurrency.",
+        "vi": "Sai. Mở kết nối mới ở mỗi lần gọi làm tăng độ trễ handshake TCP/TLS và còn làm trầm trọng hơn tình trạng tạo/hủy kết nối khi đồng thời cao."
+      }
+    },
+    "explanation": {
+      "en": "Amazon RDS Proxy pools and shares database connections across thousands of concurrent Lambda execution environments while managing credentials via AWS Secrets Manager. It eliminates connection exhaustion on RDS/Aurora without self-managed proxy servers.",
+      "vi": "Amazon RDS Proxy gộp và chia sẻ kết nối cơ sở dữ liệu qua hàng nghìn môi trường thực thi Lambda đồng thời và quản lý thông tin đăng nhập qua AWS Secrets Manager. Dịch vụ này tránh cạn kiệt kết nối trên RDS/Aurora mà không cần tự vận hành máy chủ proxy."
+    },
+    "references": [
+      {
+        "title": "Configure Lambda database access with Amazon RDS Proxy",
+        "url": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-database.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+  },
+  {
+    "id": "AWS_Q_1_2_003",
+    "task_id": "1.2",
+    "skill_ids": ["1.2.1"],
+    "difficulty": 1,
+    "question": {
+      "en": "A developer creates a new AWS Lambda function with the AWSLambdaBasicExecutionRole managed policy attached to its execution role. When the developer updates the function configuration to attach it to private subnets and a security group in a VPC, the update fails with an AccessDeniedException regarding network interfaces. Which action fixes this failure with the LEAST effort?",
+      "vi": "Một lập trình viên tạo hàm AWS Lambda mới với managed policy AWSLambdaBasicExecutionRole gắn vào execution role. Khi cập nhật cấu hình hàm để gắn vào các private subnet và một security group trong VPC, thao tác cập nhật thất bại với lỗi AccessDeniedException liên quan đến network interface. Hành động nào khắc phục lỗi này với ÍT CÔNG SỨC NHẤT?"
+    },
+    "select_count": 1,
+    "options": [
+      {
+        "id": "A",
+        "en": "Attach the AWSLambdaVPCAccessExecutionRole managed policy to the Lambda function's execution role.",
+        "vi": "Gắn managed policy AWSLambdaVPCAccessExecutionRole vào execution role của hàm Lambda."
+      },
+      {
+        "id": "B",
+        "en": "Attach the AdministratorAccess managed policy to the developer's IAM user.",
+        "vi": "Gắn managed policy AdministratorAccess vào IAM user của lập trình viên."
+      },
+      {
+        "id": "C",
+        "en": "Add a resource-based policy to the Lambda function granting ec2:CreateNetworkInterface to the vpc.amazonaws.com service principal.",
+        "vi": "Thêm resource-based policy vào hàm Lambda cấp quyền ec2:CreateNetworkInterface cho service principal vpc.amazonaws.com."
+      },
+      {
+        "id": "D",
+        "en": "Enable AmazonVPCFullAccess on the target RDS security group.",
+        "vi": "Bật AmazonVPCFullAccess trên security group của RDS đích."
+      }
+    ],
+    "answer": ["A"],
+    "option_explanations": {
+      "A": {
+        "en": "Correct. Connecting a Lambda function to a VPC requires ec2:CreateNetworkInterface, ec2:DescribeNetworkInterfaces, and ec2:DeleteNetworkInterface permissions on its execution role, which AWSLambdaVPCAccessExecutionRole provides.",
+        "vi": "Đúng. Kết nối hàm Lambda vào VPC đòi hỏi quyền ec2:CreateNetworkInterface, ec2:DescribeNetworkInterfaces và ec2:DeleteNetworkInterface trên execution role, được cung cấp sẵn bởi AWSLambdaVPCAccessExecutionRole."
+      },
+      "B": {
+        "en": "Incorrect. The error is on the Lambda function's execution role lacking EC2 ENI permissions, not the developer's IAM user permissions, and AdministratorAccess violates least privilege.",
+        "vi": "Sai. Lỗi nằm ở execution role của hàm Lambda thiếu quyền EC2 ENI chứ không phải quyền của IAM user, hơn nữa AdministratorAccess vi phạm nguyên tắc đặc quyền tối thiểu."
+      },
+      "C": {
+        "en": "Incorrect. Resource-based policies control who can invoke the Lambda function, whereas ENI management permissions must be placed on the function's IAM execution role.",
+        "vi": "Sai. Resource-based policy kiểm soát ai được phép gọi hàm Lambda, còn quyền quản lý ENI phải nằm trên IAM execution role của hàm."
+      },
+      "D": {
+        "en": "Incorrect. Security groups filter network traffic by protocol and port and do not hold IAM policies.",
+        "vi": "Sai. Security group lọc lưu lượng mạng theo giao thức và cổng, không chứa IAM policy."
+      }
+    },
+    "explanation": {
+      "en": "Lambda needs EC2 network interface permissions on its IAM execution role to create and manage Hyperplane ENIs in your VPC. The AWS managed policy AWSLambdaVPCAccessExecutionRole grants these ENI permissions alongside CloudWatch Logs permissions.",
+      "vi": "Lambda cần quyền network interface trên IAM execution role để tạo và quản lý Hyperplane ENI trong VPC. Managed policy AWSLambdaVPCAccessExecutionRole cấp các quyền ENI này cùng quyền ghi log lên CloudWatch Logs."
+    },
+    "references": [
+      {
+        "title": "Configure Lambda functions to access VPC resources",
+        "url": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-vpc.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+  },
+  {
+    "id": "AWS_Q_1_2_004",
+    "task_id": "1.2",
+    "skill_ids": ["1.2.1"],
+    "difficulty": 2,
+    "question": {
+      "en": "A developer configures an AWS Lambda function to query a private Amazon RDS database inside a VPC and also call an external third-party shipping REST API over HTTPS. The developer places the Lambda function in public subnets that have a route to an Internet Gateway, but calls to the external shipping API consistently time out. What should the developer do to fix the external API timeouts while keeping RDS access private?",
+      "vi": "Một lập trình viên cấu hình hàm AWS Lambda để truy vấn cơ sở dữ liệu Amazon RDS riêng tư trong VPC đồng thời gọi một REST API vận chuyển của bên thứ ba qua HTTPS. Lập trình viên đặt hàm Lambda trong các public subnet có route tới Internet Gateway, nhưng các lệnh gọi tới API vận chuyển bên ngoài liên tục bị timeout. Lập trình viên nên làm gì để khắc phục lỗi timeout tới API bên ngoài mà vẫn giữ truy cập RDS ở chế độ riêng tư?"
+    },
+    "select_count": 1,
+    "options": [
+      {
+        "id": "A",
+        "en": "Enable auto-assign public IPv4 addresses on the public subnets where the Lambda function runs.",
+        "vi": "Bật tự động gán địa chỉ IPv4 công khai trên các public subnet nơi hàm Lambda chạy."
+      },
+      {
+        "id": "B",
+        "en": "Create an AWS PrivateLink Interface VPC endpoint for the third-party shipping API.",
+        "vi": "Tạo một AWS PrivateLink Interface VPC endpoint cho API vận chuyển của bên thứ ba."
+      },
+      {
+        "id": "C",
+        "en": "Change the Lambda security group inbound rules to allow 0.0.0.0/0 on TCP port 443.",
+        "vi": "Sửa inbound rule trên security group của Lambda để cho phép 0.0.0.0/0 trên cổng TCP 443."
+      },
+      {
+        "id": "D",
+        "en": "Move the Lambda function to private subnets with a 0.0.0.0/0 route to a NAT Gateway deployed in a public subnet, and ensure outbound TCP 443 is allowed.",
+        "vi": "Chuyển hàm Lambda sang các private subnet có route 0.0.0.0/0 tới một NAT Gateway đặt trong public subnet, và bảo đảm cho phép outbound TCP cổng 443."
+      }
+    ],
+    "answer": ["D"],
+    "option_explanations": {
+      "A": {
+        "en": "Incorrect. Lambda Hyperplane ENIs never receive public IPv4 addresses even if auto-assign public IP is enabled on the subnet, so traffic cannot route through an Internet Gateway.",
+        "vi": "Sai. Hyperplane ENI của Lambda không bao giờ được gán IPv4 công khai kể cả khi subnet bật tự động gán IP công khai, nên lưu lượng không thể đi qua Internet Gateway."
+      },
+      "B": {
+        "en": "Incorrect. Interface VPC endpoints connect privately to AWS services or PrivateLink-enabled endpoint services, not arbitrary external third-party internet APIs.",
+        "vi": "Sai. Interface VPC endpoint kết nối riêng tới dịch vụ AWS hoặc dịch vụ endpoint bật PrivateLink, không dùng cho các API internet bên thứ ba thông thường."
+      },
+      "C": {
+        "en": "Incorrect. Security groups are stateful and Lambda only initiates outbound HTTPS requests, so opening inbound port 443 does not solve outbound internet routing.",
+        "vi": "Sai. Security group có tính stateful và Lambda chỉ khởi tạo kết nối HTTPS đi ra, nên mở inbound cổng 443 không giải quyết việc định tuyến internet đi ra."
+      },
+      "D": {
+        "en": "Correct. A VPC-connected Lambda function requires private subnets routed through a NAT Gateway in a public subnet (with an Elastic IP and IGW) to reach public internet endpoints.",
+        "vi": "Đúng. Hàm Lambda gắn vào VPC cần đặt trong private subnet có đường định tuyến qua NAT Gateway ở public subnet (có Elastic IP và IGW) để gọi ra các endpoint internet công cộng."
+      }
+    },
+    "explanation": {
+      "en": "VPC-connected Lambda functions never receive public IPs and lose direct internet access even in public subnets. To reach external public APIs, attach Lambda to private subnets whose route table sends 0.0.0.0/0 to a NAT Gateway in a public subnet.",
+      "vi": "Hàm Lambda kết nối VPC không bao giờ có IP công khai và mất truy cập internet trực tiếp ngay cả khi ở trong public subnet. Để gọi API công khai bên ngoài, hãy gắn Lambda vào private subnet có route table trỏ 0.0.0.0/0 tới NAT Gateway ở public subnet."
+    },
+    "references": [
+      {
+        "title": "Configure Lambda functions to access VPC resources",
+        "url": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-vpc.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+  },
+  {
+    "id": "AWS_Q_1_2_005",
+    "task_id": "1.2",
+    "skill_ids": ["1.2.1"],
+    "difficulty": 3,
+    "question": {
+      "en": "A developer manages 40 AWS Lambda functions in the same AWS account that all connect to the same VPC to access internal microservices. Each function was configured with a different security group or a slightly different subset of private subnets, which is exhausting available IP addresses in the subnets and causing slow function updates. How can the developer minimize Hyperplane ENI consumption across these functions with the LEAST architectural disruption?",
+      "vi": "Một lập trình viên quản lý 40 hàm AWS Lambda trong cùng tài khoản AWS, tất cả đều kết nối vào cùng một VPC để gọi các microservice nội bộ. Mỗi hàm được cấu hình với một security group khác nhau hoặc tập con các private subnet hơi khác nhau, dẫn đến cạn kiệt địa chỉ IP khả dụng trong các subnet và làm chậm quá trình cập nhật hàm. Lập trình viên có thể giảm thiểu tiêu thụ Hyperplane ENI giữa các hàm này bằng cách nào với ÍT XÁO TRỘN KIẾN TRÚC NHẤT?"
+    },
+    "select_count": 1,
+    "options": [
+      {
+        "id": "A",
+        "en": "Enable Provisioned Concurrency on all 40 Lambda functions so they never create new ENIs.",
+        "vi": "Bật Provisioned Concurrency trên cả 40 hàm Lambda để chúng không bao giờ tạo ENI mới."
+      },
+      {
+        "id": "B",
+        "en": "Update the Lambda functions that have identical network access needs to use the exact same combination of subnets and security groups.",
+        "vi": "Cập nhật các hàm Lambda có nhu cầu truy cập mạng giống nhau để dùng chính xác cùng một tổ hợp subnet và security group."
+      },
+      {
+        "id": "C",
+        "en": "Attach each Lambda function to only a single subnet in one Availability Zone to cut ENI usage in half.",
+        "vi": "Chỉ gắn mỗi hàm Lambda vào một subnet duy nhất trong một Availability Zone để giảm một nửa số ENI."
+      },
+      {
+        "id": "D",
+        "en": "Move all 40 Lambda functions into a single monolithic Lambda function behind an Application Load Balancer.",
+        "vi": "Gộp cả 40 hàm Lambda thành một hàm Lambda nguyên khối duy nhất đứng sau Application Load Balancer."
+      }
+    ],
+    "answer": ["B"],
+    "option_explanations": {
+      "A": {
+        "en": "Incorrect. Provisioned Concurrency pre-warms execution environments, which still attach to Hyperplane ENIs based on the function's subnet and security group combinations.",
+        "vi": "Sai. Provisioned Concurrency chỉ khởi tạo trước môi trường thực thi; các môi trường này vẫn gắn vào Hyperplane ENI theo tổ hợp subnet và security group của hàm."
+      },
+      "B": {
+        "en": "Correct. Lambda shares a single Hyperplane ENI per unique subnet and security group combination within an account, reducing ENI and IP usage across functions that share the exact same VPC config.",
+        "vi": "Đúng. Lambda dùng chung một Hyperplane ENI cho mỗi tổ hợp subnet và security group duy nhất trong cùng tài khoản, giúp giảm tiêu thụ ENI và địa chỉ IP giữa các hàm có cấu hình VPC giống hệt nhau."
+      },
+      "C": {
+        "en": "Incorrect. Restricting functions to a single Availability Zone removes multi-AZ high availability and does not address ENI duplication caused by differing security groups.",
+        "vi": "Sai. Giới hạn hàm trong một Availability Zone làm mất tính sẵn sàng cao đa AZ và không giải quyết việc trùng lặp ENI do khác security group."
+      },
+      "D": {
+        "en": "Incorrect. Consolidating 40 functions into a monolith introduces major architectural disruption and violates single-purpose function design.",
+        "vi": "Sai. Gộp 40 hàm thành một monolith gây xáo trộn kiến trúc lớn và đi ngược lại thiết kế hàm đơn nhiệm."
+      }
+    },
+    "explanation": {
+      "en": "Lambda creates Hyperplane ENIs per unique combination of subnets and security groups in an account. Standardizing functions onto shared subnet and security group combinations lets them reuse the same Hyperplane ENIs, conserving subnet IP addresses.",
+      "vi": "Lambda tạo Hyperplane ENI theo từng tổ hợp duy nhất của subnet và security group trong một tài khoản. Chuẩn hóa các hàm dùng chung tổ hợp subnet và security group cho phép dùng lại cùng Hyperplane ENI, tiết kiệm địa chỉ IP của subnet."
+    },
+    "references": [
+      {
+        "title": "Configure Lambda functions to access VPC resources",
+        "url": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-vpc.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+  },
+  {
+    "id": "AWS_Q_1_2_006",
+    "task_id": "1.2",
+    "skill_ids": ["1.2.1"],
+    "difficulty": 2,
+    "question": {
+      "en": "A developer attaches an AWS Lambda function to private subnets in a VPC so it can read cached session data from an Amazon ElastiCache for Redis cluster and retrieve an API key from AWS Secrets Manager. No internet access is allowed from the VPC. Which TWO configurations are required for the Lambda function to communicate with both services? (Choose TWO.)",
+      "vi": "Một lập trình viên gắn hàm AWS Lambda vào các private subnet trong VPC để đọc dữ liệu phiên được cache từ cụm Amazon ElastiCache for Redis và lấy API key từ AWS Secrets Manager. Không cho phép truy cập internet từ VPC này. HAI cấu hình nào bắt buộc để hàm Lambda giao tiếp được với cả hai dịch vụ? (Chọn HAI.)"
+    },
+    "select_count": 2,
+    "options": [
+      {
+        "id": "A",
+        "en": "Create an AWS PrivateLink Interface VPC endpoint for AWS Secrets Manager in the VPC.",
+        "vi": "Tạo một AWS PrivateLink Interface VPC endpoint cho AWS Secrets Manager trong VPC."
+      },
+      {
+        "id": "B",
+        "en": "Create a Gateway VPC endpoint for AWS Secrets Manager in the private subnet route tables.",
+        "vi": "Tạo một Gateway VPC endpoint cho AWS Secrets Manager trong route table của các private subnet."
+      },
+      {
+        "id": "C",
+        "en": "Attach a NAT Gateway to the private subnets so Lambda can reach the Secrets Manager public endpoint.",
+        "vi": "Gắn một NAT Gateway vào các private subnet để Lambda gọi được endpoint công khai của Secrets Manager."
+      },
+      {
+        "id": "D",
+        "en": "Configure the Lambda security group to allow outbound traffic and the ElastiCache security group to allow inbound Redis traffic from the Lambda security group.",
+        "vi": "Cấu hình security group của Lambda cho phép lưu lượng outbound và security group của ElastiCache cho phép lưu lượng inbound Redis từ security group của Lambda."
+      },
+      {
+        "id": "E",
+        "en": "Add the Secrets Manager ARN to the Lambda function's VPC configuration subnets list.",
+        "vi": "Thêm ARN của Secrets Manager vào danh sách subnet trong cấu hình VPC của hàm Lambda."
+      }
+    ],
+    "answer": ["A", "D"],
+    "option_explanations": {
+      "A": {
+        "en": "Correct. AWS Secrets Manager is accessed privately inside an isolated VPC via an AWS PrivateLink Interface VPC endpoint.",
+        "vi": "Đúng. AWS Secrets Manager được truy cập riêng tư từ bên trong VPC cô lập thông qua AWS PrivateLink Interface VPC endpoint."
+      },
+      "B": {
+        "en": "Incorrect. Gateway VPC endpoints are supported only for Amazon S3 and Amazon DynamoDB, not AWS Secrets Manager.",
+        "vi": "Sai. Gateway VPC endpoint chỉ hỗ trợ cho Amazon S3 và Amazon DynamoDB, không hỗ trợ AWS Secrets Manager."
+      },
+      "C": {
+        "en": "Incorrect. A NAT Gateway routes traffic over the internet, which violates the no-internet requirement.",
+        "vi": "Sai. NAT Gateway định tuyến lưu lượng qua internet, vi phạm yêu cầu không truy cập internet."
+      },
+      "D": {
+        "en": "Correct. Security groups must permit the connection in both directions: outbound from the Lambda security group and inbound on the Redis port (default 6379) on the ElastiCache security group.",
+        "vi": "Đúng. Security group phải cho phép kết nối ở cả hai chiều: outbound từ security group của Lambda và inbound trên cổng Redis (mặc định 6379) trên security group của ElastiCache."
+      },
+      "E": {
+        "en": "Incorrect. The Lambda VPC configuration accepts VPC subnet IDs and security group IDs, not Secrets Manager ARNs.",
+        "vi": "Sai. Cấu hình VPC của Lambda nhận ID của VPC subnet và security group, không nhận ARN của Secrets Manager."
+      }
+    },
+    "explanation": {
+      "en": "Inside an air-gapped VPC, Lambda needs bidirectional security group rules to reach ElastiCache and an AWS PrivateLink Interface VPC endpoint to reach Secrets Manager privately. Gateway endpoints only support S3 and DynamoDB.",
+      "vi": "Bên trong VPC không có internet, Lambda cần rule security group hai chiều để kết nối ElastiCache và AWS PrivateLink Interface VPC endpoint để gọi riêng tư tới Secrets Manager. Gateway endpoint chỉ hỗ trợ S3 và DynamoDB."
+    },
+    "references": [
+      {
+        "title": "Configure Lambda functions to access VPC resources",
+        "url": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-vpc.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+  },
+  {
+    "id": "AWS_Q_1_2_007",
+    "task_id": "1.2",
+    "skill_ids": ["1.2.2"],
+    "difficulty": 2,
+    "question": {
+      "en": "A developer deploys an AWS Lambda function in Python that parses and transforms large XML invoices using CPU-intensive cryptographic hashing. Currently, the function is configured with 256 MB of memory and takes an average of 24 seconds per invocation. The developer wants to reduce execution duration without modifying the application code. Which change directly speeds up this function?",
+      "vi": "Một lập trình viên triển khai hàm AWS Lambda bằng Python để phân tích và biến đổi các hóa đơn XML lớn có sử dụng băm mật mã nặng về CPU. Hiện tại, hàm được cấu hình 256 MB bộ nhớ và mất trung bình 24 giây mỗi lần gọi. Lập trình viên muốn giảm thời gian thực thi mà không sửa mã nguồn ứng dụng. Thay đổi nào trực tiếp tăng tốc hàm này?"
+    },
+    "select_count": 1,
+    "options": [
+      {
+        "id": "A",
+        "en": "Increase the Lambda function timeout setting to 300 seconds.",
+        "vi": "Tăng cấu hình timeout của hàm Lambda lên 300 giây."
+      },
+      {
+        "id": "B",
+        "en": "Increase ephemeral storage (/tmp) from 512 MB to 4,096 MB.",
+        "vi": "Tăng dung lượng ephemeral storage (/tmp) từ 512 MB lên 4.096 MB."
+      },
+      {
+        "id": "C",
+        "en": "Increase the Lambda function memory allocation from 256 MB to 2,048 MB.",
+        "vi": "Tăng dung lượng bộ nhớ (memory) cấp cho hàm Lambda từ 256 MB lên 2.048 MB."
+      },
+      {
+        "id": "D",
+        "en": "Configure Reserved Concurrency on the Lambda function to 100.",
+        "vi": "Cấu hình Reserved Concurrency trên hàm Lambda thành 100."
+      }
+    ],
+    "answer": ["C"],
+    "option_explanations": {
+      "A": {
+        "en": "Incorrect. Timeout only controls the maximum allowed execution duration before termination and does not allocate additional compute power.",
+        "vi": "Sai. Timeout chỉ quy định thời gian chạy tối đa trước khi bị ngắt chứ không cấp thêm năng lực tính toán."
+      },
+      "B": {
+        "en": "Incorrect. Ephemeral storage increases local /tmp disk space, not CPU capacity.",
+        "vi": "Sai. Ephemeral storage chỉ tăng dung lượng đĩa cục bộ /tmp chứ không tăng năng lực CPU."
+      },
+      "C": {
+        "en": "Correct. In AWS Lambda, vCPU power scales linearly with allocated memory (1 full vCPU at 1,769 MB), so raising memory accelerates CPU-bound execution.",
+        "vi": "Đúng. Trong AWS Lambda, năng lực vCPU tăng tuyến tính theo bộ nhớ được cấp (1 vCPU đầy đủ ở 1.769 MB), nên tăng memory giúp tăng tốc các tác vụ nặng CPU."
+      },
+      "D": {
+        "en": "Incorrect. Reserved Concurrency controls how many function instances can run in parallel, not how fast a single invocation runs.",
+        "vi": "Sai. Reserved Concurrency kiểm soát số instance hàm được chạy đồng thời chứ không làm một lần gọi chạy nhanh hơn."
+      }
+    },
+    "explanation": {
+      "en": "Lambda allocates CPU power in proportion to the configured memory (1,769 MB equals 1 vCPU). Increasing memory for CPU-bound functions shortens execution duration and often keeps total cost similar or lower.",
+      "vi": "Lambda cấp năng lực CPU tỷ lệ thuận với bộ nhớ cấu hình (1.769 MB tương đương 1 vCPU). Tăng bộ nhớ cho hàm nặng CPU giúp rút ngắn thời gian chạy và thường giữ tổng chi phí tương đương hoặc thấp hơn."
+    },
+    "references": [
+      {
+        "title": "Configure Lambda function memory",
+        "url": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-memory.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+  },
+  {
+    "id": "AWS_Q_1_2_008",
+    "task_id": "1.2",
+    "skill_ids": ["1.2.2"],
+    "difficulty": 2,
+    "question": {
+      "en": "An AWS account runs two Lambda functions in the same AWS Region: a critical payment-processing function and a batch analytics function. During sudden bursts of analytics events, the batch analytics function consumes all available account concurrency and causes the payment-processing function to be throttled. Which configuration prevents the analytics function from starving the payment function at NO additional cost?",
+      "vi": "Một tài khoản AWS chạy hai hàm Lambda trong cùng một AWS Region: một hàm xử lý thanh toán quan trọng và một hàm phân tích theo lô. Khi sự kiện phân tích tăng đột biến, hàm phân tích chiếm hết toàn bộ concurrency khả dụng của tài khoản khiến hàm thanh toán bị throttle. Cấu hình nào ngăn hàm phân tích chiếm dụng hết năng lực của hàm thanh toán mà KHÔNG tốn thêm chi phí?"
+    },
+    "select_count": 1,
+    "options": [
+      {
+        "id": "A",
+        "en": "Set ReservedConcurrentExecutions on the payment-processing function to guarantee dedicated capacity, and cap the analytics function with ReservedConcurrentExecutions.",
+        "vi": "Đặt ReservedConcurrentExecutions trên hàm xử lý thanh toán để bảo đảm năng lực riêng, đồng thời giới hạn hàm phân tích bằng ReservedConcurrentExecutions."
+      },
+      {
+        "id": "B",
+        "en": "Enable Provisioned Concurrency on the payment-processing function only.",
+        "vi": "Chỉ bật Provisioned Concurrency trên hàm xử lý thanh toán."
+      },
+      {
+        "id": "C",
+        "en": "Increase the memory allocation of the payment-processing function to 10,240 MB.",
+        "vi": "Tăng mức cấp bộ nhớ của hàm xử lý thanh toán lên 10.240 MB."
+      },
+      {
+        "id": "D",
+        "en": "Set MaximumEventAgeInSeconds on the analytics function to 60 seconds.",
+        "vi": "Đặt MaximumEventAgeInSeconds trên hàm phân tích thành 60 giây."
+      }
+    ],
+    "answer": ["A"],
+    "option_explanations": {
+      "A": {
+        "en": "Correct. Reserved concurrency both guarantees a pool of concurrent executions for the payment function and caps the maximum concurrency of the analytics function, with no extra charge.",
+        "vi": "Đúng. Reserved concurrency vừa bảo đảm một phần thực thi đồng thời riêng cho hàm thanh toán vừa giới hạn mức đồng thời tối đa của hàm phân tích, và không tính thêm phí."
+      },
+      "B": {
+        "en": "Incorrect. Provisioned Concurrency incurs hourly charges for pre-initialized environments and does not cap the analytics function from consuming unreserved pool capacity above the provisioned amount.",
+        "vi": "Sai. Provisioned Concurrency tính phí theo giờ cho môi trường khởi tạo sẵn và không chặn hàm phân tích chiếm hết phần unreserved pool vượt quá mức provisioned."
+      },
+      "C": {
+        "en": "Incorrect. Memory allocation controls per-invocation RAM and CPU, not regional concurrency isolation between functions.",
+        "vi": "Sai. Cấp phát bộ nhớ điều khiển RAM và CPU mỗi lần gọi, không tách biệt concurrency theo Region giữa các hàm."
+      },
+      "D": {
+        "en": "Incorrect. MaximumEventAgeInSeconds only limits how long asynchronous retries wait before being discarded; it does not prevent concurrency spikes.",
+        "vi": "Sai. MaximumEventAgeInSeconds chỉ giới hạn thời gian giữ sự kiện bất đồng bộ trước khi loại bỏ, không ngăn được bùng nổ concurrency."
+      }
+    },
+    "explanation": {
+      "en": "Reserved concurrency carves out a guaranteed concurrency allocation from the regional account quota while capping the function's maximum scale at no extra cost. Setting it on critical and noisy-neighbor functions prevents concurrency starvation.",
+      "vi": "Reserved concurrency trích riêng một phần concurrency bảo đảm từ hạn mức tài khoản theo Region đồng thời đặt trần mở rộng cho hàm mà không tốn thêm phí. Cấu hình tham số này cho hàm quan trọng và hàm gây ồn giúp tránh cạn kiệt concurrency."
+    },
+    "references": [
+      {
+        "title": "Understanding Lambda function scaling and concurrency",
+        "url": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-concurrency.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+  },
+  {
+    "id": "AWS_Q_1_2_009",
+    "task_id": "1.2",
+    "skill_ids": ["1.2.2"],
+    "difficulty": 2,
+    "question": {
+      "en": "A development team maintains 15 Python AWS Lambda functions packaged as .zip archives. All 15 functions depend on the same internal logging library and third-party data parsing packages, totaling 40 MB unzipped. Currently, updating a shared library requires rebuilding and re-uploading every function's deployment package. Which approach reduces package duplication and simplifies dependency management with the LEAST operational overhead?",
+      "vi": "Một nhóm phát triển bảo trì 15 hàm AWS Lambda viết bằng Python đóng gói dưới dạng tệp .zip. Cả 15 hàm đều phụ thuộc vào cùng một thư viện logging nội bộ và các gói phân tích dữ liệu bên thứ ba có tổng dung lượng 40 MB sau giải nén. Hiện tại, mỗi lần cập nhật thư viện dùng chung đều phải build và tải lại gói triển khai của từng hàm. Cách tiếp cận nào giảm trùng lặp gói và đơn giản hóa quản lý phụ thuộc với ÍT CÔNG VẬN HÀNH NHẤT?"
+    },
+    "select_count": 1,
+    "options": [
+      {
+        "id": "A",
+        "en": "Store the shared Python packages in an Amazon EFS file system and mount it onto all 15 Lambda functions inside a VPC.",
+        "vi": "Lưu các gói Python dùng chung trên hệ thống tệp Amazon EFS và gắn vào cả 15 hàm Lambda bên trong VPC."
+      },
+      {
+        "id": "B",
+        "en": "Download the libraries from Amazon S3 into /tmp on every cold start inside each function's handler.",
+        "vi": "Tải các thư viện từ Amazon S3 vào /tmp ở mỗi lần cold start bên trong handler của từng hàm."
+      },
+      {
+        "id": "C",
+        "en": "Convert all 15 functions to 10 GB container images hosted in Amazon ECR solely to share the 40 MB library.",
+        "vi": "Chuyển đổi cả 15 hàm sang container image 10 GB lưu trên Amazon ECR chỉ để dùng chung thư viện 40 MB."
+      },
+      {
+        "id": "D",
+        "en": "Package the shared libraries into a Lambda layer under the python/ directory structure and attach the layer version to all 15 functions.",
+        "vi": "Đóng gói các thư viện dùng chung vào một Lambda layer theo cấu trúc thư mục python/ và gắn phiên bản layer đó vào cả 15 hàm."
+      }
+    ],
+    "answer": ["D"],
+    "option_explanations": {
+      "A": {
+        "en": "Incorrect. Using Amazon EFS requires placing all 15 functions in a VPC, managing mount targets, and paying EFS storage costs, adding unnecessary operational overhead.",
+        "vi": "Sai. Dùng Amazon EFS đòi hỏi đưa cả 15 hàm vào VPC, quản lý mount target và tốn chi phí EFS, gây dư thừa công vận hành."
+      },
+      "B": {
+        "en": "Incorrect. Downloading dependencies at runtime increases cold-start latency, adds S3 retrieval failure modes, and complicates Python module loading.",
+        "vi": "Sai. Tải phụ thuộc lúc chạy làm tăng độ trễ cold start, phát sinh rủi ro lỗi tải từ S3 và làm phức tạp việc nạp module Python."
+      },
+      "C": {
+        "en": "Incorrect. Container images require maintaining Dockerfiles and Amazon ECR pipelines when the 40 MB dependency easily fits within the 250 MB unzipped limit for .zip + layers.",
+        "vi": "Sai. Container image đòi hỏi duy trì Dockerfile và pipeline Amazon ECR trong khi phụ thuộc 40 MB nằm gọn dưới giới hạn 250 MB sau giải nén của .zip + layer."
+      },
+      "D": {
+        "en": "Correct. Lambda layers extract .zip dependencies into /opt (such as /opt/python for Python) and can be shared across multiple functions while keeping each function's deployment package small.",
+        "vi": "Đúng. Lambda layer giải nén phụ thuộc .zip vào /opt (như /opt/python cho Python) và có thể chia sẻ cho nhiều hàm trong khi giữ gói triển khai của từng hàm gọn nhẹ."
+      }
+    },
+    "explanation": {
+      "en": "Lambda layers let you package shared libraries once in a .zip archive extracted to /opt during initialization and attach up to 5 layers per function (within the 250 MB total unzipped limit). This avoids duplicating shared dependencies across deployment packages.",
+      "vi": "Lambda layer cho phép đóng gói thư viện dùng chung một lần thành tệp .zip giải nén vào /opt khi khởi tạo và gắn tối đa 5 layer cho mỗi hàm (trong giới hạn tổng 250 MB sau giải nén). Nhờ đó tránh lặp lại phụ thuộc ở từng gói triển khai."
+    },
+    "references": [
+      {
+        "title": "Managing Lambda dependencies with layers",
+        "url": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+  },
+  {
+    "id": "AWS_Q_1_2_010",
+    "task_id": "1.2",
+    "skill_ids": ["1.2.2"],
+    "difficulty": 3,
+    "question": {
+      "en": "A developer enables AWS Lambda SnapStart on a Java 21 function behind Amazon API Gateway to eliminate multi-second cold-start latency caused by Spring Boot initialization. After enabling SnapStart, the developer updates the API Gateway integration to point to the function's $LATEST qualifier and runs load tests, but cold starts remain unchanged. Why did SnapStart fail to improve cold-start latency, and how should the developer fix it?",
+      "vi": "Một lập trình viên bật AWS Lambda SnapStart cho hàm Java 21 đứng sau Amazon API Gateway để loại bỏ độ trễ cold start nhiều giây do quá trình khởi tạo Spring Boot. Sau khi bật SnapStart, lập trình viên trỏ tích hợp API Gateway tới qualifier $LATEST của hàm và chạy kiểm thử tải, nhưng độ trễ cold start không hề thay đổi. Vì sao SnapStart không cải thiện cold start và lập trình viên nên khắc phục như thế nào?"
+    },
+    "select_count": 1,
+    "options": [
+      {
+        "id": "A",
+        "en": "SnapStart only supports Node.js and Python runtimes; migrate the function to Python 3.12.",
+        "vi": "SnapStart chỉ hỗ trợ runtime Node.js và Python; cần chuyển đổi hàm sang Python 3.12."
+      },
+      {
+        "id": "B",
+        "en": "SnapStart applies only to published function versions and aliases pointing to published versions; publish a version and configure API Gateway to invoke that version or alias.",
+        "vi": "SnapStart chỉ áp dụng cho các version hàm đã publish và alias trỏ tới version đã publish; hãy publish một version và cấu hình API Gateway gọi version hoặc alias đó."
+      },
+      {
+        "id": "C",
+        "en": "SnapStart requires Provisioned Concurrency to be set to at least 1 on $LATEST before snapshots are taken.",
+        "vi": "SnapStart yêu cầu phải đặt Provisioned Concurrency tối thiểu bằng 1 trên $LATEST trước khi chụp snapshot."
+      },
+      {
+        "id": "D",
+        "en": "SnapStart caches only files stored in /tmp and not JVM heap memory; move Spring Boot initialization inside the handler method.",
+        "vi": "SnapStart chỉ lưu cache các tệp trong /tmp mà không lưu bộ nhớ JVM heap; hãy chuyển việc khởi tạo Spring Boot vào bên trong phương thức handler."
+      }
+    ],
+    "answer": ["B"],
+    "option_explanations": {
+      "A": {
+        "en": "Incorrect. Lambda SnapStart supports Java 11+, Python 3.12+, and .NET 8+ managed runtimes, so Java 21 is supported.",
+        "vi": "Sai. Lambda SnapStart hỗ trợ các managed runtime Java 11+, Python 3.12+ và .NET 8+, nên Java 21 hoàn toàn được hỗ trợ."
+      },
+      "B": {
+        "en": "Correct. Lambda takes the Firecracker MicroVM snapshot when you publish a version, so SnapStart accelerates invocations only against published versions or aliases—never $LATEST.",
+        "vi": "Đúng. Lambda chụp snapshot Firecracker MicroVM khi bạn publish version, nên SnapStart chỉ tăng tốc các lệnh gọi tới version đã publish hoặc alias—không bao giờ áp dụng cho $LATEST."
+      },
+      "C": {
+        "en": "Incorrect. SnapStart and Provisioned Concurrency are separate features; SnapStart does not require Provisioned Concurrency and Provisioned Concurrency also cannot be used on $LATEST.",
+        "vi": "Sai. SnapStart và Provisioned Concurrency là hai tính năng tách biệt; SnapStart không cần Provisioned Concurrency và Provisioned Concurrency cũng không dùng được trên $LATEST."
+      },
+      "D": {
+        "en": "Incorrect. SnapStart snapshots both initialized memory and disk state from the Init phase, so moving initialization inside the handler would defeat snapshot pre-initialization.",
+        "vi": "Sai. SnapStart chụp snapshot cả trạng thái bộ nhớ lẫn đĩa từ pha Init, nên đưa khởi tạo vào trong handler sẽ làm mất tác dụng khởi tạo trước của snapshot."
+      }
+    },
+    "explanation": {
+      "en": "Lambda SnapStart creates an encrypted memory and disk snapshot when a version is published for supported runtimes such as Java 21. Invocations targeting $LATEST bypass SnapStart, so callers like API Gateway must invoke a published version or alias.",
+      "vi": "Lambda SnapStart tạo snapshot bộ nhớ và đĩa đã mã hóa khi publish một version đối với các runtime được hỗ trợ như Java 21. Lệnh gọi nhắm vào $LATEST sẽ bỏ qua SnapStart, do đó caller như API Gateway phải gọi một version đã publish hoặc alias."
+    },
+    "references": [
+      {
+        "title": "Improving startup performance with Lambda SnapStart",
+        "url": "https://docs.aws.amazon.com/lambda/latest/dg/snapstart.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+  },
+  {
+    "id": "AWS_Q_1_2_011",
+    "task_id": "1.2",
+    "skill_ids": ["1.2.2"],
+    "difficulty": 2,
+    "question": {
+      "en": "A developer needs an AWS Lambda function to emit custom runtime telemetry and security audit events to an external monitoring backend without adding network flush latency to the synchronous response returned by the function handler. Which Lambda mechanism satisfies this requirement?",
+      "vi": "Một lập trình viên cần một hàm AWS Lambda gửi dữ liệu telemetry thời gian chạy và sự kiện kiểm tra bảo mật tùy chỉnh tới hệ thống giám sát bên ngoài mà không làm tăng độ trễ đẩy dữ liệu mạng vào phản hồi đồng bộ do handler trả về. Cơ chế nào của Lambda đáp ứng yêu cầu này?"
+    },
+    "select_count": 1,
+    "options": [
+      {
+        "id": "A",
+        "en": "Configure an Amazon SNS topic as an OnSuccess Lambda Destination on the synchronous function.",
+        "vi": "Cấu hình một topic Amazon SNS làm OnSuccess Lambda Destination trên hàm đồng bộ."
+      },
+      {
+        "id": "B",
+        "en": "Perform synchronous HTTPS POST calls inside a finally block before returning the response from the handler.",
+        "vi": "Thực hiện lời gọi HTTPS POST đồng bộ bên trong khối finally trước khi trả về response từ handler."
+      },
+      {
+        "id": "C",
+        "en": "Deploy an external Lambda extension in /opt/extensions/ that subscribes to the Extensions API and Telemetry API and flushes telemetry after the handler responds.",
+        "vi": "Triển khai một external Lambda extension trong /opt/extensions/ đăng ký Extensions API và Telemetry API để đẩy telemetry sau khi handler đã phản hồi."
+      },
+      {
+        "id": "D",
+        "en": "Store the telemetry records in Lambda environment variables during each invocation so Lambda exports them automatically.",
+        "vi": "Lưu các bản ghi telemetry vào biến môi trường của Lambda ở mỗi lần gọi để Lambda tự động xuất ra."
+      }
+    ],
+    "answer": ["C"],
+    "option_explanations": {
+      "A": {
+        "en": "Incorrect. Lambda Destinations apply to asynchronous invocations (and ESM OnFailure), not synchronous invocations.",
+        "vi": "Sai. Lambda Destinations chỉ áp dụng cho lệnh gọi bất đồng bộ (và ESM OnFailure), không áp dụng cho lệnh gọi đồng bộ."
+      },
+      "B": {
+        "en": "Incorrect. Sending HTTPS requests inside the handler before returning directly adds network latency to the caller's response.",
+        "vi": "Sai. Gửi HTTPS request bên trong handler trước khi return sẽ cộng trực tiếp độ trễ mạng vào thời gian phản hồi cho caller."
+      },
+      "C": {
+        "en": "Correct. External Lambda extensions run as separate processes from /opt/extensions/, receive INVOKE/SHUTDOWN lifecycle events and Telemetry API streams, and can flush telemetry after the handler returns.",
+        "vi": "Đúng. External Lambda extension chạy như một tiến trình độc lập từ /opt/extensions/, nhận các sự kiện vòng đời INVOKE/SHUTDOWN cùng luồng Telemetry API, và có thể đẩy dữ liệu telemetry sau khi handler đã trả kết quả."
+      },
+      "D": {
+        "en": "Incorrect. Environment variables are static function-level configuration strings (4 KB limit) and are not exported as telemetry streams.",
+        "vi": "Sai. Biến môi trường là chuỗi cấu hình tĩnh ở mức hàm (giới hạn 4 KB) và không được xuất làm luồng telemetry."
+      }
+    },
+    "explanation": {
+      "en": "External Lambda extensions run as independent processes alongside the runtime in /opt/extensions/ and integrate with the Extensions API and Telemetry API. Because they operate outside the handler's return path, they can flush telemetry after the function sends its response.",
+      "vi": "External Lambda extension chạy dưới dạng tiến trình độc lập song song với runtime từ /opt/extensions/ và tích hợp qua Extensions API cùng Telemetry API. Nhờ tách khỏi đường trả kết quả của handler, extension có thể đẩy telemetry sau khi hàm đã gửi response."
+    },
+    "references": [
+      {
+        "title": "Using Lambda extensions",
+        "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-extensions.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+  },
+  {
+    "id": "AWS_Q_1_2_012",
+    "task_id": "1.2",
+    "skill_ids": ["1.2.2"],
+    "difficulty": 2,
+    "question": {
+      "en": "A developer builds an AWS Lambda function in Node.js that downloads 2 GB video clips from Amazon S3, transcodes them locally, and uploads the results back to S3. During testing, the function fails with an ENOSPC ('no space left on device') error when writing to /tmp, and cold/warm traces show the S3 client is being re-instantiated on every request. Which TWO changes resolve these issues with the LEAST operational overhead? (Choose TWO.)",
+      "vi": "Một lập trình viên viết hàm AWS Lambda bằng Node.js tải các đoạn video 2 GB từ Amazon S3, chuyển mã cục bộ rồi tải kết quả lên lại S3. Khi kiểm thử, hàm thất bại với lỗi ENOSPC ('no space left on device') lúc ghi vào /tmp, đồng thời log trace cho thấy S3 client bị khởi tạo lại ở mọi request. HAI thay đổi nào giải quyết các vấn đề này với ÍT CÔNG VẬN HÀNH NHẤT? (Chọn HAI.)"
+    },
+    "select_count": 2,
+    "options": [
+      {
+        "id": "A",
+        "en": "Increase the Lambda function memory allocation to 10,240 MB to expand /tmp disk space to 10 GB.",
+        "vi": "Tăng mức cấp bộ nhớ (memory) của hàm Lambda lên 10.240 MB để mở rộng dung lượng đĩa /tmp lên 10 GB."
+      },
+      {
+        "id": "B",
+        "en": "Increase the Lambda function's ephemeral storage configuration to at least 4,096 MB (up to 10,240 MB).",
+        "vi": "Tăng cấu hình ephemeral storage của hàm Lambda lên tối thiểu 4.096 MB (tối đa 10.240 MB)."
+      },
+      {
+        "id": "C",
+        "en": "Attach an Amazon EBS gp3 volume directly to the Lambda function.",
+        "vi": "Gắn trực tiếp một volume Amazon EBS gp3 vào hàm Lambda."
+      },
+      {
+        "id": "D",
+        "en": "Store the instantiated S3 client object in a Lambda environment variable.",
+        "vi": "Lưu đối tượng S3 client đã khởi tạo vào một biến môi trường của Lambda."
+      },
+      {
+        "id": "E",
+        "en": "Move the AWS SDK S3 client instantiation outside the Lambda handler function so it runs once during the Init phase.",
+        "vi": "Di chuyển phần khởi tạo AWS SDK S3 client ra bên ngoài hàm handler để chỉ chạy một lần trong pha Init."
+      }
+    ],
+    "answer": ["B", "E"],
+    "option_explanations": {
+      "A": {
+        "en": "Incorrect. Memory allocation controls RAM and CPU, whereas /tmp disk size is configured independently via ephemeral storage (defaulting to 512 MB regardless of memory).",
+        "vi": "Sai. Cấp phát bộ nhớ điều khiển RAM và CPU, còn dung lượng đĩa /tmp được cấu hình độc lập qua ephemeral storage (mặc định 512 MB bất kể mức RAM)."
+      },
+      "B": {
+        "en": "Correct. Ephemeral storage in /tmp defaults to 512 MB and can be configured up to 10,240 MB without provisioning external storage.",
+        "vi": "Đúng. Ephemeral storage tại /tmp mặc định là 512 MB và có thể cấu hình lên tới 10.240 MB mà không cần cấp phát hệ thống lưu trữ ngoài."
+      },
+      "C": {
+        "en": "Incorrect. AWS Lambda functions do not support attaching Amazon EBS volumes.",
+        "vi": "Sai. Hàm AWS Lambda không hỗ trợ gắn trực tiếp volume Amazon EBS."
+      },
+      "D": {
+        "en": "Incorrect. Environment variables only hold string key-value pairs up to 4 KB total, not live in-memory SDK client objects.",
+        "vi": "Sai. Biến môi trường chỉ chứa chuỗi key-value tối đa 4 KB tổng cộng, không lưu được đối tượng SDK client đang chạy trong bộ nhớ."
+      },
+      "E": {
+        "en": "Correct. Code outside the handler runs once during environment initialization (Init) and its SDK clients and TCP connections are reused across warm invocations.",
+        "vi": "Đúng. Mã đặt bên ngoài handler chỉ chạy một lần trong pha khởi tạo (Init), giúp tái sử dụng SDK client và kết nối TCP qua các lần gọi ấm."
+      }
+    },
+    "explanation": {
+      "en": "Lambda /tmp storage defaults to 512 MB and scales up to 10,240 MB via ephemeral storage configuration. Initializing AWS SDK clients outside the handler ensures they are created once during Init and reused on warm invocations.",
+      "vi": "Thư mục /tmp của Lambda mặc định là 512 MB và mở rộng tới 10.240 MB qua cấu hình ephemeral storage. Khởi tạo AWS SDK client bên ngoài handler bảo đảm client chỉ tạo một lần ở pha Init và được dùng lại qua các lần gọi ấm."
+    },
+    "references": [
+      {
+        "title": "Configure ephemeral storage for Lambda functions",
+        "url": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-ephemeral-storage.html"
+      },
+      {
+        "title": "Lambda runtimes",
+        "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+  },
+  {
+    "id": "AWS_Q_1_2_013",
+    "task_id": "1.2",
+    "skill_ids": ["1.2.2"],
+    "difficulty": 3,
+    "question": {
+      "en": "A developer is configuring an AWS Lambda function that requires a 6 KB JSON feature-flag ruleset and an automatically rotated database password. When the developer attempts to place the entire JSON ruleset and password into Lambda environment variables, deployment fails with an environment variable size error, and security review flags plaintext credential storage. Which TWO actions follow AWS best practices to resolve both issues? (Choose TWO.)",
+      "vi": "Một lập trình viên đang cấu hình hàm AWS Lambda cần một bộ quy tắc feature-flag JSON dung lượng 6 KB và một mật khẩu cơ sở dữ liệu được xoay vòng tự động. Khi lập trình viên thử đưa toàn bộ JSON quy tắc và mật khẩu vào biến môi trường của Lambda, việc triển khai thất bại vì lỗi giới hạn kích thước biến môi trường, đồng thời kiểm tra bảo mật cảnh báo việc lưu thông tin xác thực dạng văn bản thuần. HAI hành động nào tuân theo thực hành tốt nhất của AWS để giải quyết cả hai vấn đề? (Chọn HAI.)"
+    },
+    "select_count": 2,
+    "options": [
+      {
+        "id": "A",
+        "en": "Store the 6 KB feature-flag JSON ruleset externally (such as in AWS AppConfig or Amazon S3) and pass only its reference key or identifier in a Lambda environment variable to stay within the 4 KB aggregate limit.",
+        "vi": "Lưu bộ quy tắc JSON feature-flag 6 KB bên ngoài (như AWS AppConfig hoặc Amazon S3) và chỉ truyền tên/khóa tham chiếu trong biến môi trường Lambda để nằm dưới giới hạn tổng 4 KB."
+      },
+      {
+        "id": "B",
+        "en": "Split the 6 KB JSON ruleset across multiple Lambda layers as plaintext files and store the rotated password in a second layer.",
+        "vi": "Chia nhỏ bộ quy tắc JSON 6 KB vào nhiều Lambda layer dưới dạng tệp thuần và lưu mật khẩu xoay vòng trong layer thứ hai."
+      },
+      {
+        "id": "C",
+        "en": "Store the database password in AWS Secrets Manager (or encrypted in SSM Parameter Store) and retrieve it at runtime instead of storing a rotated secret in environment variables.",
+        "vi": "Lưu mật khẩu cơ sở dữ liệu trong AWS Secrets Manager (hoặc mã hóa trong SSM Parameter Store) và lấy lúc chạy thay vì đặt secret xoay vòng trong biến môi trường."
+      },
+      {
+        "id": "D",
+        "en": "Request a Service Quota increase to raise the Lambda environment variable size limit from 4 KB to 64 KB.",
+        "vi": "Gửi yêu cầu Service Quota để tăng giới hạn kích thước biến môi trường Lambda từ 4 KB lên 64 KB."
+      },
+      {
+        "id": "E",
+        "en": "Enable client-side encryption helpers on the Lambda console for the 6 KB JSON variable so it bypasses the 4 KB limit.",
+        "vi": "Bật encryption helper phía client trên console Lambda cho biến JSON 6 KB để vượt qua giới hạn 4 KB."
+      }
+    ],
+    "answer": ["A", "C"],
+    "option_explanations": {
+      "A": {
+        "en": "Correct. Lambda enforces a hard 4 KB aggregate limit across all environment variables, so large configurations should live in services like AppConfig or S3 with only a small pointer in env vars.",
+        "vi": "Đúng. Lambda áp dụng giới hạn cứng tổng cộng 4 KB cho toàn bộ biến môi trường, nên cấu hình lớn cần đặt ở dịch vụ như AppConfig hoặc S3 và chỉ giữ tham chiếu nhỏ trong biến môi trường."
+      },
+      "B": {
+        "en": "Incorrect. Storing rotated database credentials inside Lambda layers exposes secrets in deployment artifacts and requires redeploying layers on every rotation.",
+        "vi": "Sai. Lưu mật khẩu cơ sở dữ liệu xoay vòng trong Lambda layer làm lộ secret trong artifact triển khai và buộc phải triển khai lại layer mỗi lần xoay mật khẩu."
+      },
+      "C": {
+        "en": "Correct. Rotated and sensitive credentials belong in AWS Secrets Manager (which supports automatic rotation) rather than static Lambda environment variables.",
+        "vi": "Đúng. Thông tin xác thực nhạy cảm và cần xoay vòng nên lưu trong AWS Secrets Manager (hỗ trợ xoay vòng tự động) thay vì biến môi trường tĩnh của Lambda."
+      },
+      "D": {
+        "en": "Incorrect. The 4 KB aggregate limit for Lambda environment variables is a hard limit and cannot be increased via Service Quotas.",
+        "vi": "Sai. Giới hạn tổng 4 KB cho biến môi trường Lambda là giới hạn cứng và không thể tăng qua Service Quotas."
+      },
+      "E": {
+        "en": "Incorrect. Encrypting values with KMS increases base64 ciphertext size and still counts toward the 4 KB hard limit.",
+        "vi": "Sai. Mã hóa giá trị bằng KMS làm chuỗi ciphertext base64 dài hơn và vẫn bị tính vào giới hạn cứng 4 KB."
+      }
+    },
+    "explanation": {
+      "en": "All Lambda environment variables combined have a hard 4 KB size limit. Keep large configuration data in external stores like AppConfig or S3, and keep rotated secrets in AWS Secrets Manager rather than static environment variables.",
+      "vi": "Tổng kích thước mọi biến môi trường trên một hàm Lambda bị giới hạn cứng ở mức 4 KB. Hãy lưu cấu hình lớn ở dịch vụ ngoài như AppConfig hoặc S3, và lưu secret xoay vòng trong AWS Secrets Manager thay vì biến môi trường tĩnh."
+    },
+    "references": [
+      {
+        "title": "Using AWS Lambda environment variables",
+        "url": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-envvars.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+  },
+  {
+    "id": "AWS_Q_1_2_014",
+    "task_id": "1.2",
+    "skill_ids": ["1.2.3"],
+    "difficulty": 2,
+    "question": {
+      "en": "An Amazon S3 bucket invokes an AWS Lambda function asynchronously whenever a new image is uploaded. The development team needs successful processing metadata forwarded to a downstream Lambda function for indexing, and any failed invocations (after retries are exhausted) sent with the full error message, stack trace, and request context to an Amazon EventBridge event bus. Which solution achieves this with ZERO custom AWS SDK publishing code inside the function?",
+      "vi": "Một bucket Amazon S3 gọi bất đồng bộ một hàm AWS Lambda mỗi khi có ảnh mới được tải lên. Nhóm phát triển cần chuyển tiếp metadata xử lý thành công tới một hàm Lambda khác ở phía sau để lập chỉ mục, và gửi mọi lệnh gọi thất bại (sau khi hết lượt thử lại) kèm đầy đủ thông báo lỗi, stack trace và request context tới một Amazon EventBridge event bus. Giải pháp nào đạt yêu cầu này mà KHÔNG cần viết mã AWS SDK gửi sự kiện bên trong hàm?"
+    },
+    "select_count": 1,
+    "options": [
+      {
+        "id": "A",
+        "en": "Configure Lambda Destinations on the function with an OnSuccess destination targeting the indexing Lambda function and an OnFailure destination targeting the EventBridge event bus.",
+        "vi": "Cấu hình Lambda Destinations trên hàm với OnSuccess destination trỏ tới hàm Lambda lập chỉ mục và OnFailure destination trỏ tới EventBridge event bus."
+      },
+      {
+        "id": "B",
+        "en": "Configure a function-level Dead-Letter Queue (DeadLetterConfig) targeting the EventBridge event bus and an Amazon SQS queue for successful responses.",
+        "vi": "Cấu hình Dead-Letter Queue ở mức hàm (DeadLetterConfig) trỏ tới EventBridge event bus và một hàng đợi Amazon SQS cho phản hồi thành công."
+      },
+      {
+        "id": "C",
+        "en": "Enable ReportBatchItemFailures on the S3 event notification so S3 automatically forwards error stack traces to EventBridge.",
+        "vi": "Bật ReportBatchItemFailures trên S3 event notification để S3 tự động chuyển tiếp stack trace lỗi tới EventBridge."
+      },
+      {
+        "id": "D",
+        "en": "Configure a function-level Dead-Letter Queue targeting an Amazon SNS topic and subscribe the EventBridge event bus and indexing Lambda function to that topic.",
+        "vi": "Cấu hình Dead-Letter Queue ở mức hàm trỏ tới một topic Amazon SNS rồi cho EventBridge event bus và hàm Lambda lập chỉ mục subscribe vào topic đó."
+      }
+    ],
+    "answer": ["A"],
+    "option_explanations": {
+      "A": {
+        "en": "Correct. Lambda Destinations support both OnSuccess and OnFailure routing for asynchronous invocations to targets including Lambda and EventBridge, automatically including requestContext, payload, and error/stackTrace details.",
+        "vi": "Đúng. Lambda Destinations hỗ trợ định tuyến cả OnSuccess lẫn OnFailure cho lệnh gọi bất đồng bộ tới các đích gồm Lambda và EventBridge, tự động đính kèm requestContext, payload và chi tiết lỗi/stackTrace."
+      },
+      "B": {
+        "en": "Incorrect. A function-level DLQ only supports SQS standard queues or SNS standard topics (not EventBridge), handles failures only, and omits error stack traces.",
+        "vi": "Sai. DLQ ở mức hàm chỉ hỗ trợ SQS standard hoặc SNS standard (không hỗ trợ EventBridge), chỉ xử lý khi lỗi và không kèm stack trace lỗi."
+      },
+      "C": {
+        "en": "Incorrect. ReportBatchItemFailures applies to Event Source Mappings (SQS, Kinesis, DynamoDB Streams), not asynchronous S3 event notifications.",
+        "vi": "Sai. ReportBatchItemFailures áp dụng cho Event Source Mapping (SQS, Kinesis, DynamoDB Streams), không áp dụng cho thông báo sự kiện S3 bất đồng bộ."
+      },
+      "D": {
+        "en": "Incorrect. A function-level DLQ only sends the raw event payload on failure (no error metadata or stack trace) and does not route successful invocations.",
+        "vi": "Sai. DLQ ở mức hàm chỉ gửi payload sự kiện thô khi thất bại (không có metadata lỗi hay stack trace) và không định tuyến được kết quả thành công."
+      }
+    },
+    "explanation": {
+      "en": "Lambda Destinations route asynchronous invocation results (OnSuccess and OnFailure) directly to Lambda, SQS, SNS, EventBridge, or S3 (OnFailure) with rich JSON execution context and error metadata, without SDK code.",
+      "vi": "Lambda Destinations định tuyến kết quả lệnh gọi bất đồng bộ (OnSuccess và OnFailure) trực tiếp tới Lambda, SQS, SNS, EventBridge hoặc S3 (OnFailure) kèm đầy đủ ngữ cảnh thực thi JSON và metadata lỗi mà không cần code SDK."
+    },
+    "references": [
+      {
+        "title": "Asynchronous invocation in AWS Lambda",
+        "url": "https://docs.aws.amazon.com/lambda/latest/dg/invocation-async.html"
+      },
+      {
+        "title": "Understanding retry behavior in Lambda",
+        "url": "https://docs.aws.amazon.com/lambda/latest/dg/retries-errors.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+  },
+  {
+    "id": "AWS_Q_1_2_015",
+    "task_id": "1.2",
+    "skill_ids": ["1.2.3"],
+    "difficulty": 2,
+    "question": {
+      "en": "An AWS Lambda function polls an Amazon SQS Standard queue with BatchSize set to 10. Occasionally, 1 message in a 10-message batch has malformed JSON and raises an exception, which causes Lambda to return the entire batch to the queue and reprocess all 9 valid messages again. How can the developer ensure only the failed message is retried while deleting the 9 successfully processed messages?",
+      "vi": "Một hàm AWS Lambda poll từ một hàng đợi Amazon SQS Standard với BatchSize bằng 10. Thỉnh thoảng, có 1 message trong batch 10 message bị sai định dạng JSON và ném ra ngoại lệ, khiến Lambda trả toàn bộ batch về hàng đợi và xử lý lại cả 9 message hợp lệ. Lập trình viên làm thế nào để chỉ thử lại message bị lỗi trong khi xóa 9 message đã xử lý thành công?"
+    },
+    "select_count": 1,
+    "options": [
+      {
+        "id": "A",
+        "en": "Enable BisectBatchOnFunctionError on the SQS event source mapping.",
+        "vi": "Bật BisectBatchOnFunctionError trên event source mapping của SQS."
+      },
+      {
+        "id": "B",
+        "en": "Configure a function-level Dead-Letter Queue on the Lambda function to capture the single malformed message.",
+        "vi": "Cấu hình Dead-Letter Queue ở mức hàm trên hàm Lambda để giữ riêng message sai định dạng."
+      },
+      {
+        "id": "C",
+        "en": "Set MaximumRetryAttempts to 1 on the SQS event source mapping.",
+        "vi": "Đặt MaximumRetryAttempts thành 1 trên event source mapping của SQS."
+      },
+      {
+        "id": "D",
+        "en": "Enable ReportBatchItemFailures in FunctionResponseTypes on the SQS event source mapping and return only the failed messageId in batchItemFailures.",
+        "vi": "Bật ReportBatchItemFailures trong FunctionResponseTypes trên event source mapping của SQS và chỉ trả về messageId bị lỗi trong batchItemFailures."
+      }
+    ],
+    "answer": ["D"],
+    "option_explanations": {
+      "A": {
+        "en": "Incorrect. BisectBatchOnFunctionError is supported for stream-based Event Source Mappings (Kinesis and DynamoDB Streams), not Amazon SQS.",
+        "vi": "Sai. BisectBatchOnFunctionError chỉ hỗ trợ cho Event Source Mapping dạng stream (Kinesis và DynamoDB Streams), không áp dụng cho Amazon SQS."
+      },
+      "B": {
+        "en": "Incorrect. A Lambda function-level DLQ applies only to asynchronous invocations, not SQS Event Source Mappings.",
+        "vi": "Sai. DLQ ở mức hàm Lambda chỉ áp dụng cho lệnh gọi bất đồng bộ, không áp dụng cho Event Source Mapping từ SQS."
+      },
+      "C": {
+        "en": "Incorrect. MaximumRetryAttempts is not used to isolate partial failures in an SQS batch; without partial batch response, all 10 messages fail together.",
+        "vi": "Sai. MaximumRetryAttempts không tách được phần lỗi trong một batch SQS; nếu không bật phản hồi lỗi từng phần thì cả 10 message vẫn thất bại cùng nhau."
+      },
+      "D": {
+        "en": "Correct. Setting FunctionResponseTypes to ReportBatchItemFailures allows the handler to return {\"batchItemFailures\": [{\"itemIdentifier\": \"<messageId>\"}]} so Lambda deletes succeeded messages and only retries failed ones.",
+        "vi": "Đúng. Đặt FunctionResponseTypes thành ReportBatchItemFailures cho phép handler trả về {\"batchItemFailures\": [{\"itemIdentifier\": \"<messageId>\"}]} để Lambda xóa các message thành công và chỉ thử lại các message lỗi."
+      }
+    },
+    "explanation": {
+      "en": "Enabling ReportBatchItemFailures on an SQS Event Source Mapping and returning the failed messageIds in batchItemFailures lets Lambda delete the succeeded messages from SQS and retry only the failed items.",
+      "vi": "Bật ReportBatchItemFailures trên Event Source Mapping của SQS và trả về các messageId lỗi trong batchItemFailures giúp Lambda xóa những message đã thành công khỏi SQS và chỉ thử lại các mục bị lỗi."
+    },
+    "references": [
+      {
+        "title": "Using AWS Lambda with Amazon SQS",
+        "url": "https://docs.aws.amazon.com/lambda/latest/dg/with-sqs.html"
+      },
+      {
+        "title": "Lambda event source mappings",
+        "url": "https://docs.aws.amazon.com/lambda/latest/dg/invocation-eventsourcemapping.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+  },
+  {
+    "id": "AWS_Q_1_2_016",
+    "task_id": "1.2",
+    "skill_ids": ["1.2.3"],
+    "difficulty": 3,
+    "question": {
+      "en": "An AWS Lambda function consumes records from an Amazon Kinesis Data Stream using an Event Source Mapping with BatchSize set to 100. A single corrupted record enters a shard and causes the handler to throw an unhandled exception. Because Lambda retries failing stream batches until they succeed or expire, all newer valid records on that shard are blocked for hours. How should the developer isolate the bad record and keep the shard moving with the LEAST custom code?",
+      "vi": "Một hàm AWS Lambda đọc bản ghi từ Amazon Kinesis Data Stream qua Event Source Mapping với BatchSize bằng 100. Một bản ghi bị hỏng lọt vào shard khiến handler ném ra ngoại lệ chưa xử lý. Vì Lambda thử lại batch stream bị lỗi cho đến khi thành công hoặc hết hạn, mọi bản ghi hợp lệ mới hơn trên shard đó bị tắc hàng giờ. Lập trình viên nên làm gì để cô lập bản ghi lỗi và giúp shard tiếp tục xử lý với ÍT MÃ TÙY CHỈNH NHẤT?"
+    },
+    "select_count": 1,
+    "options": [
+      {
+        "id": "A",
+        "en": "Attach a function-level DeadLetterConfig pointing to an Amazon SQS queue and set MaximumEventAgeInSeconds to 60.",
+        "vi": "Gắn DeadLetterConfig ở mức hàm trỏ tới một hàng đợi Amazon SQS và đặt MaximumEventAgeInSeconds bằng 60."
+      },
+      {
+        "id": "B",
+        "en": "Enable BisectBatchOnFunctionError, set MaximumRetryAttempts or MaximumRecordAgeInSeconds to a bounded value, and configure an OnFailure destination on the Kinesis event source mapping.",
+        "vi": "Bật BisectBatchOnFunctionError, đặt giới hạn cho MaximumRetryAttempts hoặc MaximumRecordAgeInSeconds, và cấu hình OnFailure destination trên event source mapping của Kinesis."
+      },
+      {
+        "id": "C",
+        "en": "Increase ParallelizationFactor to 10 on the Kinesis event source mapping so the shard skips past the failing batch.",
+        "vi": "Tăng ParallelizationFactor lên 10 trên event source mapping của Kinesis để shard bỏ qua batch đang lỗi."
+      },
+      {
+        "id": "D",
+        "en": "Reduce the Lambda function timeout to 3 seconds so failing batches are dropped automatically after one attempt.",
+        "vi": "Giảm timeout của hàm Lambda xuống 3 giây để các batch lỗi tự động bị loại bỏ sau một lần thử."
+      }
+    ],
+    "answer": ["B"],
+    "option_explanations": {
+      "A": {
+        "en": "Incorrect. DeadLetterConfig and MaximumEventAgeInSeconds apply to asynchronous invocations, not stream-based Event Source Mappings.",
+        "vi": "Sai. DeadLetterConfig và MaximumEventAgeInSeconds áp dụng cho lệnh gọi bất đồng bộ, không áp dụng cho Event Source Mapping dạng stream."
+      },
+      "B": {
+        "en": "Correct. BisectBatchOnFunctionError splits failing batches in half to isolate the poison-pill record, while bounded MaximumRetryAttempts / MaximumRecordAgeInSeconds and an ESM OnFailure destination discard the bad record safely and unblock the shard.",
+        "vi": "Đúng. BisectBatchOnFunctionError chia đôi batch lỗi để cô lập bản ghi poison-pill, còn việc giới hạn MaximumRetryAttempts / MaximumRecordAgeInSeconds kèm OnFailure destination trên ESM giúp loại bỏ an toàn bản ghi hỏng và giải phóng shard."
+      },
+      "C": {
+        "en": "Incorrect. ParallelizationFactor runs multiple batches concurrently per partition key, but a poison-pill record still blocks its partition key and retries indefinitely unless bounded.",
+        "vi": "Sai. ParallelizationFactor chạy nhiều batch đồng thời theo partition key, nhưng bản ghi lỗi vẫn chặn partition key đó và thử lại vô hạn nếu không đặt giới hạn."
+      },
+      "D": {
+        "en": "Incorrect. Timeout failures are treated as function errors and will still be retried by the stream Event Source Mapping without dropping the record.",
+        "vi": "Sai. Lỗi timeout vẫn bị coi là lỗi hàm và tiếp tục bị Event Source Mapping của stream thử lại chứ không tự động bỏ bản ghi."
+      }
+    },
+    "explanation": {
+      "en": "Stream Event Source Mappings block a shard when a batch fails indefinitely. Enabling BisectBatchOnFunctionError narrows down the single poison-pill record, while bounded MaximumRetryAttempts/MaximumRecordAgeInSeconds and an ESM OnFailure destination (SQS, SNS, or S3) discard it and resume shard progress.",
+      "vi": "Event Source Mapping dạng stream sẽ làm tắc shard khi một batch lỗi liên tục. Bật BisectBatchOnFunctionError giúp khoanh vùng đúng bản ghi lỗi, còn giới hạn MaximumRetryAttempts/MaximumRecordAgeInSeconds kèm OnFailure destination trên ESM (SQS, SNS hoặc S3) sẽ loại bỏ bản ghi đó và tiếp tục đọc shard."
+    },
+    "references": [
+      {
+        "title": "Using AWS Lambda with Amazon Kinesis",
+        "url": "https://docs.aws.amazon.com/lambda/latest/dg/with-kinesis.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+  },
+  {
+    "id": "AWS_Q_1_2_017",
+    "task_id": "1.2",
+    "skill_ids": ["1.2.3"],
+    "difficulty": 1,
+    "question": {
+      "en": "An Amazon SNS topic invokes an AWS Lambda function asynchronously to send time-sensitive price alerts. If downstream services are temporarily unavailable, the team wants Lambda to stop retrying queued events once they are older than 10 minutes instead of keeping them in the internal queue for up to 6 hours. Which API setting achieves this?",
+      "vi": "Một topic Amazon SNS gọi bất đồng bộ một hàm AWS Lambda để gửi cảnh báo giá có tính thời điểm. Nếu các dịch vụ phía sau tạm thời gián đoạn, nhóm muốn Lambda ngừng thử lại các sự kiện đang chờ khi chúng cũ hơn 10 phút thay vì giữ trong hàng đợi nội bộ tới 6 giờ. Cấu hình API nào đáp ứng yêu cầu này?"
+    },
+    "select_count": 1,
+    "options": [
+      {
+        "id": "A",
+        "en": "Call PutFunctionConcurrency with ReservedConcurrentExecutions set to 0.",
+        "vi": "Gọi PutFunctionConcurrency với ReservedConcurrentExecutions bằng 0."
+      },
+      {
+        "id": "B",
+        "en": "Call UpdateFunctionConfiguration with Timeout set to 600.",
+        "vi": "Gọi UpdateFunctionConfiguration với Timeout bằng 600."
+      },
+      {
+        "id": "C",
+        "en": "Call PutFunctionEventInvokeConfig with MaximumEventAgeInSeconds set to 600.",
+        "vi": "Gọi PutFunctionEventInvokeConfig với MaximumEventAgeInSeconds bằng 600."
+      },
+      {
+        "id": "D",
+        "en": "Call UpdateEventSourceMapping with MaximumRecordAgeInSeconds set to 600.",
+        "vi": "Gọi UpdateEventSourceMapping với MaximumRecordAgeInSeconds bằng 600."
+      }
+    ],
+    "answer": ["C"],
+    "option_explanations": {
+      "A": {
+        "en": "Incorrect. Setting ReservedConcurrentExecutions to 0 throttles all invocations immediately and does not configure async event age.",
+        "vi": "Sai. Đặt ReservedConcurrentExecutions bằng 0 sẽ throttle mọi lệnh gọi ngay lập tức chứ không cấu hình tuổi tối đa của sự kiện bất đồng bộ."
+      },
+      "B": {
+        "en": "Incorrect. Timeout limits how long a single invocation runs, not how long an asynchronous event stays in Lambda's internal retry queue.",
+        "vi": "Sai. Timeout giới hạn thời gian chạy của một lần gọi, không giới hạn thời gian sự kiện bất đồng bộ nằm trong hàng đợi thử lại nội bộ."
+      },
+      "C": {
+        "en": "Correct. PutFunctionEventInvokeConfig configures MaximumEventAgeInSeconds (60 to 21,600 seconds) for asynchronous invocations, discarding events after 600 seconds.",
+        "vi": "Đúng. PutFunctionEventInvokeConfig cấu hình MaximumEventAgeInSeconds (từ 60 đến 21.600 giây) cho lệnh gọi bất đồng bộ, loại bỏ sự kiện sau 600 giây."
+      },
+      "D": {
+        "en": "Incorrect. UpdateEventSourceMapping applies to pull-based event sources like Kinesis or DynamoDB Streams, whereas SNS pushes asynchronously to Lambda.",
+        "vi": "Sai. UpdateEventSourceMapping dùng cho nguồn kéo (pull) như Kinesis hay DynamoDB Streams, còn SNS đẩy (push) bất đồng bộ vào Lambda."
+      }
+    },
+    "explanation": {
+      "en": "For asynchronous invocations such as SNS triggers, PutFunctionEventInvokeConfig controls MaximumEventAgeInSeconds (default 21,600 seconds / 6 hours, configurable down to 60 seconds) and MaximumRetryAttempts (0–2). Lambda discards the event once either limit is reached.",
+      "vi": "Với lệnh gọi bất đồng bộ như từ SNS, PutFunctionEventInvokeConfig điều khiển MaximumEventAgeInSeconds (mặc định 21.600 giây / 6 giờ, giảm được xuống tối thiểu 60 giây) và MaximumRetryAttempts (0–2). Lambda loại bỏ sự kiện ngay khi chạm một trong hai ngưỡng."
+    },
+    "references": [
+      {
+        "title": "Understanding retry behavior in Lambda",
+        "url": "https://docs.aws.amazon.com/lambda/latest/dg/retries-errors.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+  },
+  {
+    "id": "AWS_Q_1_2_018",
+    "task_id": "1.2",
+    "skill_ids": ["1.2.3"],
+    "difficulty": 2,
+    "question": {
+      "en": "An Amazon SQS Standard queue triggers an AWS Lambda function via an Event Source Mapping. The Lambda function's timeout is configured to 90 seconds, and typical invocations take 45–60 seconds. The SQS queue currently uses the default VisibilityTimeout of 30 seconds and has no redrive policy. Developers observe duplicate processing of valid messages and infinite retry loops for unprocessable messages. Which TWO actions fix both issues? (Choose TWO.)",
+      "vi": "Một hàng đợi Amazon SQS Standard kích hoạt hàm AWS Lambda qua Event Source Mapping. Timeout của hàm Lambda được đặt là 90 giây, và mỗi lần gọi thường mất 45–60 giây. Hàng đợi SQS hiện dùng VisibilityTimeout mặc định 30 giây và chưa có redrive policy. Lập trình viên nhận thấy các message hợp lệ bị xử lý lặp lại và các message không thể xử lý bị lặp thử lại vô hạn. HAI hành động nào khắc phục cả hai vấn đề? (Chọn HAI.)"
+    },
+    "select_count": 2,
+    "options": [
+      {
+        "id": "A",
+        "en": "Configure a Lambda function-level DeadLetterConfig pointing to a second SQS queue.",
+        "vi": "Cấu hình DeadLetterConfig ở mức hàm Lambda trỏ tới một hàng đợi SQS thứ hai."
+      },
+      {
+        "id": "B",
+        "en": "Set MaximumRetryAttempts to 2 using PutFunctionEventInvokeConfig on the Lambda function.",
+        "vi": "Đặt MaximumRetryAttempts thành 2 bằng PutFunctionEventInvokeConfig trên hàm Lambda."
+      },
+      {
+        "id": "C",
+        "en": "Increase the source SQS queue's VisibilityTimeout to well above the 90-second Lambda timeout (for example, 540 seconds).",
+        "vi": "Tăng VisibilityTimeout của hàng đợi SQS nguồn lên cao hơn hẳn timeout 90 giây của Lambda (ví dụ 540 giây)."
+      },
+      {
+        "id": "D",
+        "en": "Enable BisectBatchOnFunctionError on the SQS Event Source Mapping.",
+        "vi": "Bật BisectBatchOnFunctionError trên Event Source Mapping của SQS."
+      },
+      {
+        "id": "E",
+        "en": "Configure an SQS redrive policy with a Dead-Letter Queue and maxReceiveCount on the source SQS queue.",
+        "vi": "Cấu hình SQS redrive policy kèm Dead-Letter Queue và maxReceiveCount ngay trên hàng đợi SQS nguồn."
+      }
+    ],
+    "answer": ["C", "E"],
+    "option_explanations": {
+      "A": {
+        "en": "Incorrect. A Lambda function-level DLQ only applies to asynchronous invocations and is ignored for SQS Event Source Mappings.",
+        "vi": "Sai. DLQ ở mức hàm Lambda chỉ áp dụng cho lệnh gọi bất đồng bộ và bị bỏ qua với Event Source Mapping của SQS."
+      },
+      "B": {
+        "en": "Incorrect. PutFunctionEventInvokeConfig applies to asynchronous invocations, not SQS Event Source Mappings.",
+        "vi": "Sai. PutFunctionEventInvokeConfig áp dụng cho lệnh gọi bất đồng bộ, không áp dụng cho Event Source Mapping của SQS."
+      },
+      "C": {
+        "en": "Correct. Because VisibilityTimeout (30 s) is shorter than execution time (45–60 s), messages become visible again and are re-polled mid-execution; setting VisibilityTimeout well above the 90 s Lambda timeout prevents mid-flight duplicates.",
+        "vi": "Đúng. Vì VisibilityTimeout (30 giây) ngắn hơn thời gian chạy (45–60 giây), message hiện lại và bị poll lại khi hàm chưa chạy xong; đặt VisibilityTimeout cao hơn hẳn timeout 90 giây của Lambda sẽ ngăn trùng lặp giữa chừng."
+      },
+      "D": {
+        "en": "Incorrect. BisectBatchOnFunctionError only applies to Kinesis and DynamoDB Streams, not SQS.",
+        "vi": "Sai. BisectBatchOnFunctionError chỉ áp dụng cho Kinesis và DynamoDB Streams, không áp dụng cho SQS."
+      },
+      "E": {
+        "en": "Correct. Configuring a redrive policy with maxReceiveCount on the source SQS queue moves persistently failing messages to an SQS DLQ after the configured number of receives.",
+        "vi": "Đúng. Cấu hình redrive policy với maxReceiveCount trên hàng đợi SQS nguồn sẽ chuyển các message lỗi liên tục sang SQS DLQ sau số lần nhận quy định."
+      }
+    },
+    "explanation": {
+      "en": "For SQS Event Source Mappings, VisibilityTimeout must exceed the Lambda timeout (AWS recommends at least 6x the timeout) so messages do not reappear while processing, and an SQS redrive policy on the source queue handles poison messages.",
+      "vi": "Với Event Source Mapping từ SQS, VisibilityTimeout phải lớn hơn timeout của Lambda (AWS khuyến nghị tối thiểu gấp 6 lần timeout) để message không hiện lại lúc đang xử lý, và redrive policy trên hàng đợi nguồn sẽ chuyển message lỗi sang DLQ."
+    },
+    "references": [
+      {
+        "title": "Using AWS Lambda with Amazon SQS",
+        "url": "https://docs.aws.amazon.com/lambda/latest/dg/with-sqs.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+  },
+  {
+    "id": "AWS_Q_1_2_019",
+    "task_id": "1.2",
+    "skill_ids": ["1.2.3"],
+    "difficulty": 2,
+    "question": {
+      "en": "An application invokes an AWS Lambda function asynchronously via the AWS SDK using InvocationType='Event' to credit loyalty points in Amazon DynamoDB. Because Lambda retries asynchronous function errors and guarantees at-least-once delivery, occasional duplicate events have double-credited customer accounts. Additionally, after retries are exhausted, the operations team needs failed events captured with full exception stack traces in an Amazon SQS queue. Which TWO steps satisfy these requirements? (Choose TWO.)",
+      "vi": "Một ứng dụng gọi hàm AWS Lambda bất đồng bộ qua AWS SDK với InvocationType='Event' để cộng điểm thưởng trong Amazon DynamoDB. Vì Lambda thử lại khi lỗi bất đồng bộ và bảo đảm giao nhận ít nhất một lần, thỉnh thoảng sự kiện trùng lặp đã cộng điểm hai lần cho tài khoản khách hàng. Ngoài ra, sau khi hết lượt thử lại, nhóm vận hành cần lưu các sự kiện thất bại kèm đầy đủ stack trace ngoại lệ vào một hàng đợi Amazon SQS. HAI bước nào đáp ứng các yêu cầu này? (Chọn HAI.)"
+    },
+    "select_count": 2,
+    "options": [
+      {
+        "id": "A",
+        "en": "Set InvocationType='RequestResponse' so Lambda guarantees exactly-once execution automatically.",
+        "vi": "Đổi sang InvocationType='RequestResponse' để Lambda tự động bảo đảm thực thi chính xác một lần (exactly-once)."
+      },
+      {
+        "id": "B",
+        "en": "Make the Lambda handler idempotent by recording an event deduplication key or using a DynamoDB conditional write before crediting points.",
+        "vi": "Thiết kế handler của Lambda có tính lũy đẳng (idempotent) bằng cách lưu khóa chống trùng lặp sự kiện hoặc dùng conditional write trên DynamoDB trước khi cộng điểm."
+      },
+      {
+        "id": "C",
+        "en": "Configure a function-level DeadLetterConfig targeting the Amazon SQS queue so the queue receives the exception stack trace.",
+        "vi": "Cấu hình DeadLetterConfig ở mức hàm trỏ tới hàng đợi Amazon SQS để hàng đợi nhận được stack trace ngoại lệ."
+      },
+      {
+        "id": "D",
+        "en": "Configure an OnFailure Lambda Destination targeting the Amazon SQS standard queue so discarded events include errorType, errorMessage, and stackTrace.",
+        "vi": "Cấu hình một OnFailure Lambda Destination trỏ tới hàng đợi Amazon SQS standard để các sự kiện bị loại bỏ kèm theo errorType, errorMessage và stackTrace."
+      },
+      {
+        "id": "E",
+        "en": "Disable retries by setting MaximumRetryAttempts to 0 so duplicate deliveries can never occur.",
+        "vi": "Tắt thử lại bằng cách đặt MaximumRetryAttempts thành 0 để không bao giờ xảy ra giao nhận trùng lặp."
+      }
+    ],
+    "answer": ["B", "D"],
+    "option_explanations": {
+      "A": {
+        "en": "Incorrect. Switching to synchronous RequestResponse blocks the caller and still does not make non-idempotent DynamoDB updates safe if the caller retries.",
+        "vi": "Sai. Chuyển sang RequestResponse đồng bộ làm caller phải chờ và vẫn không giúp thao tác cập nhật DynamoDB an toàn nếu caller tự thử lại."
+      },
+      "B": {
+        "en": "Correct. Making the handler idempotent (e.g., conditional DynamoDB writes or tracking processed request/event IDs) prevents duplicate side effects under at-least-once delivery.",
+        "vi": "Đúng. Thiết kế handler có tính lũy đẳng (như conditional write trên DynamoDB hoặc lưu ID sự kiện đã xử lý) ngăn tác dụng phụ lặp lại dưới cơ chế giao nhận ít nhất một lần."
+      },
+      "C": {
+        "en": "Incorrect. A function-level DLQ sends only the raw event payload without error details or stack traces.",
+        "vi": "Sai. DLQ ở mức hàm chỉ gửi payload sự kiện thô mà không kèm chi tiết lỗi hay stack trace."
+      },
+      "D": {
+        "en": "Correct. An OnFailure Lambda Destination sends a structured JSON record with requestContext, payload, errorType, errorMessage, and stackTrace to SQS.",
+        "vi": "Đúng. OnFailure Lambda Destination gửi bản ghi JSON có cấu trúc gồm requestContext, payload, errorType, errorMessage và stackTrace tới SQS."
+      },
+      "E": {
+        "en": "Incorrect. Even with MaximumRetryAttempts set to 0, asynchronous invocations still guarantee at-least-once delivery and can deliver duplicates on internal service retries.",
+        "vi": "Sai. Ngay cả khi đặt MaximumRetryAttempts bằng 0, lệnh gọi bất đồng bộ vẫn bảo đảm ít nhất một lần và có thể gửi trùng khi hệ thống nội bộ thử lại."
+      }
+    },
+    "explanation": {
+      "en": "Asynchronous Lambda invocations provide at-least-once delivery, requiring idempotent handler logic (such as DynamoDB conditional writes) to prevent double processing. To retain full error metadata and stack traces on failure, use an OnFailure Lambda Destination instead of a legacy DLQ.",
+      "vi": "Lệnh gọi bất đồng bộ của Lambda bảo đảm giao nhận ít nhất một lần, nên mã handler cần có tính lũy đẳng (như conditional write trên DynamoDB) để tránh xử lý trùng. Để giữ đầy đủ metadata lỗi và stack trace khi thất bại, hãy dùng OnFailure Lambda Destination thay vì DLQ cũ."
+    },
+    "references": [
+      {
+        "title": "Asynchronous invocation in AWS Lambda",
+        "url": "https://docs.aws.amazon.com/lambda/latest/dg/invocation-async.html"
+      },
+      {
+        "title": "Lambda event source mappings",
+        "url": "https://docs.aws.amazon.com/lambda/latest/dg/invocation-eventsourcemapping.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+  },
+  {
+    "id": "AWS_Q_1_2_020",
+    "task_id": "1.2",
+    "skill_ids": ["1.2.4"],
+    "difficulty": 1,
+    "question": {
+      "en": "A developer uses AWS CloudFormation to create an Amazon EventBridge rule that targets an existing AWS Lambda function. When the rule matches events, CloudWatch metrics show FailedInvocations because EventBridge lacks permission to invoke the function. Which permission change resolves this issue?",
+      "vi": "Một lập trình viên dùng AWS CloudFormation tạo một rule Amazon EventBridge trỏ tới một hàm AWS Lambda có sẵn. Khi rule khớp sự kiện, metric CloudWatch báo FailedInvocations vì EventBridge thiếu quyền gọi hàm. Thay đổi quyền nào giải quyết vấn đề này?"
+    },
+    "select_count": 1,
+    "options": [
+      {
+        "id": "A",
+        "en": "Add events:InvokeFunction to the Lambda function's IAM execution role.",
+        "vi": "Thêm quyền events:InvokeFunction vào IAM execution role của hàm Lambda."
+      },
+      {
+        "id": "B",
+        "en": "Add a resource-based policy statement on the Lambda function (via AWS::Lambda::Permission / lambda:AddPermission) granting lambda:InvokeFunction to events.amazonaws.com scoped by the rule's SourceArn.",
+        "vi": "Thêm một câu lệnh resource-based policy trên hàm Lambda (qua AWS::Lambda::Permission / lambda:AddPermission) cấp quyền lambda:InvokeFunction cho events.amazonaws.com giới hạn theo SourceArn của rule."
+      },
+      {
+        "id": "C",
+        "en": "Create an Event Source Mapping linking the EventBridge rule ARN to the Lambda function.",
+        "vi": "Tạo một Event Source Mapping liên kết ARN của EventBridge rule tới hàm Lambda."
+      },
+      {
+        "id": "D",
+        "en": "Attach an IAM execution role to the Lambda function with AdministratorAccess.",
+        "vi": "Gắn một IAM execution role có AdministratorAccess vào hàm Lambda."
+      }
+    ],
+    "answer": ["B"],
+    "option_explanations": {
+      "A": {
+        "en": "Incorrect. The Lambda execution role defines what the Lambda function can call, not which external AWS services can invoke the function.",
+        "vi": "Sai. Execution role của Lambda quy định hàm Lambda được phép gọi gì, không quy định dịch vụ AWS nào được phép gọi hàm."
+      },
+      "B": {
+        "en": "Correct. Push-based triggers like EventBridge, S3, SNS, and API Gateway require a resource-based policy on the Lambda function granting lambda:InvokeFunction to the service principal.",
+        "vi": "Đúng. Các trigger dạng push như EventBridge, S3, SNS và API Gateway đòi hỏi resource-based policy trên hàm Lambda cấp quyền lambda:InvokeFunction cho service principal."
+      },
+      "C": {
+        "en": "Incorrect. Event Source Mappings are for pull-based sources like SQS, Kinesis, and DynamoDB Streams, not EventBridge rules.",
+        "vi": "Sai. Event Source Mapping dùng cho nguồn dạng pull như SQS, Kinesis và DynamoDB Streams, không dùng cho EventBridge rule."
+      },
+      "D": {
+        "en": "Incorrect. Changing the function's execution role does not grant EventBridge permission to invoke the Lambda function.",
+        "vi": "Sai. Thay đổi execution role của hàm không cấp quyền cho EventBridge gọi hàm Lambda."
+      }
+    },
+    "explanation": {
+      "en": "AWS services that push events directly to Lambda (EventBridge, S3, SNS, API Gateway) require a resource-based policy statement on the Lambda function created via lambda:AddPermission or AWS::Lambda::Permission.",
+      "vi": "Các dịch vụ AWS đẩy sự kiện trực tiếp tới Lambda (EventBridge, S3, SNS, API Gateway) đòi hỏi một câu lệnh resource-based policy trên hàm Lambda tạo qua lambda:AddPermission hoặc AWS::Lambda::Permission."
+    },
+    "references": [
+      {
+        "title": "Lambda event source mappings",
+        "url": "https://docs.aws.amazon.com/lambda/latest/dg/invocation-eventsourcemapping.html"
+      },
+      {
+        "title": "Using AWS Lambda with Amazon API Gateway",
+        "url": "https://docs.aws.amazon.com/lambda/latest/dg/services-apigateway.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+  },
+  {
+    "id": "AWS_Q_1_2_021",
+    "task_id": "1.2",
+    "skill_ids": ["1.2.4"],
+    "difficulty": 2,
+    "question": {
+      "en": "A developer configures an Amazon API Gateway REST API method with Lambda proxy integration pointing to an AWS Lambda function. When clients send GET requests, API Gateway returns HTTP 502 Bad Gateway errors even though Amazon CloudWatch Logs show the Lambda function completed without errors and returned {\"message\": \"ok\"}. What is the root cause and fix?",
+      "vi": "Một lập trình viên cấu hình phương thức trên Amazon API Gateway REST API dùng Lambda proxy integration trỏ tới một hàm AWS Lambda. Khi client gửi yêu cầu GET, API Gateway trả về lỗi HTTP 502 Bad Gateway mặc dù Amazon CloudWatch Logs cho thấy hàm Lambda chạy xong không có lỗi và trả về {\"message\": \"ok\"}. Nguyên nhân gốc rễ và cách khắc phục là gì?"
+    },
+    "select_count": 1,
+    "options": [
+      {
+        "id": "A",
+        "en": "Lambda proxy integration requires the function to return a JSON object containing statusCode and a stringified body; update the handler's return format.",
+        "vi": "Lambda proxy integration yêu cầu hàm trả về đối tượng JSON có statusCode và body dạng chuỗi; hãy cập nhật định dạng trả về của handler."
+      },
+      {
+        "id": "B",
+        "en": "API Gateway invoked the Lambda function asynchronously; switch the integration invocation type to synchronous.",
+        "vi": "API Gateway đang gọi hàm Lambda bất đồng bộ; hãy chuyển kiểu gọi tích hợp sang đồng bộ."
+      },
+      {
+        "id": "C",
+        "en": "The Lambda function's execution role lacks apigateway:POST permissions to send the response back to API Gateway.",
+        "vi": "Execution role của hàm Lambda thiếu quyền apigateway:POST để gửi phản hồi ngược lại cho API Gateway."
+      },
+      {
+        "id": "D",
+        "en": "The API Gateway stage lacks a VTL response mapping template for HTTP 200.",
+        "vi": "Stage của API Gateway thiếu VTL response mapping template cho HTTP 200."
+      }
+    ],
+    "answer": ["A"],
+    "option_explanations": {
+      "A": {
+        "en": "Correct. In Lambda proxy integration, API Gateway expects a specific JSON response structure with statusCode (integer), optional headers, and body (string). Returning {\"message\": \"ok\"} without statusCode causes a 502 Bad Gateway.",
+        "vi": "Đúng. Trong Lambda proxy integration, API Gateway yêu cầu cấu trúc JSON trả về cụ thể gồm statusCode (số nguyên), headers (tùy chọn) và body (chuỗi). Trả về {\"message\": \"ok\"} thiếu statusCode sẽ gây lỗi 502 Bad Gateway."
+      },
+      "B": {
+        "en": "Incorrect. API Gateway Lambda proxy integration invokes Lambda synchronously by default.",
+        "vi": "Sai. Lambda proxy integration của API Gateway mặc định đã gọi Lambda đồng bộ."
+      },
+      "C": {
+        "en": "Incorrect. Lambda returns its response directly to the synchronous API Gateway invocation; it does not need apigateway:POST permissions for REST APIs.",
+        "vi": "Sai. Lambda trả response trực tiếp qua phiên gọi đồng bộ của API Gateway chứ không cần quyền apigateway:POST đối với REST API."
+      },
+      "D": {
+        "en": "Incorrect. VTL mapping templates are used in non-proxy integration, not Lambda proxy integration.",
+        "vi": "Sai. VTL mapping template dùng trong non-proxy integration, không dùng trong Lambda proxy integration."
+      }
+    },
+    "explanation": {
+      "en": "With API Gateway Lambda proxy integration, your handler must return a JSON object containing statusCode and a stringified body (plus optional headers and isBase64Encoded). Any other response format results in a 502 Bad Gateway error from API Gateway.",
+      "vi": "Với API Gateway Lambda proxy integration, handler phải trả về đối tượng JSON có statusCode và body dạng chuỗi (cùng headers và isBase64Encoded tùy chọn). Trả sai định dạng này khiến API Gateway báo lỗi 502 Bad Gateway."
+    },
+    "references": [
+      {
+        "title": "Using AWS Lambda with Amazon API Gateway",
+        "url": "https://docs.aws.amazon.com/lambda/latest/dg/services-apigateway.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+  },
+  {
+    "id": "AWS_Q_1_2_022",
+    "task_id": "1.2",
+    "skill_ids": ["1.2.4"],
+    "difficulty": 2,
+    "question": {
+      "en": "An AWS Lambda function consumes changes from an Amazon DynamoDB table's stream via an Event Source Mapping. The table receives writes across thousands of distinct partition keys, and the team must strictly preserve the order of updates per partition key. During peak traffic, IteratorAge climbs because each shard is currently limited to processing one batch at a time. How can the developer increase processing concurrency while preserving per-partition-key ordering and without modifying the DynamoDB table?",
+      "vi": "Một hàm AWS Lambda đọc thay đổi từ stream của bảng Amazon DynamoDB qua Event Source Mapping. Bảng nhận ghi dữ liệu trên hàng nghìn partition key khác nhau, và nhóm bắt buộc phải giữ nghiêm ngặt thứ tự cập nhật theo từng partition key. Vào giờ cao điểm, IteratorAge tăng cao vì mỗi shard hiện chỉ xử lý từng batch một. Lập trình viên làm thế nào để tăng độ đồng thời xử lý mà vẫn giữ đúng thứ tự theo từng partition key và không sửa đổi bảng DynamoDB?"
+    },
+    "select_count": 1,
+    "options": [
+      {
+        "id": "A",
+        "en": "Enable ReportBatchItemFailures on the DynamoDB Streams Event Source Mapping.",
+        "vi": "Bật ReportBatchItemFailures trên Event Source Mapping của DynamoDB Streams."
+      },
+      {
+        "id": "B",
+        "en": "Set StartingPosition to LATEST on the Event Source Mapping.",
+        "vi": "Đặt StartingPosition thành LATEST trên Event Source Mapping."
+      },
+      {
+        "id": "C",
+        "en": "Disable ordering on the DynamoDB Stream so Lambda processes records out of order.",
+        "vi": "Tắt tính năng giữ thứ tự trên DynamoDB Stream để Lambda xử lý bản ghi không theo thứ tự."
+      },
+      {
+        "id": "D",
+        "en": "Increase ParallelizationFactor on the DynamoDB Streams Event Source Mapping (up to 10).",
+        "vi": "Tăng ParallelizationFactor trên Event Source Mapping của DynamoDB Streams (tối đa lên 10)."
+      }
+    ],
+    "answer": ["D"],
+    "option_explanations": {
+      "A": {
+        "en": "Incorrect. ReportBatchItemFailures controls partial batch failure reporting and does not increase shard processing concurrency.",
+        "vi": "Sai. ReportBatchItemFailures điều khiển báo lỗi từng phần trong batch chứ không tăng độ đồng thời xử lý trên shard."
+      },
+      "B": {
+        "en": "Incorrect. StartingPosition only determines where Lambda starts reading when the mapping is first created (TRIM_HORIZON vs LATEST).",
+        "vi": "Sai. StartingPosition chỉ xác định vị trí Lambda bắt đầu đọc khi mới tạo mapping (TRIM_HORIZON hay LATEST)."
+      },
+      "C": {
+        "en": "Incorrect. DynamoDB Streams do not offer a toggle to disable shard ordering, and the requirement explicitly mandates per-partition-key ordering.",
+        "vi": "Sai. DynamoDB Streams không có tùy chọn tắt thứ tự trên shard, và đề bài bắt buộc phải giữ thứ tự theo partition key."
+      },
+      "D": {
+        "en": "Correct. ParallelizationFactor allows Lambda to process up to 10 concurrent batches per shard by hashing partition keys across concurrent batches, preserving strict order per partition key.",
+        "vi": "Đúng. ParallelizationFactor cho phép Lambda xử lý tới 10 batch đồng thời trên mỗi shard bằng cách phân nhóm theo partition key, vẫn giữ nghiêm ngặt thứ tự trong cùng partition key."
+      }
+    },
+    "explanation": {
+      "en": "Setting ParallelizationFactor (1 to 10) on a DynamoDB Streams or Kinesis Event Source Mapping lets Lambda process multiple batches concurrently per shard while guaranteeing in-order processing for records sharing the same partition key.",
+      "vi": "Đặt ParallelizationFactor (1 đến 10) trên Event Source Mapping của DynamoDB Streams hoặc Kinesis cho phép Lambda chạy nhiều batch đồng thời trên mỗi shard mà vẫn bảo đảm đúng thứ tự cho các bản ghi có cùng partition key."
+    },
+    "references": [
+      {
+        "title": "Using AWS Lambda with Amazon DynamoDB",
+        "url": "https://docs.aws.amazon.com/lambda/latest/dg/with-ddb.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+  },
+  {
+    "id": "AWS_Q_1_2_023",
+    "task_id": "1.2",
+    "skill_ids": ["1.2.4"],
+    "difficulty": 3,
+    "question": {
+      "en": "An AWS Lambda function is triggered by an Amazon DynamoDB table's stream to send welcome emails whenever a new user item is inserted with a status of 'VERIFIED'. Currently, 95% of stream records are MODIFY events or unverified users, and the Lambda handler discards them after checking the event body, resulting in high invocation costs. How can the developer eliminate unnecessary Lambda invocations with the LEAST operational overhead and code?",
+      "vi": "Một hàm AWS Lambda được kích hoạt bởi stream của bảng Amazon DynamoDB để gửi email chào mừng mỗi khi có mục người dùng mới được chèn (INSERT) với trạng thái 'VERIFIED'. Hiện tại, 95% bản ghi stream là sự kiện MODIFY hoặc người dùng chưa xác minh, và handler của Lambda tự bỏ qua chúng sau khi kiểm tra nội dung sự kiện, gây chi phí gọi hàm cao. Lập trình viên làm thế nào để loại bỏ các lần gọi Lambda không cần thiết với ÍT CÔNG VẬN HÀNH VÀ CODE NHẤT?"
+    },
+    "select_count": 1,
+    "options": [
+      {
+        "id": "A",
+        "en": "Set StreamViewType on the DynamoDB table to KEYS_ONLY so non-matching events carry smaller payloads.",
+        "vi": "Đặt StreamViewType trên bảng DynamoDB thành KEYS_ONLY để các sự kiện không khớp có payload nhỏ hơn."
+      },
+      {
+        "id": "B",
+        "en": "Route the DynamoDB Stream through an intermediate AWS Step Functions workflow to filter out MODIFY events before invoking Lambda.",
+        "vi": "Định tuyến DynamoDB Stream qua một workflow AWS Step Functions trung gian để lọc bỏ sự kiện MODIFY trước khi gọi Lambda."
+      },
+      {
+        "id": "C",
+        "en": "Configure FilterCriteria on the DynamoDB Streams Event Source Mapping to match only INSERT events where dynamodb.NewImage.status.S equals 'VERIFIED'.",
+        "vi": "Cấu hình FilterCriteria trên Event Source Mapping của DynamoDB Streams để chỉ khớp sự kiện INSERT có dynamodb.NewImage.status.S bằng 'VERIFIED'."
+      },
+      {
+        "id": "D",
+        "en": "Create a Lambda extension that intercepts the event before the Python handler runs and drops MODIFY records.",
+        "vi": "Tạo một Lambda extension chặn sự kiện trước khi handler Python chạy và bỏ các bản ghi MODIFY."
+      }
+    ],
+    "answer": ["C"],
+    "option_explanations": {
+      "A": {
+        "en": "Incorrect. KEYS_ONLY still triggers the Lambda function for every MODIFY and REMOVE event and omits the status attribute needed for filtering.",
+        "vi": "Sai. KEYS_ONLY vẫn kích hoạt hàm Lambda cho mọi sự kiện MODIFY và REMOVE, đồng thời không chứa thuộc tính status để kiểm tra."
+      },
+      "B": {
+        "en": "Incorrect. Introducing Step Functions or an intermediate poller adds operational overhead and extra state-transition costs compared to native ESM event filtering.",
+        "vi": "Sai. Đưa thêm Step Functions hoặc poller trung gian gây tăng công vận hành và chi phí chuyển trạng thái so với lọc sự kiện tích hợp sẵn trên ESM."
+      },
+      "C": {
+        "en": "Correct. Event Source Mapping FilterCriteria filters records at the Lambda polling layer before invoking your function, eliminating wasted invocations and cost with zero code.",
+        "vi": "Đúng. FilterCriteria trên Event Source Mapping lọc bản ghi ngay tại tầng poll của Lambda trước khi gọi hàm, loại bỏ hoàn toàn các lần gọi thừa và chi phí mà không cần viết code."
+      },
+      "D": {
+        "en": "Incorrect. A Lambda extension runs inside an already-invoked Lambda execution environment, so the invocation is still billed.",
+        "vi": "Sai. Lambda extension chạy bên trong môi trường thực thi Lambda đã được gọi, nên lần gọi đó vẫn bị tính phí."
+      }
+    },
+    "explanation": {
+      "en": "Event Source Mapping event filtering (FilterCriteria) evaluates filter patterns before invoking the Lambda function for DynamoDB Streams, SQS, Kinesis, MSK, and Amazon MQ. Non-matching records are discarded without incurring Lambda invocation charges.",
+      "vi": "Tính năng lọc sự kiện trên Event Source Mapping (FilterCriteria) đánh giá mẫu lọc trước khi gọi hàm Lambda cho DynamoDB Streams, SQS, Kinesis, MSK và Amazon MQ. Bản ghi không khớp bị loại bỏ mà không phát sinh phí gọi Lambda."
+    },
+    "references": [
+      {
+        "title": "Control which events Lambda sends to your function (Event filtering)",
+        "url": "https://docs.aws.amazon.com/lambda/latest/dg/invocation-eventfiltering.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+  },
+  {
+    "id": "AWS_Q_1_2_024",
+    "task_id": "1.2",
+    "skill_ids": ["1.2.4"],
+    "difficulty": 2,
+    "question": {
+      "en": "A developer operates an AWS Lambda function reading from a 4-shard Amazon Kinesis Data Stream. Three other consumer applications were recently added to the same stream, and all four consumers now experience ReadProvisionedThroughputExceeded throttling because they share each shard's 2 MB/second read limit. How can the developer give the Lambda function dedicated per-shard read throughput with minimal changes?",
+      "vi": "Một lập trình viên vận hành hàm AWS Lambda đọc dữ liệu từ một Amazon Kinesis Data Stream có 4 shard. Ba ứng dụng consumer khác vừa được gắn thêm vào cùng stream đó, và cả bốn consumer hiện gặp lỗi ReadProvisionedThroughputExceeded do dùng chung giới hạn đọc 2 MB/giây trên mỗi shard. Lập trình viên làm thế nào để cấp cho hàm Lambda băng thông đọc riêng trên mỗi shard với thay đổi tối thiểu?"
+    },
+    "select_count": 1,
+    "options": [
+      {
+        "id": "A",
+        "en": "Register a Kinesis enhanced fan-out consumer on the stream and attach its consumer ARN to the Lambda Event Source Mapping.",
+        "vi": "Đăng ký một Kinesis enhanced fan-out consumer trên stream và gắn consumer ARN đó vào Event Source Mapping của Lambda."
+      },
+      {
+        "id": "B",
+        "en": "Increase BatchSize on the Lambda Event Source Mapping from 100 to 10,000.",
+        "vi": "Tăng BatchSize trên Event Source Mapping của Lambda từ 100 lên 10.000."
+      },
+      {
+        "id": "C",
+        "en": "Increase MaximumBatchingWindowInSeconds to 300 on the Lambda Event Source Mapping.",
+        "vi": "Tăng MaximumBatchingWindowInSeconds lên 300 trên Event Source Mapping của Lambda."
+      },
+      {
+        "id": "D",
+        "en": "Enable TumblingWindowInSeconds on the Lambda Event Source Mapping.",
+        "vi": "Bật TumblingWindowInSeconds trên Event Source Mapping của Lambda."
+      }
+    ],
+    "answer": ["A"],
+    "option_explanations": {
+      "A": {
+        "en": "Correct. Enhanced fan-out gives each registered consumer a dedicated 2 MB/second per-shard HTTP/2 push stream, isolating the Lambda function from other consumers' read limits.",
+        "vi": "Đúng. Enhanced fan-out cấp cho mỗi consumer đã đăng ký một luồng đẩy HTTP/2 riêng 2 MB/giây trên mỗi shard, tách biệt hàm Lambda khỏi giới hạn đọc của các consumer khác."
+      },
+      "B": {
+        "en": "Incorrect. Increasing BatchSize does not increase a Kinesis shard's shared 2 MB/second standard read quota across multiple consumers.",
+        "vi": "Sai. Tăng BatchSize không làm tăng hạn mức đọc 2 MB/giây dùng chung giữa nhiều consumer trên một shard Kinesis."
+      },
+      "C": {
+        "en": "Incorrect. Batching window buffers records longer before invoking Lambda, increasing latency without providing dedicated shard read throughput.",
+        "vi": "Sai. Batching window chỉ gom bản ghi lâu hơn trước khi gọi Lambda, làm tăng độ trễ mà không cấp thêm băng thông đọc riêng cho shard."
+      },
+      "D": {
+        "en": "Incorrect. TumblingWindowInSeconds enables stateful aggregations across batches and does not grant dedicated Kinesis shard read throughput.",
+        "vi": "Sai. TumblingWindowInSeconds dùng để tổng hợp có trạng thái qua các batch và không cấp băng thông đọc riêng trên shard Kinesis."
+      }
+    },
+    "explanation": {
+      "en": "Standard Kinesis consumers share 2 MB/second of read throughput per shard. Registering an enhanced fan-out consumer and passing its ARN to the Lambda Event Source Mapping gives Lambda a dedicated 2 MB/second HTTP/2 stream per shard.",
+      "vi": "Các consumer Kinesis tiêu chuẩn dùng chung băng thông đọc 2 MB/giây mỗi shard. Đăng ký một enhanced fan-out consumer và gắn ARN của nó vào Event Source Mapping giúp Lambda có luồng HTTP/2 riêng 2 MB/giây cho mỗi shard."
+    },
+    "references": [
+      {
+        "title": "Using AWS Lambda with Amazon Kinesis",
+        "url": "https://docs.aws.amazon.com/lambda/latest/dg/with-kinesis.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+  },
+  {
+    "id": "AWS_Q_1_2_025",
+    "task_id": "1.2",
+    "skill_ids": ["1.2.4"],
+    "difficulty": 2,
+    "question": {
+      "en": "An upstream service synchronously invokes an AWS Lambda function (Function A) to validate 12 MB JSON order documents, which fails with a payload size exceeded error. After Function A completes validation asynchronously in a redesigned flow, its result must trigger Function B without writing AWS SDK Lambda-invoke boilerplate inside Function A. Which TWO changes fulfill both requirements? (Choose TWO.)",
+      "vi": "Một dịch vụ phía trước gọi đồng bộ hàm AWS Lambda (Hàm A) để kiểm tra các tài liệu đơn hàng JSON dung lượng 12 MB, nhưng thất bại với lỗi vượt quá kích thước payload. Sau khi thiết kế lại để Hàm A chạy kiểm tra bất đồng bộ, kết quả thành công cần kích hoạt Hàm B mà không viết mã AWS SDK gọi Lambda bên trong Hàm A. HAI thay đổi nào đáp ứng cả hai yêu cầu? (Chọn HAI.)"
+    },
+    "select_count": 2,
+    "options": [
+      {
+        "id": "A",
+        "en": "Use the claim-check pattern: have the upstream service upload the 12 MB document to Amazon S3 and pass only the S3 bucket and key in the Lambda invocation payload.",
+        "vi": "Áp dụng mô hình claim-check: dịch vụ phía trước tải tài liệu 12 MB lên Amazon S3 và chỉ truyền tên bucket cùng object key trong payload gọi Lambda."
+      },
+      {
+        "id": "B",
+        "en": "Switch the upstream call to InvocationType='Event' and pass the raw 12 MB JSON document directly because asynchronous payloads allow up to 20 MB.",
+        "vi": "Chuyển lệnh gọi phía trước sang InvocationType='Event' và truyền trực tiếp tài liệu JSON 12 MB vì payload bất đồng bộ cho phép tối đa 20 MB."
+      },
+      {
+        "id": "C",
+        "en": "Configure an Event Source Mapping from Function A directly to Function B.",
+        "vi": "Cấu hình một Event Source Mapping từ Hàm A trỏ trực tiếp sang Hàm B."
+      },
+      {
+        "id": "D",
+        "en": "Configure an OnSuccess Lambda Destination on Function A pointing to Function B.",
+        "vi": "Cấu hình OnSuccess Lambda Destination trên Hàm A trỏ tới Hàm B."
+      },
+      {
+        "id": "E",
+        "en": "Increase Function A's memory allocation to 10,240 MB so Lambda accepts larger event payloads.",
+        "vi": "Tăng mức cấp bộ nhớ của Hàm A lên 10.240 MB để Lambda nhận được payload sự kiện lớn hơn."
+      }
+    ],
+    "answer": ["A", "D"],
+    "option_explanations": {
+      "A": {
+        "en": "Correct. Lambda synchronous request payloads are limited to 6 MB (and asynchronous request payloads to 1 MB); storing the 12 MB payload in Amazon S3 and passing a pointer avoids the quota.",
+        "vi": "Đúng. Payload request đồng bộ của Lambda giới hạn ở 6 MB (và bất đồng bộ ở 1 MB); lưu payload 12 MB trên Amazon S3 và chỉ truyền con trỏ giúp tránh vượt hạn mức."
+      },
+      "B": {
+        "en": "Incorrect. Asynchronous Lambda request payloads have a smaller limit (1 MB) than synchronous payloads (6 MB), so 12 MB will still be rejected.",
+        "vi": "Sai. Payload request bất đồng bộ của Lambda có giới hạn nhỏ hơn (1 MB) so với đồng bộ (6 MB), nên tài liệu 12 MB vẫn bị từ chối."
+      },
+      "C": {
+        "en": "Incorrect. Event Source Mappings poll queues and streams (SQS, Kinesis, DynamoDB Streams, Kafka), not another Lambda function.",
+        "vi": "Sai. Event Source Mapping dùng để poll hàng đợi và stream (SQS, Kinesis, DynamoDB Streams, Kafka), không nối trực tiếp từ hàm Lambda khác."
+      },
+      "D": {
+        "en": "Correct. Lambda Destinations (OnSuccess) chain an asynchronous Lambda invocation directly to another Lambda function without writing SDK invocation code.",
+        "vi": "Đúng. Lambda Destinations (OnSuccess) nối tiếp lệnh gọi bất đồng bộ sang một hàm Lambda khác trực tiếp mà không cần viết mã SDK gọi hàm."
+      },
+      "E": {
+        "en": "Incorrect. Memory allocation does not change Lambda's invocation request payload size quotas.",
+        "vi": "Sai. Cấp phát bộ nhớ không làm thay đổi hạn mức kích thước payload khi gọi hàm Lambda."
+      }
+    },
+    "explanation": {
+      "en": "Lambda enforces 6 MB synchronous and 1 MB asynchronous request payload limits; large objects should use the claim-check pattern via Amazon S3. Chaining asynchronous invocations without SDK code is handled natively by OnSuccess Lambda Destinations.",
+      "vi": "Lambda áp dụng giới hạn payload request là 6 MB cho đồng bộ và 1 MB cho bất đồng bộ; dữ liệu lớn cần áp dụng mô hình claim-check qua Amazon S3. Nối tiếp hàm bất đồng bộ không cần code SDK được thực hiện trực tiếp bằng OnSuccess Lambda Destinations."
+    },
+    "references": [
+      {
+        "title": "AWS Lambda quotas",
+        "url": "https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html"
+      },
+      {
+        "title": "Asynchronous invocation in AWS Lambda",
+        "url": "https://docs.aws.amazon.com/lambda/latest/dg/invocation-async.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+  },
+  {
+    "id": "AWS_Q_1_2_026",
+    "task_id": "1.2",
+    "skill_ids": ["1.2.4"],
+    "difficulty": 3,
+    "question": {
+      "en": "A developer manages two Amazon SQS Event Source Mappings in the same account. The first mapping polls an SQS FIFO queue with thousands of active MessageGroupIds and writes to a legacy downstream API that fails if more than 5 concurrent Lambda executions call it, without affecting other functions' regional concurrency. The second mapping polls an SQS Standard queue receiving thousands of tiny 500-byte telemetry messages per second, and the developer wants to reduce the total number of Lambda invocations per minute by packing far more than 10 messages into each batch. Which TWO Event Source Mapping configurations meet these requirements? (Choose TWO.)",
+      "vi": "Một lập trình viên quản lý hai Event Source Mapping Amazon SQS trong cùng tài khoản. Mapping thứ nhất poll từ một hàng đợi SQS FIFO có hàng nghìn MessageGroupId hoạt động và ghi tới một API kế thừa phía sau sẽ lỗi nếu có quá 5 thực thi Lambda gọi đồng thời, nhưng không được làm hàm bị throttle hay ảnh hưởng đến concurrency cấp Region của các hàm khác. Mapping thứ hai poll từ một hàng đợi SQS Standard nhận hàng nghìn message telemetry nhỏ 500 byte mỗi giây, và lập trình viên muốn giảm tổng số lần gọi Lambda mỗi phút bằng cách gom nhiều hơn hẳn 10 message vào mỗi batch. HAI cấu hình Event Source Mapping nào đáp ứng các yêu cầu này? (Chọn HAI.)"
+    },
+    "select_count": 2,
+    "options": [
+      {
+        "id": "A",
+        "en": "Set ReservedConcurrentExecutions to 5 on the first function and set BatchSize to 10 on the second SQS Standard mapping.",
+        "vi": "Đặt ReservedConcurrentExecutions bằng 5 trên hàm thứ nhất và đặt BatchSize bằng 10 trên mapping SQS Standard thứ hai."
+      },
+      {
+        "id": "B",
+        "en": "Configure ScalingConfig with MaximumConcurrency set to 5 on the SQS FIFO Event Source Mapping.",
+        "vi": "Cấu hình ScalingConfig với MaximumConcurrency bằng 5 trên Event Source Mapping của SQS FIFO."
+      },
+      {
+        "id": "C",
+        "en": "Increase BatchSize (for example, up to 1,000–10,000) along with MaximumBatchingWindowInSeconds on the SQS Standard Event Source Mapping.",
+        "vi": "Tăng BatchSize (ví dụ lên 1.000–10.000) cùng với MaximumBatchingWindowInSeconds trên Event Source Mapping của SQS Standard."
+      },
+      {
+        "id": "D",
+        "en": "Set ParallelizationFactor to 5 on the SQS FIFO Event Source Mapping.",
+        "vi": "Đặt ParallelizationFactor bằng 5 trên Event Source Mapping của SQS FIFO."
+      },
+      {
+        "id": "E",
+        "en": "Set FunctionResponseTypes to ReportBatchItemFailures on the SQS Standard Event Source Mapping to pack more than 10 messages per batch.",
+        "vi": "Đặt FunctionResponseTypes thành ReportBatchItemFailures trên Event Source Mapping của SQS Standard để gom hơn 10 message mỗi batch."
+      }
+    ],
+    "answer": ["B", "C"],
+    "option_explanations": {
+      "A": {
+        "en": "Incorrect. Reserved concurrency reserves capacity from the account's regional concurrency pool and causes the SQS poller to receive throttling errors (returning messages to the queue); additionally, BatchSize=10 does not pack more than 10 messages per batch.",
+        "vi": "Sai. Reserved concurrency trích phần riêng từ hạn mức concurrency cấp Region của tài khoản và khiến poller SQS gặp lỗi throttling (trả message về hàng đợi); ngoài ra BatchSize=10 không gom được hơn 10 message mỗi batch."
+      },
+      "B": {
+        "en": "Correct. MaximumConcurrency in ScalingConfig (range 2–1,000) caps how many concurrent Lambda instances the SQS Event Source Mapping spawns without consuming or reserving regional concurrency or throttling the function.",
+        "vi": "Đúng. MaximumConcurrency trong ScalingConfig (khoảng 2–1.000) giới hạn số instance Lambda đồng thời mà Event Source Mapping SQS được phép kích hoạt mà không chiếm hạn mức concurrency theo Region hay gây throttle cho hàm."
+      },
+      "C": {
+        "en": "Correct. Amazon SQS Standard Event Source Mappings support BatchSize from 1 to 10,000 when combined with MaximumBatchingWindowInSeconds (subject to the 6 MB payload limit), drastically cutting invocation counts for small messages.",
+        "vi": "Đúng. Event Source Mapping cho Amazon SQS Standard hỗ trợ BatchSize từ 1 đến 10.000 khi kết hợp với MaximumBatchingWindowInSeconds (trong giới hạn payload 6 MB), giúp giảm mạnh số lần gọi hàm cho các message nhỏ."
+      },
+      "D": {
+        "en": "Incorrect. ParallelizationFactor applies to Kinesis and DynamoDB Streams, not Amazon SQS.",
+        "vi": "Sai. ParallelizationFactor áp dụng cho Kinesis và DynamoDB Streams, không áp dụng cho Amazon SQS."
+      },
+      "E": {
+        "en": "Incorrect. ReportBatchItemFailures enables partial batch failure reporting and does not control batch size.",
+        "vi": "Sai. ReportBatchItemFailures bật chế độ báo lỗi từng phần trong batch chứ không điều chỉnh kích thước batch."
+      }
+    },
+    "explanation": {
+      "en": "Use ScalingConfig MaximumConcurrency (2–1,000) on an SQS Event Source Mapping to cap downstream concurrency cleanly without throttling, and increase BatchSize (up to 10,000 for SQS Standard) with MaximumBatchingWindowInSeconds to consolidate small messages into fewer invocations.",
+      "vi": "Dùng MaximumConcurrency (2–1.000) trong ScalingConfig trên Event Source Mapping của SQS để giới hạn độ đồng thời xuống hệ thống sau mà không gây throttle, đồng thời tăng BatchSize (tới 10.000 cho SQS Standard) kèm MaximumBatchingWindowInSeconds để gom các message nhỏ thành ít lần gọi hơn."
+    },
+    "references": [
+      {
+        "title": "Using AWS Lambda with Amazon SQS",
+        "url": "https://docs.aws.amazon.com/lambda/latest/dg/with-sqs.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+  }
+]

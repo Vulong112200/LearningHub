@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { api, type Analytics as A } from '../api'
-import { ErrorBox, fmtDuration, Loading, Panel, StartButton } from '../ui'
+import { ErrorBox, fmtDuration, jaTrack, Loading, Panel, StartButton, useJaLevel } from '../ui'
 import { BucketTable, MONDAI_LABEL, SECTION_LABEL } from './Exam'
 
 const ENTITY_LABEL = { vocabulary: 'Từ vựng', grammar: 'Ngữ pháp', kanji: 'Kanji', number: 'Số đếm' } as const
@@ -49,9 +49,11 @@ function DailyChart({ daily }: { daily: A['daily'] }) {
 }
 
 export default function Analytics() {
+  const [jaLevel] = useJaLevel()
+  const track = jaTrack(jaLevel)
   const [a, setA] = useState<A | null>(null)
   const [err, setErr] = useState<unknown>(null)
-  useEffect(() => { api.analytics().then(setA).catch(setErr) }, [])
+  useEffect(() => { setA(null); api.analytics(track).then(setA).catch(setErr) }, [track])
   if (err) return <ErrorBox error={err} />
   if (!a) return <Loading />
 
@@ -64,7 +66,7 @@ export default function Analytics() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-xl font-semibold">Thống kê học tập</h1>
+        <h1 className="text-xl font-semibold">Thống kê học tập · {jaLevel}</h1>
         <p className="text-sm text-slate-500">
           Tính từ lượt ôn thẻ SRS và câu trả lời trong thi thử/luyện tập. Thời gian là <b>ước tính</b>: cộng khoảng cách giữa
           hai lần trả lời liên tiếp nếu ≤ 5 phút.
@@ -141,14 +143,14 @@ export default function Analytics() {
                 <li key={w.grammar_id} className="flex items-center justify-between gap-2 py-1.5">
                   <a href={`#/grammar?id=${w.grammar_id}`} className="jp hover:underline">{w.pattern ?? w.grammar_id}</a>
                   <span className="flex shrink-0 items-center gap-2"><span className="tabular-nums text-slate-500">đúng {w.correct}/{w.total}</span>
-                    <StartButton body={{ mode: 'practice', grammar_id: w.grammar_id, limit: 10 }}>Luyện</StartButton></span>
+                    <StartButton body={{ mode: 'practice', track, grammar_id: w.grammar_id, limit: 10 }}>Luyện</StartButton></span>
                 </li>))}
             </ul>}
         </Panel>
       </div>
 
       <Panel title="Câu sai lặp lại (sai ≥ 2 lần)"
-        action={a.repeated_mistakes.length ? <StartButton body={{ mode: 'practice', mistakes_only: true, limit: 200 }}>Ôn câu sai</StartButton> : undefined}>
+        action={a.repeated_mistakes.length ? <StartButton body={{ mode: 'practice', track, mistakes_only: true, limit: 200 }}>Ôn câu sai</StartButton> : undefined}>
         {a.repeated_mistakes.length === 0
           ? <p className="text-sm text-slate-500">Chưa có câu nào sai từ 2 lần trở lên.</p>
           : <ul className="divide-y divide-slate-100 text-sm dark:divide-slate-800">

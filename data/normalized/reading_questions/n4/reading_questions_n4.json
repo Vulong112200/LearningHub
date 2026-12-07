@@ -1,0 +1,942 @@
+{
+ "description": "Bài luyện 文章の文法 (mondai 3) và 読解 (mondai 4 短文, 5 中文, 6 情報検索) trình độ JLPT N4 do agent soạn trong tập kanji N5 ∪ N4 (ADR-026/039). Không phải đề JLPT chính thức.",
+ "review_process": "Kiểm luật tự động check_reading_group + 2 lượt AI giải mù độc lập A/B (reading_questions_n4_review.json).",
+ "entries": [
+  {
+   "passage_id": "PSG_N4_001",
+   "mondai_type": "text_grammar",
+   "text": "田中さん、ご家族のみなさん\n\n先月まで日本でお世話になりました。一か月間、田中さんたちはわたしに毎日おいしい料理を作って［1］、いろいろな所へつれて行ってくれたりして、ほんとうにありがとうございました。\n国へ［2］、すぐに学校のじゅぎょうが始まったので、おれいのメールがなかなか書けませんでした。きのう、日本でとった写真をメールで送りましたから、ぜひ見てくださいね。\nまた来年の夏休みに、日本へ行って、みなさんに会う［3］。その時は、わたしの国の料理を作りたいです。お体に気をつけておすごしください。\n\nナム",
+   "translation_vi": "Gửi anh chị Tanaka và cả gia đình,\n\nEm đã nhận được sự giúp đỡ của mọi người ở Nhật cho đến tháng trước. Trong suốt một tháng, gia đình anh chị đã nấu nhiều món ngon cho em, lại còn đưa em đi nhiều nơi, em thực sự rất cảm ơn.\nSau khi về nước, vì tiết học ở trường bắt đầu ngay nên mãi em mới viết được email cảm ơn. Hôm qua em đã gửi những tấm ảnh chụp ở Nhật qua email, mọi người nhất định hãy xem nhé.\nKỳ nghỉ hè năm sau em dự định sẽ lại sang Nhật và gặp mọi người. Lúc đó em muốn nấu món ăn của nước mình. Chúc mọi người giữ gìn sức khỏe.\n\nNam",
+   "questions": [
+    {
+     "question_id": "Q_N4_RQ_001",
+     "question_text": "［1］",
+     "options": [
+      "あげたり",
+      "くれたり",
+      "もらったり",
+      "やったり"
+     ],
+     "answer": 2,
+     "grammar_id": null,
+     "explanation_vi": "Chủ ngữ là 「田中さんたちは」 (người cho) và người nhận là 「わたしに」 (người nói), kết hợp với vế sau 「つれて行ってくれたりして」, nên dùng 「くれたり」.",
+     "option_explanations": {
+      "1": "Sai. あげる không dùng khi người nhận là bản thân người nói (わたしに).",
+      "2": "Đúng. 田中さんたちはわたしに ～てくれたり: gia đình Tanaka đã làm món ngon cho tôi.",
+      "3": "Sai. Nếu dùng もらう thì chủ ngữ phải là người nhận (わたしは), không phải 田中さんたちは... わたしに.",
+      "4": "Sai. やる dùng khi người trên cho người dưới hoặc tưới cây/cho động vật ăn, không dùng khi người khác làm cho mình."
+     }
+    },
+    {
+     "question_id": "Q_N4_RQ_002",
+     "question_text": "［2］",
+     "options": [
+      "帰ってから",
+      "帰りながら",
+      "帰るまえに",
+      "帰るあいだに"
+     ],
+     "answer": 1,
+     "grammar_id": null,
+     "explanation_vi": "Mẫu câu 「Vてから」 diễn tả trình tự thời gian: sau khi về nước, tiết học ở trường bắt đầu ngay nên mãi không viết được email cảm ơn.",
+     "option_explanations": {
+      "1": "Đúng. 帰ってから (sau khi về nước) hợp trình tự sự việc và ngữ pháp.",
+      "2": "Sai. 帰りながら nghĩa là vừa về nước vừa..., không hợp nghĩa và vế sau có chủ ngữ khác (じゅぎょうが).",
+      "3": "Sai. 帰るまえに nghĩa là trước khi về nước, mâu thuẫn với ngữ cảnh đã về nước và học kỳ bắt đầu.",
+      "4": "Sai. 帰るあいだに nghĩa là trong lúc đang về, không hợp với việc học kỳ bắt đầu ở quê nhà."
+     }
+    },
+    {
+     "question_id": "Q_N4_RQ_003",
+     "question_text": "［3］",
+     "options": [
+      "ところです",
+      "つもりです",
+      "ばかりです",
+      "ことがありました"
+     ],
+     "answer": 2,
+     "grammar_id": null,
+     "explanation_vi": "「来年の夏休みに」 chỉ thời gian tương lai, kết hợp với 「Vる + つもりです」 để diễn tả dự định sẽ làm gì.",
+     "option_explanations": {
+      "1": "Sai. Vる + ところです nghĩa là sắp sửa làm ngay lúc nói, không dùng cho kỳ nghỉ hè năm sau.",
+      "2": "Đúng. Vる + つもりです diễn tả dự định trong tương lai: dự định sang năm sẽ gặp mọi người.",
+      "3": "Sai. ～ばかりです đi với Vた để chỉ việc vừa mới làm, không đi với Vる để nói về tương lai.",
+      "4": "Sai. Vた + ことがある chỉ kinh nghiệm quá khứ, không đi với Vる hay thời gian tương lai."
+     }
+    }
+   ],
+   "audited": true,
+   "excluded": false,
+   "review_log": []
+  },
+  {
+   "passage_id": "PSG_N4_002",
+   "mondai_type": "text_grammar",
+   "text": "10月12日（水）\n\nきのうの朝、わたしは電車の中で、さいふをなくして［1］。駅を出る時は、とても急いでいたので、気がつきませんでした。昼ごはんを買う時に、かばんの中にさいふがないことがわかりました。\nお金もカードも入っていた［2］、とてもしんぱいしました。それで、昼休みにすぐ駅へ行って、駅員さんに聞いてみました。でも、その時はまだありませんでした。\n夜になって、駅の人から電話がありました。電車のいすの下で、わたしのさいふが［3］と言われました。中にはお金もカードもそのまま入っていたので、ほんとうにあんしんしました。これからは気をつけたいと思います。",
+   "translation_vi": "Ngày 12 tháng 10 (Thứ Tư)\n\nSáng hôm qua, tôi đã lỡ làm mất ví trên tàu điện. Lúc ra khỏi nhà ga, vì rất vội nên tôi không nhận ra. Đến lúc mua cơm trưa, tôi mới biết trong cặp không có ví.\nVì trong ví có cả tiền lẫn thẻ nên tôi đã rất lo lắng. Vì vậy, vào giờ nghỉ trưa tôi lập tức đến ga và hỏi thử nhân viên nhà ga. Nhưng lúc đó vẫn chưa thấy.\nĐến tối thì có điện thoại từ nhân viên nhà ga. Họ báo rằng ví của tôi đã được tìm thấy ở dưới ghế tàu điện. Bên trong tiền và thẻ vẫn còn nguyên nên tôi thực sự yên tâm. Từ nay về sau tôi muốn chú ý cẩn thận hơn.",
+   "questions": [
+    {
+     "question_id": "Q_N4_RQ_004",
+     "question_text": "［1］",
+     "options": [
+      "みました",
+      "おきました",
+      "しまいました",
+      "ありました"
+     ],
+     "answer": 3,
+     "grammar_id": null,
+     "explanation_vi": "「Vてしまいました」 diễn tả sự việc xảy ra ngoài ý muốn, mang sắc thái đáng tiếc/hối hận (đã lỡ làm mất ví).",
+     "option_explanations": {
+      "1": "Sai. Vてみます nghĩa là làm thử, không dùng cho việc vô tình làm mất đồ.",
+      "2": "Sai. Vておきます nghĩa là làm sẵn để chuẩn bị trước, không hợp nghĩa làm mất ví.",
+      "3": "Đúng. なくしてしまいました diễn tả sự đáng tiếc khi lỡ làm mất ví.",
+      "4": "Sai. Vてあります diễn tả trạng thái kết quả do ai đó cố ý thực hiện, không dùng với わたしは...なくして."
+     }
+    },
+    {
+     "question_id": "Q_N4_RQ_005",
+     "question_text": "［2］",
+     "options": [
+      "のに",
+      "ので",
+      "ながら",
+      "まえに"
+     ],
+     "answer": 2,
+     "grammar_id": null,
+     "explanation_vi": "Vế trước nêu nguyên nhân (trong ví có cả tiền lẫn thẻ), vế sau nêu kết quả (rất lo lắng), nên dùng liên từ chỉ nguyên nhân 「ので」 sau thể thông thường 「入っていた」.",
+     "option_explanations": {
+      "1": "Sai. のに nối hai vế trái ngược (mặc dù), không phù hợp với quan hệ nhân quả ở đây.",
+      "2": "Đúng. 入っていた + ので diễn tả lý do: vì có tiền và thẻ bên trong nên rất lo.",
+      "3": "Sai. ながら nối hai hành động đồng thời và phải gắn vào Vます bỏ ます, không gắn sau 入っていた.",
+      "4": "Sai. まえに gắn sau Vる với nghĩa trước khi, không hợp ngữ pháp và ý nghĩa."
+     }
+    },
+    {
+     "question_id": "Q_N4_RQ_006",
+     "question_text": "［3］",
+     "options": [
+      "見つかりました",
+      "見つけました",
+      "見ました",
+      "見られました"
+     ],
+     "answer": 1,
+     "grammar_id": null,
+     "explanation_vi": "Chủ ngữ được đánh dấu bằng 「が」 là 「わたしのさいふが」, nên cần tự động từ 「見つかりました」 (đã được tìm thấy).",
+     "option_explanations": {
+      "1": "Đúng. 自 (tự động từ) 見つかる đi với trợ từ が: chiếc ví đã được tìm thấy.",
+      "2": "Sai. 見つける là tha động từ, đòi hỏi chủ thể người tìm và tân ngữ đi với を.",
+      "3": "Sai. 見る nghĩa là nhìn/xem, không mang nghĩa tìm thấy đồ thất lạc và đi với を.",
+      "4": "Sai. 見られました là thể khả năng/bị động của 見る, không mang nghĩa tìm thấy đồ vật."
+     }
+    }
+   ],
+   "audited": true,
+   "excluded": false,
+   "review_log": []
+  },
+  {
+   "passage_id": "PSG_N4_003",
+   "mondai_type": "text_grammar",
+   "text": "社員のみなさんへ\n\n来週の月曜日（10月16日）のかいぎの時間についておしらせです。\n社長に急な仕事が入った［1］、かいぎの時間は午前10時から午後2時にかわりました。場所はいつもの3かいのかいぎ室です。\nその日は、新しいけいかくについて話しますから、みなさんは午後2時までにかいぎ室に集まる［2］。また、しりょうは金曜日の夕方までにわたしますから、読んでおいてください。\nもし、午後2時のかいぎにしゅっせきできない［3］、今週の金曜日までに山田までれんらくしてください。\n\n10月11日　山田",
+   "translation_vi": "Gửi toàn thể nhân viên,\n\nĐây là thông báo về thời gian cuộc họp thứ Hai tuần sau (ngày 16 tháng 10).\nVì giám đốc có công việc đột xuất nên thời gian họp đã đổi từ 10 giờ sáng sang 2 giờ chiều. Địa điểm vẫn là phòng họp quen thuộc ở tầng 3.\nNgày hôm đó sẽ bàn về kế hoạch mới, vì vậy mọi người hãy chú ý tập trung tại phòng họp trước 2 giờ chiều. Ngoài ra, tài liệu sẽ được phát trước chiều tối thứ Sáu nên mọi người hãy đọc trước.\nNếu trong trường hợp không thể tham dự cuộc họp lúc 2 giờ chiều, xin hãy liên hệ với Yamada trước thứ Sáu tuần này.\n\nNgày 11 tháng 10, Yamada",
+   "questions": [
+    {
+     "question_id": "Q_N4_RQ_007",
+     "question_text": "［1］",
+     "options": [
+      "ため",
+      "のに",
+      "あいだ",
+      "ところ"
+     ],
+     "answer": 1,
+     "grammar_id": null,
+     "explanation_vi": "「Vた + ため」 diễn tả nguyên nhân khách quan, thường dùng trong thông báo chính thức: vì giám đốc có việc đột xuất nên giờ họp thay đổi.",
+     "option_explanations": {
+      "1": "Đúng. 入ったため nêu nguyên nhân đổi giờ họp một cách trang trọng.",
+      "2": "Sai. のに mang nghĩa tương phản (mặc dù), không hợp quan hệ nguyên nhân - kết quả.",
+      "3": "Sai. あいだ nghĩa là trong lúc, không dùng để nêu lý do đổi giờ.",
+      "4": "Sai. Vた + ところ mang nghĩa vừa mới làm gì thì..., không phù hợp với ngữ cảnh thông báo lý do."
+     }
+    },
+    {
+     "question_id": "Q_N4_RQ_008",
+     "question_text": "［2］",
+     "options": [
+      "ようにしてください",
+      "ことにしました",
+      "ばかりです",
+      "かもしれません"
+     ],
+     "answer": 1,
+     "grammar_id": null,
+     "explanation_vi": "「Vる + ようにしてください」 dùng để yêu cầu/nhắc nhở người nghe cố gắng thực hiện đúng (hãy tập trung trước 2 giờ chiều).",
+     "option_explanations": {
+      "1": "Đúng. 集まるようにしてください là lời nhắc nhở mọi người trong thông báo phải có mặt đúng giờ.",
+      "2": "Sai. ことにしました diễn tả quyết định của bản thân người nói, không dùng cho chủ ngữ みなさんは.",
+      "3": "Sai. ばかりです không gắn sau Vる và không có nghĩa yêu cầu.",
+      "4": "Sai. かもしれません nghĩa là có lẽ, không hợp văn phong nhắc nhở nhân viên trong thông báo."
+     }
+    },
+    {
+     "question_id": "Q_N4_RQ_009",
+     "question_text": "［3］",
+     "options": [
+      "場合は",
+      "あいだは",
+      "ばかりは",
+      "とおりに"
+     ],
+     "answer": 1,
+     "grammar_id": null,
+     "explanation_vi": "「もし～場合は」 dùng để nêu giả định tình huống: nếu trong trường hợp không thể tham dự cuộc họp thì hãy liên hệ trước thứ Sáu.",
+     "option_explanations": {
+      "1": "Đúng. できない場合は nghĩa là trong trường hợp không thể tham dự, khớp với もし và câu mệnh lệnh phía sau.",
+      "2": "Sai. あいだは chỉ khoảng thời gian diễn ra hành động, không nêu tình huống giả định.",
+      "3": "Sai. ばかりは không dùng để đặt điều kiện giả định.",
+      "4": "Sai. とおりに nghĩa là theo đúng như..., không đi sau thể phủ định できない để giả định."
+     }
+    }
+   ],
+   "audited": true,
+   "excluded": false,
+   "review_log": []
+  },
+  {
+   "passage_id": "PSG_N4_004",
+   "mondai_type": "text_grammar",
+   "text": "先週の土曜日、わたしは駅前の料理教室へはじめて行きました。わたしが習ったのは、日本のあまいおかしの作り方です。\n教室では、先生にわからないことを［1］、みんなで楽しくおかしを作りました。むずかしそうに見えましたが、先生の教え方がていねいだったので、とても［2］。\nできあがったおかしを、その場で少し［3］。とてもおいしくて、じょうずに作れたのでうれしかったです。来週は、家で母にも作ってあげたいと思います。",
+   "translation_vi": "Thứ Bảy tuần trước, lần đầu tiên tôi đã đến lớp học nấu ăn trước nhà ga. Thứ tôi học là cách làm bánh ngọt Nhật Bản.\nỞ lớp học, mọi người vừa hỏi cô giáo những chỗ chưa hiểu vừa vui vẻ làm bánh cùng nhau. Thoạt nhìn có vẻ khó, nhưng nhờ cách dạy tận tình của cô giáo nên rất dễ làm.\nTôi đã ăn thử một chút chiếc bánh vừa làm xong ngay tại chỗ. Bánh rất ngon và làm được khéo nên tôi rất vui. Tuần sau, tôi muốn làm cho mẹ ăn ở nhà nữa.",
+   "questions": [
+    {
+     "question_id": "Q_N4_RQ_010",
+     "question_text": "［1］",
+     "options": [
+      "聞きながら",
+      "聞くために",
+      "聞いたばかりで",
+      "聞くうちに"
+     ],
+     "answer": 1,
+     "grammar_id": null,
+     "explanation_vi": "「Vます bỏ ます + ながら」 diễn tả hai hành động diễn ra song song cùng lúc: vừa hỏi cô giáo chỗ chưa hiểu vừa làm bánh.",
+     "option_explanations": {
+      "1": "Đúng. 聞きながら diễn tả hai hành động diễn ra đồng thời trong quá trình làm bánh.",
+      "2": "Sai. 聞くために (để hỏi) sai về quan hệ mục đích.",
+      "3": "Sai. 聞いたばかりで (vì vừa mới hỏi xong) không tự nhiên với hành động hỏi liên tục khi thực hành.",
+      "4": "Sai. うちに dùng cho một sự việc nảy sinh trong lúc một trạng thái đang tiếp diễn, không dùng như ながら cho hai hành động có chủ ý."
+     }
+    },
+    {
+     "question_id": "Q_N4_RQ_011",
+     "question_text": "［2］",
+     "options": [
+      "作りやすかったです",
+      "作りにくかったです",
+      "作りたかったです",
+      "作りすぎました"
+     ],
+     "answer": 1,
+     "grammar_id": null,
+     "explanation_vi": "「Vます bỏ ます + やすい」 nghĩa là dễ làm. Vế trước nói trông có vẻ khó nhưng nhờ cách dạy tận tình, nên kết quả là rất dễ làm.",
+     "option_explanations": {
+      "1": "Đúng. 作りやすかったです (đã rất dễ làm) khớp với sự đối lập \"trông khó nhưng cô dạy kỹ\".",
+      "2": "Sai. 作りにくかったです nghĩa là khó làm, mâu thuẫn với ý khen cách dạy tận tình ở vế trước.",
+      "3": "Sai. 作りたかったです (đã muốn làm) không phải kết quả của việc cô dạy tận tình.",
+      "4": "Sai. 作りすぎました (đã làm quá nhiều) không liên quan đến độ khó dễ."
+     }
+    },
+    {
+     "question_id": "Q_N4_RQ_012",
+     "question_text": "［3］",
+     "options": [
+      "食べてみました",
+      "食べておきました",
+      "食べてしまいました",
+      "食べてありました"
+     ],
+     "answer": 1,
+     "grammar_id": null,
+     "explanation_vi": "「Vてみました」 nghĩa là làm thử. Ngay sau khi làm bánh xong, người viết ăn thử một chút tại chỗ xem vị thế nào.",
+     "option_explanations": {
+      "1": "Đúng. 食べてみました nghĩa là đã ăn thử một chút bánh vừa làm.",
+      "2": "Sai. 食べておきました nghĩa là ăn sẵn để chuẩn bị trước cho việc gì, không hợp ngữ cảnh nếm thử.",
+      "3": "Sai. 食べてしまいました nghĩa là ăn hết sạch hoặc lỡ ăn mất, trái với từ 少し (một chút).",
+      "4": "Sai. 食べてありました không dùng với chủ thể người thực hiện và tân ngữ を."
+     }
+    }
+   ],
+   "audited": true,
+   "excluded": false,
+   "review_log": []
+  },
+  {
+   "passage_id": "PSG_N4_005",
+   "mondai_type": "reading_short",
+   "text": "中田さん\n\nお出かけ中にすみません。さきほど、さくら会社の木村さんから電話がありました。\n明日、午前10時に木村さんがこちらの会社へ来ることになっていましたが、明日の朝、べつの会社へ行ってから来るそうなので、少しおくれるかもしれないと言っていました。10時半ごろには着くそうです。\nそれから、木村さんが明日のかいぎで使うしりょうをファックスで送ってくれました。中田さんのつくえの上の赤いファイルに入れておきましたから、会社に帰ってきたら見ておいてください。もし、しりょうにわからないところがあったら、今日中に木村さんにメールで聞いてほしいそうです。\n\n林",
+   "translation_vi": "Anh/Chị Nakata,\n\nXin lỗi vì làm phiền lúc anh/chị đang ra ngoài. Lúc nãy có điện thoại từ anh/chị Kimura ở công ty Sakura.\nTheo kế hoạch là 10 giờ sáng mai anh/chị Kimura sẽ đến công ty mình, nhưng nghe nói sáng mai anh/chị ấy phải ghé một công ty khác rồi mới đến nên có thể sẽ muộn một chút. Khoảng 10 giờ rưỡi sẽ tới nơi.\nNgoài ra, anh/chị Kimura đã gửi fax tài liệu dùng cho cuộc họp ngày mai. Tôi đã bỏ vào tập hồ sơ màu đỏ trên bàn của anh/chị Nakata rồi, nên khi về công ty anh/chị nhớ xem trước nhé. Nếu trong tài liệu có chỗ nào chưa hiểu thì anh/chị ấy mong anh/chị nhắn email hỏi trong hôm nay.\n\nHayashi",
+   "questions": [
+    {
+     "question_id": "Q_N4_RQ_013",
+     "question_text": "木村さんはどうして明日おくれるかもしれませんか。",
+     "options": [
+      "明日の朝、ほかの会社へ行くから",
+      "あさってのかいぎのじゅんびをするから",
+      "中田さんからメールが来ないから",
+      "かいぎの時間が10時半にかわったから"
+     ],
+     "answer": 1,
+     "grammar_id": null,
+     "explanation_vi": "Trong giấy nhắn ghi 「明日の朝、べつの会社へ行ってから来るそうなので、少しおくれるかもしれない」 (vì sáng mai ghé công ty khác rồi mới tới).",
+     "option_explanations": {
+      "1": "Đúng. 「べつの会社へ行ってから来る」 đồng nghĩa với việc sáng mai đến công ty khác.",
+      "2": "Sai. Giấy nhắn chỉ nhắc đến cuộc họp ngày mai (明日), không nói chuyện chuẩn bị cho ngày kia.",
+      "3": "Sai. Email của Nakata chỉ cần gửi nếu có chỗ chưa hiểu trong tài liệu, không phải lý do Kimura đến muộn.",
+      "4": "Sai. Giờ hẹn ban đầu là 10 giờ, còn 10 giờ rưỡi là giờ dự kiến Kimura có mặt nếu bị muộn."
+     }
+    },
+    {
+     "question_id": "Q_N4_RQ_014",
+     "question_text": "中田さんはこのメモを見て、何をしなければなりませんか。",
+     "options": [
+      "木村さんに電話をかける",
+      "赤いファイルのしりょうを見る",
+      "林さんにファックスを送る",
+      "木村さんのつくえの上をかたづける"
+     ],
+     "answer": 2,
+     "grammar_id": null,
+     "explanation_vi": "Hayashi dặn rõ: 「中田さんのつくえの上の赤いファイルに入れておきましたから、会社に帰ってきたら見ておいてください。」",
+     "option_explanations": {
+      "1": "Sai. Không có yêu cầu gọi điện thoại; nếu có thắc mắc thì nhắn email.",
+      "2": "Đúng. Nakata cần xem trước tài liệu để trong tập hồ sơ màu đỏ trên bàn mình.",
+      "3": "Sai. Tài liệu đã được Kimura gửi fax sang công ty rồi.",
+      "4": "Sai. Hồ sơ được đặt trên bàn của Nakata chứ không phải bàn của Kimura, và cũng không có việc dọn bàn."
+     }
+    }
+   ],
+   "audited": true,
+   "excluded": false,
+   "review_log": []
+  },
+  {
+   "passage_id": "PSG_N4_006",
+   "mondai_type": "reading_short",
+   "text": "みなみ図書館からのおしらせ\n\n図書館で借りた本は、2週間いないにかえしてください。一人5さつまで借りることができます。\n図書館が休みの日や、しまっている時間にかえしたい時は、図書館の入口のよこにある「かえしポスト」に本を入れてください。ただし、CDやDVDはこわれやすいので、ポストに入れないでください。かならず図書館が開いている時間に、うけつけへもってきてください。\nまた、本をかえす日におくれると、新しい本を1週間借りられなくなります。かえす日をまもるようにしてください。",
+   "translation_vi": "Thông báo từ Thư viện Minami\n\nSách mượn ở thư viện xin vui lòng trả trong vòng 2 tuần. Mỗi người có thể mượn tối đa 5 cuốn.\nVào ngày thư viện nghỉ hoặc ngoài giờ mở cửa, khi muốn trả sách xin hãy bỏ vào \"hòm trả sách\" ở bên cạnh lối vào thư viện. Tuy nhiên, đĩa CD và DVD rất dễ hỏng nên xin đừng bỏ vào hòm. Nhất định hãy mang đến quầy tiếp tân vào giờ thư viện mở cửa.\nNgoài ra, nếu trả sách trễ hạn, bạn sẽ không thể mượn sách mới trong vòng 1 tuần. Xin hãy chú ý tuân thủ ngày trả.",
+   "questions": [
+    {
+     "question_id": "Q_N4_RQ_015",
+     "question_text": "図書館がしまっている時間に、CDをかえしたい時はどうしますか。",
+     "options": [
+      "入口のよこにあるポストに入れる",
+      "図書館が開いている時間に、うけつけへもっていく",
+      "1週間まってからポストに入れる",
+      "新しい本を借りる時までいえにおいておく"
+     ],
+     "answer": 2,
+     "grammar_id": null,
+     "explanation_vi": "Thông báo ghi rõ đối với CD và DVD: 「ポストに入れないでください。かならず図書館が開いている時間に、うけつけへもってきてください。」",
+     "option_explanations": {
+      "1": "Sai. CD/DVD dễ vỡ hỏng nên bị cấm bỏ vào hòm trả sách.",
+      "2": "Đúng. Bắt buộc phải mang đến quầy tiếp tân trong thời gian thư viện mở cửa.",
+      "3": "Sai. Dù đợi 1 tuần cũng không được bỏ CD vào hòm trả sách.",
+      "4": "Sai. Nếu giữ quá hạn sẽ bị phạt không cho mượn sách mới."
+     }
+    },
+    {
+     "question_id": "Q_N4_RQ_016",
+     "question_text": "本をかえす日におくれると、どうなりますか。",
+     "options": [
+      "もう一度同じ本を借りることができなくなる",
+      "1週間、新しい本を借りることができなくなる",
+      "つぎから5さつまで借りられなくなる",
+      "ポストを使うことができなくなる"
+     ],
+     "answer": 2,
+     "grammar_id": null,
+     "explanation_vi": "Câu cuối ghi: 「本をかえす日におくれると、新しい本を1週間借りられなくなります。」",
+     "option_explanations": {
+      "1": "Sai. Thông báo không nói bị cấm mượn lại cùng cuốn sách đó.",
+      "2": "Đúng. Trễ hạn sẽ không được mượn sách mới trong 1 tuần.",
+      "3": "Sai. 5 cuốn là hạn mức mượn bình thường của mỗi người.",
+      "4": "Sai. Không có quy định cấm dùng hòm trả sách."
+     }
+    }
+   ],
+   "audited": true,
+   "excluded": false,
+   "review_log": []
+  },
+  {
+   "passage_id": "PSG_N4_007",
+   "mondai_type": "reading_short",
+   "text": "去年、わたしは毎日夜おそくまで仕事をしていて、運動する時間がぜんぜんありませんでした。それで、少し体が弱くなって、よくかぜをひくようになりました。お医者さんに「もっと運動したほうがいいですよ」と言われたので、今年の春から毎朝早く起きて、家の近くの川のみちを走ることにしました。\nはじめは10分走るだけで足がいたくなって、とてもたいへんでした。でも、毎日つづけているうちに、だんだん30分ぐらい楽しく走れるようになりました。今はずいぶん元気になって、かぜもひかなくなりました。これからも朝の運動をつづけたいと思っています。",
+   "translation_vi": "Năm ngoái, ngày nào tôi cũng làm việc đến tối muộn nên hoàn toàn không có thời gian tập thể dục. Vì vậy, cơ thể tôi yếu đi một chút và trở nên hay bị cảm. Được bác sĩ khuyên rằng \"Bạn nên vận động nhiều hơn\", nên từ mùa xuân năm nay tôi quyết định sáng nào cũng dậy sớm và chạy bộ trên con đường ven sông gần nhà.\nBan đầu chỉ chạy 10 phút thôi mà chân đã đau, rất vất vả. Thế nhưng trong lúc duy trì mỗi ngày, dần dần tôi đã có thể chạy vui vẻ khoảng 30 phút. Bây giờ tôi khỏe lên nhiều và cũng không còn bị cảm nữa. Sau này tôi vẫn muốn tiếp tục thói quen vận động buổi sáng.",
+   "questions": [
+    {
+     "question_id": "Q_N4_RQ_017",
+     "question_text": "この人はどうして朝走るようになりましたか。",
+     "options": [
+      "仕事がはやくおわるようになったから",
+      "お医者さんに運動したほうがいいと言われたから",
+      "家の近くに新しい川ができたから",
+      "友だちにいっしょに走ろうとさそわれたから"
+     ],
+     "answer": 2,
+     "grammar_id": null,
+     "explanation_vi": "Đoạn đầu ghi rõ: 「お医者さんに『もっと運動したほうがいいですよ』と言われたので、今年の春から...走ることにしました。」",
+     "option_explanations": {
+      "1": "Sai. Bài viết không nói công việc kết thúc sớm hơn mà là người viết dậy sớm vào buổi sáng.",
+      "2": "Đúng. Do bác sĩ khuyên nên vận động nhiều hơn nên tác giả bắt đầu chạy bộ buổi sáng.",
+      "3": "Sai. Con đường ven sông ở gần nhà chứ không phải dòng sông mới được xây.",
+      "4": "Sai. Bài đọc không hề nhắc đến bạn bè rủ chạy cùng."
+     }
+    },
+    {
+     "question_id": "Q_N4_RQ_018",
+     "question_text": "この人の今のようすについて、正しいものはどれですか。",
+     "options": [
+      "10分走るだけで足がいたくなる",
+      "今でもよくかぜをひいている",
+      "30分ぐらい楽しく走ることができる",
+      "もうすぐ朝の運動をやめるつもりだ"
+     ],
+     "answer": 3,
+     "grammar_id": null,
+     "explanation_vi": "Bài viết nêu sự thay đổi hiện tại: 「だんだん30分ぐらい楽しく走れるようになりました。」",
+     "option_explanations": {
+      "1": "Sai. Chạy 10 phút đã đau chân là tình trạng lúc mới bắt đầu (はじめは).",
+      "2": "Sai. Hiện tại tác giả đã không còn bị cảm nữa (かぜもひかなくなりました).",
+      "3": "Đúng. Nhờ tập đều đặn nên hiện tại có thể chạy vui vẻ khoảng 30 phút.",
+      "4": "Sai. Tác giả muốn tiếp tục vận động buổi sáng (これからも...つづけたい)."
+     }
+    }
+   ],
+   "audited": true,
+   "excluded": false,
+   "review_log": []
+  },
+  {
+   "passage_id": "PSG_N4_008",
+   "mondai_type": "reading_short",
+   "text": "さくらアパートに住んでいるみなさんへ\n\n来週の火曜日（10月24日）の午前9時から12時まで、アパートの水道の工事をします。\nこの3時間は、どのへやでも水が出なくなります。また、外の音も少し大きくなるかもしれません。ごめいわくをおかけしますが、どうぞよろしくおねがいいたします。\n工事の前に、飲み水や料理に使う水などを、かならず用意しておいてください。なお、工事が早くおわった場合は、12時より前に水が出るようになります。何かこまったことがありましたら、かんり室までお電話ください。\n\nかんりにん　山本",
+   "translation_vi": "Gửi các cư dân đang sinh sống tại chung cư Sakura,\n\nTừ 9 giờ sáng đến 12 giờ trưa thứ Ba tuần sau (ngày 24 tháng 10), sẽ tiến hành thi công đường ống nước của chung cư.\nTrong 3 tiếng này, phòng nào cũng sẽ bị cúp nước. Ngoài ra, tiếng ồn bên ngoài cũng có thể hơi lớn một chút. Xin lỗi vì đã gây phiền phức, mong mọi người thông cảm.\nTrước khi thi công, xin nhất định hãy chuẩn bị sẵn nước uống và nước dùng để nấu ăn. Lưu ý, trường hợp việc thi công kết thúc sớm, nước sẽ có lại trước 12 giờ. Nếu có điều gì bất tiện, xin hãy gọi điện đến phòng quản lý.\n\nQuản lý Yamamoto",
+   "questions": [
+    {
+     "question_id": "Q_N4_RQ_019",
+     "question_text": "来週の火曜日の午前9時から12時まで、アパートに住んでいる人は何に気をつけなければなりませんか。",
+     "options": [
+      "工事の前に、使う水を用意しておくこと",
+      "12時まではへやの外に出ないこと",
+      "かんり室へ行って水をもらうこと",
+      "工事がおわるまで電話を使わないこと"
+     ],
+     "answer": 1,
+     "grammar_id": null,
+     "explanation_vi": "Thông báo dặn: 「工事の前に、飲み水や料理に使う水などを、かならず用意しておいてください。」",
+     "option_explanations": {
+      "1": "Đúng. Cư dân phải chuẩn bị sẵn nước uống và nước nấu ăn trước khi thi công.",
+      "2": "Sai. Thông báo không cấm ra khỏi phòng, chỉ báo tiếng ồn bên ngoài có thể hơi lớn.",
+      "3": "Sai. Phòng quản lý chỉ tiếp nhận điện thoại khi gặp sự cố, không phát nước.",
+      "4": "Sai. Không có quy định cấm sử dụng điện thoại trong lúc thi công."
+     }
+    },
+    {
+     "question_id": "Q_N4_RQ_020",
+     "question_text": "このおしらせについて、正しいものはどれですか。",
+     "options": [
+      "工事の日は、12時より前に水が出ることがある",
+      "工事のせいで、一日中水が出なくなる",
+      "工事の間は、へやによって水が使える所もある",
+      "こまったことがあれば、工事をしている人に話す"
+     ],
+     "answer": 1,
+     "grammar_id": null,
+     "explanation_vi": "Thông báo ghi: 「工事が早くおわった場合は、12時より前に水が出るようになります。」",
+     "option_explanations": {
+      "1": "Đúng. Nếu công việc kết thúc sớm hơn dự kiến thì trước 12 giờ nước sẽ có lại.",
+      "2": "Sai. Chỉ mất nước trong 3 tiếng (9 giờ đến 12 giờ), không phải cả ngày.",
+      "3": "Sai. Thông báo ghi rõ 「どのへやでも水が出なくなります」 (phòng nào cũng mất nước).",
+      "4": "Sai. Khi có vấn đề thì gọi điện cho phòng quản lý (かんり室), không phải nói trực tiếp với thợ thi công."
+     }
+    }
+   ],
+   "audited": true,
+   "excluded": false,
+   "review_log": []
+  },
+  {
+   "passage_id": "PSG_N4_009",
+   "mondai_type": "reading_mid",
+   "text": "先月、わたしの 自転車が うごかなく なりました。毎日 自転車で 会社へ 通って いるので、とても こまりました。店へ いく 時間が なかったので、自転車の なおしかたを 知って いる 兄に 見てもらいました。兄は どうぐの 使いかたを せつめいしながら、なおして くれました。わたしも いっしょに やってみて、やりかたを おぼえました。先週、また 同じ ところが わるく なりましたが、こんどは 自分で なおせるように なりました。兄に おれいを 言って、昼ご飯を ごちそうしました。",
+   "translation_vi": "Tháng trước, xe đạp của tôi bị hỏng không đi được nữa. Vì hằng ngày tôi đi làm bằng xe đạp nên tôi rất lúng túng. Vì không có thời gian mang ra tiệm, tôi đã nhờ anh trai — người biết cách sửa xe đạp — xem giúp. Anh tôi vừa giải thích cách dùng dụng cụ vừa sửa giúp tôi. Tôi cũng làm thử cùng anh và đã nhớ được cách làm. Tuần trước, chỗ đó lại bị hỏng nữa, nhưng lần này tôi đã có thể tự sửa được rồi. Tôi nói lời cảm ơn anh trai và mời anh một bữa cơm trưa.",
+   "questions": [
+    {
+     "question_id": "Q_N4_RQ_021",
+     "question_text": "わたしは どうして 兄に 自転車を 見てもらいましたか。",
+     "options": [
+      "店へ いく 時間が なかったから",
+      "自転車の 店が 休みだったから",
+      "兄の 自転車を かりたかったから",
+      "新しい 自転車を 買いたかったから"
+     ],
+     "answer": 1,
+     "grammar_id": null,
+     "explanation_vi": "Bài đọc viết: 「店へ いく 時間が なかったので、自転車の なおしかたを 知って いる 兄に 見てもらいました」 (Vì không có thời gian đi ra tiệm nên đã nhờ anh trai xem giúp).",
+     "option_explanations": {
+      "1": "Đúng. Bài đọc nêu rõ lý do là không có thời gian mang ra tiệm.",
+      "2": "Sai. Bài không nói tiệm sửa xe đạp đóng cửa nghỉ.",
+      "3": "Sai. Nhân vật tôi nhờ anh sửa xe của mình chứ không mượn xe của anh.",
+      "4": "Sai. Bài nói về việc sửa xe đạp chứ không phải mua xe đạp mới."
+     }
+    },
+    {
+     "question_id": "Q_N4_RQ_022",
+     "question_text": "兄に おしえてもらった あと、わたしは どう なりましたか。",
+     "options": [
+      "自転車で 会社へ 通わなく なりました",
+      "どうぐを 使わなくても なおせるように なりました",
+      "自分で 自転車を なおせるように なりました",
+      "毎週 兄の 自転車も なおすように なりました"
+     ],
+     "answer": 3,
+     "grammar_id": null,
+     "explanation_vi": "Bài đọc viết: 「こんどは 自分で なおせるように なりました」 (Lần này tôi đã có thể tự sửa được rồi).",
+     "option_explanations": {
+      "1": "Sai. Bài không nói nhân vật tôi ngừng đi làm bằng xe đạp.",
+      "2": "Sai. Nhân vật tôi học cách dùng dụng cụ chứ không phải sửa mà không cần dụng cụ.",
+      "3": "Đúng. Sau khi được anh dạy, nhân vật tôi đã tự sửa được xe đạp.",
+      "4": "Sai. Bài không nhắc tới việc hằng tuần sửa xe cho anh trai."
+     }
+    },
+    {
+     "question_id": "Q_N4_RQ_023",
+     "question_text": "わたしは 兄に 何を しましたか。",
+     "options": [
+      "どうぐを 買って あげました",
+      "昼ご飯を ごちそうしました",
+      "新しい 自転車を あげました",
+      "会社の 仕事を てつだいました"
+     ],
+     "answer": 2,
+     "grammar_id": null,
+     "explanation_vi": "Câu cuối bài đọc viết: 「兄に おれいを 言って、昼ご飯を ごちそうしました」 (Tôi cảm ơn anh trai và mời anh bữa cơm trưa).",
+     "option_explanations": {
+      "1": "Sai. Bài chỉ nói anh dạy cách dùng dụng cụ chứ không nói mua tặng dụng cụ.",
+      "2": "Đúng. Nhân vật tôi đã mời anh trai ăn cơm trưa để cảm ơn.",
+      "3": "Sai. Không có chi tiết tặng xe đạp mới cho anh.",
+      "4": "Sai. Không có chi tiết giúp việc công ty của anh."
+     }
+    }
+   ],
+   "audited": true,
+   "excluded": false,
+   "review_log": []
+  },
+  {
+   "passage_id": "PSG_N4_010",
+   "mondai_type": "reading_mid",
+   "text": "きょ年の 秋まで、わたしは 駅の 近くの アパートに 住んで いました。店が 多くて べんりでしたが、夜 おそくまで 車の 音が うるさかったので、よく ねられませんでした。それで、先月 少し 遠い しずかな 町へ ひっこしました。ここは 駅まで 歩いて 15分 かかりますが、夜に なっても とても しずかです。近くに 小さな こうえんも あります。朝、とりの 声を 聞きながら おきられます。少し ふべんでも、今の 町の ほうが ずっと すきです。",
+   "translation_vi": "Cho đến mùa thu năm ngoái, tôi sống ở một căn hộ gần nhà ga. Ở đó có nhiều cửa hàng nên rất tiện lợi, nhưng vì tiếng xe cộ ồn ào đến tận đêm khuya nên tôi không ngủ ngon được. Vì vậy, tháng trước tôi đã chuyển đến một thị trấn yên tĩnh hơi xa một chút. Ở đây đi bộ ra ga mất 15 phút, nhưng dù vào ban đêm cũng rất yên tĩnh. Gần nhà còn có một công viên nhỏ. Buổi sáng tôi có thể thức dậy trong khi nghe tiếng chim hót. Dù hơi bất tiện một chút, tôi vẫn thích thị trấn hiện tại hơn hẳn.",
+   "questions": [
+    {
+     "question_id": "Q_N4_RQ_024",
+     "question_text": "どうして わたしは 駅の 近くの アパートから ひっこしましたか。",
+     "options": [
+      "駅の 近くは 店が 少なかったから",
+      "駅まで 歩いて 15分 かかったから",
+      "夜 おそくまで 車の 音が うるさかったから",
+      "アパートの 近くに こうえんが なかったから"
+     ],
+     "answer": 3,
+     "grammar_id": null,
+     "explanation_vi": "Bài đọc viết: 「夜 おそくまで 車の 音が うるさかったので、よく ねられませんでした。それで、先月 少し 遠い しずかな 町へ ひっこしました」.",
+     "option_explanations": {
+      "1": "Sai. Bài nói gần ga có nhiều cửa hàng (店が 多くて).",
+      "2": "Sai. Đi bộ 15 phút ra ga là ở thị trấn mới hiện tại, không phải lý do chuyển đi từ căn hộ cũ.",
+      "3": "Đúng. Tiếng xe ồn ào đến khuya khiến nhân vật tôi ngủ không ngon nên đã chuyển nhà.",
+      "4": "Sai. Bài không nói lý do chuyển nhà là vì thiếu công viên."
+     }
+    },
+    {
+     "question_id": "Q_N4_RQ_025",
+     "question_text": "今の 町は どんな 町ですか。",
+     "options": [
+      "店が 多くて 夜も にぎやかな 町",
+      "駅に 近くて とても べんりな 町",
+      "夜に なっても しずかな 町",
+      "朝、車の 音が うるさい 町"
+     ],
+     "answer": 3,
+     "grammar_id": null,
+     "explanation_vi": "Bài đọc viết về nơi ở mới: 「夜に なっても とても しずかです」 (Dù đến tối vẫn rất yên tĩnh).",
+     "option_explanations": {
+      "1": "Sai. Nhiều cửa hàng và tiện lợi là đặc điểm của khu gần ga trước đây.",
+      "2": "Sai. Nơi mới đi bộ tới ga mất 15 phút và hơi bất tiện.",
+      "3": "Đúng. Thị trấn hiện tại dù tối rồi vẫn rất yên tĩnh.",
+      "4": "Sai. Buổi sáng ở thị trấn hiện tại nghe tiếng chim chứ không phải tiếng xe ồn ào."
+     }
+    },
+    {
+     "question_id": "Q_N4_RQ_026",
+     "question_text": "わたしの 今の 気持ちと あって いる ものは どれですか。",
+     "options": [
+      "少し ふべんでも、今の 町の ほうが すきです",
+      "少し ふべんなので、駅の 近くに もどりたいです",
+      "前の アパートの ほうが よく ねられました",
+      "駅まで 遠いので、今の 町は きらいです"
+     ],
+     "answer": 1,
+     "grammar_id": null,
+     "explanation_vi": "Câu cuối bài đọc viết: 「少し ふべんでも、今の 町の ほうが ずっと すきです」 (Dù hơi bất tiện một chút nhưng tôi thích thị trấn hiện tại hơn hẳn).",
+     "option_explanations": {
+      "1": "Đúng. Khớp hoàn toàn với câu kết của bài đọc.",
+      "2": "Sai. Nhân vật tôi không muốn quay lại gần ga.",
+      "3": "Sai. Ở căn hộ trước nhân vật tôi không ngủ ngon được (よく ねられませんでした).",
+      "4": "Sai. Nhân vật tôi rất thích thị trấn hiện tại."
+     }
+    }
+   ],
+   "audited": true,
+   "excluded": false,
+   "review_log": []
+  },
+  {
+   "passage_id": "PSG_N4_011",
+   "mondai_type": "reading_mid",
+   "text": "この間の 日よう日、わたしは 町の おまつりの ボランティアに さんかしました。おまつりを じゅんびする ために、朝 8時に こうえんに 集まりました。わたしは 友だちと 話しながら、ごみを ひろったり、いすを ならべたり しました。昼から 子どもたちの うたの 大会が 始まりました。とても あつかったですが、子どもたちの 楽しそうな 顔を 見たら、つかれを わすれました。おまつりが 終わった あと、町の 人から お茶と おかしを もらって、うれしかったです。",
+   "translation_vi": "Chủ nhật vừa rồi, tôi đã tham gia làm tình nguyện viên cho lễ hội của thị trấn. Để chuẩn bị cho lễ hội, chúng tôi tập trung ở công viên lúc 8 giờ sáng. Tôi vừa nói chuyện với bạn vừa nhặt rác và xếp ghế. Từ buổi trưa, cuộc thi hát của các em nhỏ bắt đầu. Trời rất nóng, nhưng nhìn khuôn mặt vui vẻ của các em nhỏ, tôi quên hết mệt mỏi. Sau khi lễ hội kết thúc, tôi nhận được trà và bánh kẹo từ người dân trong thị trấn nên thấy rất vui.",
+   "questions": [
+    {
+     "question_id": "Q_N4_RQ_027",
+     "question_text": "わたしは どうして 朝 8時に こうえんに 集まりましたか。",
+     "options": [
+      "うたの 大会に 出る ために",
+      "おまつりを じゅんびする ために",
+      "お茶と おかしを 売る ために",
+      "友だちと うたを れんしゅうする ために"
+     ],
+     "answer": 2,
+     "grammar_id": null,
+     "explanation_vi": "Bài đọc viết: 「おまつりを じゅんびする ために、朝 8時に こうえんに 集まりました」 (Tập trung ở công viên lúc 8 giờ sáng để chuẩn bị lễ hội).",
+     "option_explanations": {
+      "1": "Sai. Cuộc thi hát là của các em nhỏ vào buổi trưa, nhân vật tôi không tham gia thi hát.",
+      "2": "Đúng. Lý do tập trung lúc 8 giờ sáng là để chuẩn bị cho lễ hội.",
+      "3": "Sai. Trà và bánh kẹo là do người dân thị trấn tặng sau lễ hội, không phải để bán.",
+      "4": "Sai. Bài không nói đến việc luyện hát cùng bạn."
+     }
+    },
+    {
+     "question_id": "Q_N4_RQ_028",
+     "question_text": "わたしは こうえんで 何を しましたか。",
+     "options": [
+      "友だちと 話しながら、ごみを ひろったり いすを ならべたり しました",
+      "子どもたちと いっしょに うたを うたいました",
+      "町の 人に お茶と おかしを あげました",
+      "一人で しずかに こうえんを さんぽしました"
+     ],
+     "answer": 1,
+     "grammar_id": null,
+     "explanation_vi": "Bài đọc viết: 「わたしは 友だちと 話しながら、ごみを ひろったり、いすを ならべたり しました」.",
+     "option_explanations": {
+      "1": "Đúng. Khớp trực tiếp với hoạt động tình nguyện được nêu trong bài.",
+      "2": "Sai. Nhân vật tôi chỉ xem các em nhỏ hát, không hát cùng.",
+      "3": "Sai. Nhân vật tôi nhận trà và bánh kẹo từ người dân (もらって), không phải cho đi.",
+      "4": "Sai. Nhân vật tôi làm tình nguyện cùng bạn, không phải đi dạo một mình."
+     }
+    },
+    {
+     "question_id": "Q_N4_RQ_029",
+     "question_text": "昼からの ことで、ただしい ものは どれですか。",
+     "options": [
+      "雨が ふって、おまつりが 中止に なりました",
+      "とても さむくて、ボランティアが たいへんでした",
+      "子どもたちの 楽しそうな 顔を 見て、つかれを わすれました",
+      "つかれたので、昼から 家へ 帰りました"
+     ],
+     "answer": 3,
+     "grammar_id": null,
+     "explanation_vi": "Bài đọc viết: 「とても あつかったですが、子どもたちの 楽しそうな 顔を 見たら、つかれを わすれました」.",
+     "option_explanations": {
+      "1": "Sai. Lễ hội vẫn diễn ra đến khi kết thúc, không bị hủy do mưa.",
+      "2": "Sai. Trời rất nóng (あつかった), không phải lạnh.",
+      "3": "Đúng. Nhìn khuôn mặt vui vẻ của các em nhỏ, nhân vật tôi đã quên mệt.",
+      "4": "Sai. Nhân vật tôi ở lại cho đến khi lễ hội kết thúc."
+     }
+    }
+   ],
+   "audited": true,
+   "excluded": false,
+   "review_log": []
+  },
+  {
+   "passage_id": "PSG_N4_012",
+   "mondai_type": "reading_mid",
+   "text": "先月、かぜを ひいて 病院へ 行きました。その とき、お医者さんに 「毎日 おそくまで 起きて いるのは よく ないです。もっと 早く ねた ほうがいいですよ」と 言われました。また、「電車や バスに 乗る まえに、少し 歩いた ほうがいいです」と アドバイスされました。それから、わたしは 夜 11時までに ねるように して います。そして、毎朝 家から 駅まで 20分 歩くように して います。今月は 体が とても 軽く なって、元気に 働いて います。",
+   "translation_vi": "Tháng trước, tôi bị cảm nên đã đi bệnh viện. Lúc đó, bác sĩ nói với tôi rằng: \"Ngày nào cũng thức đến khuya là không tốt đâu. Anh nên đi ngủ sớm hơn đi nhé.\" Ngoài ra, bác sĩ cũng khuyên: \"Trước khi lên tàu điện hoặc xe buýt, anh nên đi bộ một chút.\" Kể từ đó, tôi cố gắng đi ngủ trước 11 giờ tối. Và mỗi sáng tôi cố gắng đi bộ 20 phút từ nhà đến nhà ga. Tháng này cơ thể tôi trở nên rất nhẹ nhàng và tôi đang làm việc khỏe mạnh.",
+   "questions": [
+    {
+     "question_id": "Q_N4_RQ_030",
+     "question_text": "お医者さんは どんな アドバイスを しましたか。",
+     "options": [
+      "毎日 電車や バスに 乗らない ほうが いいです",
+      "夜 おそくまで 仕事を した ほうが いいです",
+      "早く ねたり、少し 歩いたり した ほうが いいです",
+      "朝 20分 走った ほうが いいです"
+     ],
+     "answer": 3,
+     "grammar_id": null,
+     "explanation_vi": "Bác sĩ khuyên hai điều: 「もっと 早く ねた ほうがいいですよ」 (nên ngủ sớm hơn) và 「少し 歩いた ほうがいいです」 (nên đi bộ một chút).",
+     "option_explanations": {
+      "1": "Sai. Bác sĩ chỉ khuyên nên đi bộ một chút trước khi lên tàu hoặc xe buýt, không bảo không được đi tàu hay xe buýt.",
+      "2": "Sai. Bác sĩ nói thức đến khuya là không tốt.",
+      "3": "Đúng. Tóm tắt đúng hai lời khuyên của bác sĩ: ngủ sớm và đi bộ một chút.",
+      "4": "Sai. Bác sĩ khuyên đi bộ (歩く), không khuyên chạy bộ (走る)."
+     }
+    },
+    {
+     "question_id": "Q_N4_RQ_031",
+     "question_text": "わたしは 今、毎朝 何を して いますか。",
+     "options": [
+      "家から 駅まで 20分 歩くように して います",
+      "夜 11時に 起きて 歩くように して います",
+      "病院へ 薬を もらいに 行くように して います",
+      "バスに 乗って 駅へ 行くように して います"
+     ],
+     "answer": 1,
+     "grammar_id": null,
+     "explanation_vi": "Bài đọc viết: 「毎朝 家から 駅まで 20分 歩くように して います」 (Mỗi sáng tôi cố gắng đi bộ 20 phút từ nhà đến ga).",
+     "option_explanations": {
+      "1": "Đúng. Khớp hoàn toàn với thói quen buổi sáng hiện tại của nhân vật tôi.",
+      "2": "Sai. 11 giờ tối là giờ đi ngủ (夜 11時までに ねるように して います), không phải giờ thức dậy.",
+      "3": "Sai. Không có chi tiết mỗi sáng đi bệnh viện lấy thuốc.",
+      "4": "Sai. Nhân vật tôi đi bộ đến ga chứ không đi xe buýt đến ga."
+     }
+    },
+    {
+     "question_id": "Q_N4_RQ_032",
+     "question_text": "今の わたしの 体は どうですか。",
+     "options": [
+      "まだ かぜが なおって いません",
+      "体が とても 軽く なって、元気です",
+      "歩くのが つかれて、仕事が できません",
+      "早く ねても、まだ ねむいです"
+     ],
+     "answer": 2,
+     "grammar_id": null,
+     "explanation_vi": "Câu cuối bài đọc viết: 「今月は 体が とても 軽く なって、元気に 働いて います」 (Tháng này cơ thể nhẹ nhàng hẳn và làm việc khỏe mạnh).",
+     "option_explanations": {
+      "1": "Sai. Nhân vật tôi hiện tại đang rất khỏe mạnh.",
+      "2": "Đúng. Cơ thể đã trở nên nhẹ nhàng và khỏe mạnh.",
+      "3": "Sai. Nhân vật tôi đang làm việc khỏe mạnh, không mệt đến mức không làm việc được.",
+      "4": "Sai. Bài không nhắc đến việc vẫn buồn ngủ."
+     }
+    }
+   ],
+   "audited": true,
+   "excluded": false,
+   "review_log": []
+  },
+  {
+   "passage_id": "PSG_N4_013",
+   "mondai_type": "information_retrieval",
+   "text": "みどり市 スポーツ クラブ・プール おしらせ\n【開いて いる 時間】\n・火よう日～金よう日：午前 10時～午後 9時\n・土よう日・日よう日：午前 9時～午後 6時\n（月よう日は 休みです）\n\n【1回の りょうきん】\n・子ども（小学生・中学生）：300円\n・大人（高校生 以上）：600円\n※ 土よう日の 午前は、子どもは むりょう（0円）です。\n\n【水えい クラス】\nA およぐ れんしゅう（子ども）：土よう日 午後 2時～3時 / 1,000円\nB けんこう 水えい（大人）：水よう日 午後 7時～8時 / 1,200円\nC 朝の プール たいそう（大人）：木よう日 午前 10時半～11時半 / 1,000円\n※ クラスの りょうきんには、プールの りょうきんも 入って います。",
+   "translation_vi": "Thông báo Hồ bơi & Câu lạc bộ Thể thao Thành phố Midori\n【Giờ mở cửa】\n・Thứ Ba – thứ Sáu: 10:00 sáng – 9:00 tối\n・Thứ Bảy, Chủ nhật: 9:00 sáng – 6:00 chiều\n(Thứ Hai nghỉ)\n\n【Phí vào cửa 1 lần】\n・Trẻ em (học sinh tiểu học, THCS): 300 yên\n・Người lớn (từ học sinh THPT trở lên): 600 yên\n※ Sáng thứ Bảy, trẻ em được miễn phí (0 yên).\n\n【Lớp bơi lội】\nA Tập bơi (Trẻ em): Thứ Bảy 2:00 – 3:00 chiều / 1.000 yên\nB Bơi sức khỏe (Người lớn): Thứ Tư 7:00 – 8:00 tối / 1.200 yên\nC Thể dục hồ bơi buổi sáng (Người lớn): Thứ Năm 10:30 – 11:30 sáng / 1.000 yên\n※ Học phí của lớp đã bao gồm vé vào hồ bơi.",
+   "questions": [
+    {
+     "question_id": "Q_N4_RQ_033",
+     "question_text": "小学生の けんたさんと お父さんは、土よう日の 午前 10時に プールへ 行きます。クラスには 入りません。2人で ぜんぶで いくら はらいますか。",
+     "options": [
+      "0円",
+      "600円",
+      "900円",
+      "1,200円"
+     ],
+     "answer": 2,
+     "grammar_id": null,
+     "explanation_vi": "Kenta là học sinh tiểu học (子ども): sáng thứ Bảy miễn phí (0 yên). Bố là người lớn (大人): 600 yên. Không tham gia lớp học nên tổng cộng trả 0 + 600 = 600 yên.",
+     "option_explanations": {
+      "1": "Sai. Chỉ trẻ em được miễn phí sáng thứ Bảy, người lớn vẫn trả 600 yên.",
+      "2": "Đúng. Trẻ em 0 yên + người lớn 600 yên = 600 yên.",
+      "3": "Sai. 900 yên (300 + 600) là mức phí khi không phải sáng thứ Bảy.",
+      "4": "Sai. Không phải cả hai người đều trả vé người lớn 600 yên."
+     }
+    },
+    {
+     "question_id": "Q_N4_RQ_034",
+     "question_text": "会社員の さとうさんは 大人です。月よう日から 金よう日まで 毎日 午後 5時まで 働いて います。木よう日の 朝は びょういんへ 行きます。水よう日の 夜は 友だちと 会います。さとうさんが プールや クラスを つかえるのは いつですか。",
+     "options": [
+      "月よう日の 午後 6時に プールへ 行く",
+      "水よう日の クラスBに さんかする",
+      "木よう日の クラスCに さんかする",
+      "火よう日の 午後 7時に プールへ 行く"
+     ],
+     "answer": 4,
+     "grammar_id": null,
+     "explanation_vi": "Thứ Hai hồ bơi nghỉ (loại 1). Tối thứ Tư bận gặp bạn nên không học lớp B lúc 7–8h tối được (loại 2). Sáng thứ Năm đi bệnh viện nên không học lớp C lúc 10h30–11h30 sáng được (loại 3). Thứ Ba mở cửa 10:00–21:00, chị Sato làm đến 17:00 nên đi hồ bơi lúc 19:00 hoàn toàn phù hợp.",
+     "option_explanations": {
+      "1": "Sai. Thứ Hai là ngày nghỉ của hồ bơi.",
+      "2": "Sai. Lớp B học lúc 7–8 giờ tối thứ Tư, trùng lịch gặp bạn của chị Sato.",
+      "3": "Sai. Lớp C học lúc 10:30–11:30 sáng thứ Năm, lúc chị Sato đi bệnh viện.",
+      "4": "Đúng. Thứ Ba hồ bơi mở đến 9 giờ tối và chị Sato đã tan làm lúc 5 giờ chiều."
+     }
+    }
+   ],
+   "audited": true,
+   "excluded": false,
+   "review_log": []
+  },
+  {
+   "passage_id": "PSG_N4_014",
+   "mondai_type": "information_retrieval",
+   "text": "「日本語 スピーチ 大会」 もうしこみ あんない\n・日と 時間：11月 15日（日） 午後 1時～4時\n・場所：さくら 市民 会館 2かい 大ホール\n・さんか できる 人：さくら市に 住んで いる 外国人の 学生・会社員\n  （前に この 大会で 1ばんに なった 人は さんかできません）\n・スピーチの 時間：1人 3分～5分（5分より 長くしては いけません）\n・もうしこみの しめきり：10月 25日（日） 午後 5時まで\n・もうしこみ ほうほう：スピーチの げんこう（紙）と もうしこみ書を さくら市 こくさい こうりゅう センターへ もって 来るか、メールで 送って ください。電話での もうしこみは できません。",
+   "translation_vi": "Hướng dẫn đăng ký 「Cuộc thi Hùng biện tiếng Nhật」\n・Ngày và giờ: 15/11 (Chủ nhật) 1:00 – 4:00 chiều\n・Địa điểm: Hội trường lớn tầng 2, Nhà văn hóa công dân Sakura\n・Đối tượng tham gia: Học sinh/sinh viên và nhân viên công ty người nước ngoài đang sống tại thành phố Sakura\n  (Người đã từng đạt giải Nhất ở cuộc thi này trước đây không thể tham gia)\n・Thời lượng bài nói: Mỗi người 3 – 5 phút (không được dài quá 5 phút)\n・Hạn đăng ký: Đến 5:00 chiều ngày 25/10 (Chủ nhật)\n・Cách đăng ký: Mang bản thảo bài nói (bản giấy) và đơn đăng ký đến Trung tâm Giao lưu Quốc tế thành phố Sakura, hoặc gửi qua email. Không nhận đăng ký qua điện thoại.",
+   "questions": [
+    {
+     "question_id": "Q_N4_RQ_035",
+     "question_text": "この スピーチ 大会に もうしこむ ことが できる 人は だれですか。",
+     "options": [
+      "さくら市に 住んで いて、去年 1ばんに なった 外国人の 学生",
+      "さくら市に 住んで いて、はじめて さんかする 外国人の 会社員",
+      "となりの 市に 住んで いて、さくら市で 働いて いる 外国人の 学生",
+      "10月 30日に メールで もうしこんだ 外国人の 学生"
+     ],
+     "answer": 2,
+     "grammar_id": null,
+     "explanation_vi": "Điều kiện: là học sinh hoặc nhân viên công ty người nước ngoài sống tại thành phố Sakura, chưa từng đạt giải Nhất trước đây, và nộp trước hạn 25/10.",
+     "option_explanations": {
+      "1": "Sai. Người đã từng đạt giải Nhất ở cuộc thi này trước đây không được tham gia.",
+      "2": "Đúng. Sống tại thành phố Sakura, là nhân viên công ty người nước ngoài và mới tham gia lần đầu.",
+      "3": "Sai. Quy định yêu cầu sống tại thành phố Sakura (さくら市に 住んで いる), không phải ở thành phố bên cạnh.",
+      "4": "Sai. Hạn chót là 25/10, ngày 30/10 đã quá hạn."
+     }
+    },
+    {
+     "question_id": "Q_N4_RQ_036",
+     "question_text": "もうしこみの とき、気をつけなければ ならない ことは 何ですか。",
+     "options": [
+      "電話で もうしこんでから、げんこうを 送る こと",
+      "スピーチの 時間を 6分に する こと",
+      "10月 25日の 午後 5時までに げんこうと もうしこみ書を 出す こと",
+      "11月 15日に 大ホールの まえで もうしこむ こと"
+     ],
+     "answer": 3,
+     "grammar_id": null,
+     "explanation_vi": "Hạn nộp bản thảo bài nói và đơn đăng ký là trước 5 giờ chiều ngày 25/10.",
+     "option_explanations": {
+      "1": "Sai. Thông báo ghi rõ không nhận đăng ký qua điện thoại (電話での もうしこみは できません).",
+      "2": "Sai. Bài nói chỉ được từ 3 đến 5 phút, không được dài hơn 5 phút.",
+      "3": "Đúng. Cần nộp đủ bản thảo và đơn đăng ký trước 5 giờ chiều ngày 25/10.",
+      "4": "Sai. Ngày 15/11 là ngày diễn ra cuộc thi, không phải hạn đăng ký."
+     }
+    }
+   ],
+   "audited": true,
+   "excluded": false,
+   "review_log": []
+  },
+  {
+   "passage_id": "PSG_N4_015",
+   "mondai_type": "information_retrieval",
+   "text": "「あおい 本屋 ＆ カフェ」 春の とくべつ キャンペーン\nきかん：4月 1日（水）～4月 14日（火）\n開いて いる 時間：\n・本屋：午前 10時～午後 9時\n・カフェ：午前 10時～午後 7時（ラスト オーダー 午後 6時半）\n\n【とくべつ サービス】\n① 本を 2,000円 以上 買った 人に、カフェの コーヒー（400円）が 1ぱい むりょうに なる けん（その 日から 使えます）を 1まい あげます。（1日に 1かいまで）\n② 学生しょうを 見せた 学生は、本も カフェの 飲み物も 10％ 安く なります。\n③ 午後 5時 いこうに ケーキと 飲み物を いっしょに ちゅうもんすると、ぜんぶで 100円 安く なります。\n※ ①・②・③の サービスは、同じ 日に 2つ 以上 いっしょに 使う ことは できません。",
+   "translation_vi": "Chương trình đặc biệt mùa xuân 「Hiệu sách & Quán cà phê Aoi」\nThời gian: 1/4 (thứ Tư) – 14/4 (thứ Ba)\nGiờ mở cửa:\n・Hiệu sách: 10:00 sáng – 9:00 tối\n・Quán cà phê: 10:00 sáng – 7:00 tối (Gọi món cuối lúc 6:30 chiều)\n\n【Ưu đãi đặc biệt】\n① Tặng 1 phiếu miễn phí 1 ly cà phê (400 yên) tại quán (dùng được ngay từ ngày đó) cho khách mua sách từ 2.000 yên trở lên. (Tối đa 1 lần/ngày)\n② Học sinh/sinh viên xuất trình thẻ sinh viên được giảm 10% cho cả sách lẫn đồ uống ở quán cà phê.\n③ Sau 5:00 chiều, nếu gọi bánh ngọt cùng với đồ uống, tổng hóa đơn được giảm 100 yên.\n※ Không thể dùng đồng thời từ 2 ưu đãi ①・②・③ trở lên trong cùng một ngày.",
+   "questions": [
+    {
+     "question_id": "Q_N4_RQ_037",
+     "question_text": "会社員の たなかさんは 4月 5日の 午後 6時に 本屋で 2,200円の 本を 買いました。これから カフェで コーヒー（400円）と ケーキ（500円）を ちゅうもんしたいです。たなかさんが はらう お金が いちばん 安く なるのは どれですか。",
+     "options": [
+      "①の けんを 使って、500円 はらう",
+      "③の サービスを 使って、800円 はらう",
+      "①と ③を いっしょに 使って、400円 はらう",
+      "②の サービスを 使って、810円 はらう"
+     ],
+     "answer": 1,
+     "grammar_id": null,
+     "explanation_vi": "Anh Tanaka đã mua sách 2.200 yên nên nhận được phiếu ① (miễn phí cà phê 400 yên). Nếu dùng phiếu ① ở quán, anh chỉ phải trả tiền bánh 500 yên. Dùng ③ thì giảm 100 yên, trả 800 yên. Không được gộp ① và ③, và anh là nhân viên công ty nên không dùng được ②.",
+     "option_explanations": {
+      "1": "Đúng. Dùng phiếu ① miễn phí cà phê 400 yên và chỉ trả 500 yên cho bánh là rẻ nhất.",
+      "2": "Sai. Dùng ưu đãi ③ phải trả 800 yên, đắt hơn dùng ①.",
+      "3": "Sai. Không thể dùng đồng thời 2 ưu đãi trở lên trong cùng một ngày.",
+      "4": "Sai. Anh Tanaka là nhân viên công ty, không phải học sinh/sinh viên nên không dùng được ②."
+     }
+    },
+    {
+     "question_id": "Q_N4_RQ_038",
+     "question_text": "この おしらせの ないようと あって いる ものは どれですか。",
+     "options": [
+      "本屋も カフェも 午後 9時まで 開いて います",
+      "4月 15日に 本を 2,000円 買うと、コーヒーの けんが もらえます",
+      "午後 6時40分に カフェへ 行っても、ちゅうもんできません",
+      "同じ 日に ①と ②の サービスを いっしょに 使う ことが できます"
+     ],
+     "answer": 3,
+     "grammar_id": null,
+     "explanation_vi": "Quán cà phê gọi món cuối (ラスト オーダー) lúc 6:30 chiều, nên đến lúc 6:40 chiều sẽ không gọi món được nữa.",
+     "option_explanations": {
+      "1": "Sai. Hiệu sách mở đến 9 giờ tối, nhưng quán cà phê chỉ mở đến 7 giờ tối.",
+      "2": "Sai. Chương trình chỉ áp dụng đến hết ngày 14/4.",
+      "3": "Đúng. Giờ gọi món cuối của quán cà phê là 6:30 chiều nên 6:40 chiều không gọi được.",
+      "4": "Sai. Không thể dùng từ 2 ưu đãi trở lên trong cùng một ngày."
+     }
+    }
+   ],
+   "audited": true,
+   "excluded": false,
+   "review_log": []
+  },
+  {
+   "passage_id": "PSG_N4_016",
+   "mondai_type": "information_retrieval",
+   "text": "「山の おてらと 川の まち 1日 バス ツアー」 あんない\n【よてい（時間）】\n・8:30　さくら駅 北口 出発（バス）\n・10:00　山の おてら 見学\n・12:00　川の まちで 昼ご飯（山の りょうり）\n・13:30　川の ふねに 乗る（40分）\n・15:00　おみやげの 店（買いもの）\n・17:30　さくら駅 とうちゃく\n\n【りょうきん】 大人 6,000円 / 子ども 3,500円（昼ご飯と ふねの りょうきんを ふくみます）\n【雨の ばあいの おしらせ】\n・少しの 雨の ばあいは そのまま ツアーを おこないますが、強い 雨の ばあいは ふねに 乗れません。かわりに 13:30から まちの おかし 工場を 見学します。\n・台風などの ひどい 天気の ばあいは、ツアーぜんぶが 中止に なります。中止の ときは、まえの 日の 午後 6時までに 電話で おしらせします。",
+   "translation_vi": "Hướng dẫn 「Tour xe buýt 1 ngày: Chùa trên núi và thị trấn bên sông」\n【Lịch trình (Thời gian)】\n・8:30  Khởi hành từ cửa Bắc ga Sakura (xe buýt)\n・10:00 Tham quan chùa trên núi\n・12:00 Ăn trưa tại thị trấn bên sông (món ăn vùng núi)\n・13:30 Đi thuyền trên sông (40 phút)\n・15:00 Cửa hàng quà lưu niệm (mua sắm)\n・17:30 Về đến ga Sakura\n\n【Giá vé】 Người lớn 6.000 yên / Trẻ em 3.500 yên (đã bao gồm bữa trưa và vé đi thuyền)\n【Thông báo khi trời mưa】\n・Nếu mưa nhỏ thì tour vẫn diễn ra như bình thường, nhưng nếu mưa lớn thì không thể đi thuyền. Thay vào đó, từ 13:30 sẽ tham quan nhà máy bánh kẹo của thị trấn.\n・Nếu thời tiết xấu như bão, toàn bộ tour sẽ bị hủy. Khi hủy tour, chúng tôi sẽ gọi điện thông báo trước 6:00 chiều ngày hôm trước.",
+   "questions": [
+    {
+     "question_id": "Q_N4_RQ_039",
+     "question_text": "ツアーの 日に 強い 雨が ふった ばあい、午後 1時30分からは 何を しますか。",
+     "options": [
+      "ふねに 乗って、川を 見ます",
+      "まちの おかし 工場を 見学します",
+      "おみやげの 店で 昼ご飯を 食べます",
+      "ツアーは 中止に なって、家へ 帰ります"
+     ],
+     "answer": 2,
+     "grammar_id": null,
+     "explanation_vi": "Thông báo ghi: 「強い 雨の ばあいは ふねに 乗れません。かわりに 13:30から まちの おかし 工場を 見学します」 (Nếu mưa lớn thì không đi thuyền được; thay vào đó từ 13:30 sẽ tham quan nhà máy bánh kẹo của thị trấn).",
+     "option_explanations": {
+      "1": "Sai. Khi mưa lớn thì không thể lên thuyền.",
+      "2": "Đúng. Thay vì đi thuyền, từ 13:30 đoàn sẽ đi tham quan nhà máy bánh kẹo.",
+      "3": "Sai. Ăn trưa là vào lúc 12:00 tại thị trấn bên sông, không phải 13:30 ở cửa hàng quà lưu niệm.",
+      "4": "Sai. Chỉ hủy toàn bộ tour khi thời tiết quá xấu như bão, không hủy vì mưa lớn."
+     }
+    },
+    {
+     "question_id": "Q_N4_RQ_040",
+     "question_text": "この ツアーに ついて、ただしい ものは どれですか。",
+     "options": [
+      "ツアーの りょうきんに 昼ご飯の お金は 入って いません",
+      "台風で ツアーが 中止に なる ときは、その 日の 朝に 電話が あります",
+      "ツアーの バスは さくら駅 北口から 午前 8時30分に 出発します",
+      "おみやげの 店に 行ってから、山の おてらを 見学します"
+     ],
+     "answer": 3,
+     "grammar_id": null,
+     "explanation_vi": "Lịch trình ghi rõ: 「8:30 さくら駅 北口 出発（バス）」 (Xe buýt khởi hành từ cửa Bắc ga Sakura lúc 8:30 sáng).",
+     "option_explanations": {
+      "1": "Sai. Giá vé đã bao gồm bữa trưa và vé đi thuyền (昼ご飯と ふねの りょうきんを ふくみます).",
+      "2": "Sai. Khi hủy tour, ban tổ chức báo qua điện thoại trước 6 giờ chiều ngày hôm trước, không phải sáng hôm đó.",
+      "3": "Đúng. Xe buýt xuất phát từ cửa Bắc ga Sakura lúc 8:30 sáng.",
+      "4": "Sai. Tham quan chùa lúc 10:00, đi cửa hàng quà lưu niệm lúc 15:00 (chùa trước, cửa hàng sau)."
+     }
+    }
+   ],
+   "audited": true,
+   "excluded": false,
+   "review_log": []
+  }
+ ]
+}

@@ -1,0 +1,602 @@
+{
+  "EN_Q_L_001": {
+    "solver_a": [
+      "B"
+    ],
+    "solver_b": [
+      "B"
+    ]
+  },
+  "EN_Q_L_002": {
+    "solver_a": [
+      "D"
+    ],
+    "solver_b": [
+      "D"
+    ]
+  },
+  "EN_Q_L_003": {
+    "solver_a": [
+      "A"
+    ],
+    "solver_b": [
+      "A"
+    ]
+  },
+  "EN_Q_L_004": {
+    "solver_a": [
+      "C"
+    ],
+    "solver_b": [
+      "C"
+    ]
+  },
+  "EN_Q_L_005": {
+    "solver_a": [
+      "B"
+    ],
+    "solver_b": [
+      "B"
+    ]
+  },
+  "EN_Q_L_006": {
+    "solver_a": [
+      "A"
+    ],
+    "solver_b": [
+      "A"
+    ]
+  },
+  "EN_Q_L_007": {
+    "solver_a": [
+      "D"
+    ],
+    "solver_b": [
+      "D"
+    ]
+  },
+  "EN_Q_L_008": {
+    "solver_a": [
+      "C"
+    ],
+    "solver_b": [
+      "C"
+    ]
+  },
+  "EN_Q_L_009": {
+    "solver_a": [
+      "A"
+    ],
+    "solver_b": [
+      "A"
+    ]
+  },
+  "EN_Q_L_010": {
+    "solver_a": [
+      "C"
+    ],
+    "solver_b": [
+      "C"
+    ]
+  },
+  "EN_Q_L_011": {
+    "solver_a": [
+      "D"
+    ],
+    "solver_b": [
+      "D"
+    ]
+  },
+  "EN_Q_L_012": {
+    "solver_a": [
+      "B"
+    ],
+    "solver_b": [
+      "B"
+    ]
+  },
+  "EN_Q_L_013": {
+    "solver_a": [
+      "C"
+    ],
+    "solver_b": [
+      "C"
+    ]
+  },
+  "EN_Q_L_014": {
+    "solver_a": [
+      "B"
+    ],
+    "solver_b": [
+      "B"
+    ]
+  },
+  "EN_Q_L_015": {
+    "solver_a": [
+      "A"
+    ],
+    "solver_b": [
+      "A"
+    ]
+  },
+  "EN_Q_L_016": {
+    "solver_a": [
+      "D"
+    ],
+    "solver_b": [
+      "D"
+    ]
+  },
+  "EN_Q_L_017": {
+    "solver_a": [
+      "D"
+    ],
+    "solver_b": [
+      "D"
+    ]
+  },
+  "EN_Q_L_018": {
+    "solver_a": [
+      "A"
+    ],
+    "solver_b": [
+      "A"
+    ]
+  },
+  "EN_Q_L_019": {
+    "solver_a": [
+      "C"
+    ],
+    "solver_b": [
+      "C"
+    ]
+  },
+  "EN_Q_L_020": {
+    "solver_a": [
+      "B"
+    ],
+    "solver_b": [
+      "B"
+    ]
+  },
+  "EN_Q_L_021": {
+    "solver_a": [
+      "B"
+    ],
+    "solver_b": [
+      "B"
+    ]
+  },
+  "EN_Q_L_022": {
+    "solver_a": [
+      "D"
+    ],
+    "solver_b": [
+      "D"
+    ]
+  },
+  "EN_Q_L_023": {
+    "solver_a": [
+      "A"
+    ],
+    "solver_b": [
+      "A"
+    ]
+  },
+  "EN_Q_L_024": {
+    "solver_a": [
+      "C"
+    ],
+    "solver_b": [
+      "C"
+    ]
+  },
+  "EN_Q_L_025": {
+    "solver_a": [
+      "B"
+    ],
+    "solver_b": [
+      "B"
+    ]
+  },
+  "EN_Q_L_026": {
+    "solver_a": [
+      "C"
+    ],
+    "solver_b": [
+      "C"
+    ]
+  },
+  "EN_Q_L_027": {
+    "solver_a": [
+      "A"
+    ],
+    "solver_b": [
+      "A"
+    ]
+  },
+  "EN_Q_L_028": {
+    "solver_a": [
+      "D"
+    ],
+    "solver_b": [
+      "D"
+    ]
+  },
+  "EN_Q_L_029": {
+    "solver_a": [
+      "B"
+    ],
+    "solver_b": [
+      "B"
+    ]
+  },
+  "EN_Q_L_030": {
+    "solver_a": [
+      "A"
+    ],
+    "solver_b": [
+      "A"
+    ]
+  },
+  "EN_Q_L_031": {
+    "solver_a": [
+      "D"
+    ],
+    "solver_b": [
+      "D"
+    ]
+  },
+  "EN_Q_L_032": {
+    "solver_a": [
+      "C"
+    ],
+    "solver_b": [
+      "C"
+    ]
+  },
+  "EN_Q_L_033": {
+    "solver_a": [
+      "A"
+    ],
+    "solver_b": [
+      "A"
+    ]
+  },
+  "EN_Q_L_034": {
+    "solver_a": [
+      "B"
+    ],
+    "solver_b": [
+      "B"
+    ]
+  },
+  "EN_Q_L_035": {
+    "solver_a": [
+      "C"
+    ],
+    "solver_b": [
+      "C"
+    ]
+  },
+  "EN_Q_R_001": {
+    "solver_a": [
+      "B"
+    ],
+    "solver_b": [
+      "B"
+    ]
+  },
+  "EN_Q_R_002": {
+    "solver_a": [
+      "D"
+    ],
+    "solver_b": [
+      "D"
+    ]
+  },
+  "EN_Q_R_003": {
+    "solver_a": [
+      "A"
+    ],
+    "solver_b": [
+      "A"
+    ]
+  },
+  "EN_Q_R_004": {
+    "solver_a": [
+      "C"
+    ],
+    "solver_b": [
+      "C"
+    ]
+  },
+  "EN_Q_R_005": {
+    "solver_a": [
+      "D"
+    ],
+    "solver_b": [
+      "D"
+    ]
+  },
+  "EN_Q_R_006": {
+    "solver_a": [
+      "A"
+    ],
+    "solver_b": [
+      "A"
+    ]
+  },
+  "EN_Q_R_007": {
+    "solver_a": [
+      "C"
+    ],
+    "solver_b": [
+      "C"
+    ]
+  },
+  "EN_Q_R_008": {
+    "solver_a": [
+      "A"
+    ],
+    "solver_b": [
+      "A"
+    ]
+  },
+  "EN_Q_R_009": {
+    "solver_a": [
+      "B"
+    ],
+    "solver_b": [
+      "B"
+    ]
+  },
+  "EN_Q_R_010": {
+    "solver_a": [
+      "C"
+    ],
+    "solver_b": [
+      "C"
+    ]
+  },
+  "EN_Q_R_011": {
+    "solver_a": [
+      "B"
+    ],
+    "solver_b": [
+      "B"
+    ]
+  },
+  "EN_Q_R_012": {
+    "solver_a": [
+      "C"
+    ],
+    "solver_b": [
+      "C"
+    ]
+  },
+  "EN_Q_R_013": {
+    "solver_a": [
+      "D"
+    ],
+    "solver_b": [
+      "D"
+    ]
+  },
+  "EN_Q_R_014": {
+    "solver_a": [
+      "D"
+    ],
+    "solver_b": [
+      "D"
+    ]
+  },
+  "EN_Q_R_015": {
+    "solver_a": [
+      "A"
+    ],
+    "solver_b": [
+      "A"
+    ]
+  },
+  "EN_Q_R_016": {
+    "solver_a": [
+      "B"
+    ],
+    "solver_b": [
+      "B"
+    ]
+  },
+  "EN_Q_R_017": {
+    "solver_a": [
+      "C"
+    ],
+    "solver_b": [
+      "C"
+    ]
+  },
+  "EN_Q_R_018": {
+    "solver_a": [
+      "A"
+    ],
+    "solver_b": [
+      "A"
+    ]
+  },
+  "EN_Q_R_019": {
+    "solver_a": [
+      "D"
+    ],
+    "solver_b": [
+      "D"
+    ]
+  },
+  "EN_Q_R_020": {
+    "solver_a": [
+      "B"
+    ],
+    "solver_b": [
+      "B"
+    ]
+  },
+  "EN_Q_R_021": {
+    "solver_a": [
+      "B"
+    ],
+    "solver_b": [
+      "B"
+    ]
+  },
+  "EN_Q_R_022": {
+    "solver_a": [
+      "D"
+    ],
+    "solver_b": [
+      "D"
+    ]
+  },
+  "EN_Q_R_023": {
+    "solver_a": [
+      "A"
+    ],
+    "solver_b": [
+      "A"
+    ]
+  },
+  "EN_Q_R_024": {
+    "solver_a": [
+      "C"
+    ],
+    "solver_b": [
+      "C"
+    ]
+  },
+  "EN_Q_R_025": {
+    "solver_a": [
+      "C"
+    ],
+    "solver_b": [
+      "C"
+    ]
+  },
+  "EN_Q_R_026": {
+    "solver_a": [
+      "A"
+    ],
+    "solver_b": [
+      "A"
+    ]
+  },
+  "EN_Q_R_027": {
+    "solver_a": [
+      "B"
+    ],
+    "solver_b": [
+      "B"
+    ]
+  },
+  "EN_Q_R_028": {
+    "solver_a": [
+      "C"
+    ],
+    "solver_b": [
+      "C"
+    ]
+  },
+  "EN_Q_R_029": {
+    "solver_a": [
+      "A"
+    ],
+    "solver_b": [
+      "A"
+    ]
+  },
+  "EN_Q_R_030": {
+    "solver_a": [
+      "D"
+    ],
+    "solver_b": [
+      "D"
+    ]
+  },
+  "EN_Q_R_031": {
+    "solver_a": [
+      "B"
+    ],
+    "solver_b": [
+      "B"
+    ]
+  },
+  "EN_Q_R_032": {
+    "solver_a": [
+      "D"
+    ],
+    "solver_b": [
+      "D"
+    ]
+  },
+  "EN_Q_R_033": {
+    "solver_a": [
+      "B"
+    ],
+    "solver_b": [
+      "B"
+    ]
+  },
+  "EN_Q_R_034": {
+    "solver_a": [
+      "C"
+    ],
+    "solver_b": [
+      "C"
+    ]
+  },
+  "EN_Q_R_035": {
+    "solver_a": [
+      "D"
+    ],
+    "solver_b": [
+      "D"
+    ]
+  },
+  "EN_Q_R_036": {
+    "solver_a": [
+      "A"
+    ],
+    "solver_b": [
+      "A"
+    ]
+  },
+  "EN_Q_R_037": {
+    "solver_a": [
+      "C"
+    ],
+    "solver_b": [
+      "C"
+    ]
+  },
+  "EN_Q_R_038": {
+    "solver_a": [
+      "A"
+    ],
+    "solver_b": [
+      "A"
+    ]
+  },
+  "EN_Q_R_039": {
+    "solver_a": [
+      "B"
+    ],
+    "solver_b": [
+      "B"
+    ]
+  },
+  "EN_Q_R_040": {
+    "solver_a": [
+      "D"
+    ],
+    "solver_b": [
+      "D"
+    ]
+  }
+}

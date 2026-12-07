@@ -1,20 +1,21 @@
 import { useEffect, useMemo, useState } from 'react'
 import { api, type KanjiItem } from '../api'
-import { Button, ErrorBox, Loading, Panel, SpeakButton, StatusBadge, Tag } from '../ui'
+import { Button, ErrorBox, Loading, Panel, SpeakButton, StatusBadge, Tag, useJaLevel } from '../ui'
 
 export default function Kanji() {
+  const [jaLevel] = useJaLevel()
   const [items, setItems] = useState<KanjiItem[] | null>(null)
   const [sel, setSel] = useState<KanjiItem | null>(null)
   const [mode, setMode] = useState<'list' | 'quiz'>('list')
   const [err, setErr] = useState<unknown>(null)
-  useEffect(() => { api.kanji().then(setItems).catch(setErr) }, [])
+  useEffect(() => { setItems(null); setSel(null); api.kanji(jaLevel).then(setItems).catch(setErr) }, [jaLevel])
   if (err) return <ErrorBox error={err} />
   if (!items) return <Loading />
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-end justify-between gap-2">
         <div>
-          <h1 className="text-xl font-semibold">Kanji N5 ({items.length} chữ)</h1>
+          <h1 className="text-xl font-semibold">Kanji {jaLevel} ({items.length} chữ)</h1>
           <p className="text-sm text-slate-500">Âm on/kun và số nét theo KANJIDIC2; từ ví dụ lấy từ kho từ vựng đã xác minh.</p>
         </div>
         <div className="flex gap-2">

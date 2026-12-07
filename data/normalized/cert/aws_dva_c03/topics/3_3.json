@@ -1,0 +1,645 @@
+{
+  "task_id": "3.3",
+  "lessons": [
+    {
+      "id": "AWS_L_3_3_01",
+      "skill_ids": ["3.3.1"],
+      "title": {
+        "en": "Optimizing AWS Lambda deployment packaging methods",
+        "vi": "Tối ưu các phương thức đóng gói triển khai AWS Lambda"
+      },
+      "points": [
+        {
+          "en": "AWS Lambda supports two deployment package formats: .zip file archives (containing function code and dependencies) and Open Container Initiative (OCI)-compliant container images stored in Amazon ECR. Choose .zip archives for lightweight functions and rapid inline updates, or container images when you have large dependencies or already standardize on Docker-based CI/CD workflows.",
+          "vi": "AWS Lambda hỗ trợ hai định dạng gói triển khai: file nén .zip (chứa mã nguồn hàm và các thư viện phụ thuộc) và container image chuẩn OCI lưu trên Amazon ECR. Chọn file .zip cho hàm gọn nhẹ và cập nhật nhanh, hoặc chọn container image khi phụ thuộc lớn hay đội ngũ đã chuẩn hoá quy trình CI/CD theo Docker.",
+          "references": [
+            {"title": "Deploy Lambda functions with .zip file archives", "url": "https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-package.html"},
+            {"title": "Deploy Lambda functions with container images", "url": "https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-images.html"}
+          ]
+        },
+        {
+          "en": "For .zip deployment packages, the direct upload limit through the Lambda console or API is 50 MB (zipped). For packages larger than 50 MB zipped, upload the .zip file to an Amazon S3 bucket first and point Lambda to the S3 object, but the total unzipped size—including the function code and all attached layers—cannot exceed 250 MB.",
+          "vi": "Với gói triển khai .zip, giới hạn tải lên trực tiếp qua Lambda console hoặc API là 50 MB (đã nén). Nếu file nén lớn hơn 50 MB, hãy tải lên Amazon S3 trước rồi trỏ Lambda tới object S3 đó, nhưng tổng dung lượng sau giải nén—bao gồm mã hàm và toàn bộ layer đi kèm—không được vượt quá 250 MB.",
+          "references": [
+            {"title": "Lambda quotas", "url": "https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html"},
+            {"title": "Deploy Lambda functions with .zip file archives", "url": "https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-package.html"}
+          ],
+          "volatile": true
+        },
+        {
+          "en": "A Lambda layer is a .zip archive containing shared libraries, custom runtimes, or configuration assets that Lambda extracts into the /opt directory using runtime-specific folder paths (for example, nodejs/node_modules or python/lib/python3.x/site-packages). Layers reduce duplicate dependency packaging and shrink individual code uploads across multiple functions.",
+          "vi": "Lambda layer là file nén .zip chứa thư viện dùng chung, custom runtime hoặc tài nguyên cấu hình; Lambda giải nén layer vào thư mục /opt theo cấu trúc thư mục riêng của từng runtime (ví dụ nodejs/node_modules hoặc python/lib/python3.x/site-packages). Layer giúp tránh đóng gói lặp lại thư viện và giảm kích thước file code tải lên giữa nhiều hàm.",
+          "references": [
+            {"title": "Managing Lambda dependencies with layers", "url": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html"}
+          ]
+        },
+        {
+          "en": "Each Lambda function can attach up to 5 layers, and all layers combined count directly toward the 250 MB unzipped deployment package limit—layers do not increase or bypass that ceiling. In addition, Lambda layers are only compatible with .zip deployment packages and are not supported on container image functions.",
+          "vi": "Mỗi hàm Lambda gắn được tối đa 5 layer, và dung lượng giải nén của toàn bộ các layer cộng dồn trực tiếp vào giới hạn 250 MB sau giải nén—layer không giúp mở rộng hay vượt qua ngưỡng này. Ngoài ra, Lambda layer chỉ dùng được với gói triển khai .zip, không hỗ trợ cho hàm dùng container image.",
+          "references": [
+            {"title": "Managing Lambda dependencies with layers", "url": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html"},
+            {"title": "Lambda quotas", "url": "https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html"}
+          ],
+          "volatile": true
+        },
+        {
+          "en": "Container image Lambda functions support a maximum uncompressed image size of 10 GB, making them ideal for heavy machine learning models, data-processing libraries, or compiled native binaries (such as OpenCV or FFmpeg) that exceed 250 MB unzipped. You can build from AWS-provided base images (preloaded with the language runtime and Runtime Interface Client) or custom/OS-only base images, baking all dependencies into the image.",
+          "vi": "Hàm Lambda dạng container image hỗ trợ dung lượng tối đa 10 GB (chưa nén), phù hợp cho mô hình machine learning nặng, thư viện xử lý dữ liệu hoặc thư viện native biên dịch sẵn (như OpenCV, FFmpeg) vượt quá 250 MB giải nén. Bạn có thể build từ base image của AWS (cài sẵn runtime và Runtime Interface Client) hoặc base image tuỳ chỉnh, đóng gói toàn bộ phụ thuộc vào bên trong image.",
+          "references": [
+            {"title": "Deploy Lambda functions with container images", "url": "https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-images.html"},
+            {"title": "Lambda quotas", "url": "https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html"}
+          ],
+          "volatile": true
+        }
+      ],
+      "exam_tips": [
+        {
+          "en": "If a deployment .zip exceeds 50 MB compressed (but is under 250 MB uncompressed), upload it to Amazon S3 first; if uncompressed code plus dependencies exceed 250 MB, switch to a Lambda container image (up to 10 GB) stored in Amazon ECR.",
+          "vi": "Nếu file .zip nén vượt quá 50 MB (nhưng giải nén vẫn dưới 250 MB), hãy tải lên Amazon S3 trước; nếu mã và phụ thuộc sau giải nén vượt 250 MB, phải chuyển sang Lambda container image (tối đa 10 GB) lưu trên Amazon ECR."
+        },
+        {
+          "en": "Moving large dependencies into a Lambda layer never bypasses the 250 MB unzipped quota because layers count toward that same 250 MB limit (and a function is capped at 5 layers).",
+          "vi": "Tách thư viện lớn sang Lambda layer không giúp vượt giới hạn 250 MB giải nén vì layer vẫn tính vào cùng hạn mức 250 MB đó (và mỗi hàm tối đa 5 layer)."
+        },
+        {
+          "en": "When a team wants to share common SDKs or internal utilities across 20 .zip-based Lambda functions without duplicating build artifacts, extract the shared libraries into a Lambda layer.",
+          "vi": "Khi đội ngũ muốn dùng chung SDK hoặc thư viện nội bộ cho 20 hàm Lambda dạng .zip mà không đóng gói trùng lặp ở từng hàm, hãy tách phần thư viện dùng chung thành Lambda layer."
+        }
+      ],
+      "glossary": [
+        {"term": ".zip deployment package", "vi": "gói triển khai dạng file nén .zip (tối đa 50 MB tải trực tiếp, 250 MB giải nén)"},
+        {"term": "Lambda layer", "vi": "gói .zip chứa thư viện hoặc runtime dùng chung, giải nén vào /opt (tối đa 5 layer/hàm)"},
+        {"term": "container image package", "vi": "gói triển khai Lambda dạng OCI container image lưu trên Amazon ECR (tối đa 10 GB)"},
+        {"term": "Runtime Interface Client (RIC)", "vi": "thành phần trong container image kết nối mã hàm với Lambda Runtime API"}
+      ],
+      "audited": true,
+      "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored from official AWS docs"}]
+    },
+    {
+      "id": "AWS_L_3_3_02",
+      "skill_ids": ["3.3.2"],
+      "title": {
+        "en": "Deploying containerized applications with Amazon ECS and Amazon EKS",
+        "vi": "Triển khai ứng dụng container bằng Amazon ECS và Amazon EKS"
+      },
+      "points": [
+        {
+          "en": "In Amazon ECS, an application is declared in a JSON task definition that specifies container images, CPU and memory allocations, port mappings, IAM roles, and environment variables. Registering a modified task definition creates a new immutable revision, and an ECS service maintains the desired count of running tasks across updates.",
+          "vi": "Trong Amazon ECS, ứng dụng được khai báo qua task definition (dạng JSON) chỉ định container image, CPU/RAM, ánh xạ cổng, IAM role và biến môi trường. Mỗi lần đăng ký thay đổi sẽ tạo một revision bất biến mới, và ECS service duy trì đúng số lượng task mong muốn trong suốt quá trình cập nhật.",
+          "references": [
+            {"title": "Amazon ECS task definitions", "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_definitions.html"},
+            {"title": "Rolling update deployments (Amazon ECS)", "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/update-service-deployments.html"}
+          ]
+        },
+        {
+          "en": "With the AWS Fargate launch type, AWS manages the underlying serverless compute infrastructure for ECS tasks. During a service update, Fargate provisions new tasks from the updated task definition revision, waits for load balancer health checks to pass, and gracefully drains and stops the old tasks.",
+          "vi": "Với launch type AWS Fargate, AWS tự quản lý hạ tầng tính toán serverless cho các ECS task. Khi cập nhật service, Fargate khởi chạy các task mới từ revision task definition mới, chờ vượt qua health check của load balancer rồi mới rút kết nối (drain) và dừng các task cũ.",
+          "references": [
+            {"title": "AWS Fargate for Amazon ECS", "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/AWS_Fargate.html"},
+            {"title": "Rolling update deployments (Amazon ECS)", "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/update-service-deployments.html"}
+          ]
+        },
+        {
+          "en": "ECS rolling updates are governed by deploymentConfiguration parameters: minimumHealthyPercent (typically 100% by default for load-balanced services so new tasks spin up before old ones terminate) and maximumPercent (default 200%, allowing ECS to temporarily run up to double the desired task count). Use aws ecs update-service --force-new-deployment to trigger a rolling replacement even when the task definition ARN has not changed (such as re-pulling a mutable image tag).",
+          "vi": "Rolling update trên ECS được điều khiển qua các tham số deploymentConfiguration: minimumHealthyPercent (mặc định thường là 100% cho service sau load balancer để task mới chạy lên trước khi dừng task cũ) và maximumPercent (mặc định 200%, cho phép chạy tạm thời tối đa gấp đôi số task mong muốn). Dùng aws ecs update-service --force-new-deployment để ép chạy rolling update ngay cả khi ARN của task definition không đổi (ví dụ kéo lại tag image có thể ghi đè).",
+          "references": [
+            {"title": "Rolling update deployments (Amazon ECS)", "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/update-service-deployments.html"}
+          ],
+          "volatile": true
+        },
+        {
+          "en": "In Amazon EKS, containerized workloads are defined in declarative Kubernetes YAML manifests using Deployment objects (apps/v1) that manage ReplicaSets and Pod templates (container image, CPU/memory requests and limits, readinessProbe, and livenessProbe). Configure kubectl with aws eks update-kubeconfig and apply manifests with kubectl apply -f.",
+          "vi": "Trong Amazon EKS, workload container được khai báo bằng manifest Kubernetes YAML theo kiểu khai báo (declarative) với đối tượng Deployment (apps/v1) quản lý ReplicaSet và cấu hình Pod (container image, requests/limits CPU/RAM, readinessProbe và livenessProbe). Cấu hình kubectl bằng lệnh aws eks update-kubeconfig và triển khai manifest qua kubectl apply -f.",
+          "references": [
+            {"title": "Amazon EKS reliability best practices", "url": "https://docs.aws.amazon.com/eks/latest/best-practices/reliability.html"}
+          ]
+        },
+        {
+          "en": "Kubernetes Deployment rolling updates (spec.strategy.type: RollingUpdate) use maxSurge (maximum extra pods allowed above desired replicas during rollout) and maxUnavailable (maximum pods allowed to be unavailable). Kubernetes waits for new pods to pass readinessProbe checks before terminating old pods; track progress with kubectl rollout status, inspect revisions with kubectl rollout history, and revert with kubectl rollout undo.",
+          "vi": "Rolling update của Kubernetes Deployment (spec.strategy.type: RollingUpdate) dùng maxSurge (số pod tối đa được tạo thêm vượt mức replicas mong muốn) và maxUnavailable (số pod tối đa được phép gián đoạn). Kubernetes đợi pod mới qua kiểm tra readinessProbe rồi mới dừng pod cũ; theo dõi tiến độ bằng kubectl rollout status, xem lịch sử bằng kubectl rollout history và hoàn tác bằng kubectl rollout undo.",
+          "references": [
+            {"title": "Amazon EKS reliability best practices", "url": "https://docs.aws.amazon.com/eks/latest/best-practices/reliability.html"}
+          ]
+        }
+      ],
+      "exam_tips": [
+        {
+          "en": "If an ECS service updates a container image using the same tag without registering a new task definition revision, run aws ecs update-service --force-new-deployment to pull the fresh image via a rolling update.",
+          "vi": "Nếu ECS service đẩy image mới trùng tag mà không đổi revision của task definition, hãy chạy aws ecs update-service --force-new-deployment để kéo image mới qua rolling update."
+        },
+        {
+          "en": "Choose AWS Fargate when the question asks to run ECS or EKS containers with the LEAST operational overhead and without managing EC2 instances, patching OSes, or scaling cluster nodes.",
+          "vi": "Chọn AWS Fargate khi đề bài yêu cầu chạy container ECS/EKS với chi phí vận hành ÍT NHẤT mà không cần quản lý EC2 instance, vá hệ điều hành hay scale node của cluster."
+        },
+        {
+          "en": "For zero-downtime EKS rolling updates, ensure Deployments define readinessProbe alongside RollingUpdate maxSurge/maxUnavailable (for example, maxUnavailable: 0) rather than deploying bare Pods.",
+          "vi": "Để rolling update trên EKS không bị downtime, cần dùng Kubernetes Deployment (không dùng Pod đơn lẻ) kết hợp readinessProbe và thông số RollingUpdate như maxUnavailable: 0."
+        }
+      ],
+      "glossary": [
+        {"term": "task definition", "vi": "bản khai báo JSON các container, tài nguyên và IAM role cho một tác vụ Amazon ECS"},
+        {"term": "AWS Fargate", "vi": "launch type serverless chạy container mà không cần quản lý EC2 instance"},
+        {"term": "minimumHealthyPercent / maximumPercent", "vi": "tỷ lệ phần trăm tối thiểu khoẻ mạnh và tối đa cho phép trong ECS rolling update"},
+        {"term": "Kubernetes Deployment", "vi": "tài nguyên EKS quản lý ReplicaSet và cập nhật cuốn chiếu các Pod từ manifest YAML"},
+        {"term": "maxSurge / maxUnavailable", "vi": "tham số giới hạn số Pod tạo thêm và số Pod gián đoạn khi EKS rolling update"}
+      ],
+      "audited": true,
+      "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored from official AWS docs"}]
+    },
+    {
+      "id": "AWS_L_3_3_03",
+      "skill_ids": ["3.3.3"],
+      "title": {
+        "en": "Using Infrastructure as Code templates (CloudFormation and AWS SAM)",
+        "vi": "Sử dụng template Infrastructure as Code (CloudFormation và AWS SAM)"
+      },
+      "points": [
+        {
+          "en": "An AWS CloudFormation template is a YAML or JSON text file with up to 10 top-level sections, of which Resources is the only required section. Common optional sections include AWSTemplateFormatVersion ('2010-09-09'), Description, Parameters, Mappings, Conditions, Transform, and Outputs.",
+          "vi": "Template AWS CloudFormation là file văn bản YAML hoặc JSON gồm tối đa 10 phần cấp cao nhất, trong đó Resources là phần duy nhất bắt buộc. Các phần tuỳ chọn phổ biến gồm AWSTemplateFormatVersion ('2010-09-09'), Description, Parameters, Mappings, Conditions, Transform và Outputs.",
+          "references": [
+            {"title": "CloudFormation template anatomy", "url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/template-anatomy.html"}
+          ]
+        },
+        {
+          "en": "Parameters let you pass dynamic inputs at stack creation or update time (such as environment names, instance types, or AllowedValues constraints), referenced via !Ref. Conditions evaluate Boolean expressions so resources or properties are created only when criteria match (for example, provisioning high-availability settings only when Environment == prod).",
+          "vi": "Parameters cho phép truyền giá trị đầu vào động lúc tạo hoặc cập nhật stack (như tên môi trường, loại instance kèm ràng buộc AllowedValues), được tham chiếu qua !Ref. Conditions đánh giá biểu thức logic để chỉ tạo tài nguyên hoặc cấu hình thuộc tính khi thoả điều kiện (ví dụ chỉ bật cấu hình sẵn sàng cao khi Environment == prod).",
+          "references": [
+            {"title": "CloudFormation template anatomy", "url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/template-anatomy.html"},
+            {"title": "CloudFormation Conditions section", "url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/conditions-section-structure.html"}
+          ]
+        },
+        {
+          "en": "Mappings define static key-value lookup tables (such as Region-to-AMI IDs or environment-to-instance-type maps) queried with the !FindInMap intrinsic function. Outputs expose stack values (such as API endpoints or bucket names) and can use Export together with Fn::ImportValue to share values across separate CloudFormation stacks.",
+          "vi": "Mappings định nghĩa bảng tra cứu tĩnh dạng key-value (như ánh xạ Region sang AMI ID hoặc môi trường sang loại instance), truy xuất qua hàm nội tại !FindInMap. Outputs trả ra các giá trị của stack (như endpoint API hay tên bucket) và có thể dùng Export kết hợp Fn::ImportValue để chia sẻ giá trị giữa các CloudFormation stack khác nhau.",
+          "references": [
+            {"title": "CloudFormation Mappings section", "url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/mappings-section-structure.html"},
+            {"title": "CloudFormation Outputs section", "url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/outputs-section-structure.html"},
+            {"title": "Fn::ImportValue intrinsic function", "url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/intrinsic-function-reference-importvalue.html"}
+          ]
+        },
+        {
+          "en": "Before applying changes to a live CloudFormation stack, generate a Change Set to preview exactly which resources will be added, modified, or replaced/deleted. Execute the Change Set only after reviewing that the planned mutations are safe.",
+          "vi": "Trước khi áp dụng thay đổi lên CloudFormation stack đang chạy, hãy tạo Change Set để xem trước chính xác tài nguyên nào sẽ được thêm, sửa hay thay thế/xoá. Chỉ thực thi Change Set sau khi kiểm tra thấy các thay đổi dự kiến là an toàn.",
+          "references": [
+            {"title": "Update CloudFormation stacks using change sets", "url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-changesets.html"}
+          ]
+        },
+        {
+          "en": "AWS Serverless Application Model (AWS SAM) templates extend CloudFormation syntax and require the literal top-level declaration Transform: AWS::Serverless-2016-10-31. During deployment, CloudFormation's SAM transform expands shorthand serverless resource types (such as AWS::Serverless::Function, AWS::Serverless::Api, and AWS::Serverless::SimpleTable) into standard CloudFormation resources.",
+          "vi": "Template AWS Serverless Application Model (AWS SAM) mở rộng cú pháp CloudFormation và bắt buộc phải khai báo nguyên văn ở cấp đầu: Transform: AWS::Serverless-2016-10-31. Khi triển khai, bộ chuyển đổi SAM trong CloudFormation sẽ mở rộng các tài nguyên rút gọn (như AWS::Serverless::Function, AWS::Serverless::Api, AWS::Serverless::SimpleTable) thành tài nguyên CloudFormation chuẩn.",
+          "references": [
+            {"title": "AWS SAM template anatomy", "url": "https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-specification-template-anatomy.html"}
+          ]
+        },
+        {
+          "en": "In AWS SAM, the Globals section defines shared default properties (like Timeout, MemorySize, Runtime, and Environment variables) inherited by all functions or APIs in the template. On AWS::Serverless::Function, Properties such as CodeUri, Handler, Runtime, Events (which automatically wire triggers and permissions for API Gateway, S3, or SQS), and SAM policy templates (Policies) minimize boilerplate.",
+          "vi": "Trong AWS SAM, phần Globals định nghĩa các thuộc tính mặc định dùng chung (như Timeout, MemorySize, Runtime, biến Environment) được mọi hàm hoặc API trong template kế thừa. Trên tài nguyên AWS::Serverless::Function, các thuộc tính như CodeUri, Handler, Runtime, Events (tự động nối trigger và quyền cho API Gateway, S3, SQS) cùng SAM policy template (Policies) giúp giảm đáng kể code lặp lại.",
+          "references": [
+            {"title": "AWS SAM template anatomy", "url": "https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-specification-template-anatomy.html"},
+            {"title": "AWS::Serverless::Function", "url": "https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-resource-function.html"}
+          ]
+        }
+      ],
+      "exam_tips": [
+        {
+          "en": "If deploying a SAM template fails with unrecognized AWS::Serverless::* resource types, check that Transform: AWS::Serverless-2016-10-31 is declared at the top level of the template.",
+          "vi": "Nếu triển khai template SAM báo lỗi không nhận diện được tài nguyên AWS::Serverless::*, hãy kiểm tra xem đã khai báo Transform: AWS::Serverless-2016-10-31 ở cấp cao nhất của template chưa."
+        },
+        {
+          "en": "Use Mappings (!FindInMap) for static Region-specific lookup tables like AMI IDs, Parameters (!Ref) for runtime user/CI inputs, and Outputs with Export + Fn::ImportValue to share values across stacks.",
+          "vi": "Dùng Mappings (!FindInMap) cho bảng tra cứu tĩnh theo Region như AMI ID, Parameters (!Ref) cho đầu vào truyền lúc chạy/CI, và Outputs kèm Export + Fn::ImportValue để chia sẻ giá trị liên stack."
+        },
+        {
+          "en": "When asked how to verify whether a CloudFormation template update will cause a stateful resource (such as an RDS DB instance) to be replaced before applying it, choose CloudFormation Change Sets.",
+          "vi": "Khi đề bài hỏi cách kiểm tra trước xem cập nhật CloudFormation có làm thay thế tài nguyên có trạng thái (như RDS DB instance) hay không trước khi áp dụng, chọn CloudFormation Change Set."
+        }
+      ],
+      "glossary": [
+        {"term": "Transform: AWS::Serverless-2016-10-31", "vi": "khai báo macro bắt buộc biến cú pháp AWS SAM rút gọn thành CloudFormation chuẩn"},
+        {"term": "Parameters / Mappings", "vi": "Parameters nhận đầu vào khi triển khai (!Ref); Mappings tra bảng tĩnh (!FindInMap)"},
+        {"term": "Outputs / Fn::ImportValue", "vi": "xuất giá trị từ stack và nhập lại ở stack khác"},
+        {"term": "Change Set", "vi": "bản xem trước tác động của cập nhật stack CloudFormation trước khi thực thi"},
+        {"term": "Globals", "vi": "phần riêng của SAM chứa cấu hình mặc định dùng chung cho các hàm/API"}
+      ],
+      "audited": true,
+      "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored from official AWS docs"}]
+    },
+    {
+      "id": "AWS_L_3_3_04",
+      "skill_ids": ["3.3.4"],
+      "title": {
+        "en": "Deploying application revisions with AWS CodeDeploy",
+        "vi": "Triển khai phiên bản ứng dụng bằng AWS CodeDeploy"
+      },
+      "points": [
+        {
+          "en": "AWS CodeDeploy automates deployments across three compute platforms: EC2/On-Premises, AWS Lambda, and Amazon ECS. For EC2/On-Premises, an application revision is an archive (.zip, .tar, or .tar.gz) stored in Amazon S3 or GitHub with appspec.yml at the root; for Lambda and ECS, the revision is primarily the AppSpec file referencing the target Lambda function version or ECS task definition.",
+          "vi": "AWS CodeDeploy tự động hoá triển khai trên ba nền tảng tính toán: EC2/On-Premises, AWS Lambda và Amazon ECS. Với EC2/On-Premises, application revision là gói nén (.zip, .tar hoặc .tar.gz) lưu trên S3 hoặc GitHub có file appspec.yml ở thư mục gốc; với Lambda và ECS, revision chủ yếu chính là file AppSpec trỏ tới phiên bản hàm Lambda hoặc task definition của ECS.",
+          "references": [
+            {"title": "CodeDeploy AppSpec File reference", "url": "https://docs.aws.amazon.com/codedeploy/latest/userguide/reference-appspec-file.html"}
+          ]
+        },
+        {
+          "en": "On the EC2/On-Premises platform, appspec.yml defines version, os (linux or windows), files (mapping source paths in the revision to destination paths on the instance), permissions, and script lifecycle hooks. The core deployment lifecycle events execute in order: ApplicationStop, BeforeInstall, AfterInstall, ApplicationStart, and ValidateService.",
+          "vi": "Trên nền tảng EC2/On-Premises, appspec.yml khai báo version, os (linux hoặc windows), files (ánh xạ đường dẫn nguồn trong revision tới đích trên instance), permissions và các lifecycle hook chạy script. Chuỗi sự kiện vòng đời chính chạy theo thứ tự: ApplicationStop, BeforeInstall, AfterInstall, ApplicationStart và ValidateService.",
+          "references": [
+            {"title": "CodeDeploy AppSpec File reference", "url": "https://docs.aws.amazon.com/codedeploy/latest/userguide/reference-appspec-file.html"},
+            {"title": "AppSpec 'hooks' section", "url": "https://docs.aws.amazon.com/codedeploy/latest/userguide/reference-appspec-file-structure-hooks.html"}
+          ]
+        },
+        {
+          "en": "On AWS Lambda and Amazon ECS, appspec.yml uses a Resources section (specifying the Lambda function name, alias, CurrentVersion, and TargetVersion, or the ECS TaskDefinition ARN and LoadBalancerInfo ContainerName/ContainerPort) and a Hooks section that invokes Lambda validation functions such as BeforeAllowTraffic and AfterAllowTraffic (and TaskSetStarted / AfterInstall / AfterAllowTestTraffic for ECS).",
+          "vi": "Trên AWS Lambda và Amazon ECS, appspec.yml dùng phần Resources (chỉ định tên hàm Lambda, alias, CurrentVersion và TargetVersion, hoặc ARN TaskDefinition và ContainerName/ContainerPort của LoadBalancerInfo trên ECS) cùng phần Hooks để gọi các hàm Lambda kiểm tra như BeforeAllowTraffic và AfterAllowTraffic (thêm TaskSetStarted / AfterInstall / AfterAllowTestTraffic với ECS).",
+          "references": [
+            {"title": "CodeDeploy AppSpec File reference", "url": "https://docs.aws.amazon.com/codedeploy/latest/userguide/reference-appspec-file.html"},
+            {"title": "AppSpec 'hooks' section", "url": "https://docs.aws.amazon.com/codedeploy/latest/userguide/reference-appspec-file-structure-hooks.html"}
+          ]
+        },
+        {
+          "en": "A deployment group defines the target resources and rollout settings. EC2/On-Premises deployment groups select instances via EC2 tags, Auto Scaling groups, or both (and choose In-Place or Blue/Green); Lambda deployment groups configure traffic shifting and CloudWatch alarms; ECS deployment groups link the ECS service, load balancer listeners, target groups, and original task set termination wait time.",
+          "vi": "Deployment group xác định tập tài nguyên đích và cấu hình triển khai. Deployment group cho EC2/On-Premises chọn instance theo EC2 tag, Auto Scaling group hoặc cả hai (kèm kiểu In-Place hoặc Blue/Green); của Lambda cấu hình chuyển lưu lượng và CloudWatch alarm; của ECS liên kết ECS service, listener của load balancer, target group và thời gian chờ trước khi huỷ task set cũ.",
+          "references": [
+            {"title": "Working with deployment groups in CodeDeploy", "url": "https://docs.aws.amazon.com/codedeploy/latest/userguide/deployment-groups.html"}
+          ]
+        },
+        {
+          "en": "A deployment configuration controls deployment speed and minimum healthy thresholds. For EC2/On-Premises, built-in options include CodeDeployDefault.AllAtOnce, HalfAtATime, and OneAtATime (plus custom healthy-host rules); for Lambda and ECS, configurations define AllAtOnce, Canary, or Linear traffic shifting.",
+          "vi": "Deployment configuration kiểm soát tốc độ triển khai và ngưỡng instance khoẻ mạnh tối thiểu. Với EC2/On-Premises có sẵn CodeDeployDefault.AllAtOnce, HalfAtATime và OneAtATime (hoặc tuỳ chỉnh số/tỷ lệ host khoẻ); với Lambda và ECS có các cấu hình chuyển lưu lượng AllAtOnce, Canary hoặc Linear.",
+          "references": [
+            {"title": "Working with deployment configurations in CodeDeploy", "url": "https://docs.aws.amazon.com/codedeploy/latest/userguide/deployment-configurations.html"}
+          ]
+        }
+      ],
+      "exam_tips": [
+        {
+          "en": "If a CodeDeploy EC2 deployment fails immediately saying the AppSpec file was not found, verify that appspec.yml is placed in the root directory of the revision archive (not nested in a subfolder) and that the filename casing matches exactly.",
+          "vi": "Nếu triển khai CodeDeploy trên EC2 lỗi ngay vì không tìm thấy file AppSpec, hãy kiểm tra appspec.yml đã nằm ở thư mục gốc của file nén revision (không nằm trong thư mục con) và đúng tên chữ thường."
+        },
+        {
+          "en": "To run automated smoke tests on a new Lambda version or ECS green task set before production users hit it, invoke a validation Lambda function in the BeforeAllowTraffic (or ECS AfterAllowTestTraffic) lifecycle hook in appspec.yml.",
+          "vi": "Để chạy smoke test tự động trên phiên bản Lambda mới hoặc task set green của ECS trước khi người dùng thật truy cập, hãy gắn hàm Lambda kiểm tra vào hook BeforeAllowTraffic (hoặc AfterAllowTestTraffic với ECS) trong appspec.yml."
+        },
+        {
+          "en": "When an Auto Scaling group launches new EC2 instances dynamically, configure the CodeDeploy deployment group to target the Auto Scaling group so CodeDeploy deploys the latest revision to newly scaled-out instances.",
+          "vi": "Khi Auto Scaling group tự tạo thêm EC2 instance mới, hãy trỏ CodeDeploy deployment group tới Auto Scaling group để CodeDeploy tự triển khai revision mới nhất lên các instance vừa mở rộng."
+        }
+      ],
+      "glossary": [
+        {"term": "appspec.yml (AppSpec file)", "vi": "file YAML/JSON mô tả tệp cần sao chép, quyền và lifecycle hook cho CodeDeploy"},
+        {"term": "application revision", "vi": "phiên bản ứng dụng có thể triển khai (gói nén + appspec.yml với EC2, hoặc AppSpec với Lambda/ECS)"},
+        {"term": "deployment group", "vi": "nhóm đích triển khai (EC2 tag/ASG, Lambda alias, hoặc ECS service/target group) kèm cảnh báo và rollback"},
+        {"term": "BeforeAllowTraffic / AfterAllowTraffic", "vi": "hook gọi hàm Lambda kiểm tra trước và sau khi chuyển lưu lượng sang phiên bản mới"}
+      ],
+      "audited": true,
+      "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored from official AWS docs"}]
+    },
+    {
+      "id": "AWS_L_3_3_05",
+      "skill_ids": ["3.3.5"],
+      "title": {
+        "en": "Orchestrating CI/CD pipelines with AWS CodePipeline",
+        "vi": "Điều phối pipeline CI/CD với AWS CodePipeline"
+      },
+      "points": [
+        {
+          "en": "AWS CodePipeline automates release workflows across sequential stages, each containing one or more sequential or parallel actions (Source, Build, Test, Deploy, Approval, Invoke). Actions read input artifacts and produce output artifacts that CodePipeline passes between stages via an encrypted Amazon S3 artifact bucket.",
+          "vi": "AWS CodePipeline tự động hoá luồng phát hành qua các stage tuần tự, mỗi stage chứa một hoặc nhiều action chạy tuần tự hoặc song song (Source, Build, Test, Deploy, Approval, Invoke). Các action đọc input artifact và tạo output artifact được CodePipeline truyền qua lại giữa các stage thông qua Amazon S3 artifact bucket được mã hoá.",
+          "references": [
+            {"title": "What is AWS CodePipeline?", "url": "https://docs.aws.amazon.com/codepipeline/latest/userguide/welcome.html"},
+            {"title": "Create stages and actions in CodePipeline", "url": "https://docs.aws.amazon.com/codepipeline/latest/userguide/pipelines-create-stages-actions.html"}
+          ]
+        },
+        {
+          "en": "Use AWS CodeConnections (formerly CodeStar Connections) in the Source stage to connect CodePipeline securely to external Git repositories such as GitHub, Bitbucket, GitLab, or Azure DevOps. When code changes or matching tags are pushed to the linked repository, the connection triggers the pipeline automatically.",
+          "vi": "Dùng AWS CodeConnections (trước là CodeStar Connections) ở stage Source để kết nối CodePipeline an toàn với các kho Git bên ngoài như GitHub, Bitbucket, GitLab hoặc Azure DevOps. Khi có commit hoặc tag khớp cấu hình được push lên kho mã đã liên kết, kết nối này sẽ tự động kích hoạt pipeline.",
+          "references": [
+            {"title": "Connections in AWS CodePipeline", "url": "https://docs.aws.amazon.com/codepipeline/latest/userguide/connections-list.html"},
+            {"title": "CodeConnections source action concepts", "url": "https://docs.aws.amazon.com/codepipeline/latest/userguide/action-reference-CodestarConnection-concepts.html"}
+          ]
+        },
+        {
+          "en": "CodePipeline orchestrates multi-environment progression (for example, Source -> Build -> Staging -> Manual Approval -> Production) using the same build artifact across environments so you build once and promote through tests. Independent test or regional deploy actions inside the same stage can run in parallel to reduce total pipeline duration.",
+          "vi": "CodePipeline điều phối chuyển tiếp qua nhiều môi trường (ví dụ Source -> Build -> Staging -> Manual Approval -> Production) bằng cùng một artifact từ bước Build để chỉ build một lần và thăng hạng dần qua các vòng kiểm thử. Các action kiểm thử hoặc triển khai độc lập trong cùng một stage có thể chạy song song để rút ngắn thời gian chạy pipeline.",
+          "references": [
+            {"title": "Create stages and actions in CodePipeline", "url": "https://docs.aws.amazon.com/codepipeline/latest/userguide/pipelines-create-stages-actions.html"}
+          ]
+        },
+        {
+          "en": "A Manual Approval action (Approval category) can be placed in any non-source stage to pause pipeline execution until an IAM-authorized reviewer approves or rejects it in the console or CLI, optionally sending notifications via Amazon SNS. If an approval action is rejected or remains unapproved for 7 days, the action fails and stops the pipeline.",
+          "vi": "Manual Approval action (nhóm Approval) có thể đặt ở bất kỳ stage nào sau Source để tạm dừng pipeline cho đến khi người có quyền IAM phê duyệt hoặc từ chối qua console/CLI, tuỳ chọn gửi thông báo qua Amazon SNS. Nếu bị từ chối hoặc quá 7 ngày không có phê duyệt, action sẽ thất bại và dừng pipeline.",
+          "references": [
+            {"title": "Add a manual approval action in CodePipeline", "url": "https://docs.aws.amazon.com/codepipeline/latest/userguide/approvals-action-add.html"}
+          ],
+          "volatile": true
+        },
+        {
+          "en": "Use Invoke actions inside a stage to trigger custom automation outside built-in build/deploy providers: invoke an AWS Lambda function (for custom validation, notifications, or database migrations), start an AWS Step Functions state machine (passing pipeline variables or artifacts), or invoke a downstream pipeline.",
+          "vi": "Dùng action thuộc nhóm Invoke trong một stage để kích hoạt tự động hoá tuỳ biến ngoài các nhà cung cấp build/deploy có sẵn: gọi hàm AWS Lambda (kiểm thử tuỳ chỉnh, gửi thông báo hoặc migrate cơ sở dữ liệu), chạy AWS Step Functions state machine (truyền biến hoặc artifact của pipeline), hoặc gọi một pipeline tuyến dưới.",
+          "references": [
+            {"title": "Invoke an AWS Lambda function in a pipeline", "url": "https://docs.aws.amazon.com/codepipeline/latest/userguide/actions-invoke-lambda.html"},
+            {"title": "Invoke an AWS Step Functions state machine in a pipeline", "url": "https://docs.aws.amazon.com/codepipeline/latest/userguide/actions-stepfunction.html"}
+          ]
+        }
+      ],
+      "exam_tips": [
+        {
+          "en": "To link GitHub, GitLab, or Bitbucket repositories to CodePipeline without storing personal access tokens in pipeline definitions, use an AWS CodeConnections source action.",
+          "vi": "Để liên kết kho GitHub, GitLab hoặc Bitbucket vào CodePipeline mà không phải nhúng personal access token trong định nghĩa pipeline, dùng Source action qua AWS CodeConnections."
+        },
+        {
+          "en": "When a pipeline must pause before production deployment for manager sign-off and email notification, add a Manual Approval action configured with an Amazon SNS topic (note the 7-day approval timeout).",
+          "vi": "Khi pipeline cần tạm dừng trước khi triển khai production để quản lý duyệt kèm email thông báo, hãy thêm Manual Approval action gắn với Amazon SNS topic (lưu ý giới hạn chờ tối đa 7 ngày)."
+        },
+        {
+          "en": "To run custom logic such as invoking an external API or orchestrating complex multi-step post-build verification inside CodePipeline, use a Lambda Invoke action or Step Functions Invoke action.",
+          "vi": "Để chạy logic tuỳ biến như gọi API ngoài hoặc điều phối chuỗi kiểm chứng phức tạp trong CodePipeline, dùng Invoke action với AWS Lambda hoặc AWS Step Functions."
+        }
+      ],
+      "glossary": [
+        {"term": "stage / action", "vi": "stage là giai đoạn tuần tự trong CodePipeline; action là bước tác vụ bên trong stage"},
+        {"term": "artifact", "vi": "gói dữ liệu (mã nguồn, bản build, cấu hình) truyền giữa các stage qua Amazon S3"},
+        {"term": "AWS CodeConnections", "vi": "dịch vụ kết nối bảo mật giữa AWS và các kho Git bên ngoài như GitHub/GitLab/Bitbucket"},
+        {"term": "Manual Approval action", "vi": "bước tạm dừng pipeline chờ người có quyền IAM phê duyệt hoặc từ chối (tối đa 7 ngày)"}
+      ],
+      "audited": true,
+      "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored from official AWS docs"}]
+    },
+    {
+      "id": "AWS_L_3_3_06",
+      "skill_ids": ["3.3.6"],
+      "title": {
+        "en": "Implementing deployment strategies (blue/green, canary, linear, and rolling)",
+        "vi": "Triển khai các chiến lược phát hành (blue/green, canary, linear và rolling)"
+      },
+      "points": [
+        {
+          "en": "Blue/green deployment runs a full parallel Green environment alongside the active Blue environment, validates Green before shifting production traffic, and enables fast cutover and rollback. On Amazon ECS with CodeDeploy, Blue and Green task sets sit behind Application or Network Load Balancer target groups; on AWS Elastic Beanstalk, you launch a separate Green environment and execute a CNAME swap.",
+          "vi": "Chiến lược blue/green chạy song song môi trường Green mới hoàn chỉnh bên cạnh môi trường Blue hiện tại, kiểm chứng Green rồi mới chuyển lưu lượng production sang, giúp cắt chuyển và hoàn tác gần như tức thì. Trên Amazon ECS với CodeDeploy, hai task set Blue và Green nằm sau target group của ALB/NLB; trên Elastic Beanstalk, bạn tạo môi trường Green riêng rồi thực hiện CNAME swap.",
+          "references": [
+            {"title": "Tutorial: Create an Amazon ECS blue/green deployment", "url": "https://docs.aws.amazon.com/codedeploy/latest/userguide/tutorial-ecs-deployment.html"},
+            {"title": "Blue/Green deployments with Elastic Beanstalk (CNAME swap)", "url": "https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/using-features.CNAMESwap.html"}
+          ]
+        },
+        {
+          "en": "Canary deployment shifts a small fixed percentage of traffic (or instances) to the new version for a bake period, and if no alarms trigger, shifts the remaining traffic all at once. Built-in CodeDeploy configurations include CodeDeployDefault.LambdaCanary10Percent5Minutes (and 10Percent30Minutes) for Lambda aliases and CodeDeployDefault.ECSCanary10Percent5Minutes (and 10Percent15Minutes) for ECS.",
+          "vi": "Chiến lược canary chuyển một tỷ lệ nhỏ cố định lưu lượng sang phiên bản mới trong khoảng thời gian theo dõi (bake period), nếu không có cảnh báo thì chuyển toàn bộ phần còn lại cùng lúc. CodeDeploy có sẵn các cấu hình như CodeDeployDefault.LambdaCanary10Percent5Minutes (hoặc 10Percent30Minutes) cho Lambda alias và CodeDeployDefault.ECSCanary10Percent5Minutes (hoặc 10Percent15Minutes) cho ECS.",
+          "references": [
+            {"title": "Working with deployment configurations in CodeDeploy", "url": "https://docs.aws.amazon.com/codedeploy/latest/userguide/deployment-configurations.html"},
+            {"title": "Deploy an updated Lambda function with CodeDeploy and SAM", "url": "https://docs.aws.amazon.com/codedeploy/latest/userguide/tutorial-lambda-sam.html"}
+          ]
+        },
+        {
+          "en": "Linear deployment shifts traffic in equal percentage increments at regular time intervals until 100% reaches the new version (for example, CodeDeployDefault.LambdaLinear10PercentEvery1Minute or CodeDeployDefault.ECSLinear10PercentEvery1Minutes). You can also define custom Canary or Linear configurations specifying percentages from 1% to 99% and custom minute intervals.",
+          "vi": "Chiến lược linear chuyển dần lưu lượng theo các nấc phần trăm bằng nhau sau mỗi khoảng thời gian cố định cho tới khi đạt 100% ở phiên bản mới (ví dụ CodeDeployDefault.LambdaLinear10PercentEvery1Minute hoặc CodeDeployDefault.ECSLinear10PercentEvery1Minutes). Bạn cũng có thể tạo cấu hình Canary hoặc Linear tuỳ chỉnh với tỷ lệ từ 1% đến 99% và số phút theo dõi riêng.",
+          "references": [
+            {"title": "Working with deployment configurations in CodeDeploy", "url": "https://docs.aws.amazon.com/codedeploy/latest/userguide/deployment-configurations.html"}
+          ]
+        },
+        {
+          "en": "Rolling deployment updates existing compute capacity in batches rather than running a full second fleet. It reduces duplicate infrastructure cost during deployment, as seen in ECS rolling updates (minimumHealthyPercent / maximumPercent), EKS Deployment RollingUpdate (maxSurge / maxUnavailable), and CodeDeploy EC2 OneAtATime / HalfAtATime configurations.",
+          "vi": "Chiến lược rolling cập nhật năng lực tính toán hiện có theo từng lô thay vì dựng toàn bộ cụm máy thứ hai song song. Cách này tiết kiệm chi phí hạ tầng gấp đôi khi triển khai, thể hiện qua ECS rolling update (minimumHealthyPercent / maximumPercent), EKS Deployment RollingUpdate (maxSurge / maxUnavailable) và cấu hình EC2 OneAtATime / HalfAtATime của CodeDeploy.",
+          "references": [
+            {"title": "Rolling update deployments (Amazon ECS)", "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/update-service-deployments.html"},
+            {"title": "Working with deployment configurations in CodeDeploy", "url": "https://docs.aws.amazon.com/codedeploy/latest/userguide/deployment-configurations.html"}
+          ]
+        },
+        {
+          "en": "AWS Elastic Beanstalk offers distinct deployment policies: All at once (fastest, brief downtime), Rolling (updates batches in place, temporarily reducing capacity), Rolling with additional batch (launches an extra batch first so 100% capacity stays available), Immutable (provisions a full new temporary Auto Scaling group of fresh instances before swapping), and Blue/Green (separate environment with CNAME swap).",
+          "vi": "AWS Elastic Beanstalk cung cấp các chính sách triển khai: All at once (nhanh nhất nhưng gián đoạn ngắn), Rolling (cập nhật theo lô tại chỗ, giảm tạm thời công suất), Rolling with additional batch (tạo thêm một lô mới trước nên luôn giữ đủ 100% công suất), Immutable (tạo mới hoàn toàn nhóm Auto Scaling instance sạch trước khi thay thế) và Blue/Green (môi trường riêng kèm CNAME swap).",
+          "references": [
+            {"title": "Deployment policies and settings (Elastic Beanstalk)", "url": "https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/using-features.deploying.policy.html"},
+            {"title": "Rolling and immutable deployments (Elastic Beanstalk)", "url": "https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/using-features.rolling-version-deploy.html"}
+          ]
+        }
+      ],
+      "exam_tips": [
+        {
+          "en": "Use Canary when you want to test a small slice (e.g., 10% for 5 minutes) and jump to 100% once verified; use Linear when you want steady incremental traffic growth (e.g., +10% every minute) to catch load-scaling regressions.",
+          "vi": "Chọn Canary khi muốn thử một phần nhỏ (ví dụ 10% trong 5 phút) rồi chuyển nốt lên 100% nếu ổn; chọn Linear khi muốn tăng lưu lượng đều đặn từng nấc (ví dụ +10% mỗi phút) để phát hiện lỗi phụ thuộc tải."
+        },
+        {
+          "en": "For Elastic Beanstalk, if the requirement specifies zero downtime and maintaining full capacity without provisioning a separate environment, pick Rolling with additional batch or Immutable (Immutable also avoids modifying existing instances).",
+          "vi": "Với Elastic Beanstalk, nếu đề bài yêu cầu không downtime và giữ đủ 100% công suất mà không dựng môi trường riêng, chọn Rolling with additional batch hoặc Immutable (Immutable còn đảm bảo không sửa trên instance cũ)."
+        },
+        {
+          "en": "Notice the cost vs speed trade-off: AllAtOnce is cheapest and fastest (for dev/test), Rolling saves double-fleet cost in production, and Blue/Green provides the fastest cutover and rollback at the cost of running two environments temporarily.",
+          "vi": "Lưu ý đánh đổi giữa chi phí và tốc độ: AllAtOnce rẻ và nhanh nhất (phù hợp dev/test), Rolling tiết kiệm chi phí không cần nhân đôi cụm ở production, còn Blue/Green cắt chuyển và rollback nhanh nhất nhưng tốn tài nguyên chạy song song tạm thời."
+        }
+      ],
+      "glossary": [
+        {"term": "blue/green deployment", "vi": "triển khai hai môi trường song song (Blue cũ, Green mới) rồi chuyển lưu lượng khi Green sẵn sàng"},
+        {"term": "canary deployment", "vi": "chuyển một phần nhỏ lưu lượng sang bản mới để theo dõi trước khi chuyển toàn bộ"},
+        {"term": "linear deployment", "vi": "chuyển lưu lượng tăng đều theo tỷ lệ phần trăm và chu kỳ thời gian cố định"},
+        {"term": "immutable deployment", "vi": "tạo mới toàn bộ lô instance sạch trong Auto Scaling group tạm trước khi thay instance cũ"},
+        {"term": "CNAME swap", "vi": "hoán đổi tên miền CNAME giữa hai môi trường Blue và Green trong Elastic Beanstalk"}
+      ],
+      "audited": true,
+      "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored from official AWS docs"}]
+    },
+    {
+      "id": "AWS_L_3_3_07",
+      "skill_ids": ["3.3.7"],
+      "title": {
+        "en": "Implementing automatic and manual rollback",
+        "vi": "Triển khai rollback tự động và thủ công"
+      },
+      "points": [
+        {
+          "en": "By default, AWS CloudFormation rolls back stack creation on failure (deleting newly created resources) and rolls back failed stack updates to the previous known good state. Through stack failure options (such as --on-failure DO_NOTHING or preserve successfully provisioned resources), you can disable automatic rollback during troubleshooting so failed resources remain available for inspection.",
+          "vi": "Mặc định, AWS CloudFormation sẽ rollback khi tạo stack thất bại (xoá các tài nguyên vừa tạo) và rollback bản cập nhật lỗi về trạng thái ổn định trước đó. Thông qua tuỳ chọn xử lý lỗi stack (như --on-failure DO_NOTHING hoặc giữ lại các tài nguyên đã tạo thành công), bạn có thể tắt rollback tự động khi gỡ lỗi để kiểm tra tài nguyên lỗi.",
+          "references": [
+            {"title": "Choose how to handle failures when provisioning CloudFormation resources", "url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stack-failure-options.html"}
+          ]
+        },
+        {
+          "en": "CloudFormation Rollback Triggers let you attach Amazon CloudWatch alarms and a monitoring time window to stack create or update operations. If any monitored alarm enters the ALARM state during the stack operation or within the post-deployment monitoring window, CloudFormation automatically halts and rolls back the stack.",
+          "vi": "CloudFormation Rollback Triggers cho phép gắn các CloudWatch alarm cùng khoảng thời gian giám sát vào thao tác tạo hoặc cập nhật stack. Nếu bất kỳ alarm nào chuyển sang trạng thái ALARM trong lúc triển khai hoặc trong cửa sổ giám sát sau triển khai, CloudFormation sẽ tự động dừng và rollback stack.",
+          "references": [
+            {"title": "Roll back your CloudFormation stack on alarm breach with rollback triggers", "url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-rollback-triggers.html"}
+          ]
+        },
+        {
+          "en": "In AWS CodeDeploy, configuring AutoRollbackConfiguration on a deployment group (or overriding it per deployment) enables automatic rollback to the last known good revision on specific events: DEPLOYMENT_FAILURE (for example, a failed lifecycle script or validation hook), DEPLOYMENT_STOP_ON_ALARM (attached CloudWatch alarm threshold breached), or DEPLOYMENT_STOP_ON_REQUEST.",
+          "vi": "Trong AWS CodeDeploy, cấu hình AutoRollbackConfiguration trên deployment group (hoặc ghi đè cho từng lần triển khai) cho phép tự động rollback về revision ổn định gần nhất khi xảy ra sự kiện: DEPLOYMENT_FAILURE (ví dụ lỗi script vòng đời hoặc validation hook), DEPLOYMENT_STOP_ON_ALARM (CloudWatch alarm gắn kèm vượt ngưỡng), hoặc DEPLOYMENT_STOP_ON_REQUEST.",
+          "references": [
+            {"title": "Redeploy and roll back a deployment in CodeDeploy", "url": "https://docs.aws.amazon.com/codedeploy/latest/userguide/deployments-rollback.html"}
+          ]
+        },
+        {
+          "en": "When automatic rollback is not enabled—or when an issue surfaces after a deployment finishes—you can trigger a manual rollback or redeploy a previous revision via the CodeDeploy console, CLI, or API. Under the hood, CodeDeploy executes a rollback as a brand-new deployment with a new deployment ID that redeploys the last known good revision.",
+          "vi": "Khi không bật rollback tự động—hoặc khi lỗi phát sinh sau khi triển khai đã hoàn tất—bạn có thể kích hoạt rollback thủ công hoặc triển khai lại revision cũ qua CodeDeploy console, CLI hoặc API. Về mặt kỹ thuật, CodeDeploy thực hiện rollback bằng cách tạo một deployment mới hoàn toàn với deployment ID mới để triển khai lại revision ổn định gần nhất.",
+          "references": [
+            {"title": "Redeploy and roll back a deployment in CodeDeploy", "url": "https://docs.aws.amazon.com/codedeploy/latest/userguide/deployments-rollback.html"}
+          ]
+        },
+        {
+          "en": "AWS CodePipeline supports stage-level rollback (configuring OnFailure: ROLLBACK on a stage) to revert deployed stage resources to the last successful execution if an action fails, alongside manual stage rollback. On Amazon EKS, roll back a Deployment to the previous or a specific ReplicaSet revision using kubectl rollout undo deployment/<name> (with --to-revision=N when targeting an earlier revision).",
+          "vi": "AWS CodePipeline hỗ trợ rollback cấp stage (cấu hình OnFailure: ROLLBACK trên stage) để đưa tài nguyên của stage về lần chạy thành công gần nhất nếu có action lỗi, bên cạnh thao tác rollback stage thủ công. Trên Amazon EKS, hoàn tác Deployment về bản trước đó hoặc một revision cụ thể bằng lệnh kubectl rollout undo deployment/<name> (thêm --to-revision=N nếu chọn revision cũ hơn).",
+          "references": [
+            {"title": "Configure stage rollback in AWS CodePipeline", "url": "https://docs.aws.amazon.com/codepipeline/latest/userguide/rollback-configure.html"},
+            {"title": "Amazon EKS reliability best practices", "url": "https://docs.aws.amazon.com/eks/latest/best-practices/reliability.html"}
+          ]
+        }
+      ],
+      "exam_tips": [
+        {
+          "en": "When a CloudFormation stack finishes updating resources cleanly but an application CloudWatch alarm breaches shortly afterward, Rollback Triggers (with a monitoring time window) catch it and roll back the stack automatically.",
+          "vi": "Khi CloudFormation cập nhật xong tài nguyên nhưng CloudWatch alarm của ứng dụng bị kích hoạt ngay sau đó, Rollback Triggers (kèm cửa sổ thời gian giám sát) sẽ tự động phát hiện và rollback stack."
+        },
+        {
+          "en": "For CodeDeploy Lambda or ECS traffic shifting, attach CloudWatch alarms to the deployment group and enable automatic rollback (DEPLOYMENT_STOP_ON_ALARM and DEPLOYMENT_FAILURE) so traffic shifts back immediately if errors spike.",
+          "vi": "Khi chuyển lưu lượng Lambda hoặc ECS bằng CodeDeploy, hãy gắn CloudWatch alarm vào deployment group và bật rollback tự động (DEPLOYMENT_STOP_ON_ALARM và DEPLOYMENT_FAILURE) để lưu lượng quay về bản cũ ngay khi tỷ lệ lỗi tăng."
+        },
+        {
+          "en": "If CloudFormation deletes a failing stack before a developer can read EC2 logs, specify --on-failure DO_NOTHING (disable rollback on failure) during stack creation.",
+          "vi": "Nếu CloudFormation tự xoá stack đang tạo lỗi khiến lập trình viên không kịp đọc log trên EC2, hãy dùng --on-failure DO_NOTHING (tắt rollback khi lỗi) lúc tạo stack."
+        }
+      ],
+      "glossary": [
+        {"term": "Rollback Triggers", "vi": "cơ chế gắn CloudWatch alarm và thời gian theo dõi vào CloudFormation để tự rollback khi báo động"},
+        {"term": "AutoRollbackConfiguration", "vi": "cấu hình rollback tự động trong CodeDeploy khi lỗi triển khai hoặc vượt ngưỡng alarm"},
+        {"term": "stack failure options", "vi": "tuỳ chọn xử lý khi CloudFormation lỗi (ROLLBACK mặc định hoặc DO_NOTHING để gỡ lỗi)"},
+        {"term": "stage rollback (OnFailure: ROLLBACK)", "vi": "tính năng CodePipeline tự hoàn tác tài nguyên của stage khi một action trong stage thất bại"}
+      ],
+      "audited": true,
+      "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored from official AWS docs"}]
+    },
+    {
+      "id": "AWS_L_3_3_08",
+      "skill_ids": ["3.3.8"],
+      "title": {
+        "en": "Using source control features to manage application versions and releases",
+        "vi": "Dùng tính năng quản lý mã nguồn để quản lý phiên bản và bản phát hành"
+      },
+      "points": [
+        {
+          "en": "With AWS CodeConnections in AWS CodePipeline, you can configure automated pipeline triggers that filter on Git branches (for example, main or release/*) and Git tags (for example, v*). Using branch and tag filters prevents routine feature-branch commits from triggering production pipelines while allowing tagged releases to start controlled deployments automatically.",
+          "vi": "Với AWS CodeConnections trong AWS CodePipeline, bạn có thể cấu hình trigger tự động lọc theo Git branch (ví dụ main hoặc release/*) và Git tag (ví dụ v*). Bộ lọc branch và tag giúp ngăn commit ở các nhánh tính năng thông thường kích hoạt pipeline production, đồng thời tự động chạy phát hành khi đẩy tag phiên bản.",
+          "references": [
+            {"title": "CodeConnections source action concepts", "url": "https://docs.aws.amazon.com/codepipeline/latest/userguide/action-reference-CodestarConnection-concepts.html"},
+            {"title": "Tutorial: Start a pipeline from Git tags", "url": "https://docs.aws.amazon.com/codepipeline/latest/userguide/tutorials-git-tag.html"}
+          ]
+        },
+        {
+          "en": "AWS Amplify Hosting connects directly to Git repositories (such as GitHub, GitLab, Bitbucket, and AWS CodeCommit) and maps Git branches to isolated frontend or full-stack deployment environments with unique URLs. Branch auto-detection patterns (for example, feature/*) and pull-request previews automatically provision and tear down temporary environments as branches or PRs are created and merged.",
+          "vi": "AWS Amplify Hosting kết nối trực tiếp tới kho Git (như GitHub, GitLab, Bitbucket, AWS CodeCommit) và ánh xạ từng Git branch thành một môi trường triển khai frontend hoặc full-stack độc lập với URL riêng. Tính năng tự nhận diện nhánh (như feature/*) và preview cho pull request tự động cấp phát rồi dọn dẹp môi trường tạm khi nhánh hoặc PR được tạo và merge.",
+          "references": [
+            {"title": "Feature branch deployments and team workflows (AWS Amplify)", "url": "https://docs.aws.amazon.com/amplify/latest/userguide/multi-environments.html"}
+          ]
+        },
+        {
+          "en": "In AWS Elastic Beanstalk, an Application Version represents a specific, deployable iteration of application code (such as a .zip or .war bundle stored in Amazon S3), uniquely identified by a version label (for example, v1.2.0 or a Git commit/tag identifier). Mapping Git release tags or commit hashes to Elastic Beanstalk version labels creates clear traceability and simplifies redeploying an older release.",
+          "vi": "Trong AWS Elastic Beanstalk, một Application Version đại diện cho một bản mã nguồn có thể triển khai (như file .zip hoặc .war lưu trên Amazon S3), được định danh duy nhất bằng một version label (ví dụ v1.2.0 hoặc mã commit/tag Git). Ánh xạ Git tag phát hành hoặc commit hash sang version label của Elastic Beanstalk giúp truy vết rõ ràng và dễ dàng triển khai lại bản phát hành cũ.",
+          "references": [
+            {"title": "Managing application versions (Elastic Beanstalk)", "url": "https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/applications-versions.html"}
+          ]
+        },
+        {
+          "en": "Elastic Beanstalk also supports key-value resource tagging on application versions (separate from the unique version label string) so teams can categorize, audit, and apply cost-allocation or IAM governance across stored application versions.",
+          "vi": "Elastic Beanstalk cũng hỗ trợ gắn thẻ tài nguyên dạng key-value lên các application version (tách biệt với chuỗi version label duy nhất) để đội ngũ phân loại, kiểm toán và áp dụng quản trị IAM hoặc phân bổ chi phí cho các phiên bản ứng dụng đang lưu.",
+          "references": [
+            {"title": "Tagging Elastic Beanstalk application versions", "url": "https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/tagging-apps-version.html"}
+          ]
+        }
+      ],
+      "exam_tips": [
+        {
+          "en": "If a team needs automatic preview URLs for every Git feature branch or pull request on a web/full-stack application with minimal setup, choose AWS Amplify Hosting branch deployments and PR previews.",
+          "vi": "Nếu đội ngũ cần tự động sinh URL preview cho từng Git feature branch hoặc pull request của ứng dụng web/full-stack với ít công sức cấu hình nhất, chọn triển khai theo nhánh và PR preview của AWS Amplify Hosting."
+        },
+        {
+          "en": "When a release pipeline should run only when a semantic version Git tag (like v2.1.0) is pushed—not on every commit to main—configure Git tag trigger filters on the CodeConnections source action in CodePipeline.",
+          "vi": "Khi pipeline phát hành chỉ được phép chạy khi đẩy Git tag theo phiên bản (như v2.1.0)—chứ không chạy mỗi lần commit lên main—hãy cấu hình bộ lọc trigger theo Git tag trên Source action dùng CodeConnections trong CodePipeline."
+        },
+        {
+          "en": "To link running Elastic Beanstalk environments back to exact source control releases and enable quick rollback, pass the Git tag or commit SHA as the Elastic Beanstalk version label.",
+          "vi": "Để truy vết môi trường Elastic Beanstalk đang chạy về đúng bản phát hành trên Git và rollback nhanh, hãy truyền Git tag hoặc commit SHA làm version label của Elastic Beanstalk."
+        }
+      ],
+      "glossary": [
+        {"term": "Git tag trigger", "vi": "cơ chế kích hoạt CodePipeline khi có Git tag khớp mẫu được đẩy lên kho mã"},
+        {"term": "branch auto-detection", "vi": "tính năng Amplify tự động tạo và xoá môi trường theo mẫu tên nhánh Git"},
+        {"term": "application version", "vi": "gói mã nguồn (.zip/.war) trên S3 gắn với một ứng dụng Elastic Beanstalk"},
+        {"term": "version label", "vi": "nhãn định danh duy nhất của mỗi Elastic Beanstalk application version (thường gắn theo tag/commit Git)"}
+      ],
+      "audited": true,
+      "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored from official AWS docs"}]
+    },
+    {
+      "id": "AWS_L_3_3_09",
+      "skill_ids": ["3.3.9"],
+      "title": {
+        "en": "Using AWS AI tools to support CI/CD workflows",
+        "vi": "Dùng công cụ AI của AWS hỗ trợ các luồng CI/CD"
+      },
+      "points": [
+        {
+          "en": "Kiro (AWS's agentic AI development environment built on Amazon Bedrock) supports spec-driven environment and Infrastructure as Code (IaC) provisioning by generating and validating CloudFormation, CDK, or Terraform templates against structured specs. In automated CI/CD pipelines, the Kiro CLI can run in headless mode inside build containers (such as AWS CodeBuild) to validate spec alignment, update tests, or run sandboxed checks.",
+          "vi": "Kiro (môi trường phát triển AI tác nhân của AWS xây dựng trên Amazon Bedrock) hỗ trợ cấp phát môi trường và Infrastructure as Code (IaC) theo đặc tả bằng cách sinh và kiểm tra template CloudFormation, CDK hoặc Terraform khớp với tài liệu spec. Trong pipeline CI/CD tự động, Kiro CLI có thể chạy ở chế độ headless bên trong container build (như AWS CodeBuild) để kiểm tra độ khớp spec, cập nhật test hoặc chạy kiểm chứng trong sandbox.",
+          "references": [
+            {"title": "Supercharge your cloud operations with the Kiro power for AWS DevOps Agent", "url": "https://aws.amazon.com/blogs/devops/supercharge-your-cloud-operations-with-the-kiro-power-for-aws-devops-agent/"},
+            {"title": "DVA-C03 In-Scope AWS Services", "url": "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/dva-03-in-scope-services.html"}
+          ]
+        },
+        {
+          "en": "AWS Ops Agent (formerly AWS DevOps Agent) provides Code Change Risk Analysis before deployment (configured via .aws-code-review.yaml). It evaluates incoming pull requests and changes against organizational standards, cross-repository dependency knowledge graphs, and live production context (IAM policies, resource limits, and CloudWatch alarms), optionally running automatic verification testing in an AWS-managed environment before outputting BLOCK, Deploy with Caution, or Standard Deployment recommendations.",
+          "vi": "AWS Ops Agent (trước là AWS DevOps Agent) cung cấp tính năng Code Change Risk Analysis trước khi triển khai (cấu hình qua .aws-code-review.yaml). Công cụ đánh giá pull request và thay đổi mã theo tiêu chuẩn nội bộ, đồ thị phụ thuộc liên kho mã và ngữ cảnh production thực tế (IAM policy, giới hạn tài nguyên, CloudWatch alarm), tuỳ chọn chạy kiểm thử xác minh tự động trong môi trường AWS quản lý rồi đưa ra khuyến nghị BLOCK, Deploy with Caution hoặc Standard Deployment.",
+          "references": [
+            {"title": "Code Change Risk Analysis (AWS Ops Agent / DevOps Agent)", "url": "https://docs.aws.amazon.com/devopsagent/latest/userguide/code-change-risk-analysis-reviewing-code-changes.html"},
+            {"title": "AWS Ops Agent User Guide", "url": "https://docs.aws.amazon.com/ops-agent/latest/userguide/what-is.html"}
+          ]
+        },
+        {
+          "en": "For deployment approvals and governance, AI risk analysis and Kiro agent hooks ('ask' vs 'allow' policies) pair with CI/CD enforcement gates (such as CodeBuild SAST/SCA checks and CodePipeline approvals). Low-risk changes pass automated checks smoothly, while high-blast-radius infrastructure or production changes pause for human-in-the-loop sign-off backed by diagnostic summaries routed to tools like Slack, PagerDuty, or ServiceNow.",
+          "vi": "Đối với phê duyệt triển khai và quản trị, phân tích rủi ro bằng AI cùng Kiro agent hook (quy tắc 'ask' so với 'allow') kết hợp với các cổng kiểm tra bắt buộc trong CI/CD (như quét SAST/SCA trong CodeBuild và bước duyệt của CodePipeline). Thay đổi rủi ro thấp đi qua kiểm tra tự động, còn thay đổi hạ tầng hoặc production có phạm vi ảnh hưởng lớn sẽ tạm dừng chờ con người phê duyệt kèm bản tóm tắt chẩn đoán gửi qua Slack, PagerDuty hoặc ServiceNow.",
+          "references": [
+            {"title": "Code Change Risk Analysis (AWS Ops Agent / DevOps Agent)", "url": "https://docs.aws.amazon.com/devopsagent/latest/userguide/code-change-risk-analysis-reviewing-code-changes.html"},
+            {"title": "AWS Ops Agent: The Next Evolution of AWS DevOps Agent", "url": "https://aws.amazon.com/blogs/aws-cloud-operations/aws-ops-agent-the-next-evolution-of-aws-devops-agent/"}
+          ]
+        },
+        {
+          "en": "For post-deployment validation and incident response, AWS Ops Agent (AWS DevOps Agent) automatically investigates CloudWatch alarms or tickets by correlating telemetry (metrics, logs, and traces), application resource topology, and recent deployment history. It produces root-cause analysis, mitigation plans, and post-deployment validation steps—and can integrate with EventBridge, Lambda, or Kiro CLI runbooks under human-in-the-loop oversight.",
+          "vi": "Đối với kiểm chứng sau triển khai và xử lý sự cố, AWS Ops Agent (AWS DevOps Agent) tự động điều tra khi CloudWatch alarm hoặc ticket kích hoạt bằng cách đối chiếu telemetry (metric, log, trace), sơ đồ tài nguyên ứng dụng và lịch sử triển khai gần nhất. Công cụ xuất ra phân tích nguyên nhân gốc (RCA), kế hoạch khắc phục và bước xác minh sau triển khai—có thể tích hợp với EventBridge, Lambda hoặc runbook Kiro CLI dưới sự giám sát của con người.",
+          "references": [
+            {"title": "AWS Ops Agent User Guide", "url": "https://docs.aws.amazon.com/ops-agent/latest/userguide/what-is.html"},
+            {"title": "AWS Ops Agent: The Next Evolution of AWS DevOps Agent", "url": "https://aws.amazon.com/blogs/aws-cloud-operations/aws-ops-agent-the-next-evolution-of-aws-devops-agent/"}
+          ]
+        },
+        {
+          "en": "Amazon Q Developer CLI supports automated code transformation (for example, upgrading language or runtime versions across repositories) alongside IDE/CLI development assistance, while Amazon Bedrock AgentCore enables secure Model Context Protocol (MCP) integrations so DevOps and CI/CD agents can safely access external operational tools and deployment workflows.",
+          "vi": "Amazon Q Developer CLI hỗ trợ chuyển đổi mã tự động (ví dụ nâng cấp phiên bản ngôn ngữ hoặc runtime trên kho mã) cùng hỗ trợ lập trình qua IDE/CLI, trong khi Amazon Bedrock AgentCore cung cấp tích hợp Model Context Protocol (MCP) bảo mật để các DevOps agent và tác nhân CI/CD tương tác an toàn với công cụ vận hành và luồng triển khai bên ngoài.",
+          "references": [
+            {"title": "Using Amazon Q Developer on the command line", "url": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/command-line.html"},
+            {"title": "Transforming code on the command line (Amazon Q Developer)", "url": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/cli-transform.html"},
+            {"title": "Secure MCP integrations for AWS DevOps Agent with Amazon Bedrock AgentCore", "url": "https://aws.amazon.com/blogs/devops/secure-mcp-integrations-for-aws-devops-agent-with-amazon-bedrock-agentcore/"},
+            {"title": "What is Amazon Bedrock AgentCore?", "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-agentcore.html"}
+          ]
+        }
+      ],
+      "exam_tips": [
+        {
+          "en": "When a scenario asks for pre-deployment AI review that checks cross-repository dependencies, IAM permissions, and whether a change will break production CloudWatch alarms, choose AWS Ops Agent (AWS DevOps Agent) Code Change Risk Analysis.",
+          "vi": "Khi tình huống yêu cầu công cụ AI đánh giá trước khi triển khai xem thay đổi có phá vỡ phụ thuộc liên repo, IAM policy hay CloudWatch alarm ở production không, chọn Code Change Risk Analysis của AWS Ops Agent (AWS DevOps Agent)."
+        },
+        {
+          "en": "To run an AI coding agent headlessly inside a CodeBuild CI/CD job for spec checks or automated test updates while enforcing SAST/SCA gates, use Kiro CLI in headless mode with pipeline status checks as the enforcement backstop.",
+          "vi": "Để chạy AI coding agent tự động không giao diện trong bước CodeBuild CI/CD nhằm kiểm tra spec hoặc cập nhật test kèm các cổng kiểm tra SAST/SCA bắt buộc, dùng Kiro CLI ở chế độ headless."
+        },
+        {
+          "en": "Remember that AI-assisted CI/CD workflows still rely on deterministic pipeline gates (automated tests, security scans) and human-in-the-loop approvals for high-risk production changes or remediations.",
+          "vi": "Lưu ý rằng luồng CI/CD có AI hỗ trợ vẫn phải giữ các cổng kiểm tra tất định (test tự động, quét bảo mật) và bước phê duyệt có con người tham gia (human-in-the-loop) cho thay đổi hay khắc phục rủi ro cao trên production."
+        }
+      ],
+      "glossary": [
+        {"term": "Code Change Risk Analysis", "vi": "phân tích rủi ro thay đổi mã trước triển khai của AWS Ops Agent (DevOps Agent)"},
+        {"term": "Kiro CLI (headless mode)", "vi": "chế độ chạy dòng lệnh tự động của Kiro trong bước build/test của CI/CD"},
+        {"term": "AWS Ops Agent / AWS DevOps Agent", "vi": "tác nhân AI vận hành tự động đánh giá rủi ro triển khai, điều tra sự cố và xác minh sau triển khai"},
+        {"term": "Amazon Bedrock AgentCore", "vi": "nền tảng quản lý tác nhân AI hỗ trợ tích hợp MCP an toàn cho công cụ DevOps và CI/CD"},
+        {"term": "human-in-the-loop approval", "vi": "cơ chế yêu cầu kỹ sư phê duyệt trước các thay đổi hoặc thao tác khắc phục có rủi ro cao"}
+      ],
+      "audited": true,
+      "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored from official AWS docs"}]
+    }
+  ]
+}

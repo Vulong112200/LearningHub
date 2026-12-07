@@ -1,13 +1,19 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { api, type Attempt, type AttemptStart, type AttemptSummary, type ExamOverview, type ExamQuestion, type GrammarDetail, type Section, type WeakPoints } from '../api'
-import { Button, ErrorBox, Loading, Panel, Tag } from '../ui'
+import { Button, ErrorBox, Loading, Panel, Tag, jaTrack, useJaLevel } from '../ui'
 
 export const SECTION_LABEL: Record<string, string> = {
   vocabulary: 'Từ vựng 文字・語彙', grammar_reading: 'Ngữ pháp・Đọc 文法・読解', listening: 'Nghe 聴解',
+  reading: 'Reading (Đọc hiểu)',
   development: 'D1: Development with AWS Services', security: 'D2: Security',
   testing_deployment: 'D3: Testing and Deployment', troubleshooting: 'D4: Troubleshooting & Optimization',
   exam: 'Bài thi tổng hợp',
 }
+const JA_SECTIONS: [string, string][] = [
+  ['vocabulary', 'Từ vựng 文字・語彙'],
+  ['grammar_reading', 'Ngữ pháp・Đọc 文法・読解'],
+  ['listening', 'Nghe 聴解'],
+]
 export const MONDAI_LABEL: Record<string, string> = {
   kanji_reading: '漢字読み · đọc kanji', orthography: '表記 · cách viết', contextual: '文脈規定 · chọn từ theo ngữ cảnh',
   paraphrase: '言い換え類義 · câu đồng nghĩa', grammar_form: '文の文法1 · chọn mẫu ngữ pháp',
@@ -45,9 +51,9 @@ export default function Exam() {
 // ------------------------------------------------------------------ weak-point drill (ADR-033)
 const WEAK_STATUS = { weak: ['Đang yếu', 'rose'], improving: ['Đang tiến bộ', 'amber'], resolved: ['Đã ổn', 'emerald'] } as const
 
-function WeakPanel({ busy, start }: { busy: boolean; start: (b: AttemptStart) => void }) {
+function WeakPanel({ busy, start, track }: { busy: boolean; start: (b: AttemptStart) => void; track: ReturnType<typeof jaTrack> }) {
   const [w, setW] = useState<WeakPoints | null>(null)
-  useEffect(() => { api.weakPoints().then(setW).catch(() => setW(null)) }, [])
+  useEffect(() => { api.weakPoints(track).then(setW).catch(() => setW(null)) }, [track])
   if (!w) return null
   const active = w.points.filter(p => p.need > 0)
   const resolved = w.points.filter(p => p.need === 0)
@@ -72,25 +78,29 @@ function WeakPanel({ busy, start }: { busy: boolean; start: (b: AttemptStart) =>
       {resolved.length > 0 && <details className="mt-3 text-sm"><summary className="cursor-pointer text-slate-500">
         Đã ổn: {resolved.length} điểm</summary><ul className="mt-2 space-y-1.5">{resolved.map(row)}</ul></details>}
       <div className="mt-3"><Button kind="primary" disabled={busy || !w.total}
-        onClick={() => start({ mode: 'practice', weak_points: true })}>Làm bài ôn điểm yếu ({w.total} câu)</Button></div>
+        onClick={() => start({ mode: 'practice', track, weak_points: true })}>Làm bài ôn điểm yếu ({w.total} câu)</Button></div>
     </Panel>)
 }
 
 // ------------------------------------------------------------------ home
 function ExamHome() {
+  const [jaLevel] = useJaLevel()
+  const track = jaTrack(jaLevel)
+  const jlptTimingLabel = jaLevel === 'N4' ? '25/55/35' : '20/40/30'
   const [ov, setOv] = useState<ExamOverview | null>(null)
   const [hist, setHist] = useState<AttemptSummary[]>([])
   const [err, setErr] = useState<unknown>(null)
   const [busy, setBusy] = useState(false)
   const [f, setF] = useState<AttemptStart>({ mode: 'practice', source: 'all', limit: 20, timing: 'none' })
   useEffect(() => {
-    api.exams().then(setOv).catch(setErr)
-    api.attempts().then(setHist).catch(setErr)
-  }, [])
+    setOv(null)
+    api.exams(track).then(setOv).catch(setErr)
+    api.attempts(track).then(setHist).catch(setErr)
+  }, [track])
 
   const start = async (body: AttemptStart) => {
     setBusy(true)
-    try { setHashId((await api.startAttempt(body)).attempt_id) } catch (e) { setErr(e) } finally { setBusy(false) }
+    try { setHashId((await api.startAttempt({ track, ...body })).attempt_id) } catch (e) { setErr(e) } finally { setBusy(false) }
   }
   if (!ov) return err ? <ErrorBox error={err} /> : <Loading />
 
@@ -102,12 +112,12 @@ function ExamHome() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-xl font-semibold">Thi thử · Luyện đề</h1>
+        <h1 className="text-xl font-semibold">Thi thử · Luyện đề ({jaLevel})</h1>
         <p className="text-sm text-slate-500">Chế độ thi ẩn đáp án đến khi nộp bài. Chế độ luyện tập chấm và giải thích ngay sau mỗi câu.</p>
       </div>
       {err != null && <ErrorBox error={err} />}
 
-      <WeakPanel busy={busy} start={start} />
+      <WeakPanel busy={busy} start={start} track={track} />
 
       {ov.sets.length > 0 && (
         <Panel title="Bộ ôn ngữ pháp đã soạn (AI_GENERATED · 2 AI giải mù khớp đáp án)">
@@ -134,8 +144,8 @@ function ExamHome() {
             </div>
             <div className="flex flex-wrap gap-2">
               <Button kind="primary" disabled={busy} onClick={() => start({ mode: 'exam', exam_id: e.exam_id, timing: 'original' })}>Thi (giữ nguyên đề gốc)</Button>
-              <Button disabled={busy} title="Áp thời gian JLPT N5 hiện hành khi làm bài; không sửa thông tin của đề gốc"
-                onClick={() => start({ mode: 'exam', exam_id: e.exam_id, timing: 'current' })}>Thi tính giờ 20/40/30 phút</Button>
+              <Button disabled={busy} title={`Áp thời gian JLPT ${jaLevel} hiện hành khi làm bài; không sửa thông tin của đề gốc`}
+                onClick={() => start({ mode: 'exam', exam_id: e.exam_id, timing: 'current' })}>Thi tính giờ {jlptTimingLabel} phút</Button>
               <Button disabled={busy} onClick={() => start({ mode: 'practice', exam_id: e.exam_id })}>Luyện tập</Button>
             </div>
           </div>
@@ -147,7 +157,7 @@ function ExamHome() {
           <Field label="Phần">
             <select value={f.section ?? ''} onChange={e => setF({ ...f, section: (e.target.value || undefined) as Section | undefined, mondai_type: undefined })} className={INPUT}>
               <option value="">Tất cả</option>
-              {Object.entries(SECTION_LABEL).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+              {JA_SECTIONS.map(([k, v]) => <option key={k} value={k}>{v}</option>)}
             </select>
           </Field>
           <Field label="Dạng câu">
@@ -179,7 +189,7 @@ function ExamHome() {
               <select disabled={f.mode === 'practice'} value={f.mode === 'practice' ? 'none' : f.timing}
                 onChange={e => setF({ ...f, timing: e.target.value as AttemptStart['timing'] })} className={INPUT}>
                 <option value="none">Không giới hạn</option>
-                <option value="current">Theo JLPT (20/40/30 phút mỗi phần)</option>
+                <option value="current">Theo JLPT ({jlptTimingLabel} phút mỗi phần)</option>
                 <option value="custom">Tự đặt (phút)</option>
               </select>
               {f.mode === 'exam' && f.timing === 'custom' &&
@@ -408,6 +418,33 @@ function QuestionCard({ q, a, pos, onChoose, onFlag, practice, review }: {
   useEffect(() => { if (audio.current) audio.current.playbackRate = rate }, [rate])
   const { audio_start: from, audio_end: to } = q.extra
   const stopAt = useRef<number | null>(null)
+  const [ttsRate, setTtsRate] = useState(0.95)
+  const [ttsBusy, setTtsBusy] = useState(false)
+  const [ttsErr, setTtsErr] = useState<string | null>(null)
+  useEffect(() => {
+    return () => { try { if (typeof speechSynthesis !== 'undefined') speechSynthesis.cancel() } catch { /* ignore */ } }
+  }, [q.question_id])
+  const playTts = async () => {
+    setTtsErr(null); setTtsBusy(true)
+    try {
+      const r = await api.enTts(q.question_id)
+      if (typeof speechSynthesis === 'undefined') throw new Error('Trình duyệt không hỗ trợ Web Speech TTS')
+      speechSynthesis.cancel()
+      const u = new SpeechSynthesisUtterance(r.text)
+      u.lang = r.lang || 'en-US'
+      u.rate = ttsRate
+      u.onend = () => setTtsBusy(false)
+      u.onerror = () => setTtsBusy(false)
+      speechSynthesis.speak(u)
+    } catch (e) {
+      setTtsBusy(false)
+      setTtsErr(e instanceof Error ? e.message : String(e))
+    }
+  }
+  const stopTts = () => {
+    try { speechSynthesis.cancel() } catch { /* ignore */ }
+    setTtsBusy(false)
+  }
   const playClip = () => {
     const el = audio.current
     if (!el || from == null) return
@@ -420,7 +457,7 @@ function QuestionCard({ q, a, pos, onChoose, onFlag, practice, review }: {
     <section className="space-y-3 rounded-xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900" aria-label={`Câu ${pos}`}>
       <div className="flex flex-wrap items-center gap-1.5 text-xs">
         <Tag tone="indigo">Câu {pos}</Tag>
-        <Tag>{SECTION_LABEL[q.section] ?? q.section}{q.mondai_no ? ` · もんだい${q.mondai_no}` : ''}</Tag>
+        <Tag>{a.track === 'VSTEP_B1' && q.section === 'listening' ? 'Listening (Nghe)' : (SECTION_LABEL[q.section] ?? q.section)}{q.mondai_no ? (a.track === 'VSTEP_B1' ? ` · Part ${q.mondai_no}` : ` · もんだい${q.mondai_no}`) : ''}</Tag>
         {q.mondai_type && <Tag>{MONDAI_LABEL[q.mondai_type] ?? q.mondai_type}</Tag>}
         <SourceTag s={q.source} />
         {q.extra.task_id && <Tag>Task {q.extra.task_id}</Tag>}
@@ -435,6 +472,35 @@ function QuestionCard({ q, a, pos, onChoose, onFlag, practice, review }: {
       </div>
       {q.instruction && <p className="jp text-sm text-slate-600 dark:text-slate-300">{q.instruction}</p>}
 
+      {q.extra.has_tts && !q.audio_asset_id && (
+        <div className="rounded-lg border border-indigo-200 bg-indigo-50/50 p-2.5 dark:border-indigo-900 dark:bg-indigo-950/30">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div className="flex flex-wrap items-center gap-2">
+              <button type="button" onClick={playTts}
+                className="rounded-md bg-indigo-600 px-3 py-1.5 font-medium text-white hover:bg-indigo-500">
+                {ttsBusy ? '🔊 Đang đọc TTS… (Phát lại)' : '▶ Nghe đoạn hội thoại / bài nói (TTS — giọng máy)'}
+              </button>
+              {ttsBusy && (
+                <button type="button" onClick={stopTts}
+                  className="rounded-md border border-slate-300 bg-white px-2.5 py-1.5 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800">
+                  ⏹ Dừng
+                </button>
+              )}
+              <Tag tone="amber">TTS · giọng máy trình duyệt (không phải audio phòng thi)</Tag>
+            </div>
+            <label className="flex items-center gap-1 text-slate-500">
+              Tốc độ
+              <select value={ttsRate} onChange={e => setTtsRate(Number(e.target.value))}
+                className="rounded border border-slate-300 bg-white px-1.5 py-0.5 dark:border-slate-700 dark:bg-slate-800">
+                <option value={0.85}>0.85×</option>
+                <option value={0.95}>0.95×</option>
+                <option value={1.05}>1.05×</option>
+              </select>
+            </label>
+          </div>
+          {ttsErr && <p className="mt-1 text-xs text-rose-600">{ttsErr}</p>}
+        </div>
+      )}
       {q.audio_asset_id && (
         <div className="rounded-lg bg-slate-50 p-2 dark:bg-slate-800/60">
           <div className="mb-1 flex items-center justify-between text-xs text-slate-500">
@@ -560,10 +626,12 @@ function Result({ a, goBack, backLabel, openId }: { a: Attempt; goBack: () => vo
         </div>
         <div className="mt-4 grid gap-4 md:grid-cols-2">
           <BucketTable title="Theo phần" rows={Object.entries(r.by_section).map(([k, b]) => [SECTION_LABEL[k] ?? k, b])} />
-          <BucketTable title={a.track === 'AWS_DVA_C03' ? 'Theo Task' : 'Theo dạng câu (Mondai)'}
+          <BucketTable title={a.track === 'AWS_DVA_C03' ? 'Theo Task' : a.track === 'VSTEP_B1' ? 'Theo Part' : 'Theo dạng câu (Mondai)'}
             rows={r.by_mondai.map(b => [a.track === 'AWS_DVA_C03'
               ? `Task ${b.mondai_type ?? '?'}`
-              : `もんだい${b.mondai_no ?? '?'} · ${MONDAI_LABEL[b.mondai_type ?? ''] ?? b.mondai_type ?? ''}`, b])} />
+              : a.track === 'VSTEP_B1'
+                ? `${b.section === 'listening' ? 'Listening' : 'Reading'} · Part ${b.mondai_no ?? '?'}`
+                : `もんだい${b.mondai_no ?? '?'} · ${MONDAI_LABEL[b.mondai_type ?? ''] ?? b.mondai_type ?? ''}`, b])} />
         </div>
         <div className="mt-3 flex flex-wrap gap-4 text-sm">
           {(r.listening_accuracy != null || a.track.startsWith('JLPT_')) && (

@@ -34,8 +34,7 @@ PROFILES: dict[str, dict] = {
             {"key": "listening", "name": "聴解", "minutes": 35},
         ],
         "lessons": [26, 51],                   # Minna 26–50; 51 = "N4 bổ sung"
-        "notes": ["Thời gian từng phần lấy từ thông báo kỳ thi 12/2026 của JEES. Mốc đỗ 90/180 (sàn 38/19) chưa mở "
-                  "được trang jlpt.jp (đang bảo trì ngày 07/12/2026); kiểm tra lại."],
+        "notes": ["Thời gian 25/55/35 phút theo thông báo JEES 2026-2; ngưỡng đỗ 90/180 (sàn 38/120, 19/60) đối chiếu lại ngày 07/12/2026."],
         "readiness": {
             "kind": "jlpt", "total": 180, "pass_total": 90,
             "parts": [{"key": "language_knowledge_reading", "sections": ["vocabulary", "grammar_reading"],

@@ -17,10 +17,24 @@ from ..validation.kana import KANA_RE, KANJI_RE, kata_to_hira, romaji_matches, t
 
 NORM = ROOT / "data" / "normalized"
 SUPPLEMENT = NORM / "supplements" / "vocabulary_supplement.json"
+VOCAB_N4 = NORM / "supplements" / "vocabulary_n4.json"
 GRAMMAR = NORM / "grammar" / "grammar.json"
+GRAMMAR_N4 = NORM / "grammar" / "grammar_n4.json"
 KANJI = NORM / "kanji" / "kanji_n5.json"
+KANJI_N4 = NORM / "kanji" / "kanji_n4.json"
 JLPT_LIST = ROOT / "data" / "reference" / "jlpt_n5_words.csv"
 USER_OWNED = ("user", "pending_user")
+
+N4_SOURCE_ID = "SRC_N4_MINNA_AI"
+N4_SOURCE = {
+    "source_id": N4_SOURCE_ID, "source_type": "curated_json",
+    "name": "JLPT N4 — Minna no Nihongo II (bài 26–50) + đối chiếu JMdict/KANJIDIC2",
+    "url": "https://www.jlpt.jp/e/guideline/testsections.html",
+    "location": "data/normalized/supplements/vocabulary_n4.json",
+    "reliability": "AI_GENERATED",
+    "purpose": "Từ vựng, ngữ pháp, kanji N4 (bài 26–50) đối chiếu JMdict/KANJIDIC2",
+    "level": "N4", "access_status": "local", "processing_status": "verified",
+}
 
 REF_SOURCES = [
     {"source_id": "SRC_REF_JLPT_N5", "source_type": "csv", "name": "JLPT N5 word list (tanos.co.uk via elzup/jlpt-word-list)",
@@ -47,13 +61,15 @@ def _load(path: Path):
 
 
 # ------------------------------------------------------------------ vocabulary supplement
-def import_supplement(conn, path: Path = SUPPLEMENT) -> dict:
+def import_supplement(conn, path: Path = SUPPLEMENT, level: str = "N5") -> dict:
     """Entries: {key, origin, source_id, raw: {...}, raw_locator, word, reading, romaji, han_viet, meaning_vi,
     part_of_speech, lesson_number, deck, example_jp, example_romaji, example_vi, audited}"""
     data = _load(path)
     if not data:
         return {"added": 0}
     register_reference_sources(conn)
+    if level == "N4":
+        repo.upsert_source(conn, N4_SOURCE)
     stats = {"added": 0, "existing": 0, "updated": 0, "excluded": 0}
     fields = ("word", "reading", "romaji", "han_viet", "meaning_vi", "part_of_speech", "lesson_number", "deck",
               "example_jp", "example_romaji", "example_vi")
@@ -63,8 +79,9 @@ def import_supplement(conn, path: Path = SUPPLEMENT) -> dict:
         raw_id = repo.insert_raw(conn, e["source_id"], e["raw_locator"], raw_content, method)
         row = conn.execute("SELECT * FROM vocabulary WHERE raw_ids = ?", (f"[{raw_id}]",)).fetchone()
         if row is None and not e.get("excluded") and not e.get("separate_sense"):
-            dup = conn.execute("SELECT id FROM vocabulary WHERE word=? AND reading=?", (e["word"], e["reading"])).fetchone()
-            if dup:                                    # same word already present (e.g. from the user's CSV)
+            dup = conn.execute("SELECT id FROM vocabulary WHERE word=? AND reading=? AND level=?",
+                               (e["word"], e["reading"], level)).fetchone()
+            if dup:                                    # same word already present at this level
                 stats["existing"] += 1
                 continue
         if row is not None:
@@ -96,11 +113,11 @@ def import_supplement(conn, path: Path = SUPPLEMENT) -> dict:
         vid = repo.next_vocab_id(conn)
         conn.execute(
             "INSERT INTO vocabulary (id, word, reading, romaji, han_viet, meaning_vi, part_of_speech, lesson_number, "
-            "deck, topic, example_jp, example_romaji, example_vi, source_ids, raw_ids, updated_at) "
-            "VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+            "deck, topic, example_jp, example_romaji, example_vi, level, source_ids, raw_ids, updated_at) "
+            "VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
             (vid, e["word"], e["reading"], e.get("romaji"), e.get("han_viet") or None, e["meaning_vi"],
              e.get("part_of_speech"), e.get("lesson_number"), e["deck"], json.dumps(e.get("topic", []), ensure_ascii=False),
-             e.get("example_jp"), e.get("example_romaji"), e.get("example_vi"),
+             e.get("example_jp"), e.get("example_romaji"), e.get("example_vi"), level,
              json.dumps([e["source_id"]]), json.dumps([raw_id]), repo.iso()))
         repo.log_action(conn, "vocabulary", vid, "supplement_add", e.get("reason_vi"), None,
                         {"origin": e["origin"], "basis": e.get("basis")})
@@ -154,7 +171,7 @@ def check_grammar(g: dict) -> list:
     return issues
 
 
-def import_grammar(conn, path: Path = GRAMMAR) -> dict:
+def import_grammar(conn, path: Path = GRAMMAR, level: str = "N5") -> dict:
     data = _load(path)
     if not data:
         return {"grammar": 0}
@@ -170,13 +187,14 @@ def import_grammar(conn, path: Path = GRAMMAR) -> dict:
         repo.replace_issues(conn, "grammar", g["id"], issues)
         blocking = any(sev in ("error", "warning") for _, sev, _, _ in issues)
         status, by = ("verified", "ai") if g.get("audited") and not blocking else ("needs_review", None)
-        sources = (["SRC_LOCAL_GRAMMAR_DOCX", "SRC_GDOC_001"] if g["origin"] in ("handbook", "handbook+ai") else [])
+        sources = (["SRC_LOCAL_GRAMMAR_DOCX", "SRC_GDOC_001"] if g["origin"] in ("handbook", "handbook+ai")
+                   else [N4_SOURCE_ID] if level == "N4" else [])
         conn.execute(
             "INSERT OR REPLACE INTO grammar (id, pattern, lesson_number, grammar_name_vi, meaning_vi, formation, "
             "explanation_vi, data_json, origin, level, source_ids, verification_status, verified_by) "
             "VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)",
             (g["id"], g["pattern"], g.get("lesson_number"), g.get("grammar_name_vi"), g["meaning_vi"], g["formation"],
-             g.get("explanation_vi"), json.dumps(rec["data"], ensure_ascii=False), g["origin"], "N5",
+             g.get("explanation_vi"), json.dumps(rec["data"], ensure_ascii=False), g["origin"], level,
              json.dumps(sources), status, by))
         stats["grammar"] += 1
         stats["verified"] += status == "verified"
@@ -214,14 +232,16 @@ def check_kanji(k: dict) -> list:
     return issues
 
 
-def import_kanji(conn, path: Path = KANJI) -> dict:
+def import_kanji(conn, path: Path = KANJI, level: str = "N5") -> dict:
     data = _load(path)
     if not data:
         return {"kanji": 0}
     register_reference_sources(conn)
     stats = {"kanji": 0, "verified": 0}
+    sources = (["SRC_REF_KANJIDIC2", N4_SOURCE_ID] if level == "N4"
+               else ["SRC_REF_KANJIDIC2", "SRC_DRIVE_120_KANJI_CO_BAN_SO_CAP"])
     for i, k in enumerate(data["entries"], 1):
-        kid = f"KAN_{i:06d}"
+        kid = k.get("id") or f"KAN_{i:06d}"
         cur = conn.execute("SELECT verified_by FROM kanji WHERE id=?", (kid,)).fetchone()
         if cur and cur["verified_by"] in USER_OWNED:
             continue
@@ -234,8 +254,8 @@ def import_kanji(conn, path: Path = KANJI) -> dict:
             "level, source_ids, verification_status, verified_by) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
             (kid, k["kanji"], k["han_viet"], k["meaning_vi"], json.dumps(k["onyomi"], ensure_ascii=False),
              json.dumps(k["kunyomi"], ensure_ascii=False), k.get("stroke_count"),
-             json.dumps(k["example_words"], ensure_ascii=False), "N5",
-             json.dumps(["SRC_REF_KANJIDIC2", "SRC_DRIVE_120_KANJI_CO_BAN_SO_CAP"]), status, by))
+             json.dumps(k["example_words"], ensure_ascii=False), level,
+             json.dumps(sources), status, by))
         stats["kanji"] += 1
         stats["verified"] += status == "verified"
     return stats
@@ -526,19 +546,22 @@ def is_word(text: str) -> bool:
     return bool(ref.lookup(text) or ref.masu_candidates(text))
 
 
-def import_generated_questions(conn) -> dict:
-    """Rebuild the rule-based question bank from verified vocabulary and verified N5 kanji. Stable ids; questions that
-    can no longer be generated become 'rejected' (attempt history may reference them), never deleted."""
+def import_generated_questions(conn, level: str = "N5", track: str = "JLPT_N5", exam_id: str = GEN_EXAM) -> dict:
+    """Rebuild the rule-based question bank from verified vocabulary and verified kanji of the target level
+    (N4 uses N5 ∪ N4 kanji). Stable ids; retired questions become 'rejected', never deleted."""
     from ..learning import question_gen
     if not ref.available():
         return {"generated": 0, "note": "reference dictionary missing (run build-reference)"}
     vocab = repo.rows(conn.execute("SELECT id, word, reading, meaning_vi, lesson_number, example_jp FROM vocabulary "
-                                   "WHERE verification_status='verified' AND archived=0"))
-    kanji = repo.rows(conn.execute("SELECT kanji, han_viet, onyomi, kunyomi FROM kanji WHERE verification_status='verified'"))
+                                   "WHERE verification_status='verified' AND archived=0 AND level=?", (level,)))
+    kanji_levels = ("N5", "N4") if level == "N4" else (level,)
+    kanji = repo.rows(conn.execute(
+        f"SELECT kanji, han_viet, onyomi, kunyomi FROM kanji WHERE verification_status='verified' "
+        f"AND level IN ({','.join('?' * len(kanji_levels))})", kanji_levels))
     pool = {k["kanji"]: question_gen.kanji_reading_set(json.loads(k["onyomi"]), json.loads(k["kunyomi"])) for k in kanji}
     db, cache = ref._db(), {}
 
-    def readings_of(ch: str) -> set[str]:          # KANJIDIC2 readings of any kanji (N5 or not)
+    def readings_of(ch: str) -> set[str]:          # KANJIDIC2 readings of any kanji
         if ch not in cache:
             row = db.execute("SELECT onyomi, kunyomi FROM kd WHERE kanji=?", (ch,)).fetchone()
             cache[ch] = question_gen.kanji_reading_set(json.loads(row[0]), json.loads(row[1])) if row else set()
@@ -546,11 +569,11 @@ def import_generated_questions(conn) -> dict:
     qs = question_gen.make_questions(vocab, valid_readings, readings_of, pool, is_word,
                                      {k["kanji"]: k["han_viet"] for k in kanji})
     conn.execute("INSERT OR REPLACE INTO exams (exam_id, title, level, exam_type, source_type, is_official, "
-                 "duration_minutes, data_json, source_ids, verification_status) VALUES (?,?,?,?,?,?,?,?,?,?)",
-                 (GEN_EXAM, "Ngân hàng câu luyện tập sinh tự động (AI_GENERATED)", "N5", "question_bank",
+                 "duration_minutes, data_json, source_ids, track, verification_status) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+                 (exam_id, f"Ngân hàng câu luyện tập {level} sinh tự động (AI_GENERATED)", level, "question_bank",
                   "AI_GENERATED", 0, None, json.dumps({"generator": "hub.learning.question_gen", "note":
                   "Sinh bằng luật từ từ vựng/kanji đã verified; không phải câu hỏi JLPT chính thức."}, ensure_ascii=False),
-                  json.dumps(["SRC_REF_JMDICT", "SRC_REF_KANJIDIC2"]), "verified"))
+                  json.dumps(["SRC_REF_JMDICT", "SRC_REF_KANJIDIC2"]), track, "verified"))
     for q in qs:
         extra = {k: q[k] for k in ("target", "target_entity", "option_explanations", "lesson_number")}
         extra["generator"] = "rule:" + q["mondai_type"]
@@ -559,14 +582,14 @@ def import_generated_questions(conn) -> dict:
             "question_text, instruction, options, correct_answer, answer_type, extra_json, explanation_vi, "
             "explanation_origin, level, source_ids, extraction_method, verification_status, verified_by) "
             "VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
-            (q["question_id"], GEN_EXAM, q["section"], q["section_id"], q["mondai_no"], q["mondai_type"], None,
+            (q["question_id"], exam_id, q["section"], q["section_id"], q["mondai_no"], q["mondai_type"], None,
              q["question_text"], GEN_INSTRUCTION[q["mondai_no"]], json.dumps(q["options"], ensure_ascii=False),
              json.dumps(q["correct_answer"]), "single_choice", json.dumps(extra, ensure_ascii=False),
-             q["explanation_vi"], "AI_GENERATED", "N5", json.dumps(["SRC_REF_JMDICT", "SRC_REF_KANJIDIC2"]),
+             q["explanation_vi"], "AI_GENERATED", level, json.dumps(["SRC_REF_JMDICT", "SRC_REF_KANJIDIC2"]),
              "rule_generated", "verified", "generator"))
     ids = [q["question_id"] for q in qs]
     conn.execute(f"UPDATE questions SET verification_status='rejected' WHERE exam_id=? "
-                 f"AND question_id NOT IN ({','.join('?' * len(ids))})", [GEN_EXAM, *ids])
+                 f"AND question_id NOT IN ({','.join('?' * len(ids)) or 'NULL'})", [exam_id, *ids])
     return {"generated": len(qs), "kanji_reading": sum(q["mondai_no"] == 1 for q in qs),
             "orthography": sum(q["mondai_no"] == 2 for q in qs)}
 
@@ -634,15 +657,18 @@ def check_grammar_question(q: dict, verified_grammar: set[str], n5_kanji: set[st
     return issues
 
 
-def _bank_exam(conn, exam_id: str, title: str, note: str, exam_type: str = "question_bank") -> None:
+def _bank_exam(conn, exam_id: str, title: str, note: str, exam_type: str = "question_bank",
+               level: str = "N5", track: str = "JLPT_N5") -> None:
+    sources = [N4_SOURCE_ID] if level == "N4" else ["SRC_LOCAL_GRAMMAR_DOCX"]
     conn.execute("INSERT OR REPLACE INTO exams (exam_id, title, level, exam_type, source_type, is_official, "
-                 "duration_minutes, data_json, source_ids, verification_status) VALUES (?,?,?,?,?,?,?,?,?,?)",
-                 (exam_id, title, "N5", exam_type, "AI_GENERATED", 0, None,
-                  json.dumps({"note": note}, ensure_ascii=False), json.dumps(["SRC_LOCAL_GRAMMAR_DOCX"]), "verified"))
+                 "duration_minutes, data_json, source_ids, track, verification_status) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+                 (exam_id, title, level, exam_type, "AI_GENERATED", 0, None,
+                  json.dumps({"note": note}, ensure_ascii=False), json.dumps(sources), track, "verified"))
 
 
 def _upsert_bank_question(conn, exam_id: str, q: dict, issues: list, review: dict, *, mondai_no, instruction,
-                          extra: dict, answer_type: str = "single_choice", number=None, passage_id=None) -> str:
+                          extra: dict, answer_type: str = "single_choice", number=None, passage_id=None,
+                          level: str = "N5") -> str:
     """Store one agent-authored question. Verified only when audited, no blocking rule issue and both blind AI solvers
     picked the authored answer (ADR-020); a person's decision is kept. Returns the status."""
     from ..learning import exam as examlib
@@ -658,6 +684,7 @@ def _upsert_bank_question(conn, exam_id: str, q: dict, issues: list, review: dic
     cur = conn.execute("SELECT verification_status, verified_by FROM questions WHERE question_id=?", (qid,)).fetchone()
     if cur and cur["verified_by"] in USER_OWNED:
         status, by = cur["verification_status"], cur["verified_by"]
+    sources = [N4_SOURCE_ID] if level == "N4" else ["SRC_LOCAL_GRAMMAR_DOCX"]
     conn.execute(
         "INSERT OR REPLACE INTO questions (question_id, exam_id, section, section_id, mondai_no, mondai_type, number, "
         "passage_id, question_text, instruction, options, correct_answer, answer_type, extra_json, explanation_vi, "
@@ -667,7 +694,7 @@ def _upsert_bank_question(conn, exam_id: str, q: dict, issues: list, review: dic
          q["question_text"], instruction,
          json.dumps([{"option_id": str(i), "text": t} for i, t in enumerate(q["options"], 1)], ensure_ascii=False),
          json.dumps([str(q["answer"])]), answer_type, json.dumps(extra, ensure_ascii=False), q.get("explanation_vi"),
-         "AI_GENERATED", "N5", json.dumps(["SRC_LOCAL_GRAMMAR_DOCX"]), "agent_authored", status, by,
+         "AI_GENERATED", level, json.dumps(sources), "agent_authored", status, by,
          json.dumps(q["review_log"], ensure_ascii=False) if q.get("review_log") else None))
     if status == "verified":
         conn.execute("UPDATE validation_issues SET resolved=1 WHERE entity_type='question' AND entity_id=?", (qid,))
@@ -684,31 +711,35 @@ def _past_keys(conn, sql: str) -> set[str]:
 
 
 def import_grammar_questions(conn, path: Path = GRAMMAR_Q, review_path: Path = GRAMMAR_Q_REVIEW,
-                             sets_dir: Path | None = GQ_SETS) -> dict:
+                             sets_dir: Path | None = GQ_SETS, level: str = "N5", track: str = "JLPT_N5",
+                             exam_id: str = GQ_EXAM) -> dict:
     """Agent-authored 文の文法1/2 practice questions (ADR-020). Questions that are excluded or gone become 'rejected'
     (attempt history may reference them), never deleted."""
     data = _load(path)
     if not data:
         return {"grammar_questions": 0}
     review = _load(review_path) or {}
-    grammar = {r[0]: r[1] for r in conn.execute("SELECT id, pattern FROM grammar WHERE verification_status='verified'")}
-    n5_kanji = {r[0] for r in conn.execute("SELECT kanji FROM kanji WHERE verification_status='verified'")}
+    grammar = {r[0]: r[1] for r in conn.execute("SELECT id, pattern FROM grammar WHERE verification_status='verified' AND level=?", (level,))}
+    kanji_levels = ("N5", "N4") if level == "N4" else (level,)
+    allowed_kanji = {r[0] for r in conn.execute(
+        f"SELECT kanji FROM kanji WHERE verification_status='verified' AND level IN ({','.join('?' * len(kanji_levels))})",
+        kanji_levels)}
     past_keys = _past_keys(conn, "SELECT q.question_text FROM questions q JOIN exams e USING (exam_id) "
                                  "WHERE e.exam_type IN ('past_exam','official_sample') AND q.question_text IS NOT NULL")
-    _bank_exam(conn, GQ_EXAM, "Ngân hàng câu ngữ pháp do AI soạn (AI_GENERATED)",
-               "Câu 文の文法1/2 do agent soạn từ các điểm ngữ pháp đã verified; 2 AI giải mù độc lập (ADR-020). "
-               "Không phải câu hỏi JLPT chính thức.")
-    stats = _import_gq_entries(conn, GQ_EXAM, data["entries"], review, grammar, n5_kanji, past_keys)
-    for f in sorted(sets_dir.glob("*.json")) if sets_dir else []:   # study sets: same rules, own exam row
+    _bank_exam(conn, exam_id, f"Ngân hàng câu ngữ pháp {level} do AI soạn (AI_GENERATED)",
+               f"Câu 文の文法1/2 {level} do agent soạn từ các điểm ngữ pháp đã verified; 2 AI giải mù độc lập. "
+               "Không phải câu hỏi JLPT chính thức.", level=level, track=track)
+    stats = _import_gq_entries(conn, exam_id, data["entries"], review, grammar, allowed_kanji, past_keys, level=level)
+    for f in sorted(sets_dir.glob("*.json")) if sets_dir and sets_dir.exists() else []:   # study sets: same rules
         s = json.loads(f.read_text(encoding="utf-8"))
-        _bank_exam(conn, s["exam_id"], s["title"], s["note"], exam_type="study_set")
-        for k, v in _import_gq_entries(conn, s["exam_id"], s["entries"], review, grammar, n5_kanji, past_keys).items():
+        _bank_exam(conn, s["exam_id"], s["title"], s["note"], exam_type="study_set", level=level, track=track)
+        for k, v in _import_gq_entries(conn, s["exam_id"], s["entries"], review, grammar, allowed_kanji, past_keys, level=level).items():
             stats[k] += v
     return stats
 
 
 def _import_gq_entries(conn, exam_id: str, entries: list, review: dict, grammar: dict, n5_kanji: set,
-                       past_keys: set) -> dict:
+                       past_keys: set, level: str = "N5") -> dict:
     stats, live = {"grammar_questions": 0, "verified": 0, "needs_review": 0}, []
     for q in entries:
         if q.get("excluded"):
@@ -722,7 +753,8 @@ def _import_gq_entries(conn, exam_id: str, entries: list, review: dict, grammar:
         status = _upsert_bank_question(
             conn, exam_id, q, check_grammar_question(q, set(grammar), n5_kanji, past_keys), review,
             mondai_no=mondai_no, instruction=instruction, extra=extra,
-            answer_type="sentence_ordering" if q["mondai_type"] == "sentence_composition" else "single_choice")
+            answer_type="sentence_ordering" if q["mondai_type"] == "sentence_composition" else "single_choice",
+            level=level)
         stats["grammar_questions"] += 1
         stats["verified" if status == "verified" else "needs_review"] += 1
     _reject_gone(conn, exam_id, live)
@@ -778,29 +810,33 @@ def check_reading_group(p: dict, verified_grammar: set[str], n5_kanji: set[str],
     return out
 
 
-def import_reading_questions(conn, path: Path = READING_Q, review_path: Path = READING_Q_REVIEW) -> dict:
+def import_reading_questions(conn, path: Path = READING_Q, review_path: Path = READING_Q_REVIEW,
+                             level: str = "N5", track: str = "JLPT_N5", exam_id: str = RQ_EXAM) -> dict:
     """Agent-authored 文章の文法 (mondai 3) and 読解 (mondai 4–6) practice passages, same rules as ADR-020 (ADR-026).
     Each entry is one passage; its questions share passage_id and are numbered 1..n inside it."""
     data = _load(path)
     if not data:
         return {"reading_questions": 0}
     review = _load(review_path) or {}
-    grammar = {r[0]: r[1] for r in conn.execute("SELECT id, pattern FROM grammar WHERE verification_status='verified'")}
-    n5_kanji = {r[0] for r in conn.execute("SELECT kanji FROM kanji WHERE verification_status='verified'")}
+    grammar = {r[0]: r[1] for r in conn.execute("SELECT id, pattern FROM grammar WHERE verification_status='verified' AND level=?", (level,))}
+    kanji_levels = ("N5", "N4") if level == "N4" else (level,)
+    allowed_kanji = {r[0] for r in conn.execute(
+        f"SELECT kanji FROM kanji WHERE verification_status='verified' AND level IN ({','.join('?' * len(kanji_levels))})",
+        kanji_levels)}
     past_keys = _past_keys(conn, "SELECT p.text FROM passages p JOIN exams e USING (exam_id) "
                                  "WHERE e.exam_type IN ('past_exam','official_sample')")
-    _bank_exam(conn, RQ_EXAM, "Ngân hàng bài đọc do AI soạn (AI_GENERATED)",
-               "Bài 文章の文法 và 読解 do agent soạn từ từ vựng/ngữ pháp/kanji N5 đã verified; 2 AI giải mù độc lập "
-               "(ADR-026). Không phải câu hỏi JLPT chính thức.")
+    _bank_exam(conn, exam_id, f"Ngân hàng bài đọc {level} do AI soạn (AI_GENERATED)",
+               f"Bài 文章の文法 và 読解 {level} do agent soạn từ từ vựng/ngữ pháp/kanji đã verified; 2 AI giải mù độc lập "
+               "(ADR-026). Không phải câu hỏi JLPT chính thức.", level=level, track=track)
     stats, live = {"reading_questions": 0, "passages": 0, "verified": 0, "needs_review": 0}, []
     for p in data["entries"]:
         if p.get("excluded"):
             continue
         mondai_no, instruction = RQ_MONDAI.get(p["mondai_type"], (None, None))
         conn.execute("INSERT OR REPLACE INTO passages (passage_id, exam_id, text, source_page, image_asset_id) "
-                     "VALUES (?,?,?,?,?)", (p["passage_id"], RQ_EXAM, p["text"], None, None))
+                     "VALUES (?,?,?,?,?)", (p["passage_id"], exam_id, p["text"], None, None))
         stats["passages"] += 1
-        checks = check_reading_group(p, set(grammar), n5_kanji, past_keys)
+        checks = check_reading_group(p, set(grammar), allowed_kanji, past_keys)
         for k, q in enumerate(p["questions"], 1):
             live.append(q["question_id"])
             q = {**q, "mondai_type": p["mondai_type"], "audited": p.get("audited"), "review_log": p.get("review_log")}
@@ -808,9 +844,89 @@ def import_reading_questions(conn, path: Path = READING_Q, review_path: Path = R
                      "passage_translation_vi": p.get("translation_vi")}
             if q.get("grammar_id"):
                 extra.update(grammar_id=q["grammar_id"], grammar_pattern=grammar.get(q["grammar_id"]))
-            status = _upsert_bank_question(conn, RQ_EXAM, q, checks[q["question_id"]], review, mondai_no=mondai_no,
-                                           instruction=instruction, extra=extra, number=k, passage_id=p["passage_id"])
+            status = _upsert_bank_question(conn, exam_id, q, checks[q["question_id"]], review, mondai_no=mondai_no,
+                                           instruction=instruction, extra=extra, number=k, passage_id=p["passage_id"],
+                                           level=level)
             stats["reading_questions"] += 1
             stats["verified" if status == "verified" else "needs_review"] += 1
-    _reject_gone(conn, RQ_EXAM, live)
+    _reject_gone(conn, exam_id, live)
     return stats
+
+
+# ------------------------------------------------------------------ JLPT N4 standalone check & import (ADR-039)
+GRAMMAR_N4_Q = NORM / "grammar_questions" / "n4" / "grammar_questions_n4.json"
+GRAMMAR_N4_Q_REVIEW = NORM / "ai_review" / "grammar_questions_n4_review.json"
+READING_N4_Q = NORM / "reading_questions" / "n4" / "reading_questions_n4.json"
+READING_N4_Q_REVIEW = NORM / "ai_review" / "reading_questions_n4_review.json"
+
+
+def check_n4(norm_dir: Path = NORM) -> dict:
+    """Pure/reference checks for N4 JSON files before importing into DB."""
+    out: dict = {"counts": {}, "errors": []}
+    k_data = _load(norm_dir / "kanji" / "kanji_n4.json") or {"entries": []}
+    v_data = _load(norm_dir / "supplements" / "vocabulary_n4.json") or {"entries": []}
+    g_data = _load(norm_dir / "grammar" / "grammar_n4.json") or {"entries": []}
+    gq_data = _load(norm_dir / "grammar_questions" / "n4" / "grammar_questions_n4.json") or {"entries": []}
+    rq_data = _load(norm_dir / "reading_questions" / "n4" / "reading_questions_n4.json") or {"entries": []}
+    out["counts"] = {
+        "kanji": len(k_data["entries"]),
+        "vocabulary": len([e for e in v_data["entries"] if not e.get("excluded")]),
+        "grammar": len(g_data["entries"]),
+        "grammar_questions": len([e for e in gq_data["entries"] if not e.get("excluded")]),
+        "reading_passages": len([e for e in rq_data["entries"] if not e.get("excluded")]),
+        "reading_questions": sum(len(e.get("questions") or []) for e in rq_data["entries"] if not e.get("excluded")),
+    }
+    for k in k_data["entries"]:
+        for c, sev, msg, _ in check_kanji(k):
+            if sev in ("error", "warning"):
+                out["errors"].append(f"{k.get('id') or k.get('kanji')} {c}: {msg}")
+    for g in g_data["entries"]:
+        rec = {"data": {fld: g.get(fld) for fld in ("examples",)}, **g}
+        for c, sev, msg, _ in check_grammar(rec):
+            if sev in ("error", "warning"):
+                out["errors"].append(f"{g.get('id')} {c}: {msg}")
+    n5_k = {k["kanji"] for k in (_load(norm_dir / "kanji" / "kanji_n5.json") or {"entries": []})["entries"]}
+    n4_k = {k["kanji"] for k in k_data["entries"]}
+    allowed_k = n5_k | n4_k
+    g_ids = {g["id"] for g in g_data["entries"] if g.get("audited")}
+    for q in gq_data["entries"]:
+        if q.get("excluded"):
+            continue
+        for c, sev, msg, _ in check_grammar_question(q, g_ids, allowed_k, set()):
+            if sev in ("error", "warning"):
+                out["errors"].append(f"{q.get('question_id')} {c}: {msg}")
+    for p in rq_data["entries"]:
+        if p.get("excluded"):
+            continue
+        for qid, iss in check_reading_group(p, g_ids, allowed_k, set()).items():
+            for c, sev, msg, _ in iss:
+                if sev in ("error", "warning"):
+                    out["errors"].append(f"{qid} {c}: {msg}")
+    return out
+
+
+def import_n4(conn, norm_dir: Path = NORM, review_dir: Path = NORM / "ai_review") -> dict:
+    """Import all JLPT N4 data safely without touching N5 records or requiring raw N5 files."""
+    from . import pipeline
+    repo.upsert_source(conn, N4_SOURCE)
+    register_reference_sources(conn)
+    kanji = import_kanji(conn, norm_dir / "kanji" / "kanji_n4.json", level="N4")
+    vocab_path = norm_dir / "supplements" / "vocabulary_n4.json"
+    vocab = import_supplement(conn, vocab_path, level="N4")
+    audited = supplement_audited(conn, vocab_path)
+    for vid in audited:
+        pipeline.revalidate_vocab(conn, vid, audited=audited)
+    grammar = import_grammar(conn, norm_dir / "grammar" / "grammar_n4.json", level="N4")
+    gen = import_generated_questions(conn, level="N4", track="JLPT_N4", exam_id="BANK_N4_GENERATED")
+    gq = import_grammar_questions(
+        conn, norm_dir / "grammar_questions" / "n4" / "grammar_questions_n4.json",
+        review_dir / "grammar_questions_n4_review.json", sets_dir=None,
+        level="N4", track="JLPT_N4", exam_id="BANK_N4_GRAMMAR_AI")
+    rq = import_reading_questions(
+        conn, norm_dir / "reading_questions" / "n4" / "reading_questions_n4.json",
+        review_dir / "reading_questions_n4_review.json",
+        level="N4", track="JLPT_N4", exam_id="BANK_N4_READING_AI")
+    srs_added = repo.ensure_cards(conn)
+    conn.commit()
+    return {"kanji": kanji, "vocab": vocab, "grammar": grammar, "generated_vocab": gen,
+            "grammar_questions": gq, "reading_questions": rq, "srs_added": srs_added}

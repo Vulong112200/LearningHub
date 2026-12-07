@@ -1,0 +1,422 @@
+[
+  {
+    "id": "AWS_C_1_3_001",
+    "task_id": "1.3",
+    "skill_id": "1.3.1",
+    "front": {
+      "en": "In Amazon S3 Lifecycle policies, what is the default minimum object size for Infrequent Access / Intelligent-Tiering transitions, how do you handle versioned buckets, and when should you choose S3 Intelligent-Tiering instead?",
+      "vi": "Trong Amazon S3 Lifecycle policy, kích thước object tối thiểu mặc định để chuyển sang tầng Infrequent Access / Intelligent-Tiering là bao nhiêu, xử lý bucket bật Versioning thế nào, và khi nào nên chọn S3 Intelligent-Tiering?"
+    },
+    "back": {
+      "en": "By default, objects smaller than 128 KB are not transitioned to IA or Intelligent-Tiering. In versioning-enabled buckets, Expiration only adds a delete marker to the current version, so configure NoncurrentVersionExpiration for old versions and AbortIncompleteMultipartUpload for abandoned uploads. Choose S3 Intelligent-Tiering when access patterns are unknown or changing to automatically move objects >128 KB (IA after 30 days, Archive Instant Access after 90 days) with no retrieval fees and no lifecycle rules to maintain.",
+      "vi": "Mặc định object nhỏ hơn 128 KB không được chuyển sang tầng IA hoặc Intelligent-Tiering. Với bucket bật Versioning, Expiration chỉ chèn delete marker lên phiên bản hiện tại, nên cần dùng NoncurrentVersionExpiration cho phiên bản cũ và AbortIncompleteMultipartUpload cho multipart upload bỏ dở. Chọn S3 Intelligent-Tiering khi mẫu truy cập không rõ hoặc thay đổi để tự động chuyển object >128 KB (IA sau 30 ngày, Archive Instant Access sau 90 ngày) mà không mất phí retrieval và không phải bảo trì rule."
+    },
+    "references": [
+      {
+        "title": "Transitioning objects using Amazon S3 Lifecycle",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-transition-general-considerations.html"
+      },
+      {
+        "title": "Expiring objects (Amazon S3 Lifecycle)",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-expire-general-considerations.html"
+      },
+      {
+        "title": "Managing storage costs with Amazon S3 Intelligent-Tiering",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/intelligent-tiering.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored from topics/1_3.json"
+      }
+    ]
+  },
+  {
+    "id": "AWS_C_1_3_002",
+    "task_id": "1.3",
+    "skill_id": "1.3.1",
+    "front": {
+      "en": "How must an Amazon DynamoDB TTL attribute be formatted, what are its WCU cost and deletion timeline, and how can expired items be archived to S3?",
+      "vi": "Thuộc tính Amazon DynamoDB TTL phải định dạng ra sao, chi phí WCU và thời gian xoá thế nào, và làm sao lưu trữ item hết hạn sang Amazon S3?"
+    },
+    "back": {
+      "en": "TTL requires a case-sensitive Number attribute holding a Unix epoch timestamp in seconds (timestamps >5 years in the past are ignored). It deletes items asynchronously at zero WCU cost, typically within 48 hours (apply a FilterExpression in queries if immediate expiration is required). TTL deletions emit DynamoDB Streams records with userIdentity.type \"Service\" and userIdentity.principalId \"dynamodb.amazonaws.com\", allowing a Lambda consumer to archive them to S3.",
+      "vi": "TTL yêu cầu thuộc tính kiểu Number (phân biệt hoa thường) chứa Unix epoch timestamp tính bằng giây (timestamp quá khứ >5 năm bị bỏ qua). TTL xoá bất đồng bộ không tốn WCU, thường trong vòng 48 giờ (dùng FilterExpression khi truy vấn nếu cần hết hạn tức thì). Thao tác xoá do TTL tạo bản ghi trong DynamoDB Streams với userIdentity.type \"Service\" và userIdentity.principalId \"dynamodb.amazonaws.com\" để Lambda lưu trữ sang S3."
+    },
+    "references": [
+      {
+        "title": "Expiring items by using DynamoDB Time to Live (TTL)",
+        "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/TTL.html"
+      },
+      {
+        "title": "DynamoDB Streams and Time to Live",
+        "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/time-to-live-ttl-streams.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored from topics/1_3.json"
+      }
+    ]
+  },
+  {
+    "id": "AWS_C_1_3_003",
+    "task_id": "1.3",
+    "skill_id": "1.3.1",
+    "front": {
+      "en": "What are the default and configurable retention periods for CloudWatch Logs, Amazon Kinesis Data Streams, and Amazon SQS?",
+      "vi": "Thời hạn lưu giữ (retention period) mặc định và cấu hình được của CloudWatch Logs, Amazon Kinesis Data Streams và Amazon SQS là bao nhiêu?"
+    },
+    "back": {
+      "en": "CloudWatch Logs: indefinite by default, configurable from 1 day to 10 years. Kinesis Data Streams: 24 hours by default, extendable up to 8,760 hours (365 days) via IncreaseStreamRetentionPeriod. Amazon SQS: 4 days by default, configurable from 60 seconds (1 minute) to 1,209,600 seconds (14 days).",
+      "vi": "CloudWatch Logs: mặc định vô thời hạn, cấu hình từ 1 ngày đến 10 năm. Kinesis Data Streams: mặc định 24 giờ, mở rộng tối đa 8.760 giờ (365 ngày) qua IncreaseStreamRetentionPeriod. Amazon SQS: mặc định 4 ngày, cấu hình từ 60 giây (1 phút) đến 1.209.600 giây (14 ngày)."
+    },
+    "references": [
+      {
+        "title": "CloudWatch Logs quotas",
+        "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/cloudwatch_logs_limits.html"
+      },
+      {
+        "title": "Changing the data retention period (Amazon Kinesis Data Streams)",
+        "url": "https://docs.aws.amazon.com/streams/latest/dev/kinesis-extended-retention.html"
+      },
+      {
+        "title": "Amazon SQS message quotas",
+        "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-message-quotas.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored from topics/1_3.json"
+      }
+    ]
+  },
+  {
+    "id": "AWS_C_1_3_004",
+    "task_id": "1.3",
+    "skill_id": "1.3.2",
+    "front": {
+      "en": "When should you choose Amazon RDS / Aurora vs. Amazon DynamoDB based on access patterns?",
+      "vi": "Khi nào nên chọn Amazon RDS / Aurora thay vì Amazon DynamoDB dựa trên mẫu truy cập (access pattern)?"
+    },
+    "back": {
+      "en": "Choose Amazon RDS/Aurora for structured relational datasets needing normalized schemas, foreign keys, complex multi-table SQL JOINs, ad-hoc queries, and strict multi-table ACID transactions. Choose Amazon DynamoDB for key-value or document workloads with known, predictable access patterns, consistent single-digit millisecond latency, and seamless horizontal scaling (no server-side JOINs).",
+      "vi": "Chọn Amazon RDS/Aurora cho dữ liệu quan hệ có cấu trúc cần schema chuẩn hoá, khoá ngoại, phép JOIN nhiều bảng phức tạp, truy vấn SQL tuỳ biến (ad-hoc) và giao dịch ACID chặt chẽ trên nhiều bảng. Chọn Amazon DynamoDB cho workload key-value hoặc document có mẫu truy cập biết trước, độ trễ ổn định mức một chữ số mili-giây và mở rộng ngang tự động (không hỗ trợ JOIN phía server)."
+    },
+    "references": [
+      {
+        "title": "Amazon RDS DB instances",
+        "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Overview.DBInstance.html"
+      },
+      {
+        "title": "Core components of Amazon DynamoDB",
+        "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.CoreComponents.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored from topics/1_3.json"
+      }
+    ]
+  },
+  {
+    "id": "AWS_C_1_3_005",
+    "task_id": "1.3",
+    "skill_id": "1.3.2",
+    "front": {
+      "en": "How do Amazon RDS Multi-AZ deployments and Read Replicas differ, and when should you place Amazon RDS Proxy in front of RDS/Aurora?",
+      "vi": "Amazon RDS Multi-AZ và Read Replica khác nhau thế nào, và khi nào nên đặt Amazon RDS Proxy trước RDS/Aurora?"
+    },
+    "back": {
+      "en": "Multi-AZ maintains a synchronous standby in another AZ strictly for high availability and automatic failover (the standby cannot be queried), whereas Read Replicas use asynchronous replication to offload read traffic (Aurora supports up to 15 low-latency Aurora Replicas). Use Amazon RDS Proxy when serverless functions (like AWS Lambda) or bursty microservices open many short-lived connections that risk exhausting database connections.",
+      "vi": "Multi-AZ duy trì bản standby đồng bộ ở AZ khác chỉ để tăng tính sẵn sàng và tự động failover (không đọc được từ standby), còn Read Replica sao chép bất đồng bộ để giảm tải đọc (Aurora hỗ trợ tối đa 15 Aurora Replica độ trễ thấp). Dùng Amazon RDS Proxy khi hàm serverless (như AWS Lambda) hoặc microservice mở nhiều kết nối ngắn hạn dễ làm cạn kiệt connection của DB."
+    },
+    "references": [
+      {
+        "title": "High availability (Multi-AZ) for Amazon RDS",
+        "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.html"
+      },
+      {
+        "title": "Working with DB instance read replicas (Amazon RDS)",
+        "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.html"
+      },
+      {
+        "title": "High availability for Amazon Aurora",
+        "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Overview.Ha.html"
+      },
+      {
+        "title": "Managing connections with Amazon RDS Proxy",
+        "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored from topics/1_3.json"
+      }
+    ]
+  },
+  {
+    "id": "AWS_C_1_3_006",
+    "task_id": "1.3",
+    "skill_id": "1.3.2",
+    "front": {
+      "en": "What is the maximum item size in DynamoDB, how should you store larger payloads with Amazon S3, and what are S3's single PUT vs. Multipart Upload limits?",
+      "vi": "Kích thước item tối đa của DynamoDB là bao nhiêu, xử lý payload lớn hơn bằng Amazon S3 thế nào, và giới hạn của S3 PUT đơn so với Multipart Upload là gì?"
+    },
+    "back": {
+      "en": "DynamoDB items have a 400 KB maximum size. For larger binary or unstructured payloads (images, videos, documents), store the object in Amazon S3 and save only its S3 bucket/key URI plus searchable metadata in DynamoDB. A single S3 PUT supports up to 5 GB, while Multipart Upload supports objects up to 50 TB (5 MB to 5 GB per part, up to 10,000 parts).",
+      "vi": "Mỗi item DynamoDB tối đa 400 KB. Với dữ liệu nhị phân hoặc phi cấu trúc lớn hơn (ảnh, video, tài liệu), lưu object vào Amazon S3 và chỉ lưu S3 bucket/key URI cùng metadata cần tìm kiếm trong DynamoDB. Một lệnh PUT đơn của S3 hỗ trợ tối đa 5 GB, còn Multipart Upload hỗ trợ object tới 50 TB (mỗi part từ 5 MB đến 5 GB, tối đa 10.000 part)."
+    },
+    "references": [
+      {
+        "title": "Service, account, and table quotas in Amazon DynamoDB",
+        "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Limits.html"
+      },
+      {
+        "title": "Uploading objects (Amazon S3)",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/UploadingObjects.html"
+      },
+      {
+        "title": "Uploading and copying objects using multipart upload (Amazon S3)",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpuoverview.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored from topics/1_3.json"
+      }
+    ]
+  },
+  {
+    "id": "AWS_C_1_3_007",
+    "task_id": "1.3",
+    "skill_id": "1.3.3",
+    "front": {
+      "en": "When should you choose Amazon DynamoDB Accelerator (DAX) vs. Amazon ElastiCache, and what are DAX's key constraints?",
+      "vi": "Khi nào nên chọn Amazon DynamoDB Accelerator (DAX) thay vì Amazon ElastiCache, và các giới hạn chính của DAX là gì?"
+    },
+    "back": {
+      "en": "Choose DAX for microsecond DynamoDB read latency with minimal code changes (replace only the DynamoDB SDK client). Constraints: DAX requires VPC access, updates its Item Cache on writes through DAX (while Query Cache relies on TTL), and bypasses cache to DynamoDB for ConsistentRead=true. Choose ElastiCache for RDS/Aurora query caching, ephemeral sessions, or DynamoDB workloads needing custom structures like sorted sets or aggregations.",
+      "vi": "Chọn DAX khi cần độ trễ đọc micro-giây cho DynamoDB với ít thay đổi code nhất (chỉ đổi SDK client). Giới hạn: DAX yêu cầu truy cập VPC, cập nhật Item Cache khi ghi qua DAX (còn Query Cache phụ thuộc TTL) và bỏ qua cache xuống thẳng DynamoDB khi ConsistentRead=true. Chọn ElastiCache để cache truy vấn RDS/Aurora, lưu session tạm thời, hoặc khi ứng dụng DynamoDB cần cấu trúc dữ liệu riêng như sorted set hay tổng hợp."
+    },
+    "references": [
+      {
+        "title": "In-memory acceleration with DynamoDB Accelerator (DAX)",
+        "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.html"
+      },
+      {
+        "title": "DAX: How it works",
+        "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.how-it-works.html"
+      },
+      {
+        "title": "DAX and DynamoDB consistency models",
+        "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.consistency.html"
+      },
+      {
+        "title": "Common ElastiCache use cases",
+        "url": "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/elasticache-use-cases.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored from topics/1_3.json"
+      }
+    ]
+  },
+  {
+    "id": "AWS_C_1_3_008",
+    "task_id": "1.3",
+    "skill_id": "1.3.3",
+    "front": {
+      "en": "When should you select ElastiCache Valkey or Redis OSS vs. ElastiCache Memcached?",
+      "vi": "Khi nào nên chọn ElastiCache Valkey hoặc Redis OSS thay cho ElastiCache Memcached?"
+    },
+    "back": {
+      "en": "Choose Valkey or Redis OSS when you need rich data structures (sorted sets for leaderboards, hashes, lists, geospatial indexes), Multi-AZ replication with automatic failover, snapshots/persistence, Lua scripting, or Pub/Sub. Choose Memcached only for simple key-value object caching that leverages multi-threaded scaling across multi-core nodes when persistence and replication are not needed.",
+      "vi": "Chọn Valkey hoặc Redis OSS khi cần cấu trúc dữ liệu phong phú (sorted set cho bảng xếp hạng, hash, list, geospatial index), sao chép Multi-AZ tự động failover, snapshot/persistence, Lua script hoặc Pub/Sub. Chỉ chọn Memcached cho cache key-value đơn giản cần mở rộng đa luồng trên node nhiều nhân và không cần persistence hay replication."
+    },
+    "references": [
+      {
+        "title": "Comparing node-based Valkey, Memcached, and Redis OSS clusters",
+        "url": "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/SelectEngine.html"
+      },
+      {
+        "title": "What is Amazon ElastiCache?",
+        "url": "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/WhatIs.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored from topics/1_3.json"
+      }
+    ]
+  },
+  {
+    "id": "AWS_C_1_3_009",
+    "task_id": "1.3",
+    "skill_id": "1.3.3",
+    "front": {
+      "en": "How do Lazy Loading and Write-Through caching strategies differ in ElastiCache, and when do you use CloudFront vs. API Gateway stage caching?",
+      "vi": "Chiến lược Lazy Loading và Write-Through trong ElastiCache khác nhau thế nào, và khi nào dùng CloudFront so với API Gateway stage caching?"
+    },
+    "back": {
+      "en": "Lazy Loading (cache-aside) populates the cache only on misses—saving memory and tolerating node failures, though needing TTL to prevent stale data and adding a 3-step miss penalty. Write-Through updates the cache synchronously on every DB write—keeping data fresh at higher write latency and possibly caching unread items. Use CloudFront to cache S3/ALB/API responses at global edge locations, and API Gateway REST stage caching (GET only by default, max 1 MB, default TTL 300s / max 3,600s) to reduce backend invocations.",
+      "vi": "Lazy Loading (cache-aside) chỉ nạp khi cache miss—tiết kiệm RAM và chịu lỗi node tốt, nhưng cần TTL tránh dữ liệu cũ và lần miss đầu trễ 3 bước. Write-Through cập nhật cache mỗi khi ghi DB—dữ liệu mới nhưng ghi chậm hơn và có thể lưu dữ liệu không ai đọc. Dùng CloudFront để cache phản hồi S3/ALB/API tại edge toàn cầu, và API Gateway REST stage cache (mặc định chỉ GET, tối đa 1 MB, TTL mặc định 300s / tối đa 3.600s) để giảm gọi backend."
+    },
+    "references": [
+      {
+        "title": "Caching strategies for Memcached (Amazon ElastiCache)",
+        "url": "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/caching-strategies-memcached.html"
+      },
+      {
+        "title": "Caching content based on request headers and CloudFront caching",
+        "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/DownloadDist.Caching.html"
+      },
+      {
+        "title": "Enable API caching to enhance responsiveness (Amazon API Gateway)",
+        "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-caching.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored from topics/1_3.json"
+      }
+    ]
+  },
+  {
+    "id": "AWS_C_1_3_010",
+    "task_id": "1.3",
+    "skill_id": "1.3.4",
+    "front": {
+      "en": "Why should DynamoDB partition keys have high cardinality, how do you mitigate unavoidable hot keys, and how does ConsistentRead=true affect RCU consumption?",
+      "vi": "Vì sao partition key của DynamoDB cần độ phân biệt cao (high-cardinality), cách xử lý hot key không tránh được là gì, và ConsistentRead=true ảnh hưởng thế nào tới RCU?"
+    },
+    "back": {
+      "en": "High-cardinality partition keys (such as UserId or OrderId) distribute storage and throughput evenly across partitions, preventing hot partitions and ProvisionedThroughputExceededException throttling; if a hot key is unavoidable, apply write sharding by appending a suffix (e.g., _0 to _9). Reads default to Eventually Consistent (2 reads/sec per RCU up to 4 KB), whereas ConsistentRead=true performs Strongly Consistent reads (1 read/sec per RCU up to 4 KB) on base tables and LSIs only.",
+      "vi": "Partition key có độ phân biệt cao (như UserId hoặc OrderId) giúp phân tán đều dữ liệu và tải đọc/ghi, tránh hot partition gây lỗi nghẽn ProvisionedThroughputExceededException; nếu không tránh được hot key, dùng write sharding bằng cách gắn hậu tố (ví dụ _0 đến _9). Thao tác đọc mặc định là Eventually Consistent (2 lượt/giây mỗi RCU tới 4 KB), còn ConsistentRead=true là Strongly Consistent (1 lượt/giây mỗi RCU tới 4 KB), chỉ hỗ trợ trên bảng chính và LSI."
+    },
+    "references": [
+      {
+        "title": "Best practices for designing and using partition keys effectively",
+        "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-partition-key-design.html"
+      },
+      {
+        "title": "Using write sharding to distribute workloads evenly",
+        "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-partition-key-sharding.html"
+      },
+      {
+        "title": "Read consistency (Amazon DynamoDB)",
+        "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ReadConsistency.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored from topics/1_3.json"
+      }
+    ]
+  },
+  {
+    "id": "AWS_C_1_3_011",
+    "task_id": "1.3",
+    "skill_id": "1.3.4",
+    "front": {
+      "en": "In DynamoDB, how do Query vs. Scan, FilterExpression/ProjectionExpression, and the 1 MB pagination limit (LastEvaluatedKey / ExclusiveStartKey) work together?",
+      "vi": "Trong DynamoDB, Query so với Scan, FilterExpression/ProjectionExpression và giới hạn phân trang 1 MB (LastEvaluatedKey / ExclusiveStartKey) hoạt động cùng nhau như thế nào?"
+    },
+    "back": {
+      "en": "Always prefer Query (requires exact equality `=` on the Partition Key in KeyConditionExpression, with optional =, <, <=, >, >=, BETWEEN, or begins_with on the Sort Key) over Scan, which reads the entire table/index. DynamoDB enforces the 1 MB per-call read limit before applying FilterExpression and ProjectionExpression—so filters reduce returned network payload but NOT consumed RCUs. When LastEvaluatedKey is returned, pass it as ExclusiveStartKey in the next request until omitted.",
+      "vi": "Luôn ưu tiên Query (bắt buộc điều kiện bằng `=` trên Partition Key trong KeyConditionExpression, tuỳ chọn =, <, <=, >, >=, BETWEEN hoặc begins_with trên Sort Key) thay cho Scan vốn đọc toàn bảng/index. DynamoDB áp giới hạn đọc 1 MB mỗi lần gọi API trước rồi mới lọc bằng FilterExpression và ProjectionExpression—vì vậy bộ lọc chỉ giảm dữ liệu trả về qua mạng chứ KHÔNG giảm RCU tiêu thụ. Khi còn LastEvaluatedKey, truyền vào ExclusiveStartKey ở request kế tiếp cho tới khi không còn."
+    },
+    "references": [
+      {
+        "title": "Query operations in DynamoDB",
+        "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Query.html"
+      },
+      {
+        "title": "Working with scans in DynamoDB",
+        "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Scan.html"
+      },
+      {
+        "title": "Filter expressions for the Query operation in DynamoDB",
+        "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Query.FilterExpression.html"
+      },
+      {
+        "title": "Paginating table query results in Amazon DynamoDB",
+        "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Query.Pagination.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored from topics/1_3.json"
+      }
+    ]
+  },
+  {
+    "id": "AWS_C_1_3_012",
+    "task_id": "1.3",
+    "skill_id": "1.3.4",
+    "front": {
+      "en": "Compare DynamoDB Local Secondary Indexes (LSIs) and Global Secondary Indexes (GSIs): creation timing, keys, consistency, capacity, and quotas.",
+      "vi": "So sánh Local Secondary Index (LSI) và Global Secondary Index (GSI) trong DynamoDB: thời điểm tạo, khoá, tính nhất quán, capacity và giới hạn."
+    },
+    "back": {
+      "en": "LSI: must share the base table's partition key with an alternate sort key; must be defined at table creation (max 5/table); shares base table RCU/WCU; supports strongly consistent reads; 10 GB max item collection size per partition key. GSI: can use different partition and sort keys; can be created/modified/deleted anytime (default quota 20/table); has independent RCU/WCU (insufficient GSI WCU throttles base table writes); supports eventually consistent reads only.",
+      "vi": "LSI: bắt buộc dùng chung partition key với bảng chính và chọn sort key khác; phải tạo ngay lúc tạo bảng (tối đa 5/bảng); dùng chung RCU/WCU với bảng chính; hỗ trợ strongly consistent read; tổng item collection tối đa 10 GB mỗi giá trị partition key. GSI: chọn được partition key và sort key khác; tạo/sửa/xoá bất cứ lúc nào (quota mặc định 20/bảng); có RCU/WCU độc lập (thiếu WCU trên GSI làm nghẽn ghi bảng chính); chỉ hỗ trợ eventually consistent read."
+    },
+    "references": [
+      {
+        "title": "Local Secondary Indexes (Amazon DynamoDB)",
+        "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/LSI.html"
+      },
+      {
+        "title": "Global Secondary Indexes (Amazon DynamoDB)",
+        "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GSI.html"
+      },
+      {
+        "title": "Service, account, and table quotas in Amazon DynamoDB",
+        "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Limits.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored from topics/1_3.json"
+      }
+    ]
+  }
+]

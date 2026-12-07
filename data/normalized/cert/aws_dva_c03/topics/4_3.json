@@ -1,0 +1,744 @@
+{
+  "task_id": "4.3",
+  "lessons": [
+    {
+      "id": "AWS_L_4_3_01",
+      "skill_ids": ["4.3.1"],
+      "title": {
+        "en": "Applying concurrency and connection pooling concepts",
+        "vi": "Áp dụng khái niệm đồng thời (concurrency) và connection pooling"
+      },
+      "points": [
+        {
+          "en": "AWS Lambda Reserved Concurrency guarantees a dedicated slice of your account's regional concurrency pool (1,000 concurrent executions by default) for a function while also capping its maximum scale. It incurs no extra charge, throttles excess invocations with HTTP 429, and stops all invocations when set to 0.",
+          "vi": "Reserved Concurrency của AWS Lambda dành riêng một phần trong hạn mức concurrency theo region của tài khoản (mặc định 1.000 lần chạy đồng thời) cho một hàm, đồng thời giới hạn mức mở rộng tối đa của hàm đó. Tính năng này không tốn thêm phí, trả lỗi HTTP 429 khi vượt ngưỡng, và dừng mọi lời gọi nếu đặt bằng 0.",
+          "references": [
+            {
+              "title": "Configuring reserved concurrency for a Lambda function",
+              "url": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-concurrency.html"
+            }
+          ],
+          "volatile": true
+        },
+        {
+          "en": "Lambda Provisioned Concurrency pre-initializes a configured number of execution environments on a published function version or alias so requests execute immediately with double-digit millisecond latency without cold starts. Traffic beyond the provisioned count spills over to standard on-demand concurrency, and provisioned capacity is billed continuously while enabled (and can scale automatically with Application Auto Scaling).",
+          "vi": "Provisioned Concurrency của Lambda khởi tạo sẵn một số lượng execution environment cho một version đã publish hoặc alias, giúp xử lý request ngay với độ trễ vài chục mili-giây mà không bị cold start. Lưu lượng vượt mức đặt trước sẽ tràn sang on-demand concurrency chuẩn; tài nguyên đặt trước bị tính phí liên tục khi bật và có thể tự co giãn bằng Application Auto Scaling.",
+          "references": [
+            {
+              "title": "Configuring provisioned concurrency for a Lambda function",
+              "url": "https://docs.aws.amazon.com/lambda/latest/dg/provisioned-concurrency.html"
+            }
+          ],
+          "volatile": true
+        },
+        {
+          "en": "Amazon RDS Proxy is a fully managed serverless database proxy that pools and shares warm database connections across concurrent Lambda invocations. By using transaction-level multiplexing, multiple Lambda executions safely interleave transactions over fewer physical RDS or Aurora connections, preventing max_connections exhaustion during traffic spikes and accelerating failover recovery. The Lambda function must run in the same VPC as the proxy.",
+          "vi": "Amazon RDS Proxy là proxy cơ sở dữ liệu serverless được quản lý hoàn toàn, giúp gom nhóm (pool) và dùng chung các kết nối ấm qua nhiều lời gọi Lambda đồng thời. Nhờ ghép kênh ở mức transaction (multiplexing), nhiều phiên Lambda có thể xen kẽ transaction an toàn trên ít kết nối vật lý tới RDS hoặc Aurora, tránh cạn kiệt max_connections khi tăng tải đột biến và rút ngắn thời gian failover. Hàm Lambda phải chạy trong cùng VPC với proxy.",
+          "references": [
+            {
+              "title": "Managing connections with Amazon RDS Proxy",
+              "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy-connection-pooling.html"
+            }
+          ]
+        },
+        {
+          "en": "You can tune RDS Proxy pool behavior with MaxConnectionsPercent (percentage of the database's max_connections that the proxy may open on demand), MaxIdleConnectionsPercent (idle connections kept warm; requires setting MaxConnectionsPercent), and IdleClientTimeout (1,800 seconds / 30 minutes by default). Leave headroom in MaxConnectionsPercent when sharing the database with other proxies or direct admin connections.",
+          "vi": "Bạn có thể tinh chỉnh pool của RDS Proxy bằng MaxConnectionsPercent (tỷ lệ phần trăm của max_connections mà proxy được phép mở theo nhu cầu), MaxIdleConnectionsPercent (tỷ lệ kết nối rảnh được giữ ấm; bắt buộc cấu hình kèm MaxConnectionsPercent) và IdleClientTimeout (mặc định 1.800 giây / 30 phút). Hãy chừa khoảng dự phòng trong MaxConnectionsPercent nếu cơ sở dữ liệu còn phục vụ proxy khác hoặc kết nối quản trị trực tiếp.",
+          "references": [
+            {
+              "title": "Managing connections with Amazon RDS Proxy",
+              "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy-connection-pooling.html"
+            }
+          ],
+          "volatile": true
+        },
+        {
+          "en": "Initialize database clients, HTTP clients, and AWS SDK clients outside the Lambda handler (in global/static scope) so warm invocations reuse existing execution environments instead of re-creating clients on every call. Enable HTTP/TCP keep-alive directives in your runtime or SDK so persistent sockets remain open across warm invocations.",
+          "vi": "Hãy khởi tạo database client, HTTP client và AWS SDK client bên ngoài handler của Lambda (ở phạm vi toàn cục/static) để các lần gọi ấm tái sử dụng execution environment thay vì tạo lại client mỗi lần chạy. Bật chỉ thị HTTP/TCP keep-alive trong runtime hoặc SDK để giữ socket mở xuyên suốt các lần gọi ấm.",
+          "references": [
+            {
+              "title": "Best practices for working with AWS Lambda functions",
+              "url": "https://docs.aws.amazon.com/lambda/latest/dg/best-practices.html"
+            }
+          ]
+        },
+        {
+          "en": "When using thread pools inside compute workloads or Lambda functions configured above 1,769 MB (where more than 1 vCPU up to 6 vCPUs at 10,240 MB is available), bound pool sizes carefully so concurrent worker threads leverage multiple cores without exhausting function memory or overwhelming downstream connection pools.",
+          "vi": "Khi dùng thread pool trong workload tính toán hoặc hàm Lambda cấu hình trên 1.769 MB (nơi hàm được cấp nhiều hơn 1 vCPU, tối đa 6 vCPU ở 10.240 MB), cần giới hạn kích thước pool hợp lý để các luồng song song tận dụng đa nhân mà không làm tràn bộ nhớ hay quá tải connection pool phía sau.",
+          "references": [
+            {
+              "title": "Configuring memory for AWS Lambda functions",
+              "url": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-memory.html"
+            }
+          ],
+          "volatile": true
+        },
+        {
+          "en": "For Amazon EC2 Auto Scaling, target tracking scaling policies act like a thermostat—automatically managing CloudWatch alarms to hold a metric (such as average CPU utilization or ALB RequestCountPerTarget) at a target value, with optional high-resolution metrics for faster reaction. Predictive scaling uses machine learning to forecast recurring traffic patterns and scale capacity ahead of demand.",
+          "vi": "Với Amazon EC2 Auto Scaling, target tracking scaling policy hoạt động như bộ điều nhiệt—tự động quản lý CloudWatch alarm để giữ một metric (như CPU trung bình hoặc ALB RequestCountPerTarget) quanh giá trị mục tiêu, có thể dùng high-resolution metric để phản ứng nhanh hơn. Predictive scaling dùng machine learning dự báo chu kỳ tải lặp lại để mở rộng công suất trước khi nhu cầu tăng.",
+          "references": [
+            {
+              "title": "Target tracking scaling policies for Amazon EC2 Auto Scaling",
+              "url": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-using-target-tracking.html"
+            },
+            {
+              "title": "Dynamic scaling for Amazon EC2 Auto Scaling",
+              "url": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-scaling-policies.html"
+            },
+            {
+              "title": "Predictive scaling for Amazon EC2 Auto Scaling",
+              "url": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/predictive-scaling.html"
+            }
+          ]
+        }
+      ],
+      "exam_tips": [
+        {
+          "en": "Distinguish Lambda concurrency controls carefully: Reserved Concurrency caps scaling to protect a downstream database (free, still has cold starts), whereas Provisioned Concurrency keeps environments pre-warmed to eliminate cold starts (costs extra, requires a version or alias).",
+          "vi": "Phân biệt rõ hai cơ chế concurrency của Lambda: Reserved Concurrency giới hạn mức mở rộng để bảo vệ DB phía sau (miễn phí, vẫn có cold start), còn Provisioned Concurrency giữ sẵn môi trường ấm để triệt tiêu cold start (tốn phí, cấu hình trên version hoặc alias)."
+        },
+        {
+          "en": "\"Too many connections\" errors from a relational database under spiky Lambda traffic with minimal code changes almost always point to Amazon RDS Proxy (with Lambda and the proxy in the same VPC), rather than raising DB max_connections alone.",
+          "vi": "Lỗi \"Too many connections\" từ cơ sở dữ liệu quan hệ khi Lambda tăng tải đột ngột mà yêu cầu ít sửa code nhất thường chọn Amazon RDS Proxy (đặt Lambda và proxy trong cùng VPC), thay vì chỉ tăng max_connections của DB."
+        },
+        {
+          "en": "If a scenario asks to maintain a steady metric such as 60% CPU or fixed ALB requests per target with least operational overhead on EC2, pick a target tracking scaling policy; if traffic spikes predictably at scheduled hours, combine with predictive or scheduled scaling.",
+          "vi": "Nếu đề bài yêu cầu giữ ổn định một metric như 60% CPU hoặc số request ALB trên mỗi target với ít công sức vận hành nhất trên EC2, chọn target tracking scaling policy; nếu tải tăng theo chu kỳ dự đoán được, kết hợp predictive hoặc scheduled scaling."
+        }
+      ],
+      "glossary": [
+        {
+          "term": "reserved concurrency",
+          "vi": "hạn mức đồng thời dành riêng: vừa bảo đảm vừa giới hạn số instance Lambda chạy song song"
+        },
+        {
+          "term": "provisioned concurrency",
+          "vi": "hạn mức đồng thời khởi tạo sẵn: giữ execution environment ấm để tránh cold start"
+        },
+        {
+          "term": "connection multiplexing",
+          "vi": "ghép kênh kết nối: nhiều client/transaction dùng chung một kết nối vật lý tới DB qua RDS Proxy"
+        },
+        {
+          "term": "target tracking scaling",
+          "vi": "chính sách co giãn bám mục tiêu: tự động scale EC2 để giữ metric quanh ngưỡng đặt trước"
+        },
+        {
+          "term": "HTTP keep-alive",
+          "vi": "cơ chế giữ kết nối TCP/TLS mở để tái sử dụng giữa nhiều lời gọi liên tiếp"
+        }
+      ],
+      "audited": true,
+      "review_log": [
+        {
+          "date": "2026-12-07",
+          "by": "author",
+          "note": "authored from official AWS docs"
+        }
+      ]
+    },
+    {
+      "id": "AWS_L_4_3_02",
+      "skill_ids": ["4.3.2"],
+      "title": {
+        "en": "Optimizing memory and compute power",
+        "vi": "Tối ưu bộ nhớ và năng lực tính toán"
+      },
+      "points": [
+        {
+          "en": "AWS Lambda ties CPU power and network bandwidth directly to the configured memory size (128 MB to 10,240 MB in 1-MB increments). At 1,769 MB, a function is allocated the equivalent of 1 full vCPU, scaling proportionally up to 6 vCPUs at 10,240 MB.",
+          "vi": "AWS Lambda gắn trực tiếp năng lực CPU và băng thông mạng với dung lượng bộ nhớ được cấu hình (từ 128 MB đến 10.240 MB, tăng từng 1 MB). Ở mức 1.769 MB, hàm được cấp tương đương 1 vCPU đầy đủ và tăng tỷ lệ thuận lên tối đa 6 vCPU tại 10.240 MB.",
+          "references": [
+            {
+              "title": "Configuring memory for AWS Lambda functions",
+              "url": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-memory.html"
+            }
+          ],
+          "volatile": true
+        },
+        {
+          "en": "For CPU-bound Lambda functions, allocating more memory can cut execution duration enough that total billed GB-seconds stay similar or even drop while latency improves significantly. Benchmark functions across memory tiers instead of assuming the lowest memory setting is cheapest.",
+          "vi": "Với hàm Lambda nặng về CPU, tăng bộ nhớ có thể rút ngắn thời gian chạy đủ nhiều để tổng GB-giây tính phí giữ nguyên hoặc thậm chí giảm xuống trong khi độ trễ cải thiện rõ rệt. Hãy đo đạc ở nhiều mức bộ nhớ thay vì mặc định chọn mức thấp nhất là rẻ nhất.",
+          "references": [
+            {
+              "title": "Configuring memory for AWS Lambda functions",
+              "url": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-memory.html"
+            }
+          ]
+        },
+        {
+          "en": "Switching Lambda functions from x86_64 to the arm64 instruction set architecture runs workloads on AWS Graviton processors, delivering better price-performance (up to 40% depending on the workload). Any native binaries or container images must be compiled for linux/arm64.",
+          "vi": "Chuyển hàm Lambda từ kiến trúc x86_64 sang arm64 giúp chạy workload trên bộ xử lý AWS Graviton, mang lại hiệu năng trên chi phí tốt hơn (tới 40% tuỳ workload). Mọi thư viện native hoặc container image phải được biên dịch cho linux/arm64.",
+          "references": [
+            {
+              "title": "Selecting and configuring an instruction set architecture for Lambda",
+              "url": "https://docs.aws.amazon.com/lambda/latest/dg/foundation-arch.html"
+            }
+          ],
+          "volatile": true
+        },
+        {
+          "en": "AWS Lambda SnapStart reduces cold-start latency for supported managed runtimes (such as Java, Python, and .NET) on both x86_64 and arm64 by initializing the function when a version is published, caching an encrypted Firecracker microVM memory/disk snapshot, and restoring new environments from the snapshot. Use runtime hooks such as beforeRestore to refresh ephemeral credentials or network connections, and note that SnapStart cannot be enabled alongside Provisioned Concurrency on the same version.",
+          "vi": "AWS Lambda SnapStart giảm độ trễ cold start cho các managed runtime được hỗ trợ (như Java, Python và .NET) trên cả x86_64 và arm64 bằng cách khởi tạo hàm khi publish version, lưu snapshot bộ nhớ/đĩa Firecracker microVM đã mã hoá và khôi phục môi trường mới từ snapshot đó. Hãy dùng runtime hook như beforeRestore để làm mới credential tạm thời hoặc kết nối mạng, và lưu ý không thể bật SnapStart cùng lúc với Provisioned Concurrency trên cùng một version.",
+          "references": [
+            {
+              "title": "Improving startup performance with Lambda SnapStart",
+              "url": "https://docs.aws.amazon.com/lambda/latest/dg/snapstart.html"
+            }
+          ]
+        },
+        {
+          "en": "AWS Compute Optimizer uses machine learning over historical CloudWatch metrics (after you opt in at the account or organization level) to identify both over-provisioned and under-provisioned Lambda memory configurations, as well as right-sized task CPU/memory and container CPU/memory reservations for Amazon ECS services on AWS Fargate.",
+          "vi": "AWS Compute Optimizer dùng machine learning phân tích dữ liệu lịch sử CloudWatch (sau khi bạn opt-in ở mức tài khoản hoặc organization) để phát hiện cả cấu hình bộ nhớ Lambda dư thừa lẫn thiếu hụt, đồng thời gợi ý kích thước CPU/memory tối ưu ở mức task và container cho Amazon ECS trên AWS Fargate.",
+          "references": [
+            {
+              "title": "What is AWS Compute Optimizer?",
+              "url": "https://docs.aws.amazon.com/compute-optimizer/latest/ug/what-is-compute-optimizer.html"
+            }
+          ]
+        },
+        {
+          "en": "For Amazon EC2 workloads, Compute Optimizer evaluates up to 93 days of CPU, network I/O, and EBS I/O metrics—plus RAM utilization when the CloudWatch agent is installed—to recommend downsizing, upsizing, or migrating to Graviton instance families alongside a Performance Risk rating.",
+          "vi": "Với workload Amazon EC2, Compute Optimizer đánh giá tối đa 93 ngày dữ liệu CPU, network I/O và EBS I/O—cộng thêm mức sử dụng RAM nếu đã cài CloudWatch agent—để đề xuất thu nhỏ, nâng cấp hoặc chuyển sang dòng instance Graviton kèm chỉ số Performance Risk.",
+          "references": [
+            {
+              "title": "What is AWS Compute Optimizer?",
+              "url": "https://docs.aws.amazon.com/compute-optimizer/latest/ug/what-is-compute-optimizer.html"
+            }
+          ],
+          "volatile": true
+        }
+      ],
+      "exam_tips": [
+        {
+          "en": "When a Lambda question mentions high CPU usage, slow crypto/compression/image processing, or network bottlenecks, increasing Lambda memory is the direct lever because CPU and network bandwidth scale linearly with memory.",
+          "vi": "Khi đề bài nhắc tới hàm Lambda nghẽn CPU, xử lý mã hoá/nén/ảnh chậm hoặc nghẽn băng thông mạng, tăng memory cho Lambda là cách xử lý trực tiếp vì CPU và băng thông mạng tăng tuyến tính theo bộ nhớ."
+        },
+        {
+          "en": "To optimize compute sizing across EC2, Lambda, and ECS on Fargate with minimal manual tuning, look for AWS Compute Optimizer (and remember EC2 memory recommendations require the CloudWatch agent).",
+          "vi": "Để tối ưu kích thước tính toán trên EC2, Lambda và ECS trên Fargate với ít công sức thủ công nhất, chọn AWS Compute Optimizer (và nhớ rằng gợi ý về RAM cho EC2 cần cài CloudWatch agent)."
+        },
+        {
+          "en": "For Java/Python/.NET Lambda cold starts where cost-effective fast startup is needed without paying continuously for Provisioned Concurrency, choose Lambda SnapStart on published versions.",
+          "vi": "Với bài toán cold start trên Lambda Java/Python/.NET cần khởi động nhanh và tiết kiệm mà không phải trả phí liên tục như Provisioned Concurrency, chọn Lambda SnapStart trên các version đã publish."
+        }
+      ],
+      "glossary": [
+        {
+          "term": "vCPU proportionality",
+          "vi": "tỷ lệ vCPU theo bộ nhớ: Lambda cấp 1 vCPU tại 1.769 MB và tăng tuyến tính tới 6 vCPU"
+        },
+        {
+          "term": "AWS Graviton (arm64)",
+          "vi": "bộ xử lý ARM của AWS giúp tối ưu hiệu năng trên chi phí cho Lambda, ECS và EC2"
+        },
+        {
+          "term": "Lambda SnapStart",
+          "vi": "tính năng tạo snapshot sau pha Init để rút ngắn cold start khi khôi phục microVM"
+        },
+        {
+          "term": "rightsizing",
+          "vi": "căn chỉnh đúng kích thước CPU/RAM phù hợp với mức tải thực tế của workload"
+        }
+      ],
+      "audited": true,
+      "review_log": [
+        {
+          "date": "2026-12-07",
+          "by": "author",
+          "note": "authored from official AWS docs"
+        }
+      ]
+    },
+    {
+      "id": "AWS_L_4_3_03",
+      "skill_ids": ["4.3.3"],
+      "title": {
+        "en": "Optimizing application messaging with SQS and SNS",
+        "vi": "Tối ưu truyền thông điệp ứng dụng với SQS và SNS"
+      },
+      "points": [
+        {
+          "en": "Enable Amazon SQS long polling by setting WaitTimeSeconds greater than 0 (up to 20 seconds) on the queue or ReceiveMessage call. Unlike short polling (which samples a subset of servers and often returns empty responses), long polling queries all servers and waits until a message arrives, eliminating false empty responses and cutting API costs.",
+          "vi": "Bật long polling cho Amazon SQS bằng cách đặt WaitTimeSeconds lớn hơn 0 (tối đa 20 giây) trên queue hoặc lời gọi ReceiveMessage. Khác với short polling (chỉ hỏi một phần máy chủ và dễ trả rỗng), long polling truy vấn toàn bộ máy chủ và chờ tới khi có message, giúp loại bỏ phản hồi rỗng giả và giảm chi phí gọi API.",
+          "references": [
+            {
+              "title": "Amazon SQS short and long polling",
+              "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-short-and-long-polling.html"
+            }
+          ],
+          "volatile": true
+        },
+        {
+          "en": "Use SQS batch operations—SendMessageBatch, DeleteMessageBatch, and ChangeMessageVisibilityBatch—to process up to 10 messages or 256 KB per API request. Because SQS billing and throughput quotas are counted per API request, batching substantially increases throughput and lowers cost.",
+          "vi": "Dùng các thao tác gom lô của SQS—SendMessageBatch, DeleteMessageBatch và ChangeMessageVisibilityBatch—để xử lý tối đa 10 message hoặc 256 KB trong một API request. Vì chi phí và hạn mức thông lượng SQS tính theo số request API, batching giúp tăng thông lượng và giảm chi phí đáng kể.",
+          "references": [
+            {
+              "title": "Amazon SQS batching",
+              "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-batching-messages.html"
+            }
+          ],
+          "volatile": true
+        },
+        {
+          "en": "When integrating SQS with AWS Lambda via an event source mapping, tune BatchSize (up to 10 for standard queues; up to 10, or up to 10,000 in provisioned mode, for FIFO) and MaximumBatchingWindowInSeconds (0 to 300 seconds) to accumulate fuller batches before invoking Lambda. Return ReportBatchItemFailures (partial batch responses) so only failed message IDs are retried rather than the entire batch.",
+          "vi": "Khi tích hợp SQS với AWS Lambda qua event source mapping, tinh chỉnh BatchSize (tối đa 10 với standard queue; tối đa 10, hoặc tới 10.000 ở provisioned mode, với FIFO) và MaximumBatchingWindowInSeconds (0 đến 300 giây) để gom đủ lô trước khi gọi Lambda. Bật ReportBatchItemFailures (partial batch response) để chỉ thử lại các message lỗi thay vì chạy lại cả lô.",
+          "references": [
+            {
+              "title": "Using Lambda with Amazon SQS",
+              "url": "https://docs.aws.amazon.com/lambda/latest/dg/with-sqs.html"
+            }
+          ],
+          "volatile": true
+        },
+        {
+          "en": "Configure SQS visibility timeout (default 30 seconds, maximum 12 hours from initial receipt) higher than your consumer's worst-case processing time (or extend it dynamically with ChangeMessageVisibility) to prevent duplicate processing. Pair the queue with a Dead-Letter Queue (DLQ) redrive policy and maxReceiveCount (AWS recommends at least 5 for Lambda) to isolate poison messages.",
+          "vi": "Đặt visibility timeout của SQS (mặc định 30 giây, tối đa 12 giờ tính từ lần nhận đầu tiên) lớn hơn thời gian xử lý lâu nhất của consumer (hoặc gia hạn động bằng ChangeMessageVisibility) để tránh xử lý trùng lặp. Gắn kèm Dead-Letter Queue (DLQ) với redrive policy và maxReceiveCount (AWS khuyến nghị tối thiểu 5 cho Lambda) để tách các poison message.",
+          "references": [
+            {
+              "title": "Amazon SQS visibility timeout",
+              "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html"
+            },
+            {
+              "title": "Amazon SQS dead-letter queues",
+              "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html"
+            }
+          ],
+          "volatile": true
+        },
+        {
+          "en": "Standard SQS FIFO queues allow up to 300 API transactions/sec (or 3,000 messages/sec with 10-message batching). Enabling High-Throughput Mode for SQS FIFO queues distributes messages across multiple partitions by hashing granular MessageGroupId values and scopes deduplication per message group, scaling to tens of thousands of TPS while keeping strict ordering within each group.",
+          "vi": "SQS FIFO tiêu chuẩn hỗ trợ tối đa 300 giao dịch API/giây (hoặc 3.000 message/giây khi batch 10). Bật High-Throughput Mode cho SQS FIFO giúp phân tán tải qua nhiều phân vùng bằng cách băm các giá trị MessageGroupId đa dạng và đặt phạm vi chống trùng theo từng message group, mở rộng lên hàng chục nghìn TPS mà vẫn giữ đúng thứ tự trong từng nhóm.",
+          "references": [
+            {
+              "title": "High throughput for FIFO queues in Amazon SQS",
+              "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/high-throughput-fifo.html"
+            }
+          ],
+          "volatile": true
+        },
+        {
+          "en": "The Amazon SNS fan-out pattern publishes each event once to an SNS topic, which delivers copies in parallel to multiple subscribed SQS queues for independent downstream processing. When strict ordering is needed, an SNS FIFO topic can fan out to SQS FIFO or standard queues (whereas Lambda, HTTP/S, email, and SMS cannot subscribe directly to an SNS FIFO topic).",
+          "vi": "Mô hình fan-out của Amazon SNS gửi sự kiện một lần vào SNS topic, từ đó phân phối song song bản sao tới nhiều SQS queue đăng ký để các dịch vụ phía sau xử lý độc lập. Khi cần bảo toàn thứ tự nghiêm ngặt, SNS FIFO topic có thể fan-out tới SQS FIFO hoặc standard queue (trong khi Lambda, HTTP/S, email và SMS không thể subscribe trực tiếp vào SNS FIFO topic).",
+          "references": [
+            {
+              "title": "Sending Amazon SNS messages to an Amazon SQS queue",
+              "url": "https://docs.aws.amazon.com/sns/latest/dg/sns-sqs-as-subscriber.html"
+            }
+          ]
+        },
+        {
+          "en": "Attach JSON subscription filter policies to SNS subscriptions (evaluating either message attributes or JSON message body fields) so each SQS queue receives only matching messages. Filtering at the SNS layer reduces unnecessary queue writes, consumer polling, and filtering compute—while preserving order and grouping on SNS FIFO topics.",
+          "vi": "Gắn subscription filter policy dạng JSON vào từng subscription của SNS (đánh giá theo message attribute hoặc nội dung JSON message body) để mỗi SQS queue chỉ nhận đúng message liên quan. Lọc ngay tại tầng SNS giúp giảm ghi queue thừa, giảm polling và giảm chi phí tính toán ở consumer—đồng thời vẫn giữ nguyên thứ tự và nhóm trên SNS FIFO topic.",
+          "references": [
+            {
+              "title": "Amazon SNS message filtering",
+              "url": "https://docs.aws.amazon.com/sns/latest/dg/sns-message-filtering.html"
+            }
+          ]
+        }
+      ],
+      "exam_tips": [
+        {
+          "en": "If consumers receive empty responses or incur excessive SQS API charges, enable SQS long polling (WaitTimeSeconds = 20) and use batch APIs (SendMessageBatch / DeleteMessageBatch).",
+          "vi": "Nếu consumer hay nhận phản hồi rỗng hoặc tốn nhiều phí API SQS, bật SQS long polling (WaitTimeSeconds = 20) và dùng batch API (SendMessageBatch / DeleteMessageBatch)."
+        },
+        {
+          "en": "When an SQS FIFO queue hits the 300 TPS limit or slows down due to a single MessageGroupId, enable High-Throughput Mode and distribute messages across distinct MessageGroupId keys.",
+          "vi": "Khi SQS FIFO chạm trần 300 TPS hoặc bị nghẽn do dùng một MessageGroupId duy nhất, hãy bật High-Throughput Mode và chia đều message theo nhiều giá trị MessageGroupId khác nhau."
+        },
+        {
+          "en": "To stop downstream microservices from waking up only to discard irrelevant messages from an SNS fan-out topic, add an SNS subscription filter policy rather than filtering inside Lambda or consumer code.",
+          "vi": "Để tránh việc microservice phía sau bị kích hoạt rồi lại bỏ qua message không liên quan từ SNS fan-out, hãy thêm SNS subscription filter policy thay vì tự lọc trong mã Lambda/consumer."
+        }
+      ],
+      "glossary": [
+        {
+          "term": "long polling",
+          "vi": "kỹ thuật WaitTimeSeconds > 0 (tối đa 20 giây) giúp chờ message thay vì trả rỗng ngay"
+        },
+        {
+          "term": "visibility timeout",
+          "vi": "khoảng thời gian message bị ẩn khỏi consumer khác sau khi được nhận để tránh xử lý trùng"
+        },
+        {
+          "term": "fan-out pattern",
+          "vi": "mô hình gửi 1 thông điệp vào SNS topic để phân phối song song tới nhiều SQS queue"
+        },
+        {
+          "term": "ReportBatchItemFailures",
+          "vi": "cơ chế trả về danh sách item lỗi của Lambda để chỉ thử lại phần thất bại trong batch SQS"
+        },
+        {
+          "term": "High-Throughput Mode (FIFO)",
+          "vi": "chế độ thông lượng cao cho SQS FIFO bằng phân vùng và chống trùng theo MessageGroupId"
+        }
+      ],
+      "audited": true,
+      "review_log": [
+        {
+          "date": "2026-12-07",
+          "by": "author",
+          "note": "authored from official AWS docs"
+        }
+      ]
+    },
+    {
+      "id": "AWS_L_4_3_04",
+      "skill_ids": ["4.3.4"],
+      "title": {
+        "en": "Implementing caching with ElastiCache, DAX, and CloudFront",
+        "vi": "Triển khai cache với ElastiCache, DAX và CloudFront"
+      },
+      "points": [
+        {
+          "en": "Amazon ElastiCache supports Valkey, Redis OSS, and Memcached. Choose Valkey or Redis OSS when you need rich data structures (hashes, sorted sets for leaderboards, lists), replication, Multi-AZ automatic failover, persistence, or pub/sub; choose Memcached for a simple, multi-threaded flat key-value object cache that scales horizontally across nodes.",
+          "vi": "Amazon ElastiCache hỗ trợ Valkey, Redis OSS và Memcached. Chọn Valkey hoặc Redis OSS khi cần cấu trúc dữ liệu phong phú (hash, sorted set cho bảng xếp hạng, list), replication, Multi-AZ tự động failover, persistence hoặc pub/sub; chọn Memcached cho bộ nhớ đệm key-value đơn giản, đa luồng, dễ mở rộng ngang nhiều node.",
+          "references": [
+            {
+              "title": "Comparing node-based Valkey, Memcached, and Redis OSS clusters",
+              "url": "https://docs.aws.amazon.com/elasticache/latest/dg/select-engine.html"
+            }
+          ]
+        },
+        {
+          "en": "With the Lazy Loading (cache-aside) pattern, the application checks the cache first; on a miss it queries the database, writes the result into the cache with a TTL, and returns it. Lazy loading keeps memory focused on requested items and tolerates cache node failures gracefully, though the first request suffers a 3-hop miss penalty and cached data can become stale until TTL expires.",
+          "vi": "Với mô hình Lazy Loading (cache-aside), ứng dụng kiểm tra cache trước; khi cache miss mới truy vấn DB, ghi kết quả vào cache kèm TTL rồi trả về. Lazy loading chỉ lưu dữ liệu thực sự được yêu cầu và chịu lỗi node cache tốt, nhưng lần đọc đầu chịu độ trễ miss 3 bước và dữ liệu có thể cũ tới khi hết TTL.",
+          "references": [
+            {
+              "title": "Caching strategies for Amazon ElastiCache",
+              "url": "https://docs.aws.amazon.com/elasticache/latest/dg/Strategies.Memcached.html"
+            }
+          ]
+        },
+        {
+          "en": "With the Write-Through pattern, the application updates the cache whenever it writes to the database, keeping cached entries current and minimizing cache misses at the expense of higher write latency and potential wasted memory on rarely read items. Always pair caching with an explicit TTL (often with slight jitter to avoid thundering-herd expirations) to bound staleness and evict unused keys.",
+          "vi": "Với mô hình Write-Through, ứng dụng cập nhật cache đồng thời mỗi khi ghi vào DB, giúp dữ liệu trong cache luôn mới và giảm cache miss, nhưng đánh đổi bằng độ trễ ghi cao hơn và nguy cơ tốn RAM cho dữ liệu ít đọc. Luôn gắn TTL (thường thêm dao động nhẹ để tránh hết hạn đồng loạt) nhằm giới hạn dữ liệu cũ và giải phóng bộ nhớ.",
+          "references": [
+            {
+              "title": "Caching strategies for Amazon ElastiCache",
+              "url": "https://docs.aws.amazon.com/elasticache/latest/dg/Strategies.Memcached.html"
+            }
+          ]
+        },
+        {
+          "en": "Amazon DynamoDB Accelerator (DAX) is a fully managed, inline in-memory cache purpose-built for DynamoDB that delivers microsecond-level read latency for read-heavy workloads. It uses a DynamoDB-compatible API (requiring minimal code changes with the DAX client) and handles write-through/read-through caching automatically, but it serves eventually consistent reads and is not suited for strongly consistent read requirements.",
+          "vi": "Amazon DynamoDB Accelerator (DAX) là bộ nhớ đệm in-memory được quản lý toàn phần dành riêng cho DynamoDB, mang lại độ trễ đọc mức micro-giây cho workload đọc nhiều. DAX tương thích API của DynamoDB (chỉ cần đổi ít code sang DAX client) và tự xử lý read-through/write-through, nhưng chỉ phục vụ đọc nhất quán cuối cùng (eventually consistent) nên không phù hợp khi cần strongly consistent read.",
+          "references": [
+            {
+              "title": "How DynamoDB Accelerator (DAX) works",
+              "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.HowItWorks.html"
+            }
+          ]
+        },
+        {
+          "en": "Amazon CloudFront caches static assets and cacheable API responses at global edge locations close to end users. Optimize hit ratios by configuring TTL settings (via cache policies and origin Cache-Control headers), including only necessary query strings, headers, and cookies in the cache key, and issuing invalidations when urgent updates must bypass TTL.",
+          "vi": "Amazon CloudFront lưu đệm tài nguyên tĩnh và phản hồi API có thể cache tại các edge location toàn cầu gần người dùng cuối. Hãy tối ưu cache hit ratio bằng cách cấu hình TTL (qua cache policy và header Cache-Control từ origin), chỉ đưa những query string, header và cookie thực sự cần thiết vào cache key, và dùng invalidation khi cần xoá gấp trước khi hết TTL.",
+          "references": [
+            {
+              "title": "Caching content with Amazon CloudFront",
+              "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Caching.html"
+            }
+          ]
+        },
+        {
+          "en": "Enable CloudFront Origin Shield to place an additional centralized caching layer between regional edge caches and your origin, collapsing simultaneous cache-miss requests across regions into fewer origin fetches and protecting backend servers from traffic spikes.",
+          "vi": "Bật CloudFront Origin Shield để thêm một tầng cache tập trung giữa các regional edge cache và origin, gộp nhiều request cache miss đồng thời từ nhiều khu vực thành ít lượt gọi về origin hơn và bảo vệ máy chủ backend khi tải tăng vọt.",
+          "references": [
+            {
+              "title": "Using Amazon CloudFront Origin Shield",
+              "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/origin-shield.html"
+            }
+          ]
+        },
+        {
+          "en": "Amazon API Gateway stage caching caches REST API responses (GET methods by default, per-method overrides available) to reduce backend invocations. Provisioned cache capacity spans 0.5 GB to 237 GB, TTL defaults to 300 seconds (maximum 3,600 seconds; 0 disables caching), maximum cached response size is 1 MB, and CloudWatch tracks CacheHitCount and CacheMissCount.",
+          "vi": "Stage caching của Amazon API Gateway lưu đệm phản hồi REST API (mặc định cho phương thức GET, có thể ghi đè theo từng method) để giảm số lần gọi backend. Dung lượng cache cấp phát từ 0,5 GB đến 237 GB, TTL mặc định 300 giây (tối đa 3.600 giây; 0 để tắt), kích thước phản hồi tối đa được cache là 1 MB, và CloudWatch theo dõi qua metric CacheHitCount và CacheMissCount.",
+          "references": [
+            {
+              "title": "Caching data to improve responsiveness in Amazon API Gateway",
+              "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-caching.html"
+            }
+          ],
+          "volatile": true
+        }
+      ],
+      "exam_tips": [
+        {
+          "en": "Know the exact boundary between DAX and ElastiCache for DynamoDB: pick DAX for microsecond reads on DynamoDB with minimal code changes and eventually consistent reads; pick ElastiCache when you need sorted sets/leaderboards, cross-store caching (RDS + DynamoDB), or explicit cache manipulation.",
+          "vi": "Nắm ranh giới giữa DAX và ElastiCache cho DynamoDB: chọn DAX khi cần đọc mức micro-giây trên DynamoDB với ít sửa code nhất và chấp nhận eventually consistent read; chọn ElastiCache khi cần sorted set/bảng xếp hạng, cache cho nhiều nguồn dữ liệu hoặc kiểm soát cache trực tiếp."
+        },
+        {
+          "en": "If CloudFront cache hit ratio is low, check whether the cache policy unnecessarily forwards all headers, cookies, or query strings into the cache key; if the origin is still overloaded by cache misses from multiple regions, enable Origin Shield.",
+          "vi": "Nếu tỷ lệ cache hit của CloudFront thấp, kiểm tra xem cache policy có đang đưa thừa header, cookie hoặc query string vào cache key không; nếu origin vẫn bị quá tải do miss từ nhiều vùng, bật Origin Shield."
+        }
+      ],
+      "glossary": [
+        {
+          "term": "lazy loading (cache-aside)",
+          "vi": "nạp lười: chỉ ghi vào cache khi đọc gặp cache miss"
+        },
+        {
+          "term": "write-through",
+          "vi": "ghi xuyên suốt: cập nhật cache ngay mỗi khi ghi dữ liệu vào cơ sở dữ liệu"
+        },
+        {
+          "term": "DynamoDB Accelerator (DAX)",
+          "vi": "bộ nhớ đệm in-memory nội tuyến cho DynamoDB, giảm độ trễ đọc xuống mức micro-giây"
+        },
+        {
+          "term": "Origin Shield",
+          "vi": "tầng cache tập trung của CloudFront giúp gộp request miss và giảm tải cho origin"
+        },
+        {
+          "term": "cache key",
+          "vi": "tập yếu tố (URL, header, cookie, query string) dùng để định danh duy nhất một mục trong cache"
+        }
+      ],
+      "audited": true,
+      "review_log": [
+        {
+          "date": "2026-12-07",
+          "by": "author",
+          "note": "authored from official AWS docs"
+        }
+      ]
+    },
+    {
+      "id": "AWS_L_4_3_05",
+      "skill_ids": ["4.3.5"],
+      "title": {
+        "en": "Detecting performance bottlenecks with AWS observability services",
+        "vi": "Phát hiện nút thắt hiệu năng bằng dịch vụ quan sát (observability) AWS"
+      },
+      "points": [
+        {
+          "en": "Amazon CloudWatch Lambda Insights collects, aggregates, and summarizes system-level metrics—CPU time, memory utilization, disk, and network—alongside diagnostic signals such as cold starts and worker shutdowns, helping you spot memory exhaustion or CPU throttling in serverless functions.",
+          "vi": "Amazon CloudWatch Lambda Insights thu thập, tổng hợp và tóm tắt các metric mức hệ thống—thời gian CPU, mức dùng bộ nhớ, đĩa và mạng—cùng dữ liệu chẩn đoán như cold start và worker shutdown, giúp phát hiện tình trạng thiếu RAM hoặc nghẽn CPU trong hàm serverless.",
+          "references": [
+            {
+              "title": "Using Lambda Insights in Amazon CloudWatch",
+              "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Lambda-Insights.html"
+            }
+          ]
+        },
+        {
+          "en": "CloudWatch Container Insights gathers and summarizes metrics and logs from Amazon ECS, Amazon EKS, and Kubernetes workloads across clusters, nodes, tasks/pods, and containers—making it easy to identify pod CPU throttling, memory leaks, or node capacity saturation.",
+          "vi": "CloudWatch Container Insights thu thập và tổng hợp metric cùng log từ Amazon ECS, Amazon EKS và Kubernetes theo từng cluster, node, task/pod và container—giúp nhanh chóng phát hiện CPU throttling của pod, rò rỉ bộ nhớ hoặc cạn kiệt tài nguyên node.",
+          "references": [
+            {
+              "title": "Container Insights in Amazon CloudWatch",
+              "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/ContainerInsights.html"
+            }
+          ]
+        },
+        {
+          "en": "CloudWatch Application Signals provides managed Application Performance Monitoring (APM) by auto-instrumenting applications (via OpenTelemetry) to discover services and dependencies, render a unified service map, and flag operations breaching latency, fault, or availability Service Level Objectives (SLOs).",
+          "vi": "CloudWatch Application Signals cung cấp dịch vụ APM được quản lý bằng cách tự động gắn đo đạc (qua OpenTelemetry) để phát hiện các dịch vụ và phụ thuộc, dựng bản đồ dịch vụ hợp nhất và cảnh báo các thao tác vi phạm SLO về độ trễ, lỗi hoặc độ sẵn sàng.",
+          "references": [
+            {
+              "title": "Application Signals in Amazon CloudWatch",
+              "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Application-Signals.html"
+            }
+          ]
+        },
+        {
+          "en": "AWS X-Ray records end-to-end distributed traces across microservices and AWS services. Inspecting the X-Ray service map and individual trace timelines (segments and subsegments) isolates whether latency stems from Lambda initialization, slow external HTTP calls, or specific downstream database queries.",
+          "vi": "AWS X-Ray ghi lại trace phân tán đầu-cuối qua các microservice và dịch vụ AWS. Kiểm tra X-Ray service map cùng timeline từng trace (segment và subsegment) giúp khoanh vùng độ trễ đến từ pha khởi tạo Lambda, lời gọi HTTP ngoài chậm hay truy vấn cơ sở dữ liệu cụ thể.",
+          "references": [
+            {
+              "title": "Tracing concepts in AWS X-Ray",
+              "url": "https://docs.aws.amazon.com/xray/latest/devguide/xray-concepts.html#xray-concepts-traces"
+            }
+          ]
+        },
+        {
+          "en": "Amazon RDS Performance Insights measures database load using Average Active Sessions (AAS) and breaks it down by SQL statement, wait event, database user, or host—allowing developers to immediately separate CPU bottlenecks from lock contention or poorly indexed queries.",
+          "vi": "Amazon RDS Performance Insights đo tải cơ sở dữ liệu bằng chỉ số Average Active Sessions (AAS) và phân tách theo câu lệnh SQL, wait event, user hoặc host—giúp lập trình viên tách bạch ngay nút thắt CPU với tranh chấp khoá (lock) hoặc truy vấn thiếu index.",
+          "references": [
+            {
+              "title": "Monitoring DB load with Performance Insights on Amazon RDS",
+              "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_PerfInsights.html"
+            }
+          ]
+        },
+        {
+          "en": "CloudWatch Anomaly Detection applies machine learning models to historical metric baselines to compute dynamic expected bands, automatically detecting unusual latency or resource spikes across cyclical workloads without brittle static alarm thresholds.",
+          "vi": "CloudWatch Anomaly Detection áp dụng mô hình machine learning trên chuỗi lịch sử metric để tạo dải giá trị kỳ vọng động, tự động phát hiện đột biến độ trễ hoặc tài nguyên trên các workload có tính chu kỳ mà không cần đặt ngưỡng cảnh báo tĩnh cứng nhắc.",
+          "references": [
+            {
+              "title": "Using CloudWatch anomaly detection",
+              "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Anomaly_Detection.html"
+            }
+          ]
+        }
+      ],
+      "exam_tips": [
+        {
+          "en": "Match the bottleneck layer to the exact AWS tool: cross-service HTTP/API latency → AWS X-Ray or CloudWatch Application Signals; RDS/Aurora slow SQL queries or lock waits → RDS Performance Insights; Lambda memory/cold-start system metrics → CloudWatch Lambda Insights; ECS/EKS pod/container saturation → CloudWatch Container Insights.",
+          "vi": "Khớp đúng tầng nút thắt với dịch vụ AWS: độ trễ giữa nhiều microservice/API → AWS X-Ray hoặc CloudWatch Application Signals; truy vấn SQL chậm hoặc chờ lock trên RDS/Aurora → RDS Performance Insights; metric hệ thống/memory/cold start của Lambda → CloudWatch Lambda Insights; nghẽn pod/container trên ECS/EKS → CloudWatch Container Insights."
+        },
+        {
+          "en": "If standard Lambda CloudWatch metrics only show Duration and Errors without per-invocation memory utilization or cold-start breakdowns, enable CloudWatch Lambda Insights.",
+          "vi": "Nếu metric CloudWatch mặc định của Lambda chỉ hiển thị Duration và Errors mà thiếu mức dùng RAM hay chi tiết cold start, hãy bật CloudWatch Lambda Insights."
+        }
+      ],
+      "glossary": [
+        {
+          "term": "CloudWatch Lambda Insights",
+          "vi": "tính năng thu thập metric hệ thống (CPU, RAM, mạng, cold start) chi tiết cho hàm Lambda"
+        },
+        {
+          "term": "CloudWatch Application Signals",
+          "vi": "tính năng APM dựa trên OpenTelemetry theo dõi độ trễ, lỗi và SLO của ứng dụng"
+        },
+        {
+          "term": "X-Ray subsegment",
+          "vi": "đoạn con trong trace X-Ray đo thời gian gọi tới một tài nguyên hoặc API cụ thể phía sau"
+        },
+        {
+          "term": "Average Active Sessions (AAS)",
+          "vi": "chỉ số tải trung bình theo phiên hoạt động trong RDS Performance Insights"
+        },
+        {
+          "term": "wait event",
+          "vi": "sự kiện chờ (như chờ I/O, chờ lock) giải thích vì sao phiên làm việc DB bị chậm"
+        }
+      ],
+      "audited": true,
+      "review_log": [
+        {
+          "date": "2026-12-07",
+          "by": "author",
+          "note": "authored from official AWS docs"
+        }
+      ]
+    },
+    {
+      "id": "AWS_L_4_3_06",
+      "skill_ids": ["4.3.6"],
+      "title": {
+        "en": "Identifying optimization opportunities with AWS AI tools",
+        "vi": "Tìm cơ hội tối ưu bằng công cụ AI của AWS"
+      },
+      "points": [
+        {
+          "en": "Amazon Q Developer performs automated code reviews across workspaces, files, and pull requests using automated reasoning and AWS best-practice rules to uncover code quality defects, security risks, and maintainability bottlenecks. Developers can also prompt Amazon Q to explain findings, reduce loop/algorithmic complexity, refactor code, and optimize IaC templates such as AWS CloudFormation or AWS CDK.",
+          "vi": "Amazon Q Developer thực hiện review mã tự động trên toàn workspace, từng file hoặc pull request bằng suy luận tự động và bộ quy tắc chuẩn AWS để phát hiện lỗi chất lượng mã, rủi ro bảo mật và điểm nghẽn bảo trì. Lập trình viên cũng có thể yêu cầu Amazon Q giải thích kết quả, giảm độ phức tạp vòng lặp, refactor mã và tối ưu template IaC như CloudFormation hoặc AWS CDK.",
+          "references": [
+            {
+              "title": "Reviewing code with Amazon Q Developer",
+              "url": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/code-review.html"
+            },
+            {
+              "title": "Explaining and updating code with Amazon Q Developer",
+              "url": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/software-dev-explain-update.html"
+            },
+            {
+              "title": "Five ways to optimize code with Amazon Q Developer",
+              "url": "https://aws.amazon.com/blogs/devops/five-ways-to-optimize-code-with-amazon-q-developer/"
+            }
+          ]
+        },
+        {
+          "en": "Amazon Q Developer code transformation agents modernize legacy applications (such as upgrading Java 8 or Java 11 applications to Java 17) by pairing deterministic build/compilation checks with generative AI debugging to resolve multi-file dependency and API changes autonomously—unlocking newer runtime performance improvements.",
+          "vi": "Các agent chuyển đổi mã của Amazon Q Developer giúp hiện đại hoá ứng dụng cũ (như nâng cấp ứng dụng Java 8 hoặc Java 11 lên Java 17) bằng cách kết hợp kiểm tra build/biên dịch tất định với AI tạo sinh để tự động xử lý thay đổi phụ thuộc đa file—tận dụng cải tiến hiệu năng của runtime mới.",
+          "references": [
+            {
+              "title": "Amazon Q Developer overview",
+              "url": "https://aws.amazon.com/q/developer/"
+            }
+          ]
+        },
+        {
+          "en": "Kiro is an AWS agentic development environment and CLI powered by Amazon Bedrock that replaces ad-hoc prompting with spec-driven workflows (requirements, design, and dependency-ordered task waves), project steering documents, and automated hooks (such as PostFileSave) to run linters, tests, and quality checks. Using Model Context Protocol (MCP) integrations, Kiro agents can also query live AWS data sources such as CloudWatch or Cost Optimization Hub to recommend code and resource optimizations.",
+          "vi": "Kiro là môi trường phát triển agentic và CLI của AWS chạy trên nền Amazon Bedrock, thay thế việc prompt rời rạc bằng quy trình theo đặc tả (requirements, design và các đợt task theo thứ tự phụ thuộc), tài liệu steering dự án và các hook tự động (như PostFileSave) để chạy linter, test và kiểm tra chất lượng. Nhờ tích hợp Model Context Protocol (MCP), agent Kiro còn có thể truy vấn nguồn dữ liệu AWS trực tiếp như CloudWatch hoặc Cost Optimization Hub để gợi ý tối ưu mã và tài nguyên.",
+          "references": [
+            {
+              "title": "Using Kiro CLI in AWS CloudShell",
+              "url": "https://docs.aws.amazon.com/cloudshell/latest/userguide/kiro-cli.html"
+            },
+            {
+              "title": "Kiro CLI in Amazon SageMaker Unified Studio",
+              "url": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/kiro-cli.html"
+            }
+          ]
+        },
+        {
+          "en": "Amazon CloudWatch Investigations is a generative-AI assistant that scans system telemetry and correlates CloudWatch metrics, logs, and traces during performance degradations or incidents to speed up root-cause analysis and surface targeted remediation hypotheses.",
+          "vi": "Amazon CloudWatch Investigations là trợ lý AI tạo sinh tự động quét dữ liệu telemetry hệ thống và đối chiếu metric, log cùng trace của CloudWatch khi hiệu năng suy giảm hoặc xảy ra sự cố, giúp rút ngắn thời gian tìm nguyên nhân gốc và đề xuất hướng khắc phục.",
+          "references": [
+            {
+              "title": "CloudWatch investigations",
+              "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-investigations.html"
+            },
+            {
+              "title": "Accelerate troubleshooting with Amazon CloudWatch investigations",
+              "url": "https://aws.amazon.com/blogs/aws/now-in-ga-accelerate-troubleshooting-with-amazon-cloud-watch-investigations/"
+            }
+          ]
+        },
+        {
+          "en": "Amazon DevOps Guru applies machine learning trained on AWS operational patterns to analyze CloudWatch metrics and AWS Config/CloudTrail events, proactively detecting anomalous latency, resource exhaustion, or memory pressure and suggesting remediation actions without manual threshold tuning.",
+          "vi": "Amazon DevOps Guru áp dụng machine learning huấn luyện trên các mẫu vận hành AWS để phân tích metric CloudWatch cùng sự kiện AWS Config/CloudTrail, chủ động phát hiện độ trễ bất thường, cạn kiệt tài nguyên hay áp lực bộ nhớ và đề xuất hành động khắc phục mà không cần tinh chỉnh ngưỡng thủ công.",
+          "references": [
+            {
+              "title": "What is Amazon DevOps Guru?",
+              "url": "https://docs.aws.amazon.com/devops-guru/latest/userguide/welcome.html"
+            }
+          ]
+        },
+        {
+          "en": "Amazon CodeGuru Profiler uses machine learning to continuously sample live JVM and Python runtime threads in production, generating interactive flame graphs and recommendation reports that pinpoint CPU-heavy methods, inefficient heap usage, and estimated infrastructure cost savings.",
+          "vi": "Amazon CodeGuru Profiler dùng machine learning lấy mẫu liên tục các luồng runtime JVM và Python trên môi trường production, tạo biểu đồ flame graph tương tác và báo cáo khuyến nghị chỉ rõ hàm tốn CPU, sử dụng heap kém hiệu quả kèm ước tính chi phí hạ tầng tiết kiệm được.",
+          "references": [
+            {
+              "title": "What is Amazon CodeGuru Profiler?",
+              "url": "https://docs.aws.amazon.com/codeguru/latest/profiler-ug/what-is-codeguru-profiler.html"
+            }
+          ]
+        }
+      ],
+      "exam_tips": [
+        {
+          "en": "Separate AWS AI optimization tools by what they inspect: static code/PR/IaC optimization → Amazon Q Developer or Kiro (with specs, hooks, and MCP); live production JVM/Python method-level CPU/heap hotspots → CodeGuru Profiler; ML rightsizing of Lambda memory or EC2/Fargate CPU/RAM → AWS Compute Optimizer; operational telemetry anomaly/incident correlation → DevOps Guru or CloudWatch Investigations.",
+          "vi": "Phân biệt công cụ AI tối ưu của AWS theo đối tượng phân tích: tối ưu mã nguồn/PR/IaC tĩnh → Amazon Q Developer hoặc Kiro (với spec, hook, MCP); điểm nghẽn CPU/heap ở mức method khi chạy thật trên JVM/Python → CodeGuru Profiler; gợi ý rightsizing bộ nhớ Lambda hoặc CPU/RAM EC2/Fargate → AWS Compute Optimizer; phát hiện bất thường và đối chiếu telemetry vận hành → DevOps Guru hoặc CloudWatch Investigations."
+        },
+        {
+          "en": "When a question emphasizes spec-driven workflows, automated PostFileSave quality hooks, or connecting an AI coding agent via MCP to live CloudWatch or Cost Optimization data, Kiro is the matching AWS tool.",
+          "vi": "Khi câu hỏi nhấn mạnh quy trình theo đặc tả (spec-driven), hook tự động kiểm tra chất lượng khi lưu file hoặc kết nối AI coding agent qua MCP tới dữ liệu CloudWatch/Cost Optimization, đáp án phù hợp là Kiro."
+        }
+      ],
+      "glossary": [
+        {
+          "term": "flame graph",
+          "vi": "biểu đồ ngọn lửa trong CodeGuru Profiler trực quan hoá tỷ lệ CPU theo từng hàm gọi"
+        },
+        {
+          "term": "spec-driven development",
+          "vi": "phát triển theo đặc tả: tách rõ requirements, design và tasks trước khi sinh mã trong Kiro"
+        },
+        {
+          "term": "Model Context Protocol (MCP)",
+          "vi": "giao thức chuẩn cho phép AI agent truy cập công cụ và dữ liệu bên ngoài như CloudWatch"
+        },
+        {
+          "term": "CloudWatch Investigations",
+          "vi": "trợ lý AI tạo sinh đối chiếu metric, log và trace để phân tích nguyên nhân sự cố"
+        },
+        {
+          "term": "Amazon DevOps Guru",
+          "vi": "dịch vụ AIOps dùng ML phát hiện bất thường vận hành và suy giảm hiệu năng"
+        }
+      ],
+      "audited": true,
+      "review_log": [
+        {
+          "date": "2026-12-07",
+          "by": "author",
+          "note": "authored from official AWS docs"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,467 @@
+[
+  {
+    "id": "AWS_C_2_3_001",
+    "task_id": "2.3",
+    "skill_id": "2.3.1",
+    "front": {
+      "en": "Which IAM permissions are required on the first invocation of a third-party Amazon Bedrock model distributed via AWS Marketplace, and what happens if they are missing?",
+      "vi": "Cần những quyền IAM nào khi gọi lần đầu một model bên thứ ba trên Amazon Bedrock qua AWS Marketplace, và điều gì xảy ra nếu thiếu?"
+    },
+    "back": {
+      "en": "The calling identity or service role needs `aws-marketplace:Subscribe` and `aws-marketplace:ViewSubscriptions` (plus `aws-marketplace:Unsubscribe` if managing subscriptions); otherwise the call fails with `AccessDeniedException`. Serverless FMs are auto-enabled by default (`PutFoundationModelEntitlement` is retired), while Anthropic models still require a one-time usage form/EULA acceptance.",
+      "vi": "IAM identity hoặc service role gọi API cần `aws-marketplace:Subscribe` và `aws-marketplace:ViewSubscriptions` (thêm `aws-marketplace:Unsubscribe` nếu quản lý subscription); nếu thiếu sẽ lỗi `AccessDeniedException`. Các FM serverless mặc định tự động bật (`PutFoundationModelEntitlement` đã bị loại bỏ), riêng model Anthropic vẫn cần nộp biểu mẫu sử dụng/chấp nhận EULA một lần."
+    },
+    "references": [
+      {
+        "title": "Request access to models (Amazon Bedrock)",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-access.html"
+      },
+      {
+        "title": "Access third-party models through AWS Marketplace (Amazon Bedrock)",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/marketplace-access.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored from topics/2_3.json"
+      }
+    ]
+  },
+  {
+    "id": "AWS_C_2_3_002",
+    "task_id": "2.3",
+    "skill_id": "2.3.1",
+    "front": {
+      "en": "Which IAM actions and `Resource` ARNs should you scope for least-privilege Amazon Bedrock inference (`InvokeModel` / `Converse`)?",
+      "vi": "Nên giới hạn các action và `Resource` ARN nào trong IAM để áp dụng least privilege cho inference trên Amazon Bedrock (`InvokeModel` / `Converse`)?"
+    },
+    "back": {
+      "en": "Grant `bedrock:InvokeModel` (synchronous) and `bedrock:InvokeModelWithResponseStream` (streaming)—which also govern `Converse` and `ConverseStream`—scoped to specific `arn:aws:bedrock:<region>::foundation-model/<model-id>` ARNs (and include `inference-profile` / `application-inference-profile` ARNs when using inference profiles). Use an explicit `Deny` to block specific models; features like `bedrock:ApplyGuardrail` require separate statements.",
+      "vi": "Cấp `bedrock:InvokeModel` (đồng bộ) và `bedrock:InvokeModelWithResponseStream` (streaming)—hai quyền này cũng áp dụng cho `Converse` và `ConverseStream`—giới hạn `Resource` theo ARN `arn:aws:bedrock:<region>::foundation-model/<model-id>` cụ thể (kèm ARN `inference-profile` / `application-inference-profile` nếu dùng inference profile). Dùng `Deny` tường minh để chặn model cụ thể; các tính năng như `bedrock:ApplyGuardrail` cần statement riêng."
+    },
+    "references": [
+      {
+        "title": "Identity and access management for Amazon Bedrock",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/security-iam.html"
+      },
+      {
+        "title": "Identity-based policy examples for Amazon Bedrock",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/security_iam_id-based-policy-examples.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored from topics/2_3.json"
+      }
+    ]
+  },
+  {
+    "id": "AWS_C_2_3_003",
+    "task_id": "2.3",
+    "skill_id": "2.3.1",
+    "front": {
+      "en": "When should you use AWS IAM Identity Center instead of AWS Builder ID to manage access to AI developer services like Amazon Q Developer?",
+      "vi": "Khi nào nên dùng AWS IAM Identity Center thay vì AWS Builder ID để quản lý quyền truy cập dịch vụ phát triển AI như Amazon Q Developer?"
+    },
+    "back": {
+      "en": "Use AWS IAM Identity Center (an Organization instance for production or Account instance for standalone teams) for Amazon Q Developer Pro workforce access to centrally provision subscriptions, monitor license status, integrate with external IdPs, and govern access across the AWS Management Console, IDEs, and CLI. AWS Builder ID is intended for individual developers.",
+      "vi": "Dùng AWS IAM Identity Center (Organization instance cho production hoặc Account instance cho nhóm độc lập) cho gói Amazon Q Developer Pro của nhân sự để cấp phát subscription tập trung, theo dõi trạng thái license, liên kết với IdP bên ngoài và kiểm soát truy cập trên cả AWS Management Console, IDE và CLI. AWS Builder ID dành cho lập trình viên cá nhân."
+    },
+    "references": [
+      {
+        "title": "Amazon Q Developer User Guide",
+        "url": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/"
+      }
+    ],
+    "audited": true,
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored from topics/2_3.json"
+      }
+    ]
+  },
+  {
+    "id": "AWS_C_2_3_004",
+    "task_id": "2.3",
+    "skill_id": "2.3.2",
+    "front": {
+      "en": "How do workloads in private VPC subnets invoke Amazon Bedrock without traversing the public internet, and how do you enforce defense in depth on that endpoint?",
+      "vi": "Làm thế nào để workload trong private subnet của VPC gọi Amazon Bedrock không qua internet công cộng, và làm sao áp dụng phòng thủ theo lớp cho endpoint đó?"
+    },
+    "back": {
+      "en": "Create an AWS PrivateLink interface VPC endpoint for Amazon Bedrock in private subnets (no public IP, Internet Gateway, or NAT Gateway required). Attach restrictive security groups (controlling which VPC workloads can connect over HTTPS) and a VPC endpoint policy (restricting which IAM principals can invoke specific Bedrock actions and model ARNs).",
+      "vi": "Tạo interface VPC endpoint (dùng AWS PrivateLink) cho Amazon Bedrock trong các private subnet (không cần public IP, Internet Gateway hay NAT Gateway). Gắn security group chặt chẽ (kiểm soát workload nào được kết nối HTTPS tới endpoint) và VPC endpoint policy (giới hạn IAM principal nào được gọi action và ARN model nào qua kết nối riêng đó)."
+    },
+    "references": [
+      {
+        "title": "Protect data in transit using AWS PrivateLink (Amazon Bedrock)",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/vpc-interface-endpoints.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored from topics/2_3.json"
+      }
+    ]
+  },
+  {
+    "id": "AWS_C_2_3_005",
+    "task_id": "2.3",
+    "skill_id": "2.3.2",
+    "front": {
+      "en": "Does Amazon Bedrock use your prompts, completions, or fine-tuning data to train base models, and how does it encrypt data in transit and at rest?",
+      "vi": "Amazon Bedrock có dùng prompt, câu trả lời hay dữ liệu fine-tuning của bạn để huấn luyện base model không, và dữ liệu được mã hoá khi truyền và lưu trữ như thế nào?"
+    },
+    "back": {
+      "en": "No—AWS does not use your inputs, outputs, or custom training data to train or improve underlying base models, and model customization runs on a private, isolated copy dedicated to your account. Data is encrypted in transit with TLS and at rest with AWS KMS (AWS-owned keys or customer-managed KMS keys for supported resources such as custom models and artifacts).",
+      "vi": "Không—AWS không dùng input, output hay dữ liệu huấn luyện tuỳ chỉnh của bạn để huấn luyện hoặc cải thiện base model nền, và việc tuỳ chỉnh model chạy trên bản sao riêng biệt, cô lập cho tài khoản của bạn. Dữ liệu được mã hoá khi truyền bằng TLS và khi lưu trữ bằng AWS KMS (khoá do AWS sở hữu hoặc customer-managed KMS key cho tài nguyên hỗ trợ như custom model và artifact)."
+    },
+    "references": [
+      {
+        "title": "Data protection in Amazon Bedrock",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/data-protection.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored from topics/2_3.json"
+      }
+    ]
+  },
+  {
+    "id": "AWS_C_2_3_006",
+    "task_id": "2.3",
+    "skill_id": "2.3.2",
+    "front": {
+      "en": "How does content-collection opt-out differ between Amazon Q Developer Pro (IAM Identity Center) and individual/free tiers of Amazon Q Developer or Kiro?",
+      "vi": "Cơ chế từ chối thu thập nội dung (opt-out) khác nhau thế nào giữa gói Amazon Q Developer Pro (IAM Identity Center) và gói cá nhân/miễn phí của Amazon Q Developer hoặc Kiro?"
+    },
+    "back": {
+      "en": "Enterprise/Pro subscriptions managed via IAM Identity Center are automatically opted out of content collection for service improvement (and support customer-managed KMS keys). Individual/free tiers (AWS Builder ID or Kiro free tier) enable telemetry and content sharing by default and require explicit opt-out in IDE/CLI settings (e.g., setting `telemetry.enabled` and `codeWhisperer.shareCodeWhispererContentWithAWS` to `false` in Kiro CLI).",
+      "vi": "Gói doanh nghiệp/Pro qua IAM Identity Center được tự động miễn trừ (opt-out) thu thập nội dung để cải thiện dịch vụ (và hỗ trợ customer-managed KMS key). Gói cá nhân/miễn phí (AWS Builder ID hoặc Kiro free tier) mặc định bật telemetry và chia sẻ nội dung, buộc phải tắt thủ công trong cài đặt IDE/CLI (ví dụ đặt `telemetry.enabled` và `codeWhisperer.shareCodeWhispererContentWithAWS` thành `false` trong Kiro CLI)."
+    },
+    "references": [
+      {
+        "title": "Opting out of data collection in Amazon Q Developer IDE and CLI",
+        "url": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/opt-out-ide-command-line.html"
+      },
+      {
+        "title": "Service improvement and data privacy in Amazon Q Developer",
+        "url": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/service-improvement.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored from topics/2_3.json"
+      }
+    ]
+  },
+  {
+    "id": "AWS_C_2_3_007",
+    "task_id": "2.3",
+    "skill_id": "2.3.3",
+    "front": {
+      "en": "How do you protect against jailbreaks and prompt injection in Amazon Bedrock Guardrails while avoiding false positives on trusted developer system prompts?",
+      "vi": "Làm thế nào để chống jailbreak và prompt injection trong Amazon Bedrock Guardrails mà tránh báo nhầm lên system prompt tin cậy của lập trình viên?"
+    },
+    "back": {
+      "en": "Enable the `Prompt Attacks` content filter category (which detects jailbreaks, instruction overrides/prompt injection, and prompt leakage) and wrap untrusted user input in structured `<amazon-bedrock-guardrails-guardContent_...>` tags (or `guardContent` blocks in `Converse`) so the guardrail evaluates only the user payload.",
+      "vi": "Bật nhóm `Prompt Attacks` trong content filter (phát hiện jailbreak, ghi đè chỉ dẫn/prompt injection và dò rỉ system prompt), đồng thời bọc dữ liệu người dùng chưa tin cậy bằng thẻ `<amazon-bedrock-guardrails-guardContent_...>` (hoặc khối `guardContent` trong `Converse`) để guardrail chỉ kiểm tra phần input của người dùng."
+    },
+    "references": [
+      {
+        "title": "Detect prompt attacks with Amazon Bedrock Guardrails",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-prompt-attack.html"
+      },
+      {
+        "title": "Apply tags to user input to filter content",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-input-tagging.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored from topics/2_3.json"
+      }
+    ]
+  },
+  {
+    "id": "AWS_C_2_3_008",
+    "task_id": "2.3",
+    "skill_id": "2.3.3",
+    "front": {
+      "en": "When should you configure `MASK`/`ANONYMIZE` vs `BLOCK` in Guardrails Sensitive Information Filters, and what do Denied Topics, Contextual Grounding, and Automated Reasoning do?",
+      "vi": "Khi nào chọn `MASK`/`ANONYMIZE` so với `BLOCK` trong Sensitive Information Filters của Guardrails, và Denied Topics, Contextual Grounding, Automated Reasoning dùng để làm gì?"
+    },
+    "back": {
+      "en": "Use `MASK`/`ANONYMIZE` to redact detected PII/PHI (replacing entities with placeholders like `<EMAIL>`) while keeping the response flowing; use `BLOCK` to stop the entire interaction. Denied Topics semantically block off-limits subjects using natural-language definitions; Contextual Grounding checks RAG answers against retrieved context to block hallucinations; Automated Reasoning uses formal math logic to verify outputs against business rules.",
+      "vi": "Dùng `MASK`/`ANONYMIZE` để thay thế PII/PHI bằng nhãn giữ chỗ (như `<EMAIL>`) mà vẫn cho phép phản hồi tiếp tục; dùng `BLOCK` để chặn toàn bộ lượt tương tác. Denied Topics chặn chủ đề cấm theo ngữ nghĩa bằng mô tả ngôn ngữ tự nhiên; Contextual Grounding đối chiếu câu trả lời RAG với ngữ cảnh nguồn để chặn ảo giác; Automated Reasoning dùng logic toán hình thức kiểm chứng đầu ra theo quy tắc nghiệp vụ."
+    },
+    "references": [
+      {
+        "title": "Sensitive information filters in Amazon Bedrock Guardrails",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-sensitive-filters.html"
+      },
+      {
+        "title": "Block denied topics in Amazon Bedrock Guardrails",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-denied-topics.html"
+      },
+      {
+        "title": "Automated Reasoning checks in Amazon Bedrock Guardrails",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-automated-reasoning.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored from topics/2_3.json"
+      }
+    ]
+  },
+  {
+    "id": "AWS_C_2_3_009",
+    "task_id": "2.3",
+    "skill_id": "2.3.3",
+    "front": {
+      "en": "How do you apply an Amazon Bedrock Guardrail to an external/self-hosted LLM, and how do you prevent applications from bypassing a mandatory guardrail in Bedrock?",
+      "vi": "Làm sao áp dụng Amazon Bedrock Guardrail cho một LLM bên ngoài/tự host, và làm sao ngăn ứng dụng bỏ qua guardrail bắt buộc khi gọi Bedrock?"
+    },
+    "back": {
+      "en": "Call the standalone `ApplyGuardrail` API (`bedrock:ApplyGuardrail`) to validate text without invoking a Bedrock FM (whereas Bedrock calls pass `guardrailConfig` in `Converse` or `X-Amzn-Bedrock-GuardrailIdentifier` and `X-Amzn-Bedrock-GuardrailVersion` headers in `InvokeModel`). To prevent bypass, enforce the `bedrock:GuardrailIdentifier` IAM condition key (`Allow` with `StringEquals` + explicit `Deny` with `StringNotEquals`).",
+      "vi": "Gọi API độc lập `ApplyGuardrail` (`bedrock:ApplyGuardrail`) để kiểm tra nội dung mà không gọi model Bedrock (còn khi gọi Bedrock thì truyền `guardrailConfig` trong `Converse` hoặc header `X-Amzn-Bedrock-GuardrailIdentifier` và `X-Amzn-Bedrock-GuardrailVersion` trong `InvokeModel`). Để chống bỏ qua, cưỡng chế condition key IAM `bedrock:GuardrailIdentifier` (`Allow` với `StringEquals` + `Deny` tường minh với `StringNotEquals`)."
+    },
+    "references": [
+      {
+        "title": "Use the ApplyGuardrail API in your application",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/apply-guardrail.html"
+      },
+      {
+        "title": "ApplyGuardrail API Reference",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_runtime_ApplyGuardrail.html"
+      },
+      {
+        "title": "Identity-based policy examples for Amazon Bedrock",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/security_iam_id-based-policy-examples.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored from topics/2_3.json"
+      }
+    ]
+  },
+  {
+    "id": "AWS_C_2_3_010",
+    "task_id": "2.3",
+    "skill_id": "2.3.4",
+    "front": {
+      "en": "How are permissions separated for Amazon Bedrock Agents action groups, and how do you prevent confused-deputy attacks on the Lambda function?",
+      "vi": "Quyền cho action group của Amazon Bedrock Agents được tách như thế nào, và làm sao ngăn lỗ hổng confused deputy trên hàm Lambda?"
+    },
+    "back": {
+      "en": "An IAM service role lets the agent invoke its foundation model, Knowledge Bases, and Guardrails, while a Lambda resource-based policy on each action group function grants `Principal: bedrock.amazonaws.com` the `lambda:InvokeFunction` action. Always scope the Lambda resource policy with the `aws:SourceArn` condition key matching the specific agent ARN.",
+      "vi": "IAM service role cho phép agent gọi foundation model, Knowledge Base và Guardrails, còn Lambda resource-based policy trên mỗi hàm action group cấp quyền `lambda:InvokeFunction` cho `Principal: bedrock.amazonaws.com`. Luôn giới hạn resource policy bằng condition key `aws:SourceArn` khớp đúng ARN của agent đó."
+    },
+    "references": [
+      {
+        "title": "Create a service role for Amazon Bedrock Agents",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/agents-permissions.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored from topics/2_3.json"
+      }
+    ]
+  },
+  {
+    "id": "AWS_C_2_3_011",
+    "task_id": "2.3",
+    "skill_id": "2.3.4",
+    "front": {
+      "en": "When should you use User Confirmation vs Return of Control (ROC) for sensitive Amazon Bedrock Agent actions?",
+      "vi": "Khi nào nên dùng User Confirmation so với Return of Control (ROC) cho các hành động nhạy cảm của Amazon Bedrock Agent?"
+    },
+    "back": {
+      "en": "Use User Confirmation (`requireConfirmation` / `x-requireConfirmation`) when the agent should pause only to get explicit yes/no human approval before invoking its Lambda action group. Use Return of Control (ROC) when your application backend must validate parameters, enforce custom authorization, or call private APIs directly—`InvokeAgent` returns a `returnControl` payload with `invocationId` and resumes via `sessionState.returnControlInvocationResults`.",
+      "vi": "Dùng User Confirmation (`requireConfirmation` / `x-requireConfirmation`) khi agent chỉ cần tạm dừng chờ người dùng xác nhận có/không trước khi gọi Lambda action group. Dùng Return of Control (ROC) khi backend ứng dụng phải tự kiểm tra tham số, áp dụng phân quyền riêng hoặc gọi API nội bộ—`InvokeAgent` trả payload `returnControl` kèm `invocationId` rồi tiếp tục qua `sessionState.returnControlInvocationResults`."
+    },
+    "references": [
+      {
+        "title": "Get user confirmation before invoking an action group function",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/agents-user-confirmation.html"
+      },
+      {
+        "title": "Return control to the agent developer",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/agents-return-control.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored from topics/2_3.json"
+      }
+    ]
+  },
+  {
+    "id": "AWS_C_2_3_012",
+    "task_id": "2.3",
+    "skill_id": "2.3.4",
+    "front": {
+      "en": "How do Amazon Bedrock AgentCore Runtime, Gateway + Policy, and Identity secure concurrent sessions, tool execution, and external credentials?",
+      "vi": "Amazon Bedrock AgentCore Runtime, Gateway + Policy và Identity bảo mật phiên chạy đồng thời, việc gọi tool và thông tin xác thực bên ngoài như thế nào?"
+    },
+    "back": {
+      "en": "AgentCore Runtime isolates each session in a dedicated Firecracker microVM (terminated and scrubbed on completion) and pins user-scoped sessions. AgentCore Gateway validates inbound OAuth/JWT tokens while Policy in AgentCore enforces deterministic Cedar authorization rules on tool calls (which prompts cannot override). AgentCore Identity + Token Vault stores, KMS-encrypts, and refreshes 2LO/3LO OAuth tokens and API keys instead of hardcoding secrets.",
+      "vi": "AgentCore Runtime cô lập mỗi phiên trong một Firecracker microVM riêng (bị huỷ và xoá sạch khi kết thúc) và ghim phiên theo user identity. AgentCore Gateway xác thực token OAuth/JWT đầu vào còn Policy in AgentCore cưỡng chế quy tắc phân quyền tất định viết bằng Cedar cho lời gọi tool (prompt không thể vượt qua). AgentCore Identity + Token Vault lưu trữ, mã hoá KMS và tự làm mới OAuth token 2LO/3LO cùng API key thay vì nhúng cứng secret."
+    },
+    "references": [
+      {
+        "title": "Host agents or tools with AgentCore Runtime microVMs",
+        "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-microvms.html"
+      },
+      {
+        "title": "Amazon Bedrock AgentCore Gateway",
+        "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway.html"
+      },
+      {
+        "title": "Policy in Amazon Bedrock AgentCore",
+        "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy.html"
+      },
+      {
+        "title": "Identity and credential management with AgentCore Identity",
+        "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/identity.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored from topics/2_3.json"
+      }
+    ]
+  },
+  {
+    "id": "AWS_C_2_3_013",
+    "task_id": "2.3",
+    "skill_id": "2.3.5",
+    "front": {
+      "en": "What is the difference between AWS CloudTrail and Amazon Bedrock Model Invocation Logging when auditing AI usage without logging sensitive prompts?",
+      "vi": "Sự khác nhau giữa AWS CloudTrail và Amazon Bedrock Model Invocation Logging khi kiểm toán việc dùng AI mà không làm lộ prompt nhạy cảm là gì?"
+    },
+    "back": {
+      "en": "AWS CloudTrail records only API and control-plane metadata (caller IAM ARN, timestamp, source IP, operation name such as `InvokeModel`) and never records prompt text or model completions. Model Invocation Logging (disabled by default) captures full prompts, responses, and token metadata to Amazon CloudWatch Logs and/or Amazon S3.",
+      "vi": "AWS CloudTrail chỉ ghi metadata lời gọi API và control plane (IAM ARN người gọi, thời gian, IP nguồn, tên thao tác như `InvokeModel`) và không bao giờ ghi nội dung prompt hay câu trả lời. Model Invocation Logging (mặc định tắt) mới ghi đầy đủ prompt, response và metadata token vào Amazon CloudWatch Logs và/hoặc Amazon S3."
+    },
+    "references": [
+      {
+        "title": "Logging Amazon Bedrock API calls with AWS CloudTrail",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/logging-using-cloudtrail.html"
+      },
+      {
+        "title": "Monitor model invocation using CloudWatch Logs and S3",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-invocation-logging.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored from topics/2_3.json"
+      }
+    ]
+  },
+  {
+    "id": "AWS_C_2_3_014",
+    "task_id": "2.3",
+    "skill_id": "2.3.5",
+    "front": {
+      "en": "In `PutModelInvocationLoggingConfiguration`, how do you suppress raw prompt/response payloads, and what is `largeDataDeliveryS3Config` used for?",
+      "vi": "Trong `PutModelInvocationLoggingConfiguration`, làm sao tắt việc lưu payload prompt/response thô, và `largeDataDeliveryS3Config` dùng để làm gì?"
+    },
+    "back": {
+      "en": "Disable `textDataDeliveryEnabled`, `imageDataDeliveryEnabled`, and `embeddingDataDeliveryEnabled` when only operational metadata or specific modalities should be logged. When delivering logs to CloudWatch Logs, `largeDataDeliveryS3Config` inside `cloudWatchConfig` routes oversized payloads exceeding CloudWatch event limits to a dedicated S3 bucket (which must also enforce KMS encryption and least privilege).",
+      "vi": "Tắt `textDataDeliveryEnabled`, `imageDataDeliveryEnabled` và `embeddingDataDeliveryEnabled` khi chỉ cần metadata vận hành hoặc một số loại dữ liệu nhất định. Khi đẩy log về CloudWatch Logs, `largeDataDeliveryS3Config` bên trong `cloudWatchConfig` chuyển các payload quá lớn vượt giới hạn log event của CloudWatch sang một S3 bucket chỉ định (bucket này cũng phải bật mã hoá KMS và least privilege)."
+    },
+    "references": [
+      {
+        "title": "PutModelInvocationLoggingConfiguration API Reference",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_PutModelInvocationLoggingConfiguration.html"
+      },
+      {
+        "title": "CloudWatchConfig API Reference",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_CloudWatchConfig.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored from topics/2_3.json"
+      }
+    ]
+  },
+  {
+    "id": "AWS_C_2_3_015",
+    "task_id": "2.3",
+    "skill_id": "2.3.5",
+    "front": {
+      "en": "How do you mask PII/PHI inside Bedrock invocation logs in CloudWatch Logs while allowing only authorized security auditors to view the original values?",
+      "vi": "Làm thế nào để che PII/PHI trong log gọi model Bedrock trên CloudWatch Logs mà chỉ cho phép kiểm toán viên bảo mật được uỷ quyền xem giá trị gốc?"
+    },
+    "back": {
+      "en": "Attach a CloudWatch Logs data protection policy (`aws logs put-data-protection-policy`) combining Managed Data Identifiers and Custom Data Identifiers (regex) with `Audit` and `Deidentify` (`MaskConfig`) operations to mask sensitive values at ingestion. Masked fields stay obscured across the console, Logs Insights, metric filters, and subscription filters; grant `logs:Unmask` strictly to authorized auditor IAM principals (used with the `unmask` command in Logs Insights).",
+      "vi": "Gắn CloudWatch Logs data protection policy (`aws logs put-data-protection-policy`) kết hợp Managed Data Identifiers và Custom Data Identifiers (regex) cùng thao tác `Audit` và `Deidentify` (`MaskConfig`) để che dữ liệu nhạy cảm ngay lúc nạp log. Các trường đã che bị ẩn trên console, Logs Insights, metric filter và subscription filter; chỉ cấp tường minh quyền `logs:Unmask` cho IAM principal của kiểm toán viên (dùng kèm lệnh `unmask` trong Logs Insights)."
+    },
+    "references": [
+      {
+        "title": "Protect sensitive log data with masking (CloudWatch Logs)",
+        "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/protect-sensitive-data.html"
+      },
+      {
+        "title": "Help protect sensitive log data with masking",
+        "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/mask-sensitive-log-data.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored from topics/2_3.json"
+      }
+    ]
+  }
+]

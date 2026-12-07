@@ -104,7 +104,7 @@ Mỗi phase là một nhóm chức năng hoàn chỉnh. Xong phase thì có test
   - lab gợi ý gắn `lab_evidence` (ứng dụng mẫu: Spring Boot + API Gateway/ALB + ECS/EC2 + RDS PostgreSQL + S3 + IAM least privilege + CloudWatch + CI/CD).
 - Mục tiêu ban đầu: đủ topic 4 domain, ≥300 câu verified, ≥2 mock đầy đủ; bổ sung dần.
 
-### Phase 3 — JLPT N4 (Minna bài 26–50)
+### Phase 3 — JLPT N4 (Minna bài 26–50) — nền ✅ phiên 22 (ADR-039), đang hoàn thiện nội dung
 - Theo ADR-015: file mới, không ghi đè N5.
   - Files: `grammar/grammar_n4.json`, `kanji/kanji_n4.json`, `supplements/vocabulary_n4.json`, `grammar_questions/n4/`, `reading_questions/n4/`.
   - Đề `BANK_N4_*`, `level='N4'`, `track='JLPT_N4'`.
@@ -118,7 +118,7 @@ Mỗi phase là một nhóm chức năng hoàn chỉnh. Xong phase thì có test
 - UI: chọn cấp N5/N4 trong module Tiếng Nhật (lưu bằng `readPref`); dashboard/ôn SRS/thi theo cấp đã chọn.
 - Profile N4: thời gian 25/55/35 phút (JEES 2026-2). **Mốc đỗ 90/180, sàn 38/19 phải đối chiếu lại jlpt.jp** (trang bảo trì ngày 07/12/2026).
 
-### Phase 4 — Module Tiếng Anh: VSTEP B1
+### Phase 4 — Module Tiếng Anh: VSTEP B1 — bản đầu ✅ phiên 22 (ADR-040)
 - Định dạng (QĐ 729/QĐ-BGDĐT 2015 + tài liệu tiêu chí chấm của ĐH Quy Nhơn):
   - Listening: 3 phần, 35 câu, ~40 phút.
   - Reading: 4 bài, 40 câu, 60 phút.
@@ -138,7 +138,7 @@ Mỗi phase là một nhóm chức năng hoàn chỉnh. Xong phase thì có test
 - Từ vựng B1: thẻ SRS `front_back` từ danh sách có giấy phép mở (ví dụ CEFR-J), ghi nguồn.
 - Skill `.claude/skills/cham-viet-vstep/`: Claude đọc bài nộp/transcript trong DB, chấm theo rubric, ghi feedback + lỗi lặp lại. Không cần API key; làm theo mẫu skill `on-diem-yeu`.
 
-### Phase 5 — Nhập bài học Udemy (cuối tháng) + skill vận hành
+### Phase 5 — Nhập bài học Udemy (cuối tháng) + skill vận hành — skill ✅ phiên 22, chờ nội dung
 - `data/raw/udemy/<track>/` (gitignore, bản quyền): ghi chú/transcript người dùng đưa vào.
 - Skill `.claude/skills/nhap-udemy/`: ánh xạ vào task/bài, bổ sung topic/flashcard `origin="udemy+ai"`, **đối chiếu lại docs chính thức**, đi qua cùng pipeline kiểm chứng. Không chép nguyên văn câu hỏi của khoá học.
 - Skill `.claude/skills/tao-cau-hoi/`: quy trình chuẩn soạn câu, chạy 2 AI giải mù, import theo track.

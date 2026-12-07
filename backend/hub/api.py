@@ -123,14 +123,15 @@ def source_detail(source_id: str, conn=Depends(get_conn)):
 # ---------- vocabulary ----------
 @router.get("/vocabulary")
 def vocabulary(q: str | None = None, lesson: int | None = None, status: str | None = None, pos: str | None = None,
-               deck: str | None = None, limit: int = Query(100, le=1000), offset: int = 0, conn=Depends(get_conn)):
-    items, total = repo.list_vocab(conn, q, lesson, status, pos, deck, limit=limit, offset=offset)
+               deck: str | None = None, level: Literal["N5", "N4"] | None = None,
+               limit: int = Query(100, le=1000), offset: int = 0, conn=Depends(get_conn)):
+    items, total = repo.list_vocab(conn, q, lesson, status, pos, deck, limit=limit, offset=offset, level=level)
     return {"total": total, "items": [decode(i) for i in items]}
 
 
 @router.get("/vocabulary/decks")
-def decks(conn=Depends(get_conn)):
-    return repo.vocab_decks(conn)
+def decks(level: Literal["N5", "N4"] | None = None, conn=Depends(get_conn)):
+    return repo.vocab_decks(conn, level=level)
 
 
 def vocab_detail(conn, vid: str) -> dict:
@@ -243,8 +244,12 @@ def kanji_detail(conn, kid: str) -> dict:
 
 
 @router.get("/grammar")
-def grammar_list(q: str | None = None, lesson: int | None = None, conn=Depends(get_conn)):
+def grammar_list(q: str | None = None, lesson: int | None = None, level: Literal["N5", "N4"] | None = None,
+                 conn=Depends(get_conn)):
     sql, args = "SELECT id, pattern, lesson_number, grammar_name_vi, meaning_vi, origin, verification_status, verified_by "                 "FROM grammar WHERE 1=1", []
+    if level:
+        sql += " AND level=?"
+        args.append(level)
     if q:
         sql += " AND (pattern LIKE ? OR grammar_name_vi LIKE ? OR meaning_vi LIKE ? OR data_json LIKE ?)"
         args += [f"%{q}%"] * 4
@@ -260,8 +265,12 @@ def grammar_item(gid: str, conn=Depends(get_conn)):
 
 
 @router.get("/kanji")
-def kanji_list(conn=Depends(get_conn)):
-    out = repo.rows(conn.execute("SELECT * FROM kanji ORDER BY id"))
+def kanji_list(level: Literal["N5", "N4"] | None = None, conn=Depends(get_conn)):
+    sql, args = "SELECT * FROM kanji WHERE 1=1", []
+    if level:
+        sql += " AND level=?"
+        args.append(level)
+    out = repo.rows(conn.execute(sql + " ORDER BY id", args))
     for k in out:
         for f in ("onyomi", "kunyomi", "example_words", "source_ids"):
             k[f] = json.loads(k[f])
@@ -384,18 +393,18 @@ def review(entity: Literal["vocabulary", "question", "grammar", "kanji"], entity
 def srs_due(direction: Literal["jp_vi", "vi_jp"] = "jp_vi", new_limit: int = Query(20, ge=0, le=500),
             lesson_from: int | None = None, lesson_to: int | None = None, shuffle: bool = False,
             entity: Literal["vocabulary", "grammar", "kanji", "number"] = "vocabulary", intensive: bool = False,
-            conn=Depends(get_conn)):
+            track: str | None = None, conn=Depends(get_conn)):
     return repo.due_cards(conn, direction, new_limit, lesson_from, lesson_to, entity=entity, shuffle=shuffle,
-                          intensive=intensive)
+                          intensive=intensive, track=track)
 
 
 @router.get("/srs/cram")
 def srs_cram(source: Literal["studied", "weak", "all"] = "studied", n: int = Query(50, ge=1, le=500),
              direction: Literal["jp_vi", "vi_jp"] = "jp_vi", lesson_from: int | None = None,
              lesson_to: int | None = None, entity: Literal["vocabulary", "grammar", "kanji", "number"] = "vocabulary",
-             conn=Depends(get_conn)):
+             track: str | None = None, conn=Depends(get_conn)):
     """Random off-schedule cards; read-only — the client writes only 'again' back via /answer (ADR-027)."""
-    return repo.cram_cards(conn, entity, direction, source, n, lesson_from, lesson_to)
+    return repo.cram_cards(conn, entity, direction, source, n, lesson_from, lesson_to, track=track)
 
 
 class Answer(BaseModel):
@@ -594,7 +603,7 @@ def tick_plan_task(tid: str, body: PlanTaskDone, conn=Depends(get_conn)):
 # ---------- mock exam (spec Part 9, 10) ----------
 PUBLIC_EXTRA = ("target", "star_position", "options_are_glyph_images", "options_are_pictures", "options_audio_only",
                 "has_illustration", "audio_start", "audio_end",
-                "select_count", "task_id", "skill_ids", "difficulty", "question_vi")
+                "select_count", "task_id", "skill_ids", "difficulty", "question_vi", "part", "has_tts")
 REVEAL_EXTRA = ("option_explanations", "option_explanations_en", "explanation_en",
                 "expected_sequence", "expected_sequence_note", "grammar_id", "grammar_pattern",
                 "passage_translation_vi", "transcript_gloss", "references")   # references: official docs [{title,url}]
@@ -614,7 +623,7 @@ class AttemptStart(BaseModel):
     source: Literal["all", "official", "past", "generated", "video"] = "all"
     mistakes_only: bool = False                      # Mode E
     from_attempt: str | None = Field(None, pattern=r"^ATT_\w+$")   # redo the not-correct questions of one attempt
-    grammar_id: str | None = Field(None, pattern=r"^GRA_\d{6}$")   # questions of one grammar point
+    grammar_id: str | None = Field(None, pattern=r"^GRA_(?:N4_)?\d{3,6}$")   # questions of one grammar point
     lesson_from: int | None = Field(None, ge=1, le=60)   # grammar questions of lessons from..to (range: profile)
     lesson_to: int | None = Field(None, ge=1, le=60)
     lessons: list[Annotated[int, Field(ge=1, le=60)]] | None = Field(None, max_length=30)   # any set of lessons
@@ -678,17 +687,22 @@ def _freshness(last: dict):
                         else (2, last[qid]["t"]))
 
 
-def _grammar_lessons(conn) -> dict[str, int]:
-    return dict(conn.execute("SELECT id, COALESCE(lesson_number, 26) FROM grammar").fetchall())
+def _grammar_lessons(conn, track: str = profiles.DEFAULT_TRACK) -> dict[str, int]:
+    rng = profiles.lesson_range(track) or (1, 26)
+    level = profiles.get(track)["level"]
+    return dict(conn.execute("SELECT id, COALESCE(lesson_number, ?) FROM grammar WHERE level=?", (rng[1], level)).fetchall())
 
 
-def _lesson_mix(conn, qs: list[dict], limit: int) -> list[dict]:
+def _lesson_mix(conn, qs: list[dict], limit: int, track: str = profiles.DEFAULT_TRACK) -> list[dict]:
     """Grammar practice over chosen lessons: an equal share per lesson (round-robin), so a lesson with few questions
     is not drowned by a big one; inside a lesson the freshest first (_freshness), random within a tier."""
-    rank, lesson = _freshness({h["question_id"]: h for h in repo.grammar_answer_history(conn)}), _grammar_lessons(conn)
+    rank = _freshness({h["question_id"]: h for h in repo.grammar_answer_history(conn, track)})
+    lesson = _grammar_lessons(conn, track)
     by: dict[int, list[dict]] = {}
     for q in random.sample(qs, len(qs)):
-        by.setdefault(lesson[json.loads(q["extra_json"])["grammar_id"]], []).append(q)
+        gid = json.loads(q["extra_json"])["grammar_id"]
+        if gid in lesson:
+            by.setdefault(lesson[gid], []).append(q)
     queues = [sorted(v, key=lambda q: rank(q["question_id"])) for _, v in sorted(by.items())]
     picked: list[dict] = []
     while len(picked) < limit and any(queues):
@@ -698,27 +712,36 @@ def _lesson_mix(conn, qs: list[dict], limit: int) -> list[dict]:
     return picked
 
 
-def _lessons_label(ls: list[int]) -> str:
-    """[13, 17, 18, 19, 26] -> 'bài 13, 17–19 + N5 bổ sung'."""
+def _lessons_label(ls: list[int], track: str = profiles.DEFAULT_TRACK) -> str:
+    """[13, 17, 18, 19, 26] -> 'Ngữ pháp bài 13, 17–19 + N5 bổ sung'."""
+    rng = profiles.lesson_range(track) or (1, 26)
+    sup_lesson = rng[1]
+    level = profiles.get(track)["level"]
     runs: list[list[int]] = []
-    for n in sorted(set(x for x in ls if x < 26)):
+    for n in sorted(set(x for x in ls if x < sup_lesson)):
         if runs and n == runs[-1][-1] + 1:
             runs[-1].append(n)
         else:
             runs.append([n])
     s = ", ".join(f"{r[0]}–{r[-1]}" if len(r) > 1 else str(r[0]) for r in runs)
-    sup = "N5 bổ sung" if 26 in ls else ""
+    sup = f"{level} bổ sung" if sup_lesson in ls else ""
     return f"Ngữ pháp bài {s}" + (f" + {sup}" if sup else "") if s else f"Ngữ pháp {sup}"
 
 
 @router.get("/stats/grammar-lessons")
-def grammar_lesson_stats(conn=Depends(get_conn)):   # JLPT N5 only until N4 grammar exists (ADR-037)
-    """Per lesson (26 = N5 bổ sung): grammar questions in the bank, and how many are still to do (never answered or
-    last answer wrong) / wrong, so weak lessons can be picked for practice."""
-    last = {h["question_id"]: h for h in repo.grammar_answer_history(conn)}
-    lesson, out = _grammar_lessons(conn), {}
-    for q in repo.questions_where(conn, grammar_lessons=list(range(1, 27))):
-        s = out.setdefault(lesson[json.loads(q["extra_json"])["grammar_id"]], {"total": 0, "todo": 0, "wrong": 0})
+def grammar_lesson_stats(track: TrackId = profiles.DEFAULT_TRACK, conn=Depends(get_conn)):
+    """Per lesson (26 = N5 bổ sung, 51 = N4 bổ sung): grammar questions in the bank, and how many are still to do
+    (never answered or last answer wrong) / wrong, so weak lessons can be picked for practice."""
+    rng = profiles.lesson_range(track)
+    if not rng:
+        return []
+    last = {h["question_id"]: h for h in repo.grammar_answer_history(conn, track)}
+    lesson, out = _grammar_lessons(conn, track), {}
+    for q in repo.questions_where(conn, grammar_lessons=list(range(rng[0], rng[1] + 1)), track=track):
+        gid = json.loads(q["extra_json"])["grammar_id"]
+        if gid not in lesson:
+            continue
+        s = out.setdefault(lesson[gid], {"total": 0, "todo": 0, "wrong": 0})
         h = last.get(q["question_id"])
         s["total"] += 1
         s["todo"] += h is None or not h["correct"]
@@ -726,31 +749,32 @@ def grammar_lesson_stats(conn=Depends(get_conn)):   # JLPT N5 only until N4 gram
     return [{"lesson": k, **v} for k, v in sorted(out.items())]
 
 
-def _weak_drill(conn) -> dict:
+def _weak_drill(conn, track: str = profiles.DEFAULT_TRACK) -> dict:
     """Weak grammar points (analytics.weak_points) + the questions to drill (ADR-033). Per point: questions whose last
     answer was wrong first, then never answered, then the longest ago; passages are never split, so skipped. Past-paper
     文法 questions whose latest answer is still wrong are added (they carry no grammar point)."""
-    history = repo.grammar_answer_history(conn)
+    history = repo.grammar_answer_history(conn, track)
     last = {h["question_id"]: h for h in history}
     lesson = {h["grammar_id"]: h["lesson_number"] for h in history}
     points = analytics.weak_points(history, repo.now())
     ids: list[str] = []
     rank = _freshness(last)
     for p in points:
-        cands = [q["question_id"] for q in repo.questions_where(conn, grammar_id=p["grammar_id"]) if not q["passage_id"]]
+        cands = [q["question_id"] for q in repo.questions_where(conn, grammar_id=p["grammar_id"], track=track) if not q["passage_id"]]
         cands.sort(key=rank)
         p.update(lesson_number=lesson.get(p["grammar_id"]), available=len(cands),
                  fresh=sum(1 for q in cands if q not in last or not last[q]["correct"]))
         ids += cands[:p["need"]]
-    past = [q["question_id"] for q in repo.questions_where(conn, ids=repo.mistake_question_ids(conn), section="grammar_reading")
+    past = [q["question_id"] for q in repo.questions_where(conn, ids=repo.mistake_question_ids(conn, track),
+                                                           section="grammar_reading", track=track)
             if q["mondai_type"] in ("grammar_form", "sentence_composition") and q["exam_id"].startswith("EXAM_")]
     past = past[:PAST_GRAMMAR_MISTAKES_MAX]
     return {"points": points, "past_mistakes": past, "question_ids": ids + past}
 
 
 @router.get("/stats/weak-points")
-def weak_points_view(conn=Depends(get_conn)):
-    d = _weak_drill(conn)
+def weak_points_view(track: TrackId = profiles.DEFAULT_TRACK, conn=Depends(get_conn)):
+    d = _weak_drill(conn, track)
     return {"points": d["points"], "past_mistakes": len(d["past_mistakes"]), "total": len(d["question_ids"]),
             "rule": {"half_life_days": analytics.WEAK_HALF_LIFE_DAYS, "max_per_point": analytics.WEAK_MAX_PER_POINT,
                      "resolved_streak": analytics.WEAK_RESOLVED_STREAK}}
@@ -774,14 +798,16 @@ def start_attempt(body: AttemptStart, conn=Depends(get_conn)):
     sections = profiles.section_order(track)
     if body.section and body.section not in sections:
         raise HTTPException(422, f"Phần '{body.section}' không thuộc {profiles.get(track)['title_vi']}")
-    japanese_only = body.weak_points or body.grammar_id or body.lesson_from or body.lessons or body.topic
-    if japanese_only and track != profiles.DEFAULT_TRACK:
-        raise HTTPException(422, "Bộ lọc ngữ pháp/số đếm hiện chỉ có cho JLPT N5")
+    ja_filters = body.weak_points or body.grammar_id or body.lesson_from or body.lessons
+    if ja_filters and profiles.get(track)["subject"] != "ja":
+        raise HTTPException(422, "Bộ lọc ngữ pháp chỉ áp dụng cho môn Tiếng Nhật")
+    if body.topic and track != profiles.DEFAULT_TRACK:
+        raise HTTPException(422, "Bộ lọc số đếm hiện chỉ có cho JLPT N5")
     rng = (body.lesson_from, body.lesson_to) if body.lesson_from or body.lesson_to else None
     if rng and (None in rng or rng[0] > rng[1]):
         raise HTTPException(422, "Cần cả lesson_from và lesson_to, với from ≤ to")
     lessons = sorted(set(body.lessons or (range(rng[0], rng[1] + 1) if rng else []))) or None
-    allowed = profiles.lesson_range(body.track)
+    allowed = profiles.lesson_range(track)
     if lessons and (not allowed or lessons[0] < allowed[0] or lessons[-1] > allowed[1]):
         raise HTTPException(422, f"Bài ngoài phạm vi {allowed[0]}–{allowed[1]}" if allowed else "Track này không chia bài")
     exam = None
@@ -795,7 +821,7 @@ def start_attempt(body: AttemptStart, conn=Depends(get_conn)):
     else:
         ids = repo.mistake_question_ids(conn, track) if body.mistakes_only else None
         if body.weak_points:
-            ids = _weak_drill(conn)["question_ids"]
+            ids = _weak_drill(conn, track)["question_ids"]
         src = None
         if body.from_attempt:
             src = repo.get_attempt(conn, body.from_attempt)
@@ -814,7 +840,7 @@ def start_attempt(body: AttemptStart, conn=Depends(get_conn)):
             groups.setdefault(q["passage_id"] or q["question_id"], []).append(q)
         picked: list[dict] = []
         if lessons:                             # lesson filter never returns passages (questions_where)
-            picked = _lesson_mix(conn, qs, body.limit)
+            picked = _lesson_mix(conn, qs, body.limit, track)
         else:
             for g in random.sample(list(groups.values()), len(groups)):
                 if len(picked) >= (len(ids) if body.weak_points else body.limit):
@@ -832,7 +858,7 @@ def start_attempt(body: AttemptStart, conn=Depends(get_conn)):
                  {"kanji_reading": "漢字読み", "orthography": "表記"}.get(body.mondai_type or "", body.mondai_type or ""),
                  (json.loads(qs[0]["extra_json"]).get("grammar_pattern") or body.grammar_id)
                  if body.grammar_id and qs else "",
-                 _lessons_label(lessons) if lessons else ""]
+                 _lessons_label(lessons, track) if lessons else ""]
         title = " · ".join(p for p in parts if p) + f" ({len(qs)} câu)"
     if not qs:
         raise HTTPException(404, "Không có câu hỏi phù hợp")
@@ -1062,8 +1088,10 @@ def create_app() -> FastAPI:
     app = FastAPI(title="Learning Hub")
     app.include_router(router)
     from .modules.cert.router import router as cert_router         # modules (ADR-037/038): own routers
+    from .modules.english.router import router as en_router          # ADR-040
     from .modules.progress.router import router as progress_router
     app.include_router(cert_router)
+    app.include_router(en_router)
     app.include_router(progress_router)
     dist = ROOT / "frontend" / "dist"
     if dist.exists():
