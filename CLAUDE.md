@@ -1,6 +1,6 @@
 # CLAUDE.md — Learning Hub (Tiếng Nhật · Tiếng Anh · Chứng chỉ · Tiến độ)
 
-Hướng dẫn cho mọi session Claude Code làm việc trên repo này. Đọc file này trước, rồi đọc `docs/PROGRESS.md` để biết đang ở giai đoạn nào, và `docs/ROADMAP_LEARNING_HUB.md` cho các phase mở rộng.
+Hướng dẫn cho mọi session Claude Code làm việc trên repo này. **Phiên mới: đọc `docs/HANDOFF.md` trước tiên** (đang ở đâu, quyết định đã chốt, lưu ý về máy, việc tiếp theo). Đọc file này, rồi đọc `docs/PROGRESS.md` để biết đang ở giai đoạn nào, và `docs/ROADMAP_LEARNING_HUB.md` cho các phase mở rộng.
 
 ## 1. Dự án là gì
 - **Learning Hub**: ứng dụng học và thi thử cho người Việt, một người học. Local-first, chạy offline trên `http://127.0.0.1:8000`.
