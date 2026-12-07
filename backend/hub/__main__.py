@@ -22,6 +22,26 @@ def main(argv: list[str]) -> None:
     elif cmd == "build-reference":
         from .validation import reference
         print(reference.build())
+    elif cmd == "cert-check":            # python -m hub cert-check [task_id ...]  (rules for certification content)
+        from .modules.cert import content
+        tasks = set(argv[1:])
+        r = content.check_track("AWS_DVA_C03")
+        bad = 0
+        for kind in ("lessons", "cards", "questions"):
+            for i, iss in r[kind].items():
+                if tasks and not any(f"_{t.replace('.', '_')}_" in (i or "") for t in tasks):
+                    continue
+                for code, sev, msg in iss:
+                    bad += sev == "error"
+                    print(f"{sev:<8}{i}  {code}: {msg}")
+        for c in r["coverage"]:
+            if not tasks or any(c.startswith(f"skill {t}.") for t in tasks):
+                print("coverage", c)
+        print(json.dumps(r["counts"]), "errors:", bad)
+    elif cmd == "cert-import":           # python -m hub cert-import [AWS_DVA_C03]
+        from .modules.cert import importer
+        track = argv[1] if len(argv) > 1 else "AWS_DVA_C03"
+        print(json.dumps(importer.import_track(connect(), track), ensure_ascii=False))
     elif cmd == "report":
         from .reports import write_reports
         print("\n".join(write_reports(connect())))

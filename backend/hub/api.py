@@ -409,7 +409,13 @@ def srs_answer(card_id: int, body: Answer, intensive: bool = False, conn=Depends
         raise HTTPException(404)
     card = srs.Card(**{k: row[k] for k in ("ease", "interval_days", "reps", "lapses", "review_count",
                                             "correct_count", "incorrect_count", "status")})
-    exam = repo.get_setting(conn, "exam_date", "") if intensive else ""
+    exam = ""
+    if intensive:
+        if row.get("track") and row["track"] != profiles.DEFAULT_TRACK:
+            tr = conn.execute("SELECT exam_date FROM tracks WHERE track=?", (row["track"],)).fetchone()
+            exam = (tr["exam_date"] or "") if tr else ""
+        if not exam:
+            exam = repo.get_setting(conn, "exam_date", "")
     new, due = srs.schedule(card, body.rating, repo.now(), intensive, date.fromisoformat(exam) if exam else None)
     repo.save_card(conn, card_id, new, due, body.rating, row["interval_days"], row["first_studied"] is None)
     conn.commit()
@@ -588,8 +594,9 @@ def tick_plan_task(tid: str, body: PlanTaskDone, conn=Depends(get_conn)):
 # ---------- mock exam (spec Part 9, 10) ----------
 PUBLIC_EXTRA = ("target", "star_position", "options_are_glyph_images", "options_are_pictures", "options_audio_only",
                 "has_illustration", "audio_start", "audio_end",
-                "select_count", "task_id")   # "Choose TWO" is printed on the real paper; task_id = exam-guide topic
-REVEAL_EXTRA = ("option_explanations", "expected_sequence", "expected_sequence_note", "grammar_id", "grammar_pattern",
+                "select_count", "task_id", "skill_ids", "difficulty", "question_vi")
+REVEAL_EXTRA = ("option_explanations", "option_explanations_en", "explanation_en",
+                "expected_sequence", "expected_sequence_note", "grammar_id", "grammar_pattern",
                 "passage_translation_vi", "transcript_gloss", "references")   # references: official docs [{title,url}]
 
 
@@ -1054,6 +1061,10 @@ async def restore(request: Request, conn=Depends(get_conn)):
 def create_app() -> FastAPI:
     app = FastAPI(title="Learning Hub")
     app.include_router(router)
+    from .modules.cert.router import router as cert_router         # modules (ADR-037/038): own routers
+    from .modules.progress.router import router as progress_router
+    app.include_router(cert_router)
+    app.include_router(progress_router)
     dist = ROOT / "frontend" / "dist"
     if dist.exists():
         @app.get("/{path:path}", include_in_schema=False)

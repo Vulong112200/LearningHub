@@ -44,9 +44,9 @@ backend/scripts/merge_past_exams.py  gộp bản chép + key cộng đồng + 2 
 backend/scripts/listening_timestamps.py  căn ASR Whisper với script (và kana của gloss) → mốc thời gian từng câu nghe (ADR-025)
 backend/scripts/youtube_listening.py  tải video YouTube / lấy khung hình / gom khung thành mondai.pdf cho đề nghe từ video (ADR-034, chỉ trên máy)
 backend/scripts/dungmori_exam.py  trang kết quả Dungmori MJT của người học → bản chép + mondai.pdf + đáp án + bài làm; `attempt` phát lại bài làm vào app (ADR-036, chỉ trên máy)
-backend/hub/modules/<môn>/  module mới (cert, english, progress): router riêng gắn trong create_app (ADR-037)
-backend/tests/              pytest: test_units (thuần), test_data (dữ liệu thật), test_api (end-to-end), test_knowledge, test_exam, test_tracks (đa môn; DB tự dựng + bản sao DB thật)
-frontend/src/               React + TS + Tailwind; App.tsx = thanh module (Ngôn ngữ / Chứng chỉ / Tiến độ), module chỉ hiện khi có màn hình chạy được; trang Tiếng Nhật giữ route không tiền tố, module khác dùng #/cert/…, #/en/…, #/progress; pages/: Dashboard (có sao lưu/khôi phục, khung kế hoạch hôm nay), Plan (kế hoạch học theo ngày, ADR-035), Listening (luyện nghe + mẹo), Vocabulary, Grammar, Kanji, Numbers (số đếm), Kaiwa (hội thoại), Flashcards, Exam (thi thử), Analytics (thống kê), Review, Library
+backend/hub/modules/        module mới (ADR-037/038): progress/{logic,store,router}.py (/api/progress/*), cert/{content,importer,router}.py (/api/cert/*)
+backend/tests/              pytest: test_units (thuần), test_data (dữ liệu thật), test_api (end-to-end), test_knowledge, test_exam, test_tracks, test_progress, test_cert (DB tự dựng + bản sao DB thật)
+frontend/src/               React + TS + Tailwind; App.tsx = thanh module (Ngôn ngữ / Chứng chỉ / Tiến độ); trang Tiếng Nhật giữ route không tiền tố, module khác ở modules/{progress,cert}/ (#/progress/…, #/cert/…); pages/: Dashboard (có sao lưu/khôi phục, khung kế hoạch hôm nay), Plan (kế hoạch học theo ngày, ADR-035), Listening (luyện nghe + mẹo), Vocabulary, Grammar, Kanji, Numbers (số đếm), Kaiwa (hội thoại), Flashcards, Exam (thi thử + hỗ trợ câu song ngữ), Analytics (thống kê), Review, Library
 schemas/*.schema.json       định dạng trao đổi JSON (được test kiểm)
 data/
   sources_online.json       registry nguồn trực tuyến
@@ -63,6 +63,7 @@ data/
   normalized/exams/listening_timestamps.json            mốc giây từng câu nghe (chỉ số, được commit; ADR-025)
   normalized/ai_review/     kết quả rà soát AI (bằng chứng; grammar_questions_review.json / reading_questions_review.json = 2 AI giải mù; kaiwa_review.json = 2 vòng rà soát hội thoại)
   normalized/exams/         đề mẫu đã chép (bản chép không commit, xem .gitignore) + AI đối chiếu đáp án
+  normalized/cert/aws_dva_c03/  exam_guide.json (4 domain, 12 task, 72 skill), AUTHORING_BRIEF.md, topics/, flashcards/, questions/ (ADR-038)
   reference/jlpt_n5_words.csv  danh sách JLPT N5 (718 từ) để đo độ phủ
   raw/ reference/*.gz,*.sqlite,tessdata/ database/   sinh ra trên máy, không commit
 docs/                       PROGRESS (tiến độ), ARCHITECTURE (sơ đồ + ADR), DATA_DICTIONARY, báo cáo sinh tự động
@@ -82,6 +83,8 @@ cd backend
 # .venv/Scripts/pythonw.exe scripts/launch.py: bật server nền nếu chưa chạy (log: data/database/server.log)
 # rồi mở trình duyệt. Server cũ vẫn chạy nền → sau khi sửa backend phải tắt python.exe rồi mở lại.
 .venv/Scripts/python -m hub check-online      # kiểm tra truy cập nguồn online
+.venv/Scripts/python -m hub cert-check        # kiểm luật nội dung chứng chỉ AWS DVA-C03 (ADR-038)
+.venv/Scripts/python -m hub cert-import       # nhập bài học/thẻ SRS/câu hỏi chứng chỉ vào DB (an toàn chạy lại)
 .venv/Scripts/python -m hub report            # sinh lại 3 báo cáo trong docs/
 .venv/Scripts/python -m pytest tests -q       # toàn bộ test (cần đã build-reference)
 cd ../frontend && npm run build               # tsc + vite build → frontend/dist (server phục vụ)

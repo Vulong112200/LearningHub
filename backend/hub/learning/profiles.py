@@ -11,7 +11,7 @@ JLPT_SOURCES = ["https://www.jlpt.jp/e/guideline/testsections.html", "https://ww
 
 PROFILES: dict[str, dict] = {
     "JLPT_N5": {
-        "subject": "ja", "title_vi": "JLPT N5", "level": "N5",
+        "subject": "ja", "title_vi": "JLPT N5", "level": "N5", "provider": "Japan Foundation / JEES",
         "sections": [
             {"key": "vocabulary", "name": "言語知識（文字・語彙）", "minutes": 20},
             {"key": "grammar_reading", "name": "言語知識（文法）・読解", "minutes": 40},
@@ -27,7 +27,7 @@ PROFILES: dict[str, dict] = {
         "sources": JLPT_SOURCES,
     },
     "JLPT_N4": {
-        "subject": "ja", "title_vi": "JLPT N4", "level": "N4",
+        "subject": "ja", "title_vi": "JLPT N4", "level": "N4", "provider": "Japan Foundation / JEES",
         "sections": [
             {"key": "vocabulary", "name": "言語知識（文字・語彙）", "minutes": 25},
             {"key": "grammar_reading", "name": "言語知識（文法）・読解", "minutes": 55},
@@ -47,6 +47,7 @@ PROFILES: dict[str, dict] = {
     "AWS_DVA_C03": {
         # DVA-C02 was retired on 2026-11-30; DVA-C03 registration opened 2026-10-27 (exam guide, checked 2026-12-07)
         "subject": "cert", "title_vi": "AWS Certified Developer – Associate (DVA-C03)", "level": "Associate",
+        "provider": "Amazon Web Services",
         # one timed block: domains are mixed in the paper, the domain is only used to report results.
         # 65 questions = 50 scored + 15 unscored; multiple choice (1 of 4) and multiple response (2+ of 5+, all needed)
         "single_block": {"key": "exam", "name": "AWS DVA-C03", "minutes": 130, "questions": 65},
@@ -62,7 +63,7 @@ PROFILES: dict[str, dict] = {
         "notes": ["Thời lượng 130 phút và lệ phí 150 USD lấy từ trang chứng chỉ (exam guide C03 không ghi thời lượng)."],
     },
     "VSTEP_B1": {
-        "subject": "en", "title_vi": "VSTEP bậc 3 (B1)", "level": "B1",
+        "subject": "en", "title_vi": "VSTEP bậc 3 (B1)", "level": "B1", "provider": "Bộ GD&ĐT (đơn vị được cấp phép tổ chức thi)",
         # only the auto-graded skills run through the exam engine; writing/speaking use rubric submissions
         "sections": [
             {"key": "listening", "name": "Listening", "minutes": 40},
@@ -106,5 +107,6 @@ def summary(track: str) -> dict:
     """What the UI needs to know about a track (no scoring internals)."""
     p = get(track)
     return {"track": track, "subject": p["subject"], "title_vi": p["title_vi"], "level": p["level"],
+            "provider": p.get("provider"),
             "sections": p["sections"], "single_block": p.get("single_block"), "lessons": p.get("lessons"),
             "readiness_kind": p["readiness"]["kind"], "sources": p["sources"], "notes": p.get("notes", [])}

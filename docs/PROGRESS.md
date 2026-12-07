@@ -1,12 +1,13 @@
 # PROGRESS — Learning Hub (Tiếng Nhật · Tiếng Anh · Chứng chỉ · Tiến độ)
 
-Cập nhật: 2026-12-07, kết thúc phiên 19. Từ phiên 19, dự án mở rộng từ "N5 Learning Hub" thành **Learning Hub** đa môn. Thiết kế + các phase tiếp theo: [ROADMAP_LEARNING_HUB.md](ROADMAP_LEARNING_HUB.md), ADR-037.
+Cập nhật: 2026-12-07, kết thúc phiên 20. Từ phiên 19, dự án mở rộng từ "N5 Learning Hub" thành **Learning Hub** đa môn. Thiết kế + các phase tiếp theo: [ROADMAP_LEARNING_HUB.md](ROADMAP_LEARNING_HUB.md), ADR-037, ADR-038.
 
-Trạng thái kiểm thử phiên 19 (máy hiện tại thiếu `data/raw/` và bản chép đề, vì các thư mục này bị gitignore):
-- **72 test pass** = 60 test chạy độc lập dữ liệu + 12 test mới `test_tracks.py`. 61 test cần import đầy đủ báo lỗi môi trường, không phải lỗi code; bảng baseline trước khi sửa cho kết quả y hệt.
-- Chạy toàn bộ test API/dữ liệu trên **bản sao `hub.sqlite` thật** (plugin tạm thay bước import): code mới và code cũ cho **cùng kết quả 95 pass / 23 fail**. 23 fail có sẵn do thiếu file audio/ảnh/đề gốc trên máy này.
-- Frontend build sạch.
-- Trên máy có đủ dữ liệu: 122 test cũ + 12 test mới.
+Trạng thái kiểm thử phiên 20 (máy hiện tại thiếu `data/raw/` và bản chép đề, vì các thư mục này bị gitignore):
+- **80 test pass** = 60 test chạy độc lập dữ liệu + 12 test `test_tracks.py` + 4 test `test_progress.py` + 4 test `test_cert.py`. 61 test cần import đầy đủ báo lỗi môi trường, không phải lỗi code; baseline không đổi.
+- Chạy toàn bộ test API/dữ liệu trên **bản sao `hub.sqlite` thật** (`backend/scripts/pytest_realdb.py`, `PYTHONHASHSEED=0`): **115 pass / 23 fail / 4 skip** — đúng 23 fail môi trường cũ (không có hồi quy).
+- `python -m hub cert-check`: 8 bài học Task 2.2 (`topics/2_2.json`), **0 lỗi**.
+- Frontend build sạch (`tsc -b && vite build`).
+- Trên máy có đủ dữ liệu: 122 test cũ + 20 test mới (`test_tracks`, `test_progress`, `test_cert`).
 
 ## Tóm tắt các phiên
 | Phiên | Nội dung | Kết quả |
@@ -39,6 +40,7 @@ Trạng thái kiểm thử phiên 19 (máy hiện tại thiếu `data/raw/` và 
 | 17d | **Ôn ngữ pháp chọn bài bất kỳ** (ADR-028b): trang Ngữ pháp thay "Từ bài–Đến bài" bằng các nút chọn bài (vd 13, 17, 20, 23, 24), mỗi nút hiện câu chưa làm hoặc đang sai / tổng và ✗ đang sai; số câu chia đều cho các bài đã chọn, câu đang sai và câu chưa làm ra trước. `AttemptStart.lessons`, `GET /api/stats/grammar-lessons` | 120 test |
 | 17e | **Trang Kế hoạch** (ADR-035): kế hoạch 4 ngày cuối trước kỳ thi 06/12 (nghe ① YT 2025-07, ② 2013-07, ③ cả đề 2018, ④ YT 2025-12, 問題例, ôn câu sai; ngữ pháp bài 13/17/20/23/24 + bộ 02/12) có ô tích và link tới đúng trang; khung "Kế hoạch hôm nay" ở Tổng quan. Nội dung lưu trong `settings` (`PUT /api/plan`) | 121 test |
 | 19 | **Nền tảng Learning Hub đa môn** (ADR-037, Phase 0 của [ROADMAP](ROADMAP_LEARNING_HUB.md)):<br>- **Track**: bảng `tracks` (JLPT_N5, JLPT_N4, VSTEP_B1, AWS_DVA_C03) và cột `track` ở `exams` / `exam_attempts` / `srs_cards`; dữ liệu cũ = JLPT_N5.<br>- **Exam profile** `learning/profiles.py`: phần thi, thời gian, thang điểm, mốc đỗ, trọng số domain, URL nguồn chính thức. Đã kiểm chứng 07/12: AWS DVA-C02 ngừng 30/11/2026 → dùng **DVA-C03**.<br>- Mọi truy vấn thi/thống kê/câu sai/hoạt động lọc theo track.<br>- Câu **multiple response** (chọn đủ mới đúng; luyện tập có nút "Chốt đáp án").<br>- Đề một khối giờ (AWS 130 phút / 65 câu, chia tỉ lệ).<br>- Ước lượng 3 loại (`jlpt`, `scaled` 100–1000, `band10` VSTEP).<br>- Nhãn nguồn câu hỏi lấy từ `source_type` / `is_official` thật (trước đây đoán theo tiền tố `BANK_`, gắn sai nhãn cho bộ `SET_`).<br>- API `GET/PATCH /api/tracks`.<br>- Giao diện: tiêu đề "Learning Hub", thanh module chia nhóm Ngôn ngữ / Chứng chỉ / Tiến độ.<br>- Người dùng chốt: 1 hub gồm lõi chung + module; đổi tên thư mục `D:\Japanese` → `D:\LearningHub` và repo → `LearningHub`. | 72 test chạy được trên máy này (+12) |
+| 20 | **Module Tiến độ (Phase 1) + Hạ tầng & UI Chứng chỉ AWS DVA-C03 (Phase 2)** (ADR-038):<br>- **Tiến độ (`#/progress`)**: bảng `study_sessions`, `weekly_reviews`, `lab_evidence`, `external_scores`; API `/api/progress/*` (giờ học trong app ước tính + ngoài app tự nhập, đếm ngược ngày thi & sửa mục tiêu tại chỗ, xu hướng mock, checklist chuyển pha, Weekly Review, export JSON/CSV theo entity `StudySession`/`ExamAttempt`/`Certification`/`Review`; dữ liệu chưa nhập giữ `null`/hiển thị "chưa nhập", không bao giờ là 0).<br>- **AWS DVA-C03 (`#/cert/*`)**: bảng `lessons`, `cards`; `exam_guide.json` chính thức (4 domain, 12 task, 72 skill, 11 nhóm dịch vụ, song ngữ en/vi) + `AUTHORING_BRIEF.md`; bộ kiểm luật `modules/cert/content.py` (`python -m hub cert-check`) + importer `modules/cert/importer.py` (`python -m hub cert-import`, đồng bộ bài học/thẻ SRS `front_back`/ngân hàng câu hỏi `BANK_AWS_DVA_C03` với kiểm chứng 2 AI giải mù); API `/api/cert/{track}/*` (overview, guide, lessons, cards SRS/cram, thi thử theo trọng số domain 30/26/22/22); UI 5 màn (`Exam Guide`, `Bài học`, `Flashcard SRS`, `Thi thử`, `Lab minh chứng`), `Exam.tsx` hỗ trợ toggle dịch tiếng Việt song ngữ.<br>- Nội dung AWS ban đầu: 8 bài học Task 2.2 (`topics/2_2.json`, đối chiếu docs AWS, 0 lỗi `cert-check`). | 80 test chạy độc lập (+8); 115 pass / 23 fail trên bản sao DB thật (0 hồi quy) |
 | 18 | **Đề thi thử Dungmori MJT** (ADR-036): `scripts/dungmori_exam.py` chuyển trang kết quả Dungmori của người học thành bản chép + `mondai.pdf` + đáp án + bài làm; nghe = Whisper + agent chép; 2 AI giải mù khớp đáp án Dungmori 67/67 → đề `EXAM_N5_DM_1271` (`exam_type=publisher_mock`, nhãn "Đề thi thử Dungmori" ở Thi thử/Luyện nghe), 23/24 câu nghe có mốc. Lệnh `attempt` phát lại bài làm thành lượt thi đã nộp (51/67: 18/21, 15/22, 18/24, khớp Dungmori 134/180). `source_id_for` nhận thư mục `SRC_DM_` | 122 test |
 
 ## Độ phủ kiến thức N5: ĐÃ ĐỦ, không cần thu thập thêm tài liệu
@@ -81,8 +83,8 @@ Ký hiệu trạng thái:
 | Backup/restore | ✅ | Dashboard: tải bản sao lưu / khôi phục từ file (ADR-024); bản trước khi khôi phục lưu ở `data/database/backups/`. |
 | Offline | ✅ | |
 | **Learning Hub — nền tảng track/profile** (ADR-037) | ✅ | `test_tracks.py`: lọc theo track, timing/chấm theo profile, multi-select, migration DB cũ + bản sao DB thật chấm lại ra cùng kết quả. |
-| Learning Hub — Tiến độ (Phase 1) | ⬜ | `study_sessions`, `weekly_reviews`, `lab_evidence`, trang `#/progress`, export JSON/CSV. |
-| Learning Hub — Chứng chỉ AWS DVA-C03 (Phase 2) | ⬜ | Profile + chấm điểm đã sẵn; còn thiếu nội dung, kiểm chứng, UI `#/cert`. |
+| Learning Hub — Tiến độ (Phase 1) | ✅ | `study_sessions`, `weekly_reviews`, `lab_evidence`, `external_scores`, `/api/progress/*`, trang `#/progress`, export JSON/CSV (`test_progress.py`). |
+| Learning Hub — Chứng chỉ AWS DVA-C03 (Phase 2) | 🟡 | Đã xong hạ tầng, `exam_guide.json`, `cert-check`/`cert-import`, API, SRS thẻ chứng chỉ, weighted mock, UI `#/cert/*` (`test_cert.py`) + 8 bài Task 2.2; còn biên soạn 11 task còn lại, flashcards và ≥300 câu verified (2 AI giải mù). |
 | Learning Hub — JLPT N4 (Phase 3) | ⬜ | Profile đã sẵn (25/55/35 phút). Mốc đỗ 90 (38/19) cần đối chiếu lại jlpt.jp. |
 | Learning Hub — Tiếng Anh VSTEP B1 (Phase 4) | ⬜ | Profile L/R đã sẵn; Writing/Speaking chấm theo rubric chưa làm. |
 
@@ -119,8 +121,8 @@ Ký hiệu trạng thái:
 ## Việc tiếp theo (theo thứ tự)
 Chi tiết từng phase: [ROADMAP_LEARNING_HUB.md](ROADMAP_LEARNING_HUB.md).
 1. ~~Đổi tên repo GitHub~~ ✅ 07/12/2026: repo `Vulong112200/Japanese` → `Vulong112200/LearningHub` (URL cũ tự chuyển hướng); remote đã cập nhật, đã push.
-2. **Phase 1 — Tiến độ**: trước 01/2027, để ghi giờ học ngay từ đầu năm.
-3. **Phase 2 — AWS DVA-C03**: thi cuối 05/2027.
+2. ~~**Phase 1 — Tiến độ**~~ ✅ 07/12/2026 (phiên 20, ADR-038): đã hoàn thành DB, API, giao diện `#/progress`, export JSON/CSV và test.
+3. **Phase 2 — AWS DVA-C03 (nội dung)**: đã xong hạ tầng + UI + `exam_guide.json` + 8 bài học Task 2.2; việc tiếp theo là biên soạn 11 task còn lại (`topics/*.json`), `flashcards/*.json`, và ≥300 câu hỏi (`questions/*.json` + 2 AI giải mù `ai_review/aws_dva_c03_questions_review.json`) theo `AUTHORING_BRIEF.md`.
 4. **Phase 3 — JLPT N4** (Minna 26–50): thi 07/2027.
 5. **Phase 4 — Tiếng Anh VSTEP B1.**
 6. **Phase 5 — nhập bài Udemy** (cuối tháng) + skill vận hành.

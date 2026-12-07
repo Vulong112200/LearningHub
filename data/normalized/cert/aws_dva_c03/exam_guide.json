@@ -1,0 +1,247 @@
+{
+  "track": "AWS_DVA_C03",
+  "exam_code": "DVA-C03",
+  "source_url": "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03.html",
+  "retrieved_at": "2026-12-07",
+  "note_vi": "Phần 'en' chép nguyên văn exam guide chính thức của AWS (đọc ngày 07/12/2026). Phần 'vi' là bản dịch để học; khi thi đề bằng tiếng Anh, nên đọc thuộc thuật ngữ gốc.",
+  "intro": {
+    "en": "The AWS Certified Developer - Associate (DVA-C03) exam is intended for individuals who perform a developer role. The exam validates a candidate's ability to demonstrate proficiency in developing, testing, deploying, and debugging AWS Cloud-based applications, including using AI-assisted development tools.",
+    "vi": "Kỳ thi AWS Certified Developer - Associate (DVA-C03) dành cho người làm vai trò lập trình viên. Kỳ thi xác nhận năng lực phát triển, kiểm thử, triển khai và gỡ lỗi ứng dụng chạy trên AWS Cloud, bao gồm cả việc dùng công cụ phát triển có hỗ trợ AI."
+  },
+  "validates": [
+    {"en": "Develop and optimize applications on AWS", "vi": "Phát triển và tối ưu ứng dụng trên AWS"},
+    {"en": "Use AI tools to develop applications", "vi": "Dùng công cụ AI để phát triển ứng dụng"},
+    {"en": "Package and deploy applications by using continuous integration and continuous delivery (CI/CD) workflows", "vi": "Đóng gói và triển khai ứng dụng bằng quy trình tích hợp liên tục và chuyển giao liên tục (CI/CD)"},
+    {"en": "Secure application code and data", "vi": "Bảo mật mã nguồn và dữ liệu của ứng dụng"},
+    {"en": "Identify and resolve application issues", "vi": "Xác định và xử lý sự cố của ứng dụng"}
+  ],
+  "target_candidate": {
+    "en": "The target candidate should have 1 or more years of hands-on experience in developing and maintaining applications by using AWS services.",
+    "vi": "Thí sinh mục tiêu có từ 1 năm kinh nghiệm thực tế phát triển và bảo trì ứng dụng dùng các dịch vụ AWS."
+  },
+  "recommended_it_knowledge": [
+    {"en": "Proficiency in at least one high-level programming language", "vi": "Thành thạo ít nhất một ngôn ngữ lập trình bậc cao"},
+    {"en": "Understanding of application lifecycle management", "vi": "Hiểu về quản lý vòng đời ứng dụng"},
+    {"en": "Basic understanding of cloud-focused application development", "vi": "Hiểu cơ bản về phát triển ứng dụng hướng cloud"},
+    {"en": "Experience in using application development tools, including AI tools", "vi": "Có kinh nghiệm dùng công cụ phát triển ứng dụng, kể cả công cụ AI"},
+    {"en": "Familiarity with AI-assisted development workflows", "vi": "Quen với quy trình phát triển có AI hỗ trợ"}
+  ],
+  "recommended_aws_knowledge": [
+    {"en": "Develop and secure applications by using AWS service APIs, AWS CLI, and SDKs", "vi": "Phát triển và bảo mật ứng dụng bằng API dịch vụ AWS, AWS CLI và SDK"},
+    {"en": "Use a CI/CD pipeline to deploy applications on AWS", "vi": "Dùng pipeline CI/CD để triển khai ứng dụng lên AWS"},
+    {"en": "Use AI tools and services to support development, testing, and release of high-quality code", "vi": "Dùng công cụ và dịch vụ AI để hỗ trợ phát triển, kiểm thử và phát hành mã chất lượng cao"},
+    {"en": "Integrate managed AI services into applications", "vi": "Tích hợp dịch vụ AI được quản lý (managed) vào ứng dụng"}
+  ],
+  "out_of_scope_tasks": [
+    {"en": "Design architectures (for example, distributed systems, microservices, database schemas and modeling)", "vi": "Thiết kế kiến trúc (ví dụ hệ phân tán, microservices, lược đồ và mô hình cơ sở dữ liệu)"},
+    {"en": "Design and create CI/CD pipelines", "vi": "Thiết kế và tạo pipeline CI/CD"},
+    {"en": "Administer IAM users and groups", "vi": "Quản trị người dùng và nhóm IAM"},
+    {"en": "Administer servers and operating systems", "vi": "Quản trị máy chủ và hệ điều hành"},
+    {"en": "Select foundation models (FMs), engineer AI prompts, and design Retrieval Augmented Generation (RAG) architectures", "vi": "Chọn foundation model (FM), thiết kế prompt AI và thiết kế kiến trúc RAG (Retrieval Augmented Generation)"},
+    {"en": "Design AI safety frameworks, implement guardrails, and implement AI governance", "vi": "Thiết kế khung an toàn AI, triển khai guardrail và quản trị AI"},
+    {"en": "Design and create extract, transform, and load (ETL) pipelines", "vi": "Thiết kế và tạo pipeline ETL (trích xuất, biến đổi, nạp)"},
+    {"en": "Design AWS networking infrastructure", "vi": "Thiết kế hạ tầng mạng AWS"}
+  ],
+  "response_types": [
+    {"en": "Multiple choice: Has one correct response and three incorrect responses (distractors)", "vi": "Multiple choice (chọn 1): có 1 đáp án đúng và 3 đáp án sai (phương án nhiễu)"},
+    {"en": "Multiple response: Has two or more correct responses out of five or more response options. You must select all the correct responses to receive credit for the question.", "vi": "Multiple response (chọn nhiều): có từ 2 đáp án đúng trở lên trong từ 5 lựa chọn trở lên. Phải chọn đủ mọi đáp án đúng mới được tính điểm câu đó."},
+    {"en": "Unanswered questions are scored as incorrect; there is no penalty for guessing. The exam includes 50 questions that affect your score.", "vi": "Câu bỏ trống bị tính sai; đoán sai không bị trừ điểm. Đề có 50 câu tính điểm."},
+    {"en": "The exam includes 15 unscored questions that do not affect your score. AWS collects information about performance on these unscored questions to evaluate these questions for future use as scored questions. These unscored questions are not identified on the exam.", "vi": "Đề có thêm 15 câu không tính điểm. AWS thu thập kết quả các câu này để đánh giá, dùng làm câu tính điểm sau này. Trong đề không đánh dấu câu nào là câu không tính điểm."}
+  ],
+  "scoring": [
+    {"en": "Your results for the exam are reported as a scaled score of 100–1,000. The minimum passing score is 720.", "vi": "Kết quả báo theo thang điểm quy đổi 100–1.000. Điểm đỗ tối thiểu là 720."},
+    {"en": "The exam uses a compensatory scoring model, which means that you do not need to achieve a passing score in each section. You need to pass only the overall exam.", "vi": "Kỳ thi chấm theo mô hình bù trừ: không cần đạt ngưỡng ở từng phần, chỉ cần đạt điểm tổng."},
+    {"en": "Each section of the exam has a specific weighting, so some sections have more questions than other sections have.", "vi": "Mỗi phần (domain) có trọng số riêng, nên có phần nhiều câu hơn phần khác."}
+  ],
+  "domains": [
+    {
+      "key": "development", "number": 1, "weight": 30,
+      "title": {"en": "Content Domain 1: Development with AWS Services", "vi": "Domain 1: Phát triển với các dịch vụ AWS"},
+      "source_url": "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03-domain1.html",
+      "tasks": [
+        {
+          "id": "1.1",
+          "title": {"en": "Develop code for applications that are hosted on AWS.", "vi": "Viết mã cho ứng dụng chạy trên AWS."},
+          "skills": [
+            {"id": "1.1.1", "en": "Identify tightly coupled and loosely coupled systems, and use AWS services to decouple system components.", "vi": "Nhận biết hệ thống liên kết chặt (tightly coupled) và liên kết lỏng (loosely coupled), dùng dịch vụ AWS để tách rời các thành phần hệ thống."},
+            {"id": "1.1.2", "en": "Choose between synchronous and asynchronous patterns (for example, Amazon API Gateway synchronous invocation, Amazon SQS based asynchronous processing, Amazon EventBridge event-driven workflows).", "vi": "Chọn giữa mô hình đồng bộ và bất đồng bộ (ví dụ gọi đồng bộ qua Amazon API Gateway, xử lý bất đồng bộ bằng Amazon SQS, luồng hướng sự kiện bằng Amazon EventBridge)."},
+            {"id": "1.1.3", "en": "Create and maintain fault-tolerant and resilient applications (for example, by configuring retry with backoff, graceful degradation).", "vi": "Xây dựng và duy trì ứng dụng chịu lỗi, có khả năng phục hồi (ví dụ cấu hình thử lại có backoff, suy giảm có kiểm soát - graceful degradation)."},
+            {"id": "1.1.4", "en": "Create, extend, and maintain APIs (for example, configure response/request transformations, by enforcing validation rules).", "vi": "Tạo, mở rộng và duy trì API (ví dụ cấu hình biến đổi request/response, áp quy tắc kiểm tra hợp lệ)."},
+            {"id": "1.1.5", "en": "Develop code that interacts with AWS services by using APIs and AWS SDKs.", "vi": "Viết mã tương tác với dịch vụ AWS qua API và AWS SDK."},
+            {"id": "1.1.6", "en": "Manage streaming data by using AWS services.", "vi": "Quản lý dữ liệu dạng luồng (streaming) bằng dịch vụ AWS."},
+            {"id": "1.1.7", "en": "Serialize and deserialize data to integrate application code with AWS services.", "vi": "Tuần tự hoá và giải tuần tự hoá dữ liệu để tích hợp mã ứng dụng với dịch vụ AWS."},
+            {"id": "1.1.8", "en": "Implement event-driven patterns (for example, by using EventBridge, Amazon S3 Event Notifications, Amazon SQS, Amazon SNS).", "vi": "Triển khai mô hình hướng sự kiện (ví dụ dùng EventBridge, Amazon S3 Event Notifications, Amazon SQS, Amazon SNS)."},
+            {"id": "1.1.9", "en": "Use AI-assisted development tools to generate, review, and optimize code (for example, spec-driven code generation, automated code reviews, intelligent code completion, refactoring suggestions, security scanning).", "vi": "Dùng công cụ phát triển có AI hỗ trợ để sinh, review và tối ưu mã (ví dụ sinh mã theo đặc tả, review mã tự động, gợi ý hoàn thành mã thông minh, gợi ý refactor, quét bảo mật)."},
+            {"id": "1.1.10", "en": "Integrate managed AWS AI services into applications.", "vi": "Tích hợp dịch vụ AI được AWS quản lý vào ứng dụng."}
+          ]
+        },
+        {
+          "id": "1.2",
+          "title": {"en": "Develop code for AWS Lambda.", "vi": "Viết mã cho AWS Lambda."},
+          "skills": [
+            {"id": "1.2.1", "en": "Grant Lambda functions access to private resources in VPCs.", "vi": "Cấp cho hàm Lambda quyền truy cập tài nguyên riêng trong VPC."},
+            {"id": "1.2.2", "en": "Configure Lambda functions by defining environment variables and parameters (for example, memory, concurrency, timeout, runtime, handler, layers, extensions).", "vi": "Cấu hình hàm Lambda bằng biến môi trường và tham số (ví dụ bộ nhớ, concurrency, timeout, runtime, handler, layer, extension)."},
+            {"id": "1.2.3", "en": "Handle event lifecycles and errors (for example, by using Lambda destinations, dead-letter queues).", "vi": "Xử lý vòng đời sự kiện và lỗi (ví dụ dùng Lambda destinations, dead-letter queue)."},
+            {"id": "1.2.4", "en": "Integrate Lambda functions with AWS services by using code, event source mappings, and destinations (for example, API Gateway, Amazon DynamoDB).", "vi": "Tích hợp hàm Lambda với dịch vụ AWS bằng mã, event source mapping và destination (ví dụ API Gateway, Amazon DynamoDB)."}
+          ]
+        },
+        {
+          "id": "1.3",
+          "title": {"en": "Use data stores during application development.", "vi": "Sử dụng kho dữ liệu khi phát triển ứng dụng."},
+          "skills": [
+            {"id": "1.3.1", "en": "Manage data lifecycles (for example, by using Amazon S3 Lifecycle policies, TTL, retention periods).", "vi": "Quản lý vòng đời dữ liệu (ví dụ dùng S3 Lifecycle policy, TTL, thời hạn lưu giữ)."},
+            {"id": "1.3.2", "en": "Choose AWS data stores (for example, Amazon ElastiCache, DynamoDB, Amazon S3, Amazon RDS) based on access patterns.", "vi": "Chọn kho dữ liệu AWS (ví dụ Amazon ElastiCache, DynamoDB, Amazon S3, Amazon RDS) theo mẫu truy cập (access pattern)."},
+            {"id": "1.3.3", "en": "Determine the appropriate caching solution based on data store selection.", "vi": "Xác định giải pháp cache phù hợp với kho dữ liệu đã chọn."},
+            {"id": "1.3.4", "en": "Configure DynamoDB to support applications (for example, by selecting high-cardinality partition keys, applying read consistency models, performing query and scan operations, by defining keys, attributes, and indexes).", "vi": "Cấu hình DynamoDB cho ứng dụng (ví dụ chọn partition key có nhiều giá trị khác nhau, áp mô hình nhất quán khi đọc, dùng thao tác query và scan, định nghĩa khoá, thuộc tính và index)."}
+          ]
+        }
+      ]
+    },
+    {
+      "key": "security", "number": 2, "weight": 26,
+      "title": {"en": "Content Domain 2: Security", "vi": "Domain 2: Bảo mật"},
+      "source_url": "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03-domain2.html",
+      "tasks": [
+        {
+          "id": "2.1",
+          "title": {"en": "Implement authentication and authorization mechanisms for applications and AWS services.", "vi": "Triển khai cơ chế xác thực và phân quyền cho ứng dụng và dịch vụ AWS."},
+          "skills": [
+            {"id": "2.1.1", "en": "Implement identity federation.", "vi": "Triển khai liên kết danh tính (identity federation)."},
+            {"id": "2.1.2", "en": "Implement access control (for example, fine-grained permissions, security tokens, MFA).", "vi": "Triển khai kiểm soát truy cập (ví dụ quyền chi tiết, security token, MFA)."},
+            {"id": "2.1.3", "en": "Configure programmatic access to AWS.", "vi": "Cấu hình truy cập AWS bằng chương trình (programmatic access)."},
+            {"id": "2.1.4", "en": "Use presigned URLs to provide secure, time-limited access (for example, by using Amazon S3 and Amazon CloudFront).", "vi": "Dùng presigned URL để cấp quyền truy cập an toàn, có thời hạn (ví dụ với Amazon S3 và Amazon CloudFront)."},
+            {"id": "2.1.5", "en": "Make authenticated calls to AWS services.", "vi": "Gọi dịch vụ AWS có xác thực."},
+            {"id": "2.1.6", "en": "Define permissions for IAM principals (for example, users, roles, services) and resources.", "vi": "Định nghĩa quyền cho IAM principal (ví dụ user, role, service) và cho tài nguyên."},
+            {"id": "2.1.7", "en": "Assume an IAM role.", "vi": "Đảm nhận (assume) một IAM role."}
+          ]
+        },
+        {
+          "id": "2.2",
+          "title": {"en": "Implement encryption and manage sensitive data by using AWS services.", "vi": "Triển khai mã hoá và quản lý dữ liệu nhạy cảm bằng dịch vụ AWS."},
+          "skills": [
+            {"id": "2.2.1", "en": "Apply encryption at rest and in transit.", "vi": "Áp dụng mã hoá khi lưu trữ (at rest) và khi truyền (in transit)."},
+            {"id": "2.2.2", "en": "Manage certificates by using AWS services (for example, AWS Certificate Manager, AWS Private CA).", "vi": "Quản lý chứng chỉ bằng dịch vụ AWS (ví dụ AWS Certificate Manager, AWS Private CA)."},
+            {"id": "2.2.3", "en": "Select and apply client-side or server-side encryption.", "vi": "Chọn và áp dụng mã hoá phía client hoặc phía server."},
+            {"id": "2.2.4", "en": "Use encryption keys to encrypt and decrypt data.", "vi": "Dùng khoá mã hoá để mã hoá và giải mã dữ liệu."},
+            {"id": "2.2.5", "en": "Generate certificates and SSH keys for development purposes.", "vi": "Tạo chứng chỉ và khoá SSH cho mục đích phát triển."},
+            {"id": "2.2.6", "en": "Identify, mask, and limit access to sensitive data (for example, personally identifiable information [PII], protected health information [PHI]) by using AWS services.", "vi": "Nhận diện, che (mask) và hạn chế truy cập dữ liệu nhạy cảm (ví dụ thông tin định danh cá nhân PII, thông tin sức khoẻ được bảo vệ PHI) bằng dịch vụ AWS."},
+            {"id": "2.2.7", "en": "Use secret management services to secure sensitive data.", "vi": "Dùng dịch vụ quản lý secret để bảo vệ dữ liệu nhạy cảm."}
+          ]
+        },
+        {
+          "id": "2.3",
+          "title": {"en": "Identify and mitigate security risks associated with using and integrating AI services into application development.", "vi": "Nhận diện và giảm thiểu rủi ro bảo mật khi dùng và tích hợp dịch vụ AI vào phát triển ứng dụng."},
+          "skills": [
+            {"id": "2.3.1", "en": "Request and manage access to AI services.", "vi": "Yêu cầu và quản lý quyền truy cập dịch vụ AI."},
+            {"id": "2.3.2", "en": "Use data privacy controls to transmit data to AI services (for example, by using VPC endpoints to establish private connectivity, ensuring that inputs and outputs are not used to train AI models).", "vi": "Dùng các biện pháp kiểm soát quyền riêng tư dữ liệu khi gửi dữ liệu tới dịch vụ AI (ví dụ dùng VPC endpoint để kết nối riêng, bảo đảm input và output không bị dùng để huấn luyện mô hình AI)."},
+            {"id": "2.3.3", "en": "Filter and control AI model inputs and outputs (for example, by applying content filtering, sensitive information detection, PII/PHI redaction, denied topic policies, prompt injection and manipulation protection).", "vi": "Lọc và kiểm soát input/output của mô hình AI (ví dụ lọc nội dung, phát hiện thông tin nhạy cảm, che PII/PHI, chính sách chủ đề bị cấm, chống prompt injection và thao túng)."},
+            {"id": "2.3.4", "en": "Secure AI agent interactions (for example, by using tool-use authorization, session isolation, human-in-the-loop approval flows for sensitive actions).", "vi": "Bảo mật tương tác của AI agent (ví dụ phân quyền dùng tool, cô lập phiên, luồng phê duyệt có con người tham gia cho hành động nhạy cảm)."},
+            {"id": "2.3.5", "en": "Protect sensitive content in monitoring logs during interactions with AI services.", "vi": "Bảo vệ nội dung nhạy cảm trong log giám sát khi tương tác với dịch vụ AI."}
+          ]
+        }
+      ]
+    },
+    {
+      "key": "testing_deployment", "number": 3, "weight": 22,
+      "title": {"en": "Content Domain 3: Testing and Deployment", "vi": "Domain 3: Kiểm thử và triển khai"},
+      "source_url": "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03-domain3.html",
+      "tasks": [
+        {
+          "id": "3.1",
+          "title": {"en": "Prepare application artifacts to be deployed to AWS.", "vi": "Chuẩn bị artifact của ứng dụng để triển khai lên AWS."},
+          "skills": [
+            {"id": "3.1.1", "en": "Manage dependencies for code modules (for example, environment variables, configuration files, container images) within packages.", "vi": "Quản lý phụ thuộc của module mã trong gói (ví dụ biến môi trường, file cấu hình, container image)."},
+            {"id": "3.1.2", "en": "Build and manage container images for deployment (for example, by using Amazon ECR, Docker files, container image tagging, lifecycle policies).", "vi": "Build và quản lý container image để triển khai (ví dụ dùng Amazon ECR, Dockerfile, gắn tag image, lifecycle policy)."},
+            {"id": "3.1.3", "en": "Use code repositories in deployment environments.", "vi": "Dùng kho mã nguồn (code repository) trong môi trường triển khai."},
+            {"id": "3.1.4", "en": "Manage environment-specific application configuration by using AWS services (for example, AWS AppConfig, AWS Systems Manager Parameter Store, AWS Secrets Manager, Amazon API Gateway, AWS Lambda).", "vi": "Quản lý cấu hình ứng dụng theo từng môi trường bằng dịch vụ AWS (ví dụ AWS AppConfig, Systems Manager Parameter Store, Secrets Manager, API Gateway, Lambda)."},
+            {"id": "3.1.5", "en": "Use API Gateway features and resources (for example, stage-specific URLs, endpoints).", "vi": "Dùng tính năng và tài nguyên của API Gateway (ví dụ URL theo stage, endpoint)."}
+          ]
+        },
+        {
+          "id": "3.2",
+          "title": {"en": "Implement and automate application testing in AWS environments.", "vi": "Triển khai và tự động hoá kiểm thử ứng dụng trong môi trường AWS."},
+          "skills": [
+            {"id": "3.2.1", "en": "Develop and validate tests (for example, by using AWS SAM, AWS CDK, AWS CloudFormation).", "vi": "Viết và kiểm chứng test (ví dụ dùng AWS SAM, AWS CDK, AWS CloudFormation)."},
+            {"id": "3.2.2", "en": "Use mock APIs for external dependencies by using AWS services and tools (for example, API Gateway).", "vi": "Dùng API giả lập (mock) cho phụ thuộc bên ngoài bằng dịch vụ và công cụ AWS (ví dụ API Gateway)."},
+            {"id": "3.2.3", "en": "Create application test events (for example, by using JSON payloads to test Lambda functions and API Gateway APIs).", "vi": "Tạo sự kiện kiểm thử (ví dụ dùng payload JSON để test hàm Lambda và API của API Gateway)."},
+            {"id": "3.2.4", "en": "Create and configure application environments (for example, Lambda aliases, container image tags, AWS Amplify branches, AWS Copilot environments, API Gateway APIs).", "vi": "Tạo và cấu hình môi trường ứng dụng (ví dụ Lambda alias, tag container image, nhánh AWS Amplify, môi trường AWS Copilot, API của API Gateway)."},
+            {"id": "3.2.5", "en": "Use AWS AI tools to generate tests and automate repetitive testing workflows (for example, automated test execution, test result analysis, regression testing automation, test coverage).", "vi": "Dùng công cụ AI của AWS để sinh test và tự động hoá các luồng kiểm thử lặp lại (ví dụ chạy test tự động, phân tích kết quả test, tự động hoá kiểm thử hồi quy, độ phủ test)."}
+          ]
+        },
+        {
+          "id": "3.3",
+          "title": {"en": "Deploy code by using AWS continuous integration and continuous delivery (CI/CD) services.", "vi": "Triển khai mã bằng các dịch vụ CI/CD của AWS."},
+          "skills": [
+            {"id": "3.3.1", "en": "Use Lambda deployment packaging methods to optimize deployment efficiency (for example, .zip files, container images, layers).", "vi": "Dùng các cách đóng gói triển khai Lambda để tối ưu hiệu quả triển khai (ví dụ file .zip, container image, layer)."},
+            {"id": "3.3.2", "en": "Deploy containerized applications by using AWS container orchestration services (for example, Amazon ECS task definitions, Amazon EKS manifests, AWS Fargate launch types, rolling updates).", "vi": "Triển khai ứng dụng container bằng dịch vụ điều phối container của AWS (ví dụ ECS task definition, manifest EKS, launch type Fargate, rolling update)."},
+            {"id": "3.3.3", "en": "Use infrastructure as code (IaC) templates (for example, CloudFormation templates, AWS SAM templates).", "vi": "Dùng template hạ tầng dưới dạng mã - IaC (ví dụ template CloudFormation, template AWS SAM)."},
+            {"id": "3.3.4", "en": "Deploy application revisions to target environments by using AWS CodeDeploy.", "vi": "Triển khai phiên bản (revision) ứng dụng lên môi trường đích bằng AWS CodeDeploy."},
+            {"id": "3.3.5", "en": "Use AWS CodePipeline to orchestrate CI/CD pipelines (for example, invoke pipelines from linked code repositories, orchestrate progression through multiple environments).", "vi": "Dùng AWS CodePipeline để điều phối pipeline CI/CD (ví dụ kích hoạt pipeline từ kho mã đã liên kết, điều phối việc chuyển qua nhiều môi trường)."},
+            {"id": "3.3.6", "en": "Implement deployment strategies for application releases (for example, blue/green, canary, rolling).", "vi": "Triển khai chiến lược phát hành (ví dụ blue/green, canary, rolling)."},
+            {"id": "3.3.7", "en": "Implement automatic or manual rollback by using AWS services (for example, CloudFormation, CodeDeploy).", "vi": "Triển khai rollback tự động hoặc thủ công bằng dịch vụ AWS (ví dụ CloudFormation, CodeDeploy)."},
+            {"id": "3.3.8", "en": "Use source control features to manage application versions and releases (for example, labels, branches).", "vi": "Dùng tính năng quản lý mã nguồn để quản lý phiên bản và bản phát hành (ví dụ label, branch)."},
+            {"id": "3.3.9", "en": "Use AWS AI tools to support CI/CD workflows (for example, automated deployment approvals, environment provisioning, post-deployment validation).", "vi": "Dùng công cụ AI của AWS hỗ trợ luồng CI/CD (ví dụ phê duyệt triển khai tự động, cấp phát môi trường, kiểm tra sau triển khai)."}
+          ]
+        }
+      ]
+    },
+    {
+      "key": "troubleshooting", "number": 4, "weight": 22,
+      "title": {"en": "Content Domain 4: Troubleshooting and Optimization", "vi": "Domain 4: Xử lý sự cố và tối ưu"},
+      "source_url": "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03-domain4.html",
+      "tasks": [
+        {
+          "id": "4.1",
+          "title": {"en": "Assist in a root cause analysis.", "vi": "Hỗ trợ phân tích nguyên nhân gốc (root cause analysis)."},
+          "skills": [
+            {"id": "4.1.1", "en": "Debug application code and service integration issues to identify defects.", "vi": "Gỡ lỗi mã ứng dụng và vấn đề tích hợp dịch vụ để tìm ra lỗi."},
+            {"id": "4.1.2", "en": "Interpret application metrics, logs, and traces.", "vi": "Đọc hiểu metric, log và trace của ứng dụng."},
+            {"id": "4.1.3", "en": "Query logs to find relevant data.", "vi": "Truy vấn log để tìm dữ liệu liên quan."},
+            {"id": "4.1.4", "en": "Troubleshoot deployment failures by using output logs.", "vi": "Xử lý lỗi triển khai bằng log đầu ra."},
+            {"id": "4.1.5", "en": "Use AWS AI tools to analyze errors and to generate troubleshooting suggestions.", "vi": "Dùng công cụ AI của AWS để phân tích lỗi và đưa gợi ý xử lý sự cố."}
+          ]
+        },
+        {
+          "id": "4.2",
+          "title": {"en": "Apply logging, monitoring, and observability best practices.", "vi": "Áp dụng thực hành tốt về logging, giám sát và khả năng quan sát (observability)."},
+          "skills": [
+            {"id": "4.2.1", "en": "Implement effective logging strategies to record application behavior and state (for example, by using structured logging for application events and user actions).", "vi": "Triển khai chiến lược logging hiệu quả để ghi lại hành vi và trạng thái ứng dụng (ví dụ log có cấu trúc cho sự kiện ứng dụng và hành động người dùng)."},
+            {"id": "4.2.2", "en": "Implement code that emits custom metrics.", "vi": "Viết mã phát ra metric tuỳ chỉnh (custom metric)."},
+            {"id": "4.2.3", "en": "Implement notification alerts for specific actions (for example, quota limits, deployment completions).", "vi": "Triển khai cảnh báo thông báo cho hành động cụ thể (ví dụ chạm giới hạn quota, hoàn tất triển khai)."},
+            {"id": "4.2.4", "en": "Implement tracing by using AWS services and tools.", "vi": "Triển khai tracing bằng dịch vụ và công cụ AWS."},
+            {"id": "4.2.5", "en": "Monitor workload health (for example, by using application health checks, liveness and readiness probes).", "vi": "Giám sát sức khoẻ workload (ví dụ health check của ứng dụng, liveness probe và readiness probe)."}
+          ]
+        },
+        {
+          "id": "4.3",
+          "title": {"en": "Optimize applications by using AWS services and features.", "vi": "Tối ưu ứng dụng bằng dịch vụ và tính năng AWS."},
+          "skills": [
+            {"id": "4.3.1", "en": "Apply concurrency concepts (for example, AWS Lambda provisioned concurrency, Amazon EC2 Auto Scaling, thread pool management, connection pooling).", "vi": "Áp dụng khái niệm đồng thời (ví dụ Lambda provisioned concurrency, EC2 Auto Scaling, quản lý thread pool, connection pooling)."},
+            {"id": "4.3.2", "en": "Optimize memory and compute power for an application.", "vi": "Tối ưu bộ nhớ và năng lực tính toán cho ứng dụng."},
+            {"id": "4.3.3", "en": "Optimize application messaging (for example, by using Amazon SQS queues, Amazon SNS fan-out patterns).", "vi": "Tối ưu việc truyền thông điệp của ứng dụng (ví dụ dùng hàng đợi Amazon SQS, mô hình fan-out của Amazon SNS)."},
+            {"id": "4.3.4", "en": "Implement caching by using AWS services (for example, Amazon ElastiCache, Amazon DynamoDB Accelerator [DAX], Amazon CloudFront).", "vi": "Triển khai cache bằng dịch vụ AWS (ví dụ Amazon ElastiCache, DynamoDB Accelerator - DAX, Amazon CloudFront)."},
+            {"id": "4.3.5", "en": "Detect performance bottlenecks by using AWS services (for example, Amazon CloudWatch).", "vi": "Phát hiện nút thắt hiệu năng bằng dịch vụ AWS (ví dụ Amazon CloudWatch)."},
+            {"id": "4.3.6", "en": "Use AWS AI tools to identify optimization opportunities (for example, performance bottleneck detection, resource usage optimization, code efficiency improvement).", "vi": "Dùng công cụ AI của AWS để tìm cơ hội tối ưu (ví dụ phát hiện nút thắt hiệu năng, tối ưu sử dụng tài nguyên, cải thiện hiệu quả mã)."}
+          ]
+        }
+      ]
+    }
+  ],
+  "in_scope_services": {
+    "source_url": "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/dva-03-in-scope-services.html",
+    "note": {"en": "The following list contains AWS services and features that are in scope for the exam. This list is non-exhaustive and is subject to change.", "vi": "Danh sách dịch vụ và tính năng AWS thuộc phạm vi thi. Danh sách không đầy đủ và có thể thay đổi."},
+    "categories": [
+      {"en": "Analytics", "vi": "Phân tích", "services": ["Amazon Athena", "Amazon Data Firehose", "Amazon Kinesis", "Amazon OpenSearch Service"]},
+      {"en": "Application Integration", "vi": "Tích hợp ứng dụng", "services": ["Amazon EventBridge", "Amazon SNS", "Amazon SQS", "AWS Step Functions"]},
+      {"en": "Compute", "vi": "Tính toán", "services": ["Amazon EC2", "AWS Elastic Beanstalk", "AWS Lambda"]},
+      {"en": "Containers", "vi": "Container", "services": ["Amazon ECR", "Amazon ECS", "Amazon EKS"]},
+      {"en": "Database", "vi": "Cơ sở dữ liệu", "services": ["Amazon Aurora", "Amazon DynamoDB", "Amazon ElastiCache", "Amazon RDS"]},
+      {"en": "Developer Tools", "vi": "Công cụ phát triển", "services": ["AWS Amplify", "AWS CloudShell", "AWS CodeArtifact", "AWS CodeBuild", "AWS CodeDeploy", "AWS CodePipeline", "AWS X-Ray"]},
+      {"en": "Machine Learning and Artificial Intelligence", "vi": "Học máy và trí tuệ nhân tạo", "services": ["Amazon Bedrock", "Amazon Bedrock AgentCore", "Amazon Quick", "Kiro"]},
+      {"en": "Management and Governance", "vi": "Quản lý và quản trị", "services": ["AWS AppConfig", "AWS CDK", "AWS CloudFormation", "AWS CloudTrail", "Amazon CloudWatch", "Amazon CloudWatch Logs", "AWS CLI", "AWS SAM", "AWS Systems Manager"]},
+      {"en": "Networking and Content Delivery", "vi": "Mạng và phân phối nội dung", "services": ["Amazon API Gateway", "Amazon CloudFront", "Elastic Load Balancing (ELB)", "AWS PrivateLink", "Amazon Route 53", "Amazon VPC"]},
+      {"en": "Security, Identity, and Compliance", "vi": "Bảo mật, danh tính và tuân thủ", "services": ["AWS Certificate Manager (ACM)", "Amazon Cognito", "AWS IAM", "AWS KMS", "AWS Private CA", "AWS Secrets Manager", "AWS STS", "AWS WAF"]},
+      {"en": "Storage", "vi": "Lưu trữ", "services": ["Amazon EBS", "Amazon EFS", "Amazon S3", "Amazon S3 Glacier"]}
+    ]
+  }
+}

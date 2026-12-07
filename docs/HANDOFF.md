@@ -1,6 +1,6 @@
 # HANDOFF — tiếp tục phát triển Learning Hub
 
-Cập nhật: 2026-12-07, cuối phiên 19. Dành cho phiên Claude Code tiếp theo mở project `D:\LearningHub` (và người dùng).
+Cập nhật: 2026-12-07, cuối phiên 20. Dành cho phiên tiếp theo mở project `D:\LearningHub` (và người dùng).
 
 Thứ tự đọc:
 1. File này.
@@ -10,18 +10,20 @@ Thứ tự đọc:
 5. `docs/ARCHITECTURE.md` ADR-037: kỹ thuật track/profile.
 
 ## 1. Đang ở đâu
-- **Phase 0 xong** (nền tảng đa môn, ADR-037). Đã commit + push lên `https://github.com/Vulong112200/LearningHub` (nhánh `main`, commit cuối `d7006cd`).
-- Có sẵn:
-  - 4 track `JLPT_N5`, `JLPT_N4`, `VSTEP_B1`, `AWS_DVA_C03`;
-  - exam profile `backend/hub/learning/profiles.py`;
-  - lọc theo track ở mọi truy vấn thi/thống kê;
-  - câu multiple response;
-  - đề một khối giờ (AWS);
-  - ước lượng `jlpt` / `scaled` / `band10`;
-  - API `GET/PATCH /api/tracks`;
-  - thanh module Ngôn ngữ / Chứng chỉ / Tiến độ.
-- Chỉ module **Tiếng Nhật (N5)** có màn hình. Các module khác chưa có màn hình (quy tắc: không làm màn hình minh hoạ).
-- **Việc tiếp theo: Phase 1 — Tiến độ** (§4). Sau đó đến Phase 2 AWS DVA-C03 (thi cuối 05/2027), Phase 3 JLPT N4 (07/2027), Phase 4 VSTEP B1, Phase 5 nhập Udemy.
+- **Phase 0 xong** (nền tảng đa môn, ADR-037).
+- **Phase 1 xong** (module **Tiến độ**, ADR-038):
+  - Bảng `study_sessions`, `weekly_reviews`, `lab_evidence`, `external_scores`;
+  - Backend `backend/hub/modules/progress/{logic,store,router}.py` (`/api/progress/*`: tổng hợp tuần × track, CRUD phiên học/lab/điểm ngoài, self-explain, Weekly Review, export JSON/CSV theo entity `StudySession`/`ExamAttempt`/`Certification`/`Review`);
+  - Frontend `frontend/src/modules/progress/Progress.tsx` (`#/progress/overview`, gắn vào thanh module);
+  - Test `backend/tests/test_progress.py` (4 test xanh).
+- **Phase 2 (AWS DVA-C03) — hạ tầng & UI xong** (ADR-038), **đang chờ biên soạn nội dung**:
+  - Bảng `lessons`, `cards`;
+  - `data/normalized/cert/aws_dva_c03/exam_guide.json` (chính thức 4 domain, 12 task, 72 skill, 11 nhóm dịch vụ, song ngữ `en`/`vi`) + `AUTHORING_BRIEF.md`;
+  - Backend `backend/hub/modules/cert/{content,importer,router}.py` + lệnh CLI `python -m hub cert-check` và `python -m hub cert-import AWS_DVA_C03`;
+  - Frontend `frontend/src/modules/cert/{CertOverview,CertLessons,CertFlashcards,CertExam,CertLabs}.tsx` (`#/cert/*`, gắn vào thanh module), `Exam.tsx` hỗ trợ toggle dịch VI song ngữ;
+  - Test `backend/tests/test_cert.py` (4 test xanh);
+  - Đã có 8 bài học Task 2.2 (`data/normalized/cert/aws_dva_c03/topics/2_2.json`, 0 lỗi `cert-check`).
+- **Việc tiếp theo**: biên soạn nội dung AWS DVA-C03 cho 11 task còn lại (`topics/*.json`), `flashcards/*.json`, và ≥300 câu tình huống (`questions/*.json` + 2 AI giải mù `data/normalized/ai_review/aws_dva_c03_questions_review.json`), sau đó chạy `cert-check` + `cert-import AWS_DVA_C03`. Tiếp theo là Phase 3 JLPT N4 (07/2027), Phase 4 VSTEP B1, Phase 5 nhập Udemy.
 
 ## 2. Quyết định người dùng đã chốt (đừng hỏi lại)
 | Ngày | Quyết định |
@@ -47,8 +49,8 @@ Tóm tắt:
 ## 3. Lưu ý về máy này (quan trọng)
 - **Thiếu `data/raw/` và bản chép đề `data/normalized/exams/EXAM_N5_*.json`** (bị gitignore, nằm trên máy cũ).
   - `hub import` sẽ lỗi (`SRC_DRIVE_TONG_HOP_TU_VUNG_N5` chưa đăng ký). **Không chạy `hub import` lên DB thật.**
-  - Baseline `pytest tests -q` trên máy này: **72 pass, 61 error, 1 fail**. Tất cả error/fail do thiếu dữ liệu, không phải lỗi code.
-- **Kiểm hồi quy trên dữ liệu thật**: `backend/scripts/pytest_realdb.py` (hướng dẫn trong docstring). Chạy trên bản sao `hub.sqlite`, so tập PASSED/FAILED trước/sau khi sửa. Mốc phiên 19: **95 pass / 23 fail**, giống code cũ.
+  - Baseline `pytest tests -q` trên máy này: **80 pass, 61 error, 1 fail** (tăng +8 từ 72 nhờ `test_progress.py` + `test_cert.py`). Tất cả error/fail do thiếu dữ liệu, không phải lỗi code.
+- **Kiểm hồi quy trên dữ liệu thật**: `backend/scripts/pytest_realdb.py` (hướng dẫn trong docstring). Chạy trên bản sao `hub.sqlite`, so tập PASSED/FAILED trước/sau khi sửa. Mốc phiên 20: **115 pass / 23 fail / 4 skip**, đúng 23 fail môi trường cũ (không hồi quy).
 - DB thật `data/database/hub.sqlite` đã migrate sang schema track. Bản trước migration: `data/database/hub.backup-before-tracks-20261207.sqlite`. Giữ lại đến khi chắc chắn; không commit.
 - Server chạy nền qua shortcut "Learning Hub" (`backend/.venv/Scripts/pythonw.exe scripts/launch.py`). Sau khi sửa backend phải dừng `python.exe … -m hub serve` rồi mở lại.
   - **Chỉ dừng đúng tiến trình hub.** Máy có tiến trình khác không liên quan, ví dụ `pythonw … alx-daily-report\wr_guard.py`.
@@ -57,19 +59,14 @@ Tóm tắt:
 - Lịch sử Claude Code của project cũ đã chép từ `~/.claude/projects/d--Japanese` sang `d--LearningHub`.
 - Máy không có `gh` CLI.
 
-## 4. Phase 1 — Tiến độ: điểm bắt đầu cụ thể
-Thiết kế đầy đủ ở ROADMAP §3 Phase 1. Gợi ý thứ tự làm:
-1. `db.py`: bảng `study_sessions`, `weekly_reviews`, `lab_evidence` (DDL trong ROADMAP).
-2. `backend/hub/modules/progress/router.py` (module mới đầu tiên theo ADR-037), gắn bằng `app.include_router` trong `create_app`. Endpoints:
-   - tổng hợp tuần × track: giờ `auto` từ `repo.activity(conn, since, track)` + `analytics.active_seconds`, cộng giờ `manual`, so với `tracks.weekly_target_hours`;
-   - CRUD phiên học thủ công, weekly review, lab evidence;
-   - export JSON/CSV.
-3. Dữ liệu chưa nhập trả `null` và hiển thị "chưa nhập", **không bao giờ là 0** (spec quản lý cá nhân §6).
-4. Frontend `frontend/src/modules/progress/`, thêm module vào `MODULES` trong `App.tsx` (`group: 'progress'`, prefix `progress`).
-   - Trang: đếm ngược ngày thi (`tracks.exam_date`, chỉnh tại chỗ qua `PATCH /api/tracks`), giờ học theo tuần, xu hướng mock (`repo.attempt_trend(track=…)`, có `readiness`), checklist chuyển pha, form Weekly Review.
-   - **Đọc skill `dataviz` trước khi vẽ biểu đồ.**
-5. Test `backend/tests/test_progress.py` theo mẫu `test_tracks.py` (DB tự dựng, không cần dữ liệu gốc).
-6. Xong: cập nhật PROGRESS (phiên 20), ADR-038, DATA_DICTIONARY, CLAUDE.md. Commit tiếng Việt khi pytest + `npm run build` xanh.
+## 4. Phase 2 — Nội dung AWS DVA-C03: điểm bắt đầu cụ thể
+Hạ tầng, API, importer và giao diện đã hoàn tất (ADR-038). Thứ tự biên soạn nội dung tiếp theo theo `data/normalized/cert/aws_dva_c03/AUTHORING_BRIEF.md`:
+1. Soạn bài học `topics/<d>_<t>.json` cho 11 task còn lại (`1_1`, `1_2`, `1_3`, `2_1`, `2_3`, `3_1`, `3_2`, `3_3`, `4_1`, `4_2`, `4_3`; đã có `2_2.json` với 8 bài). Mỗi điểm trích nguồn `docs.aws.amazon.com` đã đọc thật.
+2. Soạn thẻ SRS `flashcards/<d>_<t>.json` (2–3 thẻ mỗi skill, ~150–200 thẻ cho 72 skill).
+3. Soạn câu tình huống `questions/<d>_<t>.json` (mục tiêu ≥300 câu, ~25% chọn nhiều `(Choose TWO.)`), kiểm bằng `python -m hub cert-check <task_id>` đến khi `errors: 0`.
+4. Chạy **2 AI giải mù độc lập** (không thấy key và không thấy nhau) → lưu bằng chứng vào `data/normalized/ai_review/aws_dva_c03_questions_review.json`.
+5. Chạy `python -m hub cert-import AWS_DVA_C03` (an toàn khi chạy lại, chỉ cập nhật track `AWS_DVA_C03`, không đụng N5).
+6. Kiểm `pytest tests/test_tracks.py tests/test_progress.py tests/test_cert.py`, `npm run build`, cập nhật `PROGRESS.md` và commit.
 
 ## 5. Phase 2 — AWS DVA-C03: nguồn đã kiểm (07/12/2026)
 - Exam guide C03: https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03.html. Các trang domain: `…/developer-associate-03-domain1.html` … `domain4.html`. Dịch vụ trong phạm vi: `…/dva-03-in-scope-services.html`.

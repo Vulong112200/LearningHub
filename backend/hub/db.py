@@ -304,6 +304,80 @@ CREATE TABLE IF NOT EXISTS settings (     -- learner preferences, e.g. daily_goa
   key TEXT PRIMARY KEY,
   value TEXT NOT NULL
 );
+
+-- Progress module (ADR-038). Study time inside the app is derived from activity (never stored); these tables keep
+-- only what the learner enters. Missing data stays missing: nothing here is ever read as 0.
+CREATE TABLE IF NOT EXISTS study_sessions (   -- manual study time outside the app (Udemy, lab, docs, books)
+  id INTEGER PRIMARY KEY,
+  track TEXT NOT NULL REFERENCES tracks(track),
+  date TEXT NOT NULL,                     -- YYYY-MM-DD (learner's timezone)
+  minutes INTEGER NOT NULL CHECK (minutes BETWEEN 1 AND 1440),
+  kind TEXT NOT NULL CHECK (kind IN ('app','video','lab','docs','reading','other')),
+  note TEXT,
+  created_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS study_sessions_date ON study_sessions(date);
+CREATE TABLE IF NOT EXISTS weekly_reviews (   -- template 07_tracking_templates.md §1
+  week TEXT PRIMARY KEY,                  -- Monday of the ISO week, YYYY-MM-DD
+  highlights TEXT, done TEXT, unfinished TEXT, obstacles TEXT,
+  priorities TEXT,                        -- JSON list (3 priorities for next week)
+  workload TEXT CHECK (workload IN ('light','normal','high')),
+  note TEXT,
+  updated_at TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS lab_evidence (     -- labs/products that prove a skill (phase-change rule)
+  id INTEGER PRIMARY KEY,
+  track TEXT NOT NULL REFERENCES tracks(track),
+  title TEXT NOT NULL,
+  task_ref TEXT,                          -- exam-guide task / lesson it proves, e.g. "1.2"
+  url TEXT,
+  note TEXT,
+  done_at TEXT NOT NULL
+);
+-- Lessons and flashcards of the non-Japanese modules (certification, English; ADR-038). Content comes from controlled
+-- JSON files (data/normalized/cert/<track>/...); every text is bilingual (en = exam language, vi = translation).
+CREATE TABLE IF NOT EXISTS lessons (
+  id TEXT PRIMARY KEY,                    -- AWS_L_1_2_01
+  track TEXT NOT NULL,
+  section TEXT NOT NULL,                  -- exam section / domain key (profiles.py)
+  unit TEXT NOT NULL,                     -- exam-guide task id ("1.2") or topic key
+  position INTEGER NOT NULL,
+  title_en TEXT NOT NULL,
+  title_vi TEXT NOT NULL,
+  data_json TEXT NOT NULL,                -- skill_ids, points[{en, vi, quote?, references, volatile}], exam_tips, glossary
+  verification_status TEXT NOT NULL DEFAULT 'needs_review' CHECK (verification_status IN
+    ('raw','extracted','normalized','needs_review','verified','rejected')),
+  verified_by TEXT,
+  review_notes TEXT,
+  updated_at TEXT
+);
+CREATE INDEX IF NOT EXISTS lessons_track ON lessons(track, section, unit);
+CREATE TABLE IF NOT EXISTS cards (        -- SRS entity 'card', direction 'front_back'
+  id TEXT PRIMARY KEY,                    -- AWS_C_1_2_001
+  track TEXT NOT NULL,
+  section TEXT NOT NULL,
+  unit TEXT NOT NULL,
+  position INTEGER NOT NULL,
+  front_en TEXT NOT NULL, front_vi TEXT NOT NULL,
+  back_en TEXT NOT NULL, back_vi TEXT NOT NULL,
+  data_json TEXT NOT NULL,                -- skill_id, references
+  verification_status TEXT NOT NULL DEFAULT 'needs_review' CHECK (verification_status IN
+    ('raw','extracted','normalized','needs_review','verified','rejected')),
+  verified_by TEXT,
+  updated_at TEXT
+);
+CREATE INDEX IF NOT EXISTS cards_track ON cards(track, section, unit);
+CREATE TABLE IF NOT EXISTS external_scores (  -- scores from outside the app: official practice sets, real exam
+  id INTEGER PRIMARY KEY,
+  track TEXT NOT NULL REFERENCES tracks(track),
+  date TEXT NOT NULL,
+  kind TEXT NOT NULL CHECK (kind IN ('official_practice','external_mock','real_exam')),
+  score REAL NOT NULL,
+  max_score REAL NOT NULL CHECK (max_score > 0),
+  passed INTEGER,                         -- real exam result; NULL = not applicable / unknown
+  note TEXT,
+  created_at TEXT NOT NULL
+);
 """
 
 

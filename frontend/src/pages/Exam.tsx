@@ -4,6 +4,9 @@ import { Button, ErrorBox, Loading, Panel, Tag } from '../ui'
 
 export const SECTION_LABEL: Record<string, string> = {
   vocabulary: 'Từ vựng 文字・語彙', grammar_reading: 'Ngữ pháp・Đọc 文法・読解', listening: 'Nghe 聴解',
+  development: 'D1: Development with AWS Services', security: 'D2: Security',
+  testing_deployment: 'D3: Testing and Deployment', troubleshooting: 'D4: Troubleshooting & Optimization',
+  exam: 'Bài thi tổng hợp',
 }
 export const MONDAI_LABEL: Record<string, string> = {
   kanji_reading: '漢字読み · đọc kanji', orthography: '表記 · cách viết', contextual: '文脈規定 · chọn từ theo ngữ cảnh',
@@ -233,13 +236,16 @@ function Field({ label, children }: { label: string; children: ReactNode }) {
 }
 
 // ------------------------------------------------------------------ attempt (runner + result)
-function AttemptPage({ id }: { id: string }) {
+export function AttemptPage({ id, backHref = '#/exam', backLabel = '← Trang thi' }: { id: string; backHref?: string; backLabel?: string }) {
   const [a, setA] = useState<Attempt | null>(null)
   const [err, setErr] = useState<unknown>(null)
   useEffect(() => { api.attempt(id).then(setA).catch(setErr) }, [id])
-  if (err) return <div className="space-y-3"><ErrorBox error={err} /><Button onClick={() => setHashId(null)}>← Trang thi</Button></div>
+  const goBack = () => { location.hash = backHref }
+  const openId = (aid: string) => { location.hash = `${backHref}?id=${aid}` }
+  if (err) return <div className="space-y-3"><ErrorBox error={err} /><Button onClick={goBack}>{backLabel}</Button></div>
   if (!a) return <Loading />
-  return a.submitted_at ? <Result a={a} /> : <Runner a={a} setA={setA} />
+  return a.submitted_at ? <Result a={a} goBack={goBack} backLabel={backLabel} openId={openId} />
+    : <Runner a={a} setA={setA} goBack={goBack} backLabel={backLabel} />
 }
 
 /** Seconds left in the current section. A tick from a previous section (key) is never returned, so a stale 0
@@ -258,7 +264,7 @@ function useCountdown(remaining: number | null, key: string) {
 
 const fmt = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`
 
-function Runner({ a, setA }: { a: Attempt; setA: (a: Attempt) => void }) {
+function Runner({ a, setA, goBack, backLabel }: { a: Attempt; setA: (a: Attempt) => void; goBack: () => void; backLabel: string }) {
   const [i, setI] = useState(0)
   const [err, setErr] = useState<unknown>(null)
   const [busy, setBusy] = useState(false)
@@ -321,7 +327,7 @@ function Runner({ a, setA }: { a: Attempt; setA: (a: Attempt) => void }) {
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="min-w-0">
-          <button onClick={() => setHashId(null)} className="text-sm text-indigo-600 hover:underline dark:text-indigo-300">← Trang thi (bài đã tự lưu)</button>
+          <button onClick={goBack} className="text-sm text-indigo-600 hover:underline dark:text-indigo-300">{backLabel} (bài đã tự lưu)</button>
           <h1 className="jp truncate text-lg font-semibold">{a.title}</h1>
           <div className="flex flex-wrap gap-1.5 text-xs">
             <Tag tone={exam ? 'rose' : 'indigo'}>{exam ? 'Chế độ thi: ẩn đáp án' : 'Luyện tập'}</Tag>
@@ -384,6 +390,8 @@ function QuestionCard({ q, a, pos, onChoose, onFlag, practice, review }: {
   // multiple response ("Choose TWO"): exam mode saves every toggle; practice keeps a draft until "Chốt đáp án",
   // because practice grades on the first answer sent
   const multi = q.answer_type === 'multiple_choice'
+  const hasVi = Boolean(q.extra.question_vi || q.options.some(o => o.text_vi) || q.extra.explanation_en)
+  const [showVi, setShowVi] = useState(!a.mode || a.mode === 'practice' || !!review)
   const [draft, setDraft] = useState<string[]>([])
   const drafting = multi && practice && !st?.answer?.length
   const picked = drafting ? draft : st?.answer ?? []
@@ -418,6 +426,10 @@ function QuestionCard({ q, a, pos, onChoose, onFlag, practice, review }: {
         {q.extra.task_id && <Tag>Task {q.extra.task_id}</Tag>}
         {multi && <Tag tone="indigo">Chọn {q.extra.select_count ?? 'nhiều'} đáp án</Tag>}
         {q.verification_status === 'needs_review' && <Tag tone="amber">Bản chép chờ đối chiếu ảnh gốc</Tag>}
+        {hasVi && <button type="button" onClick={() => setShowVi(v => !v)}
+          className="rounded border border-slate-300 px-2 py-0.5 text-xs hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800">
+          {showVi ? 'Ẩn dịch VI' : 'Hiện dịch VI'}
+        </button>}
         {onFlag && <button onClick={onFlag} className="ml-auto rounded px-2 py-0.5 text-xs hover:bg-slate-100 dark:hover:bg-slate-800"
           aria-pressed={!!st?.flagged}>{st?.flagged ? '🚩 Bỏ cờ' : '⚑ Gắn cờ xem lại'}</button>}
       </div>
@@ -451,6 +463,7 @@ function QuestionCard({ q, a, pos, onChoose, onFlag, practice, review }: {
         <img src={api.assetUrl(q.image_asset_id!)} alt="Ảnh trang đề gốc" loading="lazy" className="mt-2 max-h-[480px] rounded border border-slate-200 dark:border-slate-700" />
       </details>}
       {q.question_text && <p className="jp text-lg leading-relaxed"><Underline text={q.question_text} target={q.extra.target} /></p>}
+      {showVi && q.extra.question_vi && <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">{q.extra.question_vi}</p>}
       {q.extra.options_audio_only && !revealed && <p className="text-xs text-slate-500">Các lựa chọn chỉ có trong audio. Nghe rồi chọn số.</p>}
 
       <div className={`grid gap-2 ${multi ? '' : 'sm:grid-cols-2'}`} role={multi ? 'group' : 'radiogroup'} aria-label="Lựa chọn">
@@ -467,6 +480,9 @@ function QuestionCard({ q, a, pos, onChoose, onFlag, practice, review }: {
               <span className={`mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center bg-slate-200 text-xs font-semibold dark:bg-slate-700 ${multi ? 'rounded' : 'rounded-full'}`}>{multi && mine ? '✓' : o.option_id}</span>
               <span className="min-w-0">
                 <span className="jp block text-[17px]">{o.text || (q.extra.options_audio_only ? '(trong audio)' : q.extra.options_are_pictures || q.extra.options_are_glyph_images ? '(xem ảnh)' : '')}</span>
+                {showVi && o.text_vi && <span className="mt-0.5 block text-xs text-slate-500 dark:text-slate-400">{o.text_vi}</span>}
+                {revealed && q.extra.option_explanations_en?.[o.option_id] &&
+                  <span className="mt-0.5 block text-xs text-slate-700 dark:text-slate-200">{q.extra.option_explanations_en[o.option_id]}</span>}
                 {revealed && q.extra.option_explanations?.[o.option_id] &&
                   <span className="mt-0.5 block text-xs text-slate-600 dark:text-slate-300">{q.extra.option_explanations[o.option_id]}</span>}
               </span>
@@ -487,6 +503,7 @@ function QuestionCard({ q, a, pos, onChoose, onFlag, practice, review }: {
           {Array.isArray(q.extra.expected_sequence) && <p>Thứ tự đúng: <b>{q.extra.expected_sequence.join(' → ')}</b></p>}
           {q.extra.expected_sequence_note && <p className="jp">{q.extra.expected_sequence_note}</p>}
           {q.extra.grammar_id && <GrammarHint id={q.extra.grammar_id} pattern={q.extra.grammar_pattern} />}
+          {q.extra.explanation_en && <p className="text-slate-700 dark:text-slate-200">{q.extra.explanation_en}</p>}
           {q.explanation_vi && <p>{q.explanation_vi}{q.explanation_origin === 'AI_GENERATED' &&
             <span className="ml-1 text-xs text-slate-500">(giải thích do AI soạn)</span>}</p>}
           {q.extra.references?.length ? <p className="text-xs">Tài liệu chính thức: {q.extra.references.map((r, i) =>
@@ -510,7 +527,7 @@ function QuestionCard({ q, a, pos, onChoose, onFlag, practice, review }: {
 }
 
 // ------------------------------------------------------------------ result
-function Result({ a }: { a: Attempt }) {
+function Result({ a, goBack, backLabel, openId }: { a: Attempt; goBack: () => void; backLabel: string; openId: (id: string) => void }) {
   const r = a.result!
   const [onlyWrong, setOnlyWrong] = useState(true)
   const [busy, setBusy] = useState(false)
@@ -519,7 +536,7 @@ function Result({ a }: { a: Attempt }) {
   const notCorrect = Object.values(r.per_question).filter(s => s !== 'correct').length
   const retry = async () => {
     setBusy(true)
-    try { setHashId((await api.startAttempt({ mode: 'practice', from_attempt: a.attempt_id, limit: 500 })).attempt_id) } finally { setBusy(false) }
+    try { openId((await api.startAttempt({ mode: 'practice', from_attempt: a.attempt_id, limit: 500 })).attempt_id) } finally { setBusy(false) }
   }
   const pct = (b: { accuracy: number | null }) => (b.accuracy == null ? '—' : `${b.accuracy}%`)
 
@@ -527,7 +544,7 @@ function Result({ a }: { a: Attempt }) {
     <div className="space-y-5">
       <div className="flex flex-wrap items-end justify-between gap-2">
         <div>
-          <button onClick={() => setHashId(null)} className="text-sm text-indigo-600 hover:underline dark:text-indigo-300">← Trang thi</button>
+          <button onClick={goBack} className="text-sm text-indigo-600 hover:underline dark:text-indigo-300">{backLabel}</button>
           <h1 className="jp text-lg font-semibold">Kết quả · {a.title}</h1>
           <p className="text-xs text-slate-500">Nộp lúc {a.submitted_at!.slice(0, 16).replace('T', ' ')} · {a.mode === 'exam' ? 'Chế độ thi' : 'Luyện tập'}</p>
         </div>
@@ -543,10 +560,15 @@ function Result({ a }: { a: Attempt }) {
         </div>
         <div className="mt-4 grid gap-4 md:grid-cols-2">
           <BucketTable title="Theo phần" rows={Object.entries(r.by_section).map(([k, b]) => [SECTION_LABEL[k] ?? k, b])} />
-          <BucketTable title="Theo dạng câu (Mondai)" rows={r.by_mondai.map(b => [`もんだい${b.mondai_no ?? '?'} · ${MONDAI_LABEL[b.mondai_type ?? ''] ?? b.mondai_type ?? ''}`, b])} />
+          <BucketTable title={a.track === 'AWS_DVA_C03' ? 'Theo Task' : 'Theo dạng câu (Mondai)'}
+            rows={r.by_mondai.map(b => [a.track === 'AWS_DVA_C03'
+              ? `Task ${b.mondai_type ?? '?'}`
+              : `もんだい${b.mondai_no ?? '?'} · ${MONDAI_LABEL[b.mondai_type ?? ''] ?? b.mondai_type ?? ''}`, b])} />
         </div>
         <div className="mt-3 flex flex-wrap gap-4 text-sm">
-          <span>Độ chính xác phần nghe: <b>{r.listening_accuracy == null ? 'không có phần nghe' : `${r.listening_accuracy}%`}</b></span>
+          {(r.listening_accuracy != null || a.track.startsWith('JLPT_')) && (
+            <span>Độ chính xác phần nghe: <b>{r.listening_accuracy == null ? 'không có phần nghe' : `${r.listening_accuracy}%`}</b></span>
+          )}
           {r.weak_vocabulary_lessons.length > 0 && <span>Từ vựng yếu: {r.weak_vocabulary_lessons.map(w =>
             <Tag key={w.lesson_number} tone="rose">Bài {w.lesson_number}: {w.correct}/{w.total}</Tag>)}</span>}
           {r.weak_grammar_points?.length > 0 && <span>Ngữ pháp yếu: {r.weak_grammar_points.map(w =>

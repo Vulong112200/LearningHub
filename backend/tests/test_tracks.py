@@ -181,7 +181,8 @@ def test_activity_and_dashboard_split_by_track(hub):
 
 # ---------------------------------------------------------------- migration of older databases
 def _old_schema() -> str:
-    s = re.sub(r"\n\s*track TEXT NOT NULL DEFAULT 'JLPT_N5',[^\n]*", "", db.SCHEMA)
+    s = db.SCHEMA[:db.SCHEMA.index("-- Progress module (ADR-038)")]
+    s = re.sub(r"\n\s*track TEXT NOT NULL DEFAULT 'JLPT_N5',[^\n]*", "", s)
     s = s.replace("result_json TEXT,\n  track TEXT NOT NULL DEFAULT 'JLPT_N5'\n", "result_json TEXT\n")
     s = s.replace("'jp_vi','vi_jp','front_back'", "'jp_vi','vi_jp'")
     s = s[:s.index("-- Learning tracks (ADR-037)")] + s[s.index("CREATE TABLE IF NOT EXISTS settings ("):]

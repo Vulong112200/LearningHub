@@ -123,7 +123,7 @@ export interface Question {
   number: number
   question_text: string | null
   instruction: string | null
-  options: { option_id: string; text: string | null; image_asset_id?: string }[]
+  options: { option_id: string; text: string | null; text_vi?: string | null; image_asset_id?: string }[]
   correct_answer: string[]
   extra_json: Record<string, unknown>
   explanation_vi: string | null
@@ -201,7 +201,7 @@ export interface ExamQuestion {
   question_text: string | null
   instruction: string | null
   passage_id: string | null
-  options: { option_id: string; text: string | null; image_asset_id?: string }[]
+  options: { option_id: string; text: string | null; text_vi?: string | null; image_asset_id?: string }[]
   answer_type: string
   audio_asset_id: string | null
   image_asset_id: string | null
@@ -211,7 +211,9 @@ export interface ExamQuestion {
   extra: {
     target?: string; star_position?: number; options_are_glyph_images?: boolean; options_are_pictures?: boolean
     options_audio_only?: boolean; has_illustration?: boolean
-    option_explanations?: Record<string, string>; expected_sequence?: unknown; expected_sequence_note?: string
+    option_explanations?: Record<string, string>; option_explanations_en?: Record<string, string>
+    explanation_en?: string; question_vi?: string; skill_ids?: string[]; difficulty?: number
+    expected_sequence?: unknown; expected_sequence_note?: string
     grammar_id?: string; grammar_pattern?: string
     audio_start?: number; audio_end?: number; passage_translation_vi?: string
     transcript_gloss?: { kana: string; romaji: string; vi: string }[]
@@ -240,11 +242,102 @@ export type Readiness =
 
 export type TrackId = 'JLPT_N5' | 'JLPT_N4' | 'VSTEP_B1' | 'AWS_DVA_C03'
 export interface Track {
-  track: TrackId; subject: 'ja' | 'en' | 'cert'; title_vi: string; level: string; position: number; active: number
+  track: TrackId; subject: 'ja' | 'en' | 'cert'; title_vi: string; level: string; provider?: string | null; position: number; active: number
   exam_date: string | null; weekly_target_hours: number | null
   sections: { key: string; name: string; minutes?: number; weight?: number }[]
   single_block: { key: string; name: string; minutes: number; questions: number } | null
   lessons: [number, number] | null; readiness_kind: 'jlpt' | 'scaled' | 'band10'; sources: string[]; notes: string[]
+}
+
+// ---------- progress module (ADR-038) ----------
+export type StudyKind = 'app' | 'video' | 'lab' | 'docs' | 'reading' | 'other'
+export interface ProgressWeek {
+  week: string; auto_minutes: number; manual_minutes: number; total_minutes: number
+  target_minutes: number | null; adherence: number | null
+}
+export interface ProgressLab {
+  id: number; track: TrackId; title: string; task_ref: string | null; url: string | null; note: string | null; done_at: string
+}
+export interface ProgressScore {
+  id: number; track: TrackId; date: string; kind: 'official_practice' | 'external_mock' | 'real_exam'
+  score: number; max_score: number; passed: number | null; note: string | null; created_at: string
+}
+export interface ChecklistItem { key: string; label: string; value: boolean | null; detail: string }
+export interface ProgressTrack {
+  track: TrackId; subject: 'ja' | 'en' | 'cert'; title_vi: string; position: number; active: number
+  exam_date: string | null; weekly_target_hours: number | null
+  level: string; provider: string | null; readiness_kind: 'jlpt' | 'scaled' | 'band10'
+  days_left: number | null
+  weeks: ProgressWeek[]
+  mock_trend: { attempt_id: string; title: string; mode: string; submitted_at: string; accuracy: number | null; total: number; readiness: Readiness | null }[]
+  practice_count: number
+  external_scores: ProgressScore[]
+  labs: ProgressLab[]
+  self_explain: boolean | null
+  checklist: ChecklistItem[]
+}
+export interface WeeklyReview {
+  week: string; highlights: string | null; done: string | null; unfinished: string | null
+  obstacles: string | null; priorities: string[]; workload: 'light' | 'normal' | 'high' | null
+  note: string | null; updated_at: string
+}
+export interface ProgressOverview {
+  today: string; this_week: string; weeks: string[]
+  tracks: ProgressTrack[]; review: WeeklyReview | null
+}
+export interface StudySessionRow {
+  id: number; track: TrackId; date: string; minutes: number; kind: StudyKind; note: string | null; created_at: string
+}
+
+// ---------- certification module (ADR-038) ----------
+export interface BiText { en: string; vi: string }
+export interface CertRef { title: string; url: string }
+export interface CertSkill { id: string; en: string; vi: string }
+export interface CertTask {
+  id: string; title: BiText; skills: CertSkill[]
+  lessons: number; cards: number; questions: number; verified_questions: number
+}
+export interface CertDomain {
+  key: string; number: number; weight: number; title: BiText; source_url?: string
+  lessons: number; cards: number; questions: number; verified_questions: number
+  performance: Bucket | null; tasks: CertTask[]
+}
+export interface CertOverview {
+  track: Track
+  guide: {
+    exam_code: string; source_url: string; retrieved_at: string; note_vi: string
+    intro: BiText; validates: BiText[]; target_candidate: BiText; out_of_scope_tasks: BiText[]
+    response_types: BiText[]; scoring: BiText[]
+    in_scope_services?: { source_url: string; note: BiText; categories: { en: string; vi: string; services: string[] }[] }
+  }
+  domains: CertDomain[]
+  totals: { lessons: number; cards: number; questions: number; verified_questions: number; skills: number }
+  srs: { total: number; new: number; learning: number; reviewing: number; mastered: number; due_now: number }
+  exam: Dashboard['exam']
+  attempts: AttemptSummary[]
+  labs: ProgressLab[]
+  suggested_labs: { key: string; task_ref: string; title: string; summary_vi: string }[]
+}
+export interface CertLessonSummary {
+  id: string; track: TrackId; section: string; unit: string; position: number
+  title_en: string; title_vi: string; skill_ids: string[]; points_count: number
+  verification_status: Status; verified_by: string | null
+}
+export interface CertLessonDetail extends CertLessonSummary {
+  points: { en: string; vi: string; quote?: { text: string; url: string }; references: CertRef[]; volatile?: boolean }[]
+  exam_tips: BiText[]
+  glossary: { term: string; vi: string }[]
+  issues: Issue[]
+}
+export interface CertCard {
+  card_id: number; entity_id: string; status: string; interval_days: number; due_at?: string | null
+  reps: number; review_count: number; section: string; unit: string
+  front_en: string; front_vi: string; back_en: string; back_vi: string
+  skill_id: string | null; references: CertRef[]; verification_status: Status
+}
+export interface CertAttemptStart {
+  mode: 'exam' | 'practice'; weighted_mock?: boolean; section?: string; task_id?: string
+  mistakes_only?: boolean; limit?: number; timing?: 'none' | 'current' | 'custom'; time_limit_min?: number
 }
 
 export interface ExamResult extends Bucket {
@@ -451,6 +544,35 @@ export const api = {
       { method: 'PUT', body: JSON.stringify({ answer, flagged }) }),
   advance: (id: string) => req<Attempt>(`/attempts/${id}/advance`, { method: 'POST' }),
   submit: (id: string) => req<Attempt>(`/attempts/${id}/submit`, { method: 'POST' }),
+  // progress module (ADR-038)
+  progressOverview: (weeks = 8) => req<ProgressOverview>(`/progress/overview?${qs({ weeks })}`),
+  progressSessions: (days = 56, track?: TrackId) => req<StudySessionRow[]>(`/progress/sessions?${qs({ days, track })}`),
+  addProgressSession: (body: { track: TrackId; date: string; minutes: number; kind: StudyKind; note?: string | null }) =>
+    req<{ id: number }>('/progress/sessions', { method: 'POST', body: JSON.stringify(body) }),
+  deleteProgressSession: (id: number) => req<{ ok: boolean }>(`/progress/sessions/${id}`, { method: 'DELETE' }),
+  addProgressLab: (body: { track: TrackId; title: string; task_ref?: string | null; url?: string | null; note?: string | null; done_at: string }) =>
+    req<{ id: number }>('/progress/labs', { method: 'POST', body: JSON.stringify(body) }),
+  deleteProgressLab: (id: number) => req<{ ok: boolean }>(`/progress/labs/${id}`, { method: 'DELETE' }),
+  addProgressScore: (body: { track: TrackId; date: string; kind: ProgressScore['kind']; score: number; max_score: number; passed?: boolean | null; note?: string | null }) =>
+    req<{ id: number }>('/progress/scores', { method: 'POST', body: JSON.stringify(body) }),
+  deleteProgressScore: (id: number) => req<{ ok: boolean }>(`/progress/scores/${id}`, { method: 'DELETE' }),
+  setSelfExplain: (track: TrackId, value: boolean | null) =>
+    req<{ track: TrackId; value: boolean | null }>(`/progress/self-explain/${track}`, { method: 'PUT', body: JSON.stringify({ value }) }),
+  progressReviews: () => req<WeeklyReview[]>('/progress/reviews'),
+  saveProgressReview: (week: string, body: Omit<WeeklyReview, 'week' | 'updated_at'>) =>
+    req<WeeklyReview>(`/progress/reviews/${week}`, { method: 'PUT', body: JSON.stringify(body) }),
+  progressExportUrl: (format: 'json' | 'csv', entity?: string) => `/api/progress/export?${qs({ format, entity })}`,
+  // certification module (ADR-038)
+  certOverview: (track: TrackId = 'AWS_DVA_C03') => req<CertOverview>(`/cert/${track}/overview`),
+  certLessons: (track: TrackId, p?: { section?: string; unit?: string; q?: string }) =>
+    req<CertLessonSummary[]>(`/cert/${track}/lessons?${qs(p ?? {})}`),
+  certLesson: (track: TrackId, id: string) => req<CertLessonDetail>(`/cert/${track}/lessons/${id}`),
+  certCardsDue: (track: TrackId, p?: { section?: string; unit?: string; new_limit?: number; shuffle?: string; intensive?: string }) =>
+    req<CertCard[]>(`/cert/${track}/cards/due?${qs(p ?? {})}`),
+  certCardsCram: (track: TrackId, p?: { source?: string; n?: number; section?: string; unit?: string }) =>
+    req<CertCard[]>(`/cert/${track}/cards/cram?${qs(p ?? {})}`),
+  startCertAttempt: (track: TrackId, body: CertAttemptStart) =>
+    req<Attempt>(`/cert/${track}/attempts`, { method: 'POST', body: JSON.stringify(body) }),
 }
 
 export interface NumberItem {

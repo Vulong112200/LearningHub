@@ -12,6 +12,12 @@ import Numbers from './pages/Numbers'
 import Plan from './pages/Plan'
 import Review from './pages/Review'
 import Vocabulary from './pages/Vocabulary'
+import CertExam from './modules/cert/CertExam'
+import CertFlashcards from './modules/cert/CertFlashcards'
+import CertLabs from './modules/cert/CertLabs'
+import CertLessons from './modules/cert/CertLessons'
+import CertOverviewPage from './modules/cert/CertOverview'
+import Progress from './modules/progress/Progress'
 
 // Learning Hub (ADR-037): one app, modules grouped as Ngôn ngữ / Chứng chỉ / Tiến độ. A module is listed only once it
 // has working screens (no placeholder screens). Japanese keeps its original un-prefixed routes (#/exam, #/grammar...)
@@ -37,8 +43,22 @@ const JA_ROUTES: readonly Route[] = [
   { id: 'library', label: 'Thư viện nguồn', el: Library },
 ]
 
+const CERT_ROUTES: readonly Route[] = [
+  { id: 'overview', label: 'Exam Guide', el: CertOverviewPage },
+  { id: 'lessons', label: 'Bài học', el: CertLessons },
+  { id: 'flashcards', label: 'Flashcard SRS', el: CertFlashcards },
+  { id: 'exam', label: 'Thi thử / Luyện đề', el: CertExam },
+  { id: 'labs', label: 'Lab minh chứng', el: CertLabs },
+]
+
+const PROGRESS_ROUTES: readonly Route[] = [
+  { id: 'overview', label: 'Tiến độ chung', el: Progress },
+]
+
 const MODULES: readonly Module[] = [
   { id: 'ja', group: 'lang', label: 'Tiếng Nhật', badge: '日', prefix: '', routes: JA_ROUTES },
+  { id: 'cert', group: 'cert', label: 'AWS DVA-C03', badge: '☁', prefix: 'cert', routes: CERT_ROUTES },
+  { id: 'progress', group: 'progress', label: 'Tiến độ', badge: '◎', prefix: 'progress', routes: PROGRESS_ROUTES },
 ]
 
 /** '#/cert/exam?id=..' -> module cert, page exam; un-prefixed paths belong to the Japanese module. */

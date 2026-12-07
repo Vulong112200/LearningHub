@@ -151,8 +151,18 @@ Nhật ký: `ai_correction` (bản sửa đã duyệt, kèm `basis`), approve, r
 - **attempt_answers**: khoá (`attempt_id`, `question_id`); `answer` JSON danh sách option_id (NULL = chưa làm), `flagged`, `is_correct` (tính lúc lưu, chỉ trả về sau khi nộp ở chế độ thi), `answered_at`.
 
 ### settings
-- Khoá/giá trị tuỳ chọn người học. Hiện có `daily_goal` (số lượt học mỗi ngày, 5–500, mặc định 30; ADR-022). API `GET/PUT /api/settings`.
+- Khoá/giá trị tuỳ chọn người học. Hiện có `daily_goal` (số lượt học mỗi ngày, 5–500, mặc định 30; ADR-022), `exam_date` (SRS cấp tốc N5), `study_plan` (ADR-035), `self_explain:<track>` (tự đánh giá chuyển pha, ADR-038). API `GET/PUT /api/settings`.
 - Ôn câu sai = câu có lần trả lời gần nhất (trong lượt đã nộp) là sai.
+
+### study_sessions, weekly_reviews, lab_evidence, external_scores (Tiến độ, ADR-038)
+- **study_sessions**: phiên học ngoài app (`id`, `track`, `date` YYYY-MM-DD, `minutes` 1–1440, `kind` ∈ `app|video|lab|docs|reading|other`, `note`, `created_at`). Giờ học trong app không lưu ở đây mà suy từ `repo.activity` + `analytics.active_seconds`.
+- **weekly_reviews**: tổng kết tuần theo mẫu `07_tracking_templates.md` (`week` = ngày thứ Hai đầu tuần YYYY-MM-DD, `highlights`, `done`, `unfinished`, `obstacles`, `priorities` JSON ≤3 mục, `workload` ∈ `light|normal|high`, `note`, `updated_at`).
+- **lab_evidence**: minh chứng lab/sản phẩm cho quy tắc chuyển pha (`id`, `track`, `title`, `task_ref`, `url`, `note`, `done_at`).
+- **external_scores**: điểm thi ngoài app (`id`, `track`, `date`, `kind` ∈ `official_practice|external_mock|real_exam`, `score`, `max_score`, `passed`, `note`, `created_at`).
+
+### lessons, cards (Chứng chỉ & môn ngoài Tiếng Nhật, ADR-038)
+- **lessons**: bài học song ngữ (`id` vd `AWS_L_2_2_01`, `track`, `section` = domain key, `unit` = `task_id` vd `"2.2"`, `position`, `title_en`, `title_vi`, `data_json` gồm `skill_ids`, `points[{en, vi, quote?, references, volatile?}]`, `exam_tips`, `glossary`, `review_log`; `verification_status`, `verified_by`, `review_notes`, `updated_at`).
+- **cards**: thẻ ghi nhớ song ngữ cho SRS (`id` vd `AWS_C_1_2_001`, `track`, `section`, `unit`, `position`, `front_en`, `front_vi`, `back_en`, `back_vi`, `data_json` gồm `skill_id`, `references`, `review_log`; `verification_status`, `verified_by`, `updated_at`). Ánh xạ sang `srs_cards(entity_type='card', direction='front_back', track=track)`.
 
 ## Tệp dữ liệu
 | Đường dẫn | Lớp | Nội dung |
@@ -175,6 +185,11 @@ Nhật ký: `ai_correction` (bản sửa đã duyệt, kèm `basis`), approve, r
 | `data/normalized/ai_review/kaiwa_review.json` | AI_GENERATED | 2 vòng rà soát hội thoại: đề xuất của từng agent kèm `decision` (nhận/loại + lý do) |
 | `data/normalized/numbers/numbers.json` | NORMALIZED | 23 nhóm / 273 mục số đếm, trợ số từ, giờ, ngày tháng năm, tiền (xem bảng numbers) |
 | `data/normalized/ai_review/numbers_review.json` | AI_GENERATED | 2 vòng rà soát chuyên đề số đếm: đề xuất + quyết định duyệt |
+| `data/normalized/cert/aws_dva_c03/exam_guide.json` | OFFICIAL + dịch | Nguyên văn exam guide DVA-C03 (4 domain, 12 task, 72 skill, 11 nhóm dịch vụ) kèm bản dịch `vi` |
+| `data/normalized/cert/aws_dva_c03/AUTHORING_BRIEF.md` | hướng dẫn | Quy chuẩn biên soạn + trích dẫn AWS docs + lệnh `cert-check` cho DVA-C03 |
+| `data/normalized/cert/aws_dva_c03/topics/*.json` | NORMALIZED | Bài học song ngữ theo task (hiện có `2_2.json`: 8 bài, 0 lỗi `cert-check`) |
+| `data/normalized/cert/aws_dva_c03/flashcards/*.json` | NORMALIZED | Thẻ SRS song ngữ theo task (nhập vào `cards` + `srs_cards`) |
+| `data/normalized/cert/aws_dva_c03/questions/*.json` | NORMALIZED | Câu tình huống song ngữ (nhập vào `BANK_AWS_DVA_C03`, chỉ `verified` khi qua luật + 2 AI giải mù) |
 | `data/sources_online.json` | registry | 24 nguồn trực tuyến trong spec |
 | `data/reference/reference.sqlite` | tham chiếu | JMdict + KANJIDIC2 đã dựng (không commit; `python -m hub build-reference`) |
 | `data/raw/SRC_GDOC_001/grammar_handbook.txt` | RAW | Google Doc ngữ pháp (export txt), không commit |
