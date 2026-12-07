@@ -15,7 +15,7 @@ Lộ trình học của người dùng (nguồn: `D:\Personal Development System
 | Quyết định | Lựa chọn |
 |---|---|
 | Kiến trúc | **1 Learning Hub, gồm lõi chung và các module**. Không tách nhiều app. Thêm ngôn ngữ/chứng chỉ mới bằng 1 profile + nội dung (+ module UI khi cần). |
-| Tên | Thư mục `D:\LearningHub`, repo GitHub `learning-hub`, tiêu đề app "Learning Hub". |
+| Tên | Thư mục `D:\LearningHub`, repo GitHub `LearningHub`, tiêu đề app "Learning Hub". |
 | Cách làm | Build trực tiếp trong repo này, theo phase. |
 | Theo dõi tiến độ | Dashboard tiến độ nhẹ ngay trong Hub. Export JSON/CSV theo entity của spec quản lý cá nhân để sau này đưa sang app quản lý mục tiêu. |
 | Tiếng Anh | Bám định dạng **VSTEP.3-5** (mục tiêu B1). |

@@ -134,5 +134,5 @@ cd ../frontend && npm run build               # tsc + vite build → frontend/di
 4. Ghi các đề xuất đã chấp nhận vào file corrections, chạy `import`, rồi chạy `pytest`. Sinh lại báo cáo bằng `report`.
 
 ## 7. Git
-- Remote: `https://github.com/Vulong112200/learning-hub.git` (đổi tên từ `Japanese` ngày 07/12/2026; GitHub tự chuyển hướng URL cũ), nhánh `main`. Commit message viết tiếng Việt, kết bằng dòng attribution được cung cấp trong phiên.
+- Remote: `https://github.com/Vulong112200/LearningHub.git` (đổi tên từ `Japanese` ngày 07/12/2026; GitHub tự chuyển hướng URL cũ), nhánh `main`. Commit message viết tiếng Việt, kết bằng dòng attribution được cung cấp trong phiên.
 - Trước khi commit: chạy pytest + `npm run build` đều xanh, rồi kiểm tra không có file bản quyền hoặc file DB lọt vào commit.
