@@ -1,29 +1,29 @@
 import { useCallback, useEffect, useState } from 'react'
+import { Volume2 } from 'lucide-react'
 import { api, type EnCard } from '../../api'
-import { Button, ErrorBox, Loading, Panel, StatusBadge, Tag, readPref, writePref } from '../../ui'
+import { ErrorBox, StatusBadge, Tag, fmtSrsGap, previewSrsIntervals, readPref, writePref } from '../../ui'
+import { CRAM_RATINGS, FlashcardEmpty, FlashcardShell, SRS_RATINGS } from '../../components/FlashcardShell'
 
-const RATINGS = [
-  { id: 'again', label: 'Lại', key: '1', cls: 'bg-rose-600 hover:bg-rose-500' },
-  { id: 'hard', label: 'Khó', key: '2', cls: 'bg-amber-600 hover:bg-amber-500' },
-  { id: 'good', label: 'Được', key: '3', cls: 'bg-emerald-600 hover:bg-emerald-500' },
-  { id: 'easy', label: 'Dễ', key: '4', cls: 'bg-sky-600 hover:bg-sky-500' },
-] as const
-const CRAM_RATINGS = [
-  { id: 'again', label: 'Quên', key: '1', cls: 'bg-rose-600 hover:bg-rose-500' },
-  { id: 'good', label: 'Nhớ', key: '3', cls: 'bg-emerald-600 hover:bg-emerald-500' },
-] as const
 const TOPICS = [
   ['', 'Tất cả chủ đề'],
-  ['work', 'Work & IT (Công việc)'],
-  ['education', 'Education & Learning (Giáo dục)'],
-  ['technology', 'Technology & Digital (Công nghệ)'],
-  ['environment', 'Environment & Society (Môi trường & Xã hội)'],
-  ['health', 'Health & Lifestyle (Sức khoẻ & Đời sống)'],
-  ['travel', 'Travel & Culture (Du lịch & Văn hoá)'],
-  ['communication', 'Communication & Connectors (Từ nối Viết/Nói)'],
-  ['daily_life', 'Daily Life & Services (Sinh hoạt)'],
+  ['business_toeic', 'B2 · Business & TOEIC (Công sở)'],
+  ['writing_connectors', 'B2 · Writing Connectors (Từ nối & Mở/Kết bài)'],
+  ['speaking_phrases', 'B2 · Speaking Phrases (Khung nói & Fillers)'],
+  ['academic_b2', 'B2 · Academic & Paraphrase (VSTEP)'],
+  ['phrasal_verbs', 'B2 · Phrasal Verbs (Cụm động từ hay thi)'],
+  ['collocations_b2', 'B2 · Collocations (Cụm ăn điểm B2)'],
+  ['work', 'B1 · Work & IT (Công việc)'],
+  ['education', 'B1 · Education & Learning (Giáo dục)'],
+  ['technology', 'B1 · Technology & Digital (Công nghệ)'],
+  ['environment', 'B1 · Environment & Society (Môi trường)'],
+  ['health', 'B1 · Health & Lifestyle (Sức khoẻ)'],
+  ['travel', 'B1 · Travel & Culture (Du lịch)'],
+  ['communication', 'B1 · Communication (Giao tiếp)'],
+  ['daily_life', 'B1 · Daily Life & Services (Sinh hoạt)'],
 ] as const
 type Mode = 'srs' | 'intensive' | 'cram'
+const MODE_LABEL = { srs: 'Theo lịch SRS', intensive: 'SRS cấp tốc', cram: 'Ôn tổng hợp' } as const
+const INPUT = 'rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs dark:border-slate-700 dark:bg-slate-800'
 
 function speakEn(text: string) {
   try {
@@ -38,6 +38,7 @@ function speakEn(text: string) {
 
 export default function EnFlashcards() {
   const [topic, setTopic] = useState('')
+  const [level, setLevel] = useState<'' | 'B1' | 'B2'>('')
   const [mode, setMode] = useState<Mode>(() => readPref('en.srs.mode', 'srs'))
   const [newLimit, setNewLimit] = useState<number>(() => readPref('en.srs.newLimit', 20))
   const [shuffle, setShuffle] = useState<boolean>(() => readPref('en.srs.shuffle', false))
@@ -51,18 +52,18 @@ export default function EnFlashcards() {
 
   const cram = mode === 'cram'
   const intensive = mode === 'intensive'
-  const ratings = cram ? CRAM_RATINGS : RATINGS
+  const ratings = cram ? CRAM_RATINGS : SRS_RATINGS
 
   const load = useCallback(() => {
     setQueue(null); setShown(false); setDone(0); setForgot(0)
     const req = cram
-      ? api.enCardsCram({ topic: topic || undefined, source: cramSource, n: 50 })
+      ? api.enCardsCram({ topic: topic || undefined, level: level || undefined, source: cramSource, n: 50 })
       : api.enCardsDue({
-          topic: topic || undefined, new_limit: newLimit,
+          topic: topic || undefined, level: level || undefined, new_limit: newLimit,
           shuffle: shuffle ? 'true' : undefined, intensive: intensive ? 'true' : undefined,
         })
     req.then(setQueue).catch(setErr)
-  }, [topic, cram, intensive, newLimit, shuffle, cramSource])
+  }, [topic, level, cram, intensive, newLimit, shuffle, cramSource])
   useEffect(() => { load() }, [load])
 
   const card = queue?.[0]
@@ -93,112 +94,120 @@ export default function EnFlashcards() {
   }, [shown, answer, ratings])
 
   if (err) return <ErrorBox error={err} />
+  const topicLabel = TOPICS.find(([k]) => k === topic)?.[1] ?? 'Tất cả chủ đề'
 
   return (
-    <div className="mx-auto max-w-2xl space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <h1 className="text-xl font-semibold">Từ vựng CEFR-B1 · SRS (VSTEP)</h1>
-        <select aria-label="Chế độ ôn" value={mode}
-          onChange={e => { const v = e.target.value as Mode; setMode(v); writePref('en.srs.mode', v) }}
-          className="rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs dark:border-slate-700 dark:bg-slate-800">
-          <option value="srs">Theo lịch SRS</option>
-          <option value="intensive">SRS cấp tốc</option>
-          <option value="cram">Ôn tổng hợp</option>
-        </select>
-      </div>
-
-      <div className="flex flex-wrap items-center gap-2 text-xs">
-        <select aria-label="Chủ đề" value={topic} onChange={e => setTopic(e.target.value)}
-          className="rounded-lg border border-slate-300 bg-white px-2 py-1 dark:border-slate-700 dark:bg-slate-800">
-          {TOPICS.map(([k, label]) => <option key={k} value={k}>{label}</option>)}
-        </select>
-        {cram ? (
-          <select aria-label="Nguồn thẻ" value={cramSource} onChange={e => setCramSource(e.target.value)}
-            className="rounded-lg border border-slate-300 bg-white px-2 py-1 dark:border-slate-700 dark:bg-slate-800">
-            <option value="all">Tất cả thẻ</option>
-            <option value="studied">Đã học</option>
-            <option value="weak">Hay quên</option>
-          </select>
-        ) : (
-          <>
-            <label className="flex items-center gap-1">Thẻ mới/ngày
-              <input type="number" min={0} max={500} value={newLimit}
-                onChange={e => { const v = Math.max(0, Math.min(500, Number(e.target.value) || 0)); setNewLimit(v); writePref('en.srs.newLimit', v) }}
-                className="w-16 rounded-lg border border-slate-300 bg-white px-2 py-1 dark:border-slate-700 dark:bg-slate-800" />
-            </label>
-            <label className="flex items-center gap-1">
-              <input type="checkbox" checked={shuffle} onChange={e => { setShuffle(e.target.checked); writePref('en.srs.shuffle', e.target.checked) }} />
-              Xáo trộn
-            </label>
-          </>
-        )}
-      </div>
-
-      {queue === null ? <Loading /> : !card ? (
-        <Panel title={done ? 'Hoàn thành phiên ôn' : 'Chưa có thẻ đến hạn'}>
-          <p className="text-sm text-slate-600 dark:text-slate-300">
-            {done ? `Bạn đã ôn ${done} thẻ (quên ${forgot}).` : 'Hiện chưa có thẻ từ vựng B1 nào đến hạn trong bộ lọc này.'}
-          </p>
-          <div className="mt-3 flex gap-2">
-            <Button onClick={load}>Tải lại hàng đợi</Button>
-            <a href="#/en/overview" className="rounded-lg border border-slate-300 px-3 py-1.5 text-sm hover:bg-slate-50 dark:border-slate-700 dark:hover:bg-slate-800">
-              Tổng quan VSTEP
-            </a>
+    <FlashcardShell
+      title="Từ vựng CEFR B1–B2 · SRS (VSTEP & TOEIC)"
+      accent="teal"
+      summaryPills={[MODE_LABEL[mode], level || 'B1 + B2', topicLabel]}
+      loading={queue === null}
+      remaining={queue?.length ?? 0}
+      done={done}
+      forgot={forgot}
+      cram={cram}
+      shown={shown}
+      onShow={() => setShown(true)}
+      onRate={answer}
+      busy={busy}
+      intervals={card ? previewSrsIntervals(card, intensive) : undefined}
+      cardMetaLeft={card && (
+        <>
+          <Tag tone={card.level === 'B2' ? 'indigo' : 'teal'}>{card.level ?? 'B1'}</Tag>
+          <Tag tone="teal">{card.unit}</Tag>
+          {card.pos && <Tag>{card.pos}</Tag>}
+          {card.source && <Tag>{card.source}</Tag>}
+          <StatusBadge status={card.verification_status} />
+        </>
+      )}
+      cardMetaRight={card && (
+        <span className="tabular-nums">{card.status === 'new' ? 'Thẻ mới' : `Khoảng hiện tại: ${fmtSrsGap(card.interval_days)}`}</span>
+      )}
+      front={card && (
+        <div>
+          <div className="flex flex-wrap items-center justify-center gap-2">
+            <span className="text-3xl font-bold tracking-tight text-slate-900 dark:text-slate-50">{card.front_en}</span>
+            <button type="button" onClick={() => speakEn(card.front_en)}
+              className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs text-slate-500 hover:bg-slate-100 hover:text-slate-800 dark:hover:bg-slate-800 dark:hover:text-slate-100"
+              title="Phát âm tiếng Anh bằng giọng máy trình duyệt">
+              <Volume2 className="h-4 w-4" />
+              <span className="text-[10px]">giọng máy</span>
+            </button>
           </div>
-        </Panel>
-      ) : (
-        <Panel title={
-          <span className="flex flex-wrap items-center gap-2">
-            <Tag tone="indigo">{card.unit}</Tag>
-            {card.pos && <Tag>{card.pos}</Tag>}
-            {card.source && <Tag>{card.source}</Tag>}
-            <StatusBadge status={card.verification_status} />
-          </span>
-        } action={<span className="text-xs tabular-nums text-slate-500">Còn {queue.length} · Đã ôn {done}</span>}>
-          <div className="py-6 text-center">
-            <div className="flex items-center justify-center gap-2">
-              <span className="text-2xl font-bold">{card.front_en}</span>
-              <button type="button" onClick={() => speakEn(card.front_en)}
-                className="rounded-md px-1.5 py-0.5 text-sm text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800"
-                title="Phát âm tiếng Anh bằng giọng máy trình duyệt">
-                🔊 <span className="text-[10px]">giọng máy</span>
-              </button>
-            </div>
-            {card.ipa && <p className="mt-1 font-mono text-sm text-slate-500">{card.ipa}</p>}
+          {card.ipa && <p className="mt-1.5 font-mono text-sm text-slate-500">{card.ipa}</p>}
+        </div>
+      )}
+      back={card && (
+        <div className="space-y-3 text-left">
+          <div>
+            <p className="text-lg font-semibold text-teal-700 dark:text-teal-300">{card.front_vi}</p>
+            <p className="mt-1 text-sm leading-relaxed text-slate-700 dark:text-slate-200">{card.back_en}</p>
+            <p className="mt-0.5 text-xs text-slate-500">{card.back_vi}</p>
           </div>
-
-          {!shown ? (
-            <div className="text-center">
-              <Button kind="primary" onClick={() => setShown(true)}>Hiện nghĩa & ví dụ (Space)</Button>
-            </div>
-          ) : (
-            <div className="space-y-4 border-t border-slate-100 pt-4 dark:border-slate-800">
-              <div>
-                <p className="text-lg font-semibold text-indigo-700 dark:text-indigo-300">{card.front_vi}</p>
-                <p className="mt-1 text-sm leading-relaxed">{card.back_en}</p>
-                <p className="mt-0.5 text-xs text-slate-500">{card.back_vi}</p>
+          {card.example_en && (
+            <div className="rounded-xl bg-slate-50 p-3 text-sm dark:bg-slate-800/60">
+              <div className="flex items-start justify-between gap-2">
+                <span className="font-medium text-slate-800 dark:text-slate-100">{card.example_en}</span>
+                <button type="button" onClick={() => speakEn(card.example_en!)}
+                  className="inline-flex shrink-0 items-center gap-1 rounded-lg px-1.5 py-0.5 text-xs text-slate-500 hover:bg-slate-200/70 dark:hover:bg-slate-700">
+                  <Volume2 className="h-3.5 w-3.5" /> đọc
+                </button>
               </div>
-              {card.example_en && (
-                <div className="rounded-lg bg-slate-50 p-3 text-sm dark:bg-slate-800/60">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="font-medium">{card.example_en}</span>
-                    <button type="button" onClick={() => speakEn(card.example_en!)} className="text-xs text-slate-500 hover:underline">🔊 đọc câu</button>
-                  </div>
-                  {card.example_vi && <p className="mt-1 text-xs text-slate-500">{card.example_vi}</p>}
-                </div>
-              )}
-              <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-                {ratings.map(r => (
-                  <button key={r.id} type="button" disabled={busy} onClick={() => answer(r.id)}
-                    className={`rounded-lg px-3 py-2 text-sm font-medium text-white transition-colors disabled:opacity-50 ${r.cls}`}>
-                    {r.label} <span className="text-xs opacity-75">({r.key})</span>
-                  </button>
-                ))}
-              </div>
+              {card.example_vi && <p className="mt-1 text-xs text-slate-500">{card.example_vi}</p>}
             </div>
           )}
-        </Panel>
+        </div>
       )}
-    </div>
+      filters={
+        <>
+          <select aria-label="Chế độ ôn" value={mode} className={INPUT}
+            onChange={e => { const v = e.target.value as Mode; setMode(v); writePref('en.srs.mode', v) }}>
+            <option value="srs">Theo lịch SRS</option>
+            <option value="intensive">SRS cấp tốc</option>
+            <option value="cram">Ôn tổng hợp</option>
+          </select>
+          <select aria-label="Cấp độ" value={level} onChange={e => setLevel(e.target.value as '' | 'B1' | 'B2')} className={INPUT}>
+            <option value="">Cấp độ: B1 + B2</option>
+            <option value="B2">Chỉ B2 (240 thẻ nâng cao)</option>
+            <option value="B1">Chỉ B1 (160 thẻ nền)</option>
+          </select>
+          <select aria-label="Chủ đề" value={topic} onChange={e => setTopic(e.target.value)} className={INPUT}>
+            {TOPICS.map(([k, label]) => <option key={k} value={k}>{label}</option>)}
+          </select>
+          {cram ? (
+            <select aria-label="Nguồn thẻ" value={cramSource} onChange={e => setCramSource(e.target.value)} className={INPUT}>
+              <option value="all">Tất cả thẻ</option>
+              <option value="studied">Đã học</option>
+              <option value="weak">Hay quên</option>
+            </select>
+          ) : (
+            <>
+              <label className="flex items-center gap-1 text-xs text-slate-600 dark:text-slate-300">Thẻ mới/ngày
+                <input type="number" min={0} max={500} value={newLimit}
+                  onChange={e => { const v = Math.max(0, Math.min(500, Number(e.target.value) || 0)); setNewLimit(v); writePref('en.srs.newLimit', v) }}
+                  className={`${INPUT} w-16`} />
+              </label>
+              <label className="flex items-center gap-1.5 text-xs text-slate-600 dark:text-slate-300">
+                <input type="checkbox" checked={shuffle} onChange={e => { setShuffle(e.target.checked); writePref('en.srs.shuffle', e.target.checked) }} />
+                Xáo trộn
+              </label>
+            </>
+          )}
+        </>
+      }
+      emptyState={queue !== null && !card ? (
+        <FlashcardEmpty
+          title={done ? 'Hoàn thành phiên ôn Tiếng Anh B1–B2!' : 'Chưa có thẻ đến hạn'}
+          message={done ? `Bạn đã ôn ${done} thẻ (quên ${forgot}).` : 'Hiện chưa có thẻ từ vựng nào đến hạn trong bộ lọc này.'}
+          onReload={load}
+          reloadLabel="Tải lại hàng đợi"
+          extra={
+            <a href="#/en/overview" className="inline-flex items-center rounded-xl border border-slate-300 px-3.5 py-1.5 text-sm font-medium hover:bg-slate-50 dark:border-slate-700 dark:hover:bg-slate-800">
+              Tổng quan B2
+            </a>
+          }
+        />
+      ) : undefined}
+    />
   )
 }

@@ -10,7 +10,8 @@ import {
   type TrackId,
   type WeeklyReview,
 } from '../../api'
-import { Button, ErrorBox, Loading, Panel, Tag } from '../../ui'
+import { Download, Plus } from 'lucide-react'
+import { Button, ErrorBox, Loading, Modal, Panel, Tag, toast } from '../../ui'
 
 const INPUT = 'w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-sm dark:border-slate-700 dark:bg-slate-800'
 const KIND_LABEL: Record<StudyKind, string> = {
@@ -250,6 +251,7 @@ function WeeklyReviewPanel({ thisWeek, initial, onSaved }: {
       })
       setHistory(await api.progressReviews())
       setMsg('Đã lưu Weekly Review.')
+      toast('Đã lưu Weekly Review')
       onSaved()
     } catch (err) {
       setMsg(`Lỗi: ${err instanceof Error ? err.message : String(err)}`)
@@ -326,13 +328,21 @@ function WeeklyReviewPanel({ thisWeek, initial, onSaved }: {
 }
 
 // ------------------------------------------------------------------ main page
+type ProgressTab = 'weekly' | 'tracks' | 'review' | 'export'
+
 export default function Progress() {
+  const [tab, setTab] = useState<ProgressTab>('weekly')
   const [weeksN, setWeeksN] = useState(8)
   const [ov, setOv] = useState<ProgressOverview | null>(null)
   const [sessions, setSessions] = useState<StudySessionRow[]>([])
   const [selectedTrack, setSelectedTrack] = useState<TrackId | 'ALL'>('ALL')
   const [err, setErr] = useState<unknown>(null)
   const [busy, setBusy] = useState(false)
+
+  // modals
+  const [sessionOpen, setSessionOpen] = useState(false)
+  const [labOpen, setLabOpen] = useState(false)
+  const [scoreOpen, setScoreOpen] = useState(false)
 
   // manual session form
   const [sTrack, setSTrack] = useState<TrackId>('AWS_DVA_C03')
@@ -373,7 +383,6 @@ export default function Progress() {
     ? (ov.tracks.find(t => t.track === 'AWS_DVA_C03') ?? ov.tracks[0])
     : (ov.tracks.find(t => t.track === selectedTrack) ?? ov.tracks[0])
 
-  // combined weekly series when ALL is selected (only sums target when at least one track has a target)
   const chartRows: ProgressWeek[] = selectedTrack === 'ALL'
     ? ov.weeks.map((w, i) => {
         const auto = ov.tracks.reduce((a, t) => a + (t.weeks[i]?.auto_minutes ?? 0), 0)
@@ -389,7 +398,7 @@ export default function Progress() {
     e.preventDefault(); setBusy(true)
     try {
       await api.addProgressSession({ track: sTrack, date: sDate, minutes: Number(sMin), kind: sKind, note: sNote.trim() || null })
-      setSNote(''); reload()
+      setSNote(''); setSessionOpen(false); toast('Đã ghi nhận phiên học'); reload()
     } catch (ex) { setErr(ex) } finally { setBusy(false) }
   }
 
@@ -398,7 +407,7 @@ export default function Progress() {
     try {
       await api.addProgressLab({ track: activeTrack.track, title: lTitle.trim(), task_ref: lRef.trim() || null,
         url: lUrl.trim() || null, done_at: lDate })
-      setLTitle(''); setLRef(''); setLUrl(''); reload()
+      setLTitle(''); setLRef(''); setLUrl(''); setLabOpen(false); toast('Đã thêm minh chứng Lab'); reload()
     } catch (ex) { setErr(ex) } finally { setBusy(false) }
   }
 
@@ -408,277 +417,349 @@ export default function Progress() {
       await api.addProgressScore({ track: activeTrack.track, date: scDate, kind: scKind,
         score: Number(scScore), max_score: Number(scMax),
         passed: scPassed === '' ? null : scPassed === '1', note: scNote.trim() || null })
-      setScScore(''); setScNote(''); reload()
+      setScScore(''); setScNote(''); setScoreOpen(false); toast('Đã lưu điểm thi'); reload()
     } catch (ex) { setErr(ex) } finally { setBusy(false) }
   }
 
+  const TABS: [ProgressTab, string][] = [
+    ['weekly', 'Tổng quan tuần'],
+    ['tracks', 'Chuyển pha & Điểm thi'],
+    ['review', 'Weekly Review'],
+    ['export', 'Xuất dữ liệu'],
+  ]
+
   return (
-    <div className="space-y-6">
-      <div className="flex flex-wrap items-end justify-between gap-2">
+    <div className="animate-fade-in space-y-6">
+      <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-xl font-semibold">Tiến độ học tập · mọi môn</h1>
-          <p className="text-sm text-slate-500">
-            Gộp thời gian học trong app (ước tính từ hoạt động) và ngoài app (Udemy, lab, docs). Ô chưa nhập luôn giữ là <i>chưa nhập</i>, không tính là 0.
+          <h1 className="text-2xl font-bold tracking-tight">Tiến độ học tập · mọi môn</h1>
+          <p className="mt-0.5 text-sm text-slate-500">
+            Gộp thời gian học trong app (ước tính) và ngoài app (Udemy, lab, docs). Ô chưa nhập luôn giữ là <i>chưa nhập</i>, không tính là 0.
           </p>
         </div>
-        <div className="flex items-center gap-2 text-sm">
-          <span className="text-xs text-slate-500">Khung tuần:</span>
-          {[4, 8, 12].map(n => (
-            <button key={n} type="button" onClick={() => setWeeksN(n)}
-              className={`rounded-lg px-2.5 py-1 text-xs font-medium ${weeksN === n
-                ? 'bg-indigo-600 text-white' : 'border border-slate-300 dark:border-slate-700'}`}>
-              {n} tuần
-            </button>
-          ))}
+        <div className="flex flex-wrap items-center gap-2">
+          <Button kind="primary" size="sm" onClick={() => setSessionOpen(true)}>
+            <Plus className="h-3.5 w-3.5" /> Ghi phiên học
+          </Button>
+          <div className="flex items-center rounded-xl border border-slate-200 bg-white p-0.5 text-xs dark:border-slate-700 dark:bg-slate-800">
+            {[4, 8, 12].map(n => (
+              <button key={n} type="button" onClick={() => setWeeksN(n)}
+                className={`rounded-lg px-2.5 py-1 font-medium ${weeksN === n
+                  ? 'bg-emerald-600 text-white' : 'text-slate-600 hover:text-slate-900 dark:text-slate-300'}`}>
+                {n} tuần
+              </button>
+            ))}
+          </div>
         </div>
       </div>
 
-      {/* Track countdown & targets */}
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        {ov.tracks.map(t => (
-          <TrackCard key={t.track} t={t} selected={selectedTrack === t.track}
-            onSelect={() => { setSelectedTrack(selectedTrack === t.track ? 'ALL' : t.track); setSTrack(t.track) }}
-            onSaved={reload} />
-        ))}
-      </div>
-
-      {/* Weekly hours chart + manual session logger */}
-      <div className="grid gap-4 lg:grid-cols-[1fr_340px]">
-        <Panel title="Giờ học theo tuần (kế hoạch vs thực tế)"
-          action={<select aria-label="Lọc theo môn" value={selectedTrack}
-            onChange={e => setSelectedTrack(e.target.value as TrackId | 'ALL')}
-            className="rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs dark:border-slate-700 dark:bg-slate-800">
-            <option value="ALL">Tất cả môn</option>
-            {ov.tracks.map(t => <option key={t.track} value={t.track}>{t.title_vi}</option>)}
-          </select>}>
-          <WeeklyHoursChart rows={chartRows} title={selectedTrack === 'ALL' ? 'Tất cả môn' : activeTrack.title_vi} />
-          <div className="mt-4 overflow-x-auto">
-            <table className="w-full text-xs">
-              <thead className="text-left text-slate-500">
-                <tr><th className="py-1">Tuần</th><th className="text-right">Trong app</th><th className="text-right">Ngoài app</th>
-                  <th className="text-right">Tổng</th><th className="text-right">Mục tiêu</th><th className="text-right">Đạt</th></tr>
-              </thead>
-              <tbody>
-                {[...chartRows].reverse().slice(0, 6).map(r => (
-                  <tr key={r.week} className="border-t border-slate-100 dark:border-slate-800">
-                    <td className="py-1 tabular-nums">{r.week}</td>
-                    <td className="text-right tabular-nums">{fmtHours(r.auto_minutes)}</td>
-                    <td className="text-right tabular-nums">{fmtHours(r.manual_minutes)}</td>
-                    <td className="text-right font-medium tabular-nums">{fmtHours(r.total_minutes)}</td>
-                    <td className="text-right tabular-nums">{r.target_minutes != null ? fmtHours(r.target_minutes) : <i className="text-slate-400">chưa nhập</i>}</td>
-                    <td className="text-right tabular-nums">{r.adherence != null ? `${r.adherence}%` : '—'}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </Panel>
-
-        <Panel title="Ghi phiên học ngoài app">
-          <form onSubmit={addSession} className="space-y-2.5 text-sm">
-            <label className="block"><span className="mb-1 block text-xs text-slate-500">Môn / Track</span>
-              <select value={sTrack} onChange={e => setSTrack(e.target.value as TrackId)} className={INPUT}>
-                {ov.tracks.map(t => <option key={t.track} value={t.track}>{t.title_vi}</option>)}
-              </select></label>
-            <div className="grid grid-cols-2 gap-2">
-              <label className="block"><span className="mb-1 block text-xs text-slate-500">Ngày</span>
-                <input type="date" required max={ov.today} value={sDate} onChange={e => setSDate(e.target.value)} className={INPUT} /></label>
-              <label className="block"><span className="mb-1 block text-xs text-slate-500">Số phút</span>
-                <input type="number" required min={1} max={1440} value={sMin} onChange={e => setSMin(e.target.value)} className={INPUT} /></label>
-            </div>
-            <label className="block"><span className="mb-1 block text-xs text-slate-500">Hình thức</span>
-              <select value={sKind} onChange={e => setSKind(e.target.value as StudyKind)} className={INPUT}>
-                {(Object.keys(KIND_LABEL) as StudyKind[]).map(k => <option key={k} value={k}>{KIND_LABEL[k]}</option>)}
-              </select></label>
-            <label className="block"><span className="mb-1 block text-xs text-slate-500">Ghi chú (tuỳ chọn)</span>
-              <input value={sNote} onChange={e => setSNote(e.target.value)} className={INPUT} placeholder="Udemy bài Lambda, đọc docs IAM..." /></label>
-            <Button type="submit" kind="primary" disabled={busy}>+ Ghi phiên học</Button>
-          </form>
-
-          {sessions.length > 0 && (
-            <div className="mt-4 border-t border-slate-100 pt-3 dark:border-slate-800">
-              <div className="mb-1 text-xs font-medium text-slate-500">Gần đây ({sessions.length})</div>
-              <ul className="max-h-44 space-y-1.5 overflow-y-auto text-xs">
-                {sessions.slice(0, 12).map(s => (
-                  <li key={s.id} className="flex items-center justify-between gap-2 rounded bg-slate-50 px-2 py-1 dark:bg-slate-800/60">
-                    <span className="min-w-0 truncate">
-                      <b className="tabular-nums">{dm(s.date)}</b> · {s.track} · {fmtHours(s.minutes)} ({KIND_LABEL[s.kind]})
-                      {s.note && <span className="text-slate-500"> — {s.note}</span>}
-                    </span>
-                    <button type="button" title="Xoá" onClick={async () => { await api.deleteProgressSession(s.id); reload() }}
-                      className="shrink-0 text-slate-400 hover:text-rose-600">✕</button>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-        </Panel>
-      </div>
-
-      {/* Selected track detail: phase-change checklist + mock trend & external scores */}
-      <div className="flex flex-wrap items-center gap-2">
-        <span className="text-sm font-semibold">Chi tiết chuyển pha & xu hướng thi thử:</span>
-        {ov.tracks.map(t => (
-          <button key={t.track} type="button" onClick={() => setSelectedTrack(t.track)}
-            className={`rounded-lg px-2.5 py-1 text-xs font-medium ${activeTrack.track === t.track
-              ? 'bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900'
-              : 'border border-slate-300 dark:border-slate-700'}`}>
-            {t.title_vi}
+      {/* Sub-navigation tabs */}
+      <div className="flex flex-wrap gap-1.5 border-b border-slate-200 pb-2 dark:border-slate-800" role="tablist">
+        {TABS.map(([id, label]) => (
+          <button key={id} type="button" role="tab" aria-selected={tab === id} onClick={() => setTab(id)}
+            className={`rounded-xl px-3.5 py-1.5 text-sm font-medium transition-colors ${tab === id
+              ? 'bg-emerald-50 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-200'
+              : 'text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800'}`}>
+            {label}
           </button>
         ))}
       </div>
 
-      <div className="grid gap-4 lg:grid-cols-2">
-        <Panel title={`Checklist chuyển pha · ${activeTrack.title_vi}`}>
-          <ul className="space-y-3 text-sm">
-            {activeTrack.checklist.map(item => (
-              <li key={item.key} className="rounded-lg border border-slate-100 p-2.5 dark:border-slate-800">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="font-medium">{item.label}</span>
-                  <Tag tone={item.value === true ? 'emerald' : item.value === false ? 'rose' : 'slate'}>
-                    {item.value === true ? 'Đạt' : item.value === false ? 'Chưa đạt' : 'Chưa đủ dữ liệu'}
-                  </Tag>
-                </div>
-                {item.detail && <p className="mt-1 text-xs text-slate-500">{item.detail}</p>}
-                {item.key === 'self_explain' && (
-                  <div className="mt-2 flex flex-wrap gap-1.5 text-xs">
-                    {([['Chưa đánh giá', null], ['Tự giải thích được ✓', true], ['Chưa tự giải thích được', false]] as const).map(([lbl, val]) => (
-                      <button key={lbl} type="button"
-                        onClick={async () => { await api.setSelfExplain(activeTrack.track, val); reload() }}
-                        className={`rounded border px-2 py-0.5 ${activeTrack.self_explain === val
-                          ? 'border-indigo-600 bg-indigo-50 font-medium text-indigo-700 dark:bg-indigo-950 dark:text-indigo-200'
-                          : 'border-slate-300 dark:border-slate-700'}`}>
-                        {lbl}
-                      </button>
-                    ))}
-                  </div>
-                )}
-              </li>
+      {/* TAB 1: WEEKLY OVERVIEW */}
+      {tab === 'weekly' && (
+        <div className="space-y-6">
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {ov.tracks.map(t => (
+              <TrackCard key={t.track} t={t} selected={selectedTrack === t.track}
+                onSelect={() => { setSelectedTrack(selectedTrack === t.track ? 'ALL' : t.track); setSTrack(t.track) }}
+                onSaved={() => { toast('Đã cập nhật mốc học'); reload() }} />
             ))}
-          </ul>
+          </div>
 
-          <div className="mt-4 border-t border-slate-100 pt-3 dark:border-slate-800">
-            <h3 className="mb-2 text-xs font-semibold text-slate-600 dark:text-slate-300">
-              Minh chứng Lab / sản phẩm ({activeTrack.labs.length})
-            </h3>
-            {activeTrack.labs.length > 0 && (
-              <ul className="mb-3 space-y-1.5 text-xs">
-                {activeTrack.labs.map(l => (
-                  <li key={l.id} className="flex items-center justify-between gap-2 rounded bg-slate-50 px-2.5 py-1.5 dark:bg-slate-800/60">
-                    <div className="min-w-0">
-                      <span className="font-medium">{l.title}</span>
-                      {l.task_ref && <span className="ml-1.5"><Tag>Task {l.task_ref}</Tag></span>}
-                      <span className="ml-2 text-slate-500 tabular-nums">{l.done_at}</span>
-                      {l.url && <a href={l.url} target="_blank" rel="noreferrer" className="ml-2 text-indigo-600 hover:underline dark:text-indigo-300">Link ↗</a>}
+          <div className="grid gap-4 lg:grid-cols-[1fr_340px]">
+            <Panel title="Giờ học theo tuần (kế hoạch vs thực tế)"
+              action={<select aria-label="Lọc theo môn" value={selectedTrack}
+                onChange={e => setSelectedTrack(e.target.value as TrackId | 'ALL')}
+                className="rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs dark:border-slate-700 dark:bg-slate-800">
+                <option value="ALL">Tất cả môn</option>
+                {ov.tracks.map(t => <option key={t.track} value={t.track}>{t.title_vi}</option>)}
+              </select>}>
+              <WeeklyHoursChart rows={chartRows} title={selectedTrack === 'ALL' ? 'Tất cả môn' : activeTrack.title_vi} />
+              <div className="mt-4 overflow-x-auto">
+                <table className="w-full text-xs">
+                  <thead className="text-left text-slate-500">
+                    <tr><th className="py-1">Tuần</th><th className="text-right">Trong app</th><th className="text-right">Ngoài app</th>
+                      <th className="text-right">Tổng</th><th className="text-right">Mục tiêu</th><th className="text-right">Đạt</th></tr>
+                  </thead>
+                  <tbody>
+                    {[...chartRows].reverse().slice(0, 6).map(r => (
+                      <tr key={r.week} className="border-t border-slate-100 dark:border-slate-800">
+                        <td className="py-1.5 tabular-nums">{r.week}</td>
+                        <td className="text-right tabular-nums">{fmtHours(r.auto_minutes)}</td>
+                        <td className="text-right tabular-nums">{fmtHours(r.manual_minutes)}</td>
+                        <td className="text-right font-medium tabular-nums">{fmtHours(r.total_minutes)}</td>
+                        <td className="text-right tabular-nums">{r.target_minutes != null ? fmtHours(r.target_minutes) : <i className="text-slate-400">chưa nhập</i>}</td>
+                        <td className="text-right tabular-nums">{r.adherence != null ? `${r.adherence}%` : '—'}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </Panel>
+
+            <Panel title={`Phiên học ngoài app (${sessions.length})`}
+              action={<Button size="sm" onClick={() => setSessionOpen(true)}><Plus className="h-3.5 w-3.5" /> Thêm</Button>}>
+              {sessions.length === 0 ? (
+                <p className="text-sm text-slate-500">Chưa có phiên học ngoài app nào (Udemy, đọc docs, làm lab…). Bấm <b>+ Thêm</b> để ghi nhận.</p>
+              ) : (
+                <ul className="max-h-80 space-y-1.5 overflow-y-auto text-xs">
+                  {sessions.slice(0, 20).map(s => (
+                    <li key={s.id} className="flex items-center justify-between gap-2 rounded-xl bg-slate-50 px-2.5 py-2 dark:bg-slate-800/60">
+                      <span className="min-w-0 truncate">
+                        <b className="tabular-nums">{dm(s.date)}</b> · {s.track} · <b>{fmtHours(s.minutes)}</b> ({KIND_LABEL[s.kind]})
+                        {s.note && <span className="text-slate-500"> — {s.note}</span>}
+                      </span>
+                      <button type="button" title="Xoá" onClick={async () => { await api.deleteProgressSession(s.id); toast('Đã xoá phiên học', 'info'); reload() }}
+                        className="shrink-0 text-slate-400 hover:text-rose-600">✕</button>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </Panel>
+          </div>
+        </div>
+      )}
+
+      {/* TAB 2: TRACKS & SCORES */}
+      {tab === 'tracks' && (
+        <div className="space-y-4">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-sm font-semibold">Chọn môn:</span>
+            {ov.tracks.map(t => (
+              <button key={t.track} type="button" onClick={() => setSelectedTrack(t.track)}
+                className={`rounded-xl px-3 py-1.5 text-xs font-medium transition-colors ${activeTrack.track === t.track
+                  ? 'bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900'
+                  : 'border border-slate-300 bg-white hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800'}`}>
+                {t.title_vi}
+              </button>
+            ))}
+          </div>
+
+          <div className="grid gap-4 lg:grid-cols-2">
+            <Panel title={`Checklist chuyển pha · ${activeTrack.title_vi}`}
+              action={<Button size="sm" onClick={() => setLabOpen(true)}><Plus className="h-3.5 w-3.5" /> Thêm Lab</Button>}>
+              <ul className="space-y-3 text-sm">
+                {activeTrack.checklist.map(item => (
+                  <li key={item.key} className="rounded-xl border border-slate-100 p-3 dark:border-slate-800">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="font-medium">{item.label}</span>
+                      <Tag tone={item.value === true ? 'emerald' : item.value === false ? 'rose' : 'slate'}>
+                        {item.value === true ? 'Đạt' : item.value === false ? 'Chưa đạt' : 'Chưa đủ dữ liệu'}
+                      </Tag>
                     </div>
-                    <button type="button" title="Xoá" onClick={async () => { await api.deleteProgressLab(l.id); reload() }}
-                      className="text-slate-400 hover:text-rose-600">✕</button>
+                    {item.detail && <p className="mt-1 text-xs text-slate-500">{item.detail}</p>}
+                    {item.key === 'self_explain' && (
+                      <div className="mt-2 flex flex-wrap gap-1.5 text-xs">
+                        {([['Chưa đánh giá', null], ['Tự giải thích được ✓', true], ['Chưa tự giải thích được', false]] as const).map(([lbl, val]) => (
+                          <button key={lbl} type="button"
+                            onClick={async () => { await api.setSelfExplain(activeTrack.track, val); toast('Đã cập nhật trạng thái tự giải thích'); reload() }}
+                            className={`rounded-lg border px-2 py-1 ${activeTrack.self_explain === val
+                              ? 'border-indigo-600 bg-indigo-50 font-medium text-indigo-700 dark:bg-indigo-950 dark:text-indigo-200'
+                              : 'border-slate-300 dark:border-slate-700'}`}>
+                            {lbl}
+                          </button>
+                        ))}
+                      </div>
+                    )}
                   </li>
                 ))}
               </ul>
-            )}
-            <form onSubmit={addLab} className="grid gap-2 text-xs sm:grid-cols-2">
-              <input required value={lTitle} onChange={e => setLTitle(e.target.value)} className={`${INPUT} sm:col-span-2`}
-                placeholder="Tên lab / sản phẩm (vd: Spring Boot + ECS + RDS)" />
-              <input value={lRef} onChange={e => setLRef(e.target.value)} className={INPUT} placeholder="Task / bài (vd: 1.2)" />
-              <input type="date" required value={lDate} onChange={e => setLDate(e.target.value)} className={INPUT} />
-              <input type="url" value={lUrl} onChange={e => setLUrl(e.target.value)} className={`${INPUT} sm:col-span-2`}
-                placeholder="URL repo / ghi chú (https://..., tuỳ chọn)" />
-              <div><Button type="submit" disabled={busy}>+ Thêm minh chứng Lab</Button></div>
-            </form>
+
+              <div className="mt-4 border-t border-slate-100 pt-3 dark:border-slate-800">
+                <h3 className="mb-2 text-xs font-semibold text-slate-600 dark:text-slate-300">
+                  Minh chứng Lab / sản phẩm ({activeTrack.labs.length})
+                </h3>
+                {activeTrack.labs.length === 0 ? (
+                  <p className="text-xs text-slate-500">Chưa có minh chứng Lab nào cho môn này.</p>
+                ) : (
+                  <ul className="space-y-1.5 text-xs">
+                    {activeTrack.labs.map(l => (
+                      <li key={l.id} className="flex items-center justify-between gap-2 rounded-xl bg-slate-50 px-3 py-2 dark:bg-slate-800/60">
+                        <div className="min-w-0">
+                          <span className="font-medium">{l.title}</span>
+                          {l.task_ref && <span className="ml-1.5"><Tag>Task {l.task_ref}</Tag></span>}
+                          <span className="ml-2 text-slate-500 tabular-nums">{l.done_at}</span>
+                          {l.url && <a href={l.url} target="_blank" rel="noreferrer" className="ml-2 text-indigo-600 hover:underline dark:text-indigo-300">Link ↗</a>}
+                        </div>
+                        <button type="button" title="Xoá" onClick={async () => { await api.deleteProgressLab(l.id); toast('Đã xoá Lab', 'info'); reload() }}
+                          className="text-slate-400 hover:text-rose-600">✕</button>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            </Panel>
+
+            <Panel title={`Xu hướng điểm thi thử · ${activeTrack.title_vi}`}
+              action={<Button size="sm" onClick={() => setScoreOpen(true)}><Plus className="h-3.5 w-3.5" /> Nhập điểm ngoài</Button>}>
+              {activeTrack.mock_trend.length === 0 ? (
+                <p className="text-sm text-slate-500">
+                  Chưa có lượt chế độ <b>Thi thử</b> nào cho {activeTrack.title_vi}
+                  {activeTrack.practice_count > 0 ? ` (đã làm ${activeTrack.practice_count} lượt Luyện tập)` : ''}.
+                </p>
+              ) : (
+                <div className="overflow-x-auto">
+                  <table className="w-full text-xs">
+                    <thead className="text-left text-slate-500">
+                      <tr><th className="py-1">Ngày</th><th>Lượt thi</th><th className="text-right">Đúng %</th><th className="text-right">Ước lượng</th><th className="text-right">Ngưỡng</th></tr>
+                    </thead>
+                    <tbody>
+                      {[...activeTrack.mock_trend].reverse().map(m => (
+                        <tr key={m.attempt_id} className="border-t border-slate-100 dark:border-slate-800">
+                          <td className="py-1.5 pr-2 tabular-nums">{dm(m.submitted_at)}</td>
+                          <td className="pr-2"><a href={attemptHref(activeTrack, m.attempt_id)} className="text-indigo-600 hover:underline dark:text-indigo-300">{m.title}</a></td>
+                          <td className="text-right tabular-nums">{m.accuracy != null ? `${m.accuracy}%` : '—'}</td>
+                          <td className="text-right tabular-nums">{fmtReadiness(m.readiness)}</td>
+                          <td className="text-right">
+                            {m.readiness?.likely_pass === true ? <Tag tone="emerald">Đạt</Tag>
+                              : m.readiness?.likely_pass === false ? <Tag tone="rose">Chưa</Tag> : '—'}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+
+              <div className="mt-4 border-t border-slate-100 pt-3 dark:border-slate-800">
+                <h3 className="mb-2 text-xs font-semibold text-slate-600 dark:text-slate-300">
+                  Điểm thi bên ngoài / Skill Builder / Thi thật ({activeTrack.external_scores.length})
+                </h3>
+                {activeTrack.external_scores.length === 0 ? (
+                  <p className="text-xs text-slate-500">Chưa có điểm bên ngoài nào được lưu.</p>
+                ) : (
+                  <ul className="space-y-1.5 text-xs">
+                    {activeTrack.external_scores.map(sc => (
+                      <li key={sc.id} className="flex items-center justify-between gap-2 rounded-xl bg-slate-50 px-3 py-2 dark:bg-slate-800/60">
+                        <span>
+                          <b className="tabular-nums">{sc.date}</b> · {SCORE_KIND[sc.kind]} · <b className="tabular-nums">{sc.score}/{sc.max_score}</b>
+                          {sc.passed !== null && <span className="ml-1.5"><Tag tone={sc.passed ? 'emerald' : 'rose'}>{sc.passed ? 'Đỗ' : 'Chưa đỗ'}</Tag></span>}
+                          {sc.note && <span className="ml-1 text-slate-500">— {sc.note}</span>}
+                        </span>
+                        <button type="button" title="Xoá" onClick={async () => { await api.deleteProgressScore(sc.id); toast('Đã xoá điểm', 'info'); reload() }}
+                          className="text-slate-400 hover:text-rose-600">✕</button>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            </Panel>
+          </div>
+        </div>
+      )}
+
+      {/* TAB 3: WEEKLY REVIEW */}
+      {tab === 'review' && (
+        <WeeklyReviewPanel thisWeek={ov.this_week} initial={ov.review} onSaved={reload} />
+      )}
+
+      {/* TAB 4: EXPORT */}
+      {tab === 'export' && (
+        <Panel title="Xuất dữ liệu (Export JSON / CSV theo spec quản lý cá nhân)">
+          <p className="mb-4 text-sm text-slate-500">
+            Tên entity chuẩn: <code>StudySession</code>, <code>ExamAttempt</code>, <code>Certification</code>, <code>Review</code>.
+            File CSV có UTF-8 BOM để mở thẳng bằng Excel.
+          </p>
+          <div className="flex flex-wrap gap-2 text-sm">
+            <a href={api.progressExportUrl('json')} download
+              className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-4 py-2 text-sm font-medium text-white shadow-xs hover:bg-emerald-500">
+              <Download className="h-4 w-4" /> Tải toàn bộ (JSON)
+            </a>
+            {ENTITIES.map(([ent, lbl]) => (
+              <a key={ent} href={api.progressExportUrl('csv', ent)} download
+                className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm font-medium hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:hover:bg-slate-700">
+                <Download className="h-3.5 w-3.5" /> CSV · {lbl} ({ent})
+              </a>
+            ))}
           </div>
         </Panel>
+      )}
 
-        <Panel title={`Xu hướng điểm thi thử · ${activeTrack.title_vi}`}>
-          {activeTrack.mock_trend.length === 0 ? (
-            <p className="text-sm text-slate-500">
-              Chưa có lượt chế độ <b>Thi thử</b> nào cho {activeTrack.title_vi}
-              {activeTrack.practice_count > 0 ? ` (đã làm ${activeTrack.practice_count} lượt Luyện tập)` : ''}.
-            </p>
-          ) : (
-            <div className="overflow-x-auto">
-              <table className="w-full text-xs">
-                <thead className="text-left text-slate-500">
-                  <tr><th className="py-1">Ngày</th><th>Lượt thi</th><th className="text-right">Đúng %</th><th className="text-right">Ước lượng</th><th className="text-right">Ngưỡng</th></tr>
-                </thead>
-                <tbody>
-                  {[...activeTrack.mock_trend].reverse().map(m => (
-                    <tr key={m.attempt_id} className="border-t border-slate-100 dark:border-slate-800">
-                      <td className="py-1.5 pr-2 tabular-nums">{dm(m.submitted_at)}</td>
-                      <td className="pr-2"><a href={attemptHref(activeTrack, m.attempt_id)} className="text-indigo-600 hover:underline dark:text-indigo-300">{m.title}</a></td>
-                      <td className="text-right tabular-nums">{m.accuracy != null ? `${m.accuracy}%` : '—'}</td>
-                      <td className="text-right tabular-nums">{fmtReadiness(m.readiness)}</td>
-                      <td className="text-right">
-                        {m.readiness?.likely_pass === true ? <Tag tone="emerald">Đạt</Tag>
-                          : m.readiness?.likely_pass === false ? <Tag tone="rose">Chưa</Tag> : '—'}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          )}
+      {/* MODALS */}
+      <Modal open={sessionOpen} onClose={() => setSessionOpen(false)} title="Ghi phiên học ngoài app">
+        <form onSubmit={addSession} className="space-y-3 text-sm">
+          <label className="block"><span className="mb-1 block text-xs text-slate-500">Môn / Track</span>
+            <select value={sTrack} onChange={e => setSTrack(e.target.value as TrackId)} className={INPUT}>
+              {ov.tracks.map(t => <option key={t.track} value={t.track}>{t.title_vi}</option>)}
+            </select></label>
+          <div className="grid grid-cols-2 gap-2">
+            <label className="block"><span className="mb-1 block text-xs text-slate-500">Ngày</span>
+              <input type="date" required max={ov.today} value={sDate} onChange={e => setSDate(e.target.value)} className={INPUT} /></label>
+            <label className="block"><span className="mb-1 block text-xs text-slate-500">Số phút</span>
+              <input type="number" required min={1} max={1440} value={sMin} onChange={e => setSMin(e.target.value)} className={INPUT} /></label>
+          </div>
+          <label className="block"><span className="mb-1 block text-xs text-slate-500">Hình thức</span>
+            <select value={sKind} onChange={e => setSKind(e.target.value as StudyKind)} className={INPUT}>
+              {(Object.keys(KIND_LABEL) as StudyKind[]).map(k => <option key={k} value={k}>{KIND_LABEL[k]}</option>)}
+            </select></label>
+          <label className="block"><span className="mb-1 block text-xs text-slate-500">Ghi chú (tuỳ chọn)</span>
+            <input value={sNote} onChange={e => setSNote(e.target.value)} className={INPUT} placeholder="Udemy bài Lambda, đọc docs IAM..." /></label>
+          <div className="flex justify-end gap-2 pt-2">
+            <Button onClick={() => setSessionOpen(false)}>Huỷ</Button>
+            <Button type="submit" kind="primary" disabled={busy}>Lưu phiên học</Button>
+          </div>
+        </form>
+      </Modal>
 
-          <div className="mt-4 border-t border-slate-100 pt-3 dark:border-slate-800">
-            <h3 className="mb-2 text-xs font-semibold text-slate-600 dark:text-slate-300">
-              Điểm thi bên ngoài / Skill Builder / Thi thật ({activeTrack.external_scores.length})
-            </h3>
-            {activeTrack.external_scores.length > 0 && (
-              <ul className="mb-3 space-y-1.5 text-xs">
-                {activeTrack.external_scores.map(sc => (
-                  <li key={sc.id} className="flex items-center justify-between gap-2 rounded bg-slate-50 px-2.5 py-1.5 dark:bg-slate-800/60">
-                    <span>
-                      <b className="tabular-nums">{sc.date}</b> · {SCORE_KIND[sc.kind]} · <b className="tabular-nums">{sc.score}/{sc.max_score}</b>
-                      {sc.passed !== null && <span className="ml-1.5"><Tag tone={sc.passed ? 'emerald' : 'rose'}>{sc.passed ? 'Đỗ' : 'Chưa đỗ'}</Tag></span>}
-                      {sc.note && <span className="ml-1 text-slate-500">— {sc.note}</span>}
-                    </span>
-                    <button type="button" title="Xoá" onClick={async () => { await api.deleteProgressScore(sc.id); reload() }}
-                      className="text-slate-400 hover:text-rose-600">✕</button>
-                  </li>
-                ))}
-              </ul>
-            )}
-            <form onSubmit={addScore} className="grid gap-2 text-xs sm:grid-cols-3">
-              <select value={scKind} onChange={e => setScKind(e.target.value as ProgressScore['kind'])} className={`${INPUT} sm:col-span-2`}>
+      <Modal open={labOpen} onClose={() => setLabOpen(false)} title={`Thêm minh chứng Lab · ${activeTrack.title_vi}`}>
+        <form onSubmit={addLab} className="space-y-3 text-sm">
+          <label className="block"><span className="mb-1 block text-xs text-slate-500">Tên lab / sản phẩm</span>
+            <input required value={lTitle} onChange={e => setLTitle(e.target.value)} className={INPUT} placeholder="vd: Spring Boot + ECS + RDS" /></label>
+          <div className="grid grid-cols-2 gap-2">
+            <label className="block"><span className="mb-1 block text-xs text-slate-500">Task / bài</span>
+              <input value={lRef} onChange={e => setLRef(e.target.value)} className={INPUT} placeholder="vd: 1.2" /></label>
+            <label className="block"><span className="mb-1 block text-xs text-slate-500">Ngày hoàn thành</span>
+              <input type="date" required value={lDate} onChange={e => setLDate(e.target.value)} className={INPUT} /></label>
+          </div>
+          <label className="block"><span className="mb-1 block text-xs text-slate-500">URL repo / ghi chú (tuỳ chọn)</span>
+            <input type="url" value={lUrl} onChange={e => setLUrl(e.target.value)} className={INPUT} placeholder="https://..." /></label>
+          <div className="flex justify-end gap-2 pt-2">
+            <Button onClick={() => setLabOpen(false)}>Huỷ</Button>
+            <Button type="submit" kind="primary" disabled={busy}>Lưu minh chứng</Button>
+          </div>
+        </form>
+      </Modal>
+
+      <Modal open={scoreOpen} onClose={() => setScoreOpen(false)} title={`Nhập điểm thi ngoài · ${activeTrack.title_vi}`}>
+        <form onSubmit={addScore} className="space-y-3 text-sm">
+          <div className="grid grid-cols-2 gap-2">
+            <label className="block"><span className="mb-1 block text-xs text-slate-500">Loại điểm</span>
+              <select value={scKind} onChange={e => setScKind(e.target.value as ProgressScore['kind'])} className={INPUT}>
                 {(Object.keys(SCORE_KIND) as ProgressScore['kind'][]).map(k => <option key={k} value={k}>{SCORE_KIND[k]}</option>)}
-              </select>
-              <input type="date" required value={scDate} onChange={e => setScDate(e.target.value)} className={INPUT} />
-              <input type="number" step="0.5" min={0} required value={scScore} onChange={e => setScScore(e.target.value)} className={INPUT} placeholder="Điểm đạt" />
-              <input type="number" step="0.5" min={1} required value={scMax} onChange={e => setScMax(e.target.value)} className={INPUT} placeholder="Điểm tối đa" />
+              </select></label>
+            <label className="block"><span className="mb-1 block text-xs text-slate-500">Ngày thi</span>
+              <input type="date" required value={scDate} onChange={e => setScDate(e.target.value)} className={INPUT} /></label>
+          </div>
+          <div className="grid grid-cols-3 gap-2">
+            <label className="block"><span className="mb-1 block text-xs text-slate-500">Điểm đạt</span>
+              <input type="number" step="0.5" min={0} required value={scScore} onChange={e => setScScore(e.target.value)} className={INPUT} /></label>
+            <label className="block"><span className="mb-1 block text-xs text-slate-500">Điểm tối đa</span>
+              <input type="number" step="0.5" min={1} required value={scMax} onChange={e => setScMax(e.target.value)} className={INPUT} /></label>
+            <label className="block"><span className="mb-1 block text-xs text-slate-500">Kết quả</span>
               <select value={scPassed} onChange={e => setScPassed(e.target.value as '' | '1' | '0')} className={INPUT}>
-                <option value="">Kết quả: chưa rõ</option>
+                <option value="">Chưa rõ</option>
                 <option value="1">Đạt / Đỗ</option>
                 <option value="0">Chưa đạt</option>
-              </select>
-              <input value={scNote} onChange={e => setScNote(e.target.value)} className={`${INPUT} sm:col-span-2`} placeholder="Ghi chú (vd: Skill Builder Official Practice)" />
-              <Button type="submit" disabled={busy}>+ Lưu điểm</Button>
-            </form>
+              </select></label>
           </div>
-        </Panel>
-      </div>
-
-      {/* Weekly Review */}
-      <WeeklyReviewPanel thisWeek={ov.this_week} initial={ov.review} onSaved={reload} />
-
-      {/* Export JSON / CSV */}
-      <Panel title="Xuất dữ liệu (Export JSON / CSV theo spec quản lý cá nhân)">
-        <p className="mb-3 text-xs text-slate-500">
-          Tên entity chuẩn: <code>StudySession</code>, <code>ExamAttempt</code>, <code>Certification</code>, <code>Review</code>.
-          File CSV có UTF-8 BOM để mở thẳng bằng Excel.
-        </p>
-        <div className="flex flex-wrap gap-2 text-sm">
-          <a href={api.progressExportUrl('json')} download
-            className="rounded-lg bg-indigo-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-indigo-500">
-            Tải toàn bộ (JSON)
-          </a>
-          {ENTITIES.map(([ent, lbl]) => (
-            <a key={ent} href={api.progressExportUrl('csv', ent)} download
-              className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:hover:bg-slate-700">
-              CSV · {lbl} ({ent})
-            </a>
-          ))}
-        </div>
-      </Panel>
+          <label className="block"><span className="mb-1 block text-xs text-slate-500">Ghi chú</span>
+            <input value={scNote} onChange={e => setScNote(e.target.value)} className={INPUT} placeholder="vd: Skill Builder Official Practice" /></label>
+          <div className="flex justify-end gap-2 pt-2">
+            <Button onClick={() => setScoreOpen(false)}>Huỷ</Button>
+            <Button type="submit" kind="primary" disabled={busy}>Lưu điểm</Button>
+          </div>
+        </form>
+      </Modal>
     </div>
   )
 }

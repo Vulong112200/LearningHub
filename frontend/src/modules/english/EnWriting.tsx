@@ -9,8 +9,10 @@ const CRITERIA: [string, string][] = [
   ['grammar', 'Grammar (Ngữ pháp)'],
 ]
 const PART_LABEL: Record<string, string> = {
-  task1: 'Task 1 · Thư / Email (≥120 từ · ~20p · 1/3 điểm)',
-  task2: 'Task 2 · Bài luận (≥250 từ · ~40p · 2/3 điểm)',
+  task1: 'VSTEP Task 1 · Thư / Email (≥120 từ · ~20p · 1/3 điểm)',
+  task2: 'VSTEP Task 2 · Bài luận (≥250 từ · ~40p · 2/3 điểm)',
+  toeic_email: 'TOEIC Writing Q6–7 · Email công sở (≥90 từ · 10 phút)',
+  toeic_essay: 'TOEIC Writing Q8 · Opinion Essay (~300 từ · 30 phút)',
   work: 'Work English · Status report / Root cause',
 }
 const fmt = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`
@@ -18,6 +20,7 @@ const fmt = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '
 export default function EnWriting() {
   const [tasks, setTasks] = useState<EnTask[] | null>(null)
   const [subs, setSubs] = useState<EnSubmission[]>([])
+  const [examFilter, setExamFilter] = useState<'all' | 'vstep' | 'toeic' | 'work'>('all')
   const [selId, setSelId] = useState<string>('')
   const [text, setText] = useState('')
   const [running, setRunning] = useState(false)
@@ -45,7 +48,12 @@ export default function EnWriting() {
   if (err) return <ErrorBox error={err} />
   if (!tasks) return <Loading />
 
-  const task = tasks.find(t => t.id === selId) ?? tasks[0]
+  const filteredTasks = tasks.filter(t => {
+    if (examFilter === 'all') return true
+    if (examFilter === 'work') return t.part === 'work' || Boolean(t.work_context)
+    return t.exam_tag === examFilter
+  })
+  const task = filteredTasks.find(t => t.id === selId) ?? filteredTasks[0] ?? tasks[0]
   const words = text.trim() ? text.trim().split(/\s+/).length : 0
   const minWords = task?.min_words ?? 120
   const targetSec = (task?.target_minutes ?? 20) * 60
@@ -75,27 +83,42 @@ export default function EnWriting() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-xl font-semibold">Luyện Viết · VSTEP B1 & Công việc IT</h1>
-        <p className="text-sm text-slate-500">
-          Chọn đề bài, bật đồng hồ và viết trực tiếp. Có thể tự chấm theo 4 tiêu chí VSTEP hoặc để trống điểm rồi chạy skill <code>/cham-viet-vstep</code> để Claude chấm chi tiết.
-        </p>
+      <div className="flex flex-wrap items-end justify-between gap-2">
+        <div>
+          <h1 className="text-xl font-semibold">Luyện Viết B2 · VSTEP, TOEIC & Công việc IT</h1>
+          <p className="text-sm text-slate-500">
+            Chọn đề bài, xem khung B2 gợi ý nếu cần, bật đồng hồ và viết trực tiếp. Mục tiêu B2: <b>≥ 6.0/10 VSTEP</b> hoặc <b>≥ 150/200 TOEIC Writing</b>.
+          </p>
+        </div>
+        <a href="#/en/playbook" className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800">
+          Xem toàn bộ Khung Viết B2 →
+        </a>
       </div>
 
       <div className="grid gap-4 lg:grid-cols-[320px_1fr]">
-        <Panel title={`Đề luyện viết (${tasks.length})`}>
-          {tasks.length === 0 ? (
-            <p className="text-sm text-slate-500">Chưa nhập đề Writing. Chạy <code>python -m hub en-import</code>.</p>
+        <Panel title={`Đề luyện viết (${filteredTasks.length}/${tasks.length})`}>
+          <div className="mb-2.5 flex flex-wrap gap-1">
+            {([['all', 'Tất cả'], ['vstep', 'VSTEP'], ['toeic', 'TOEIC'], ['work', 'Work IT']] as const).map(([k, lbl]) => (
+              <button key={k} type="button" onClick={() => setExamFilter(k)}
+                className={`rounded-md px-2 py-1 text-xs font-medium ${examFilter === k ? 'bg-teal-600 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300'}`}>
+                {lbl}
+              </button>
+            ))}
+          </div>
+          {filteredTasks.length === 0 ? (
+            <p className="text-sm text-slate-500">Không có đề phù hợp bộ lọc này.</p>
           ) : (
             <ul className="max-h-[540px] space-y-1.5 overflow-y-auto text-sm">
-              {tasks.map(t => (
+              {filteredTasks.map(t => (
                 <li key={t.id}>
                   <button type="button" onClick={() => { setSelId(t.id); setElapsed(0); setRunning(false) }}
                     className={`w-full rounded-lg border p-2.5 text-left transition-colors ${t.id === task?.id
-                      ? 'border-indigo-500 bg-indigo-50/70 dark:bg-indigo-950/40'
+                      ? 'border-teal-500 bg-teal-50/70 dark:bg-teal-950/40'
                       : 'border-slate-200 hover:bg-slate-50 dark:border-slate-800 dark:hover:bg-slate-800/60'}`}>
                     <div className="flex flex-wrap items-center gap-1.5 text-xs">
-                      <Tag tone={t.work_context ? 'amber' : 'indigo'}>{t.part.toUpperCase()}</Tag>
+                      <Tag tone={t.exam_tag === 'toeic' ? 'teal' : t.work_context ? 'amber' : 'indigo'}>
+                        {t.exam_tag === 'toeic' ? 'TOEIC' : t.part.toUpperCase()}
+                      </Tag>
                       {t.min_words && <Tag>≥{t.min_words} từ</Tag>}
                       {t.target_minutes && <Tag>{t.target_minutes}p</Tag>}
                     </div>
@@ -130,6 +153,31 @@ export default function EnWriting() {
                 <ul className="mt-2 space-y-0.5 text-xs text-slate-500">
                   {task.outline_tips.map(tip => <li key={tip}>• {tip}</li>)}
                 </ul>
+              )}
+              {task.template_en && (
+                <details className="mt-3 rounded-lg border border-teal-200/80 bg-teal-50/40 p-2.5 text-xs dark:border-teal-900 dark:bg-teal-950/30">
+                  <summary className="cursor-pointer font-semibold text-teal-800 dark:text-teal-200">
+                    Khung bài mẫu B2 (bấm để xem hoặc chèn vào ô viết)
+                  </summary>
+                  <pre className="mt-2 whitespace-pre-wrap font-sans text-xs leading-relaxed text-slate-700 dark:text-slate-200">
+                    {task.template_en}
+                  </pre>
+                  <div className="mt-2">
+                    <Button onClick={() => { if (!text.trim() || confirm('Chèn khung mẫu vào cuối ô viết?')) setText(prev => prev ? `${prev}\n\n${task.template_en}` : (task.template_en ?? '')) }}>
+                      Chèn khung mẫu vào ô viết
+                    </Button>
+                  </div>
+                </details>
+              )}
+              {task.b2_checklist && task.b2_checklist.length > 0 && (
+                <details className="mt-2 text-xs">
+                  <summary className="cursor-pointer font-medium text-slate-600 dark:text-slate-300">
+                    Checklist tự soát điểm B2 trước khi nộp ({task.b2_checklist.length} mục)
+                  </summary>
+                  <ul className="mt-1.5 space-y-1 text-slate-600 dark:text-slate-300">
+                    {task.b2_checklist.map(item => <li key={item}>☐ {item}</li>)}
+                  </ul>
+                </details>
               )}
             </Panel>
           )}
@@ -174,7 +222,7 @@ export default function EnWriting() {
             </details>
 
             <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
-              <span className="text-xs text-slate-500">Mục tiêu B1: đạt ≥ 4.0–5.5/10, đủ ý đề yêu cầu, chia đoạn rõ ràng.</span>
+              <span className="text-xs text-slate-500">Mục tiêu B2: đạt ≥ 6.0/10 (VSTEP) · ≥ 150/200 (TOEIC), đủ ý đề yêu cầu, cài 2–3 cấu trúc B2.</span>
               <Button kind="primary" disabled={busy || !text.trim()} onClick={submit}>Lưu bài nộp</Button>
             </div>
           </Panel>
@@ -197,7 +245,7 @@ export default function EnWriting() {
                     <Tag>{s.word_count ?? 0} từ</Tag>
                     {s.duration_seconds != null && <Tag>{fmt(s.duration_seconds)}</Tag>}
                     {s.overall_score != null
-                      ? <Tag tone={s.overall_score >= 4 ? 'emerald' : 'rose'}>{s.overall_score}/10 ({s.graded_by ?? 'self'})</Tag>
+                      ? <Tag tone={s.overall_score >= 6 ? 'emerald' : s.overall_score >= 4 ? 'amber' : 'rose'}>{s.overall_score}/10 ({s.graded_by ?? 'self'})</Tag>
                       : <Tag tone="amber">Chờ chấm (/cham-viet-vstep)</Tag>}
                   </span>
                 </summary>

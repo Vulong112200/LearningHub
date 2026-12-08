@@ -2,7 +2,9 @@
   {
     "id": "AWS_Q_4_1_001",
     "task_id": "4.1",
-    "skill_ids": ["4.1.1"],
+    "skill_ids": [
+      "4.1.1"
+    ],
     "difficulty": 2,
     "question": {
       "en": "A developer configures an Amazon API Gateway REST API with an AWS Lambda proxy integration. When clients invoke the endpoint, API Gateway returns HTTP 502 Bad Gateway. Inspecting the API Gateway Execution Logs reveals a `Malformed Lambda proxy response` error, even though the Lambda function completes without throwing an exception in CloudWatch Logs. What is the root cause of this defect?",
@@ -31,7 +33,9 @@
         "vi": "Execution role của hàm Lambda không có quyền `apigateway:POST` để gửi phản hồi ngược lại cho API Gateway."
       }
     ],
-    "answer": ["A"],
+    "answer": [
+      "A"
+    ],
     "option_explanations": {
       "A": {
         "en": "Correct. In a Lambda proxy integration, API Gateway expects the Lambda function to return a JSON object containing `statusCode` (integer), `headers`, `isBase64Encoded`, and `body` (a string); returning any other format causes HTTP 502 with `Malformed Lambda proxy response`.",
@@ -61,12 +65,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_4_1_002",
     "task_id": "4.1",
-    "skill_ids": ["4.1.1"],
+    "skill_ids": [
+      "4.1.1"
+    ],
     "difficulty": 2,
     "question": {
       "en": "A Java developer is investigating a bug in an AWS Lambda function running on Amazon Linux 2023 inside a private VPC subnet. The defect only reproduces when the function uses its live IAM execution role and connects to a private Amazon RDS database inside the VPC, so local mock payloads cannot trigger it. How can the developer perform step-through breakpoint debugging from their IDE with the LEAST manual infrastructure setup?",
@@ -95,7 +107,9 @@
         "vi": "Cấp phát một bastion host trong public subnet, cài SSH agent vào gói triển khai Lambda và chuyển tiếp lưu lượng JDWP về IDE."
       }
     ],
-    "answer": ["B"],
+    "answer": [
+      "B"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. `sam local invoke -d` runs inside a local Docker container on the workstation, which cannot reproduce defects that depend on live private VPC connectivity and real IAM execution roles.",
@@ -129,12 +143,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_4_1_003",
     "task_id": "4.1",
-    "skill_ids": ["4.1.1"],
+    "skill_ids": [
+      "4.1.1"
+    ],
     "difficulty": 2,
     "question": {
       "en": "An application backend invokes Amazon Bedrock using the `Converse` API. During integration testing, certain requests fail with `ModelErrorException`, while other calls succeed and no `AccessDeniedException` or `ThrottlingException` errors appear in the logs. How should the developer diagnose the underlying failure from `ModelErrorException`?",
@@ -163,7 +185,9 @@
         "vi": "Chạy `aws cloudtrail lookup-events` lọc theo `errorCode=ModelErrorException` để xem prompt token thô đã gửi tới model."
       }
     ],
-    "answer": ["C"],
+    "answer": [
+      "C"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. Missing `bedrock:Converse` permissions or unenabled model access causes `AccessDeniedException` (HTTP 403), not `ModelErrorException`.",
@@ -193,12 +217,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_4_1_004",
     "task_id": "4.1",
-    "skill_ids": ["4.1.1"],
+    "skill_ids": [
+      "4.1.1"
+    ],
     "difficulty": 3,
     "question": {
       "en": "An application team receives intermittent `AccessDenied` exceptions when a microservice calls `s3:GetObject` on a sensitive bucket and `dynamodb:PutItem` on an orders table. A developer runs `aws cloudtrail lookup-events` in the Region's CloudTrail Event History for the past week, but none of the denied `s3:GetObject` or `dynamodb:PutItem` calls appear. Why are those events missing, and how should the developer capture and inspect them?",
@@ -227,7 +259,9 @@
         "vi": "CloudTrail Event History chỉ ghi management event; cần bật ghi data event cho đối tượng S3 và item DynamoDB trong một CloudTrail trail hoặc CloudTrail Lake event data store."
       }
     ],
-    "answer": ["D"],
+    "answer": [
+      "D"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. CloudTrail Event History retains management events for 90 days (not 24 hours), and `AWSSupport-TroubleshootIAMAccessDeniedEvents` cannot recover data events that were never logged.",
@@ -261,12 +295,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_4_1_005",
     "task_id": "4.1",
-    "skill_ids": ["4.1.1"],
+    "skill_ids": [
+      "4.1.1"
+    ],
     "difficulty": 2,
     "question": {
       "en": "A developer is debugging an Amazon API Gateway REST API integrated directly with Amazon DynamoDB as an AWS Service Proxy. The API sporadically returns HTTP 500 Internal Server Error, and no logs are currently appearing in CloudWatch Logs. Which TWO configurations are required so API Gateway writes full request/response payload traces and integration diagnostics to Execution Logs? (Choose TWO.)",
@@ -300,7 +342,10 @@
         "vi": "Chạy `sam local start-api -d 5858` để truyền trực tiếp execution trace của API Gateway production về máy trạm."
       }
     ],
-    "answer": ["A", "D"],
+    "answer": [
+      "A",
+      "D"
+    ],
     "option_explanations": {
       "A": {
         "en": "Correct. API Gateway requires an account-level IAM role (`cloudWatchRoleArn`) with `AmazonAPIGatewayPushToCloudWatchLogs` (and active AWS STS in the Region) before any stage can write logs to CloudWatch Logs.",
@@ -338,12 +383,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_4_1_006",
     "task_id": "4.1",
-    "skill_ids": ["4.1.2"],
+    "skill_ids": [
+      "4.1.2"
+    ],
     "difficulty": 1,
     "question": {
       "en": "Customers report that roughly 2% of API requests backed by an AWS Lambda function take over 4 seconds to complete. When a developer inspects the `Duration` metric for the function in Amazon CloudWatch using the default `Average` statistic, the graph remains flat around 110 ms. Which CloudWatch configuration will accurately surface these intermittent latency spikes?",
@@ -372,7 +425,9 @@
         "vi": "Dùng thống kê `Minimum` trên metric `ConcurrentExecutions` để đo độ trễ đuôi qua các container ấm."
       }
     ],
-    "answer": ["A"],
+    "answer": [
+      "A"
+    ],
     "option_explanations": {
       "A": {
         "en": "Correct. Percentiles such as `p95` and `p99` highlight tail latency affecting the slowest 5% or 1% of requests, whereas `Average` smooths out rare spikes.",
@@ -402,12 +457,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_4_1_007",
     "task_id": "4.1",
-    "skill_ids": ["4.1.2"],
+    "skill_ids": [
+      "4.1.2"
+    ],
     "difficulty": 2,
     "question": {
       "en": "A developer opens the AWS X-Ray Service Map while troubleshooting failed checkout requests. The checkout AWS Lambda node has a Red ring, its downstream Amazon DynamoDB node has a Purple ring, and CloudWatch `AWS/Lambda` metrics show `Throttles = 0` for the Lambda function. What is the correct interpretation of these signals?",
@@ -436,7 +499,9 @@
         "vi": "Cả Lambda và DynamoDB đều khỏe; màu Tím cho biết X-Ray sampling đang tắt trên DynamoDB."
       }
     ],
-    "answer": ["C"],
+    "answer": [
+      "C"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. `Throttles = 0` on `AWS/Lambda` proves the Lambda function itself is not hitting concurrency throttling.",
@@ -470,12 +535,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_4_1_008",
     "task_id": "4.1",
-    "skill_ids": ["4.1.2"],
+    "skill_ids": [
+      "4.1.2"
+    ],
     "difficulty": 2,
     "question": {
       "en": "While investigating an intermittent AWS Lambda failure, a developer inspects the `REPORT` line in `/aws/lambda/image-processor`: `REPORT RequestId: 9a41... Duration: 1840.12 ms  Billed Duration: 1841 ms  Memory Size: 512 MB  Max Memory Used: 512 MB` (with no `Init Duration` field). What should the developer conclude from this `REPORT` line?",
@@ -504,7 +577,9 @@
         "vi": "Hàm vẫn còn dư 512 MB bộ nhớ và thất bại do lỗi timeout NAT Gateway trong private VPC."
       }
     ],
-    "answer": ["B"],
+    "answer": [
+      "B"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. `Init Duration` is present only on cold starts; its absence shows this was a warm invocation.",
@@ -538,12 +613,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_4_1_009",
     "task_id": "4.1",
-    "skill_ids": ["4.1.2"],
+    "skill_ids": [
+      "4.1.2"
+    ],
     "difficulty": 2,
     "question": {
       "en": "A developer instruments an order-processing microservice with the AWS X-Ray SDK. Support engineers need to search and filter traces in the X-Ray console by `orderTier` and `regionCode`, and also inspect full nested JSON line-item payloads inside individual traces without creating high-cardinality indexed fields. Which TWO X-Ray instrumentation practices meet these requirements? (Choose TWO.)",
@@ -577,7 +660,10 @@
         "vi": "Lưu payload JSON lồng nhau của dòng sản phẩm vào X-Ray metadata để giữ ngữ cảnh gỡ lỗi chi tiết trong từng trace mà không lập chỉ mục."
       }
     ],
-    "answer": ["B", "E"],
+    "answer": [
+      "B",
+      "E"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. X-Ray annotations support only scalar types (string, number, Boolean) for indexing, not nested JSON objects or arrays.",
@@ -615,12 +701,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_4_1_010",
     "task_id": "4.1",
-    "skill_ids": ["4.1.2"],
+    "skill_ids": [
+      "4.1.2"
+    ],
     "difficulty": 3,
     "question": {
       "en": "A developer investigates a sudden drop in a service-level indicator (SLI) on an application monitored by Amazon CloudWatch. Previously, rare failures were missed because X-Ray only sampled a fraction of requests, and the team also needs to correlate the SLI dip with recent AWS configuration or deployment changes. Which TWO CloudWatch capabilities solve both requirements? (Choose TWO.)",
@@ -654,7 +748,10 @@
         "vi": "Dùng CloudWatch Application Signals để đi thẳng từ điểm suy giảm SLI tới các X-Ray trace liên quan, log gắn kết với trace và sự kiện thay đổi CloudTrail tương ứng."
       }
     ],
-    "answer": ["C", "E"],
+    "answer": [
+      "C",
+      "E"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. Anomaly Detection learns metric baselines and flags deviations; it does not ingest 100% of X-Ray spans.",
@@ -692,12 +789,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_4_1_011",
     "task_id": "4.1",
-    "skill_ids": ["4.1.3"],
+    "skill_ids": [
+      "4.1.3"
+    ],
     "difficulty": 2,
     "question": {
       "en": "An application writes unstructured text log lines to an Amazon CloudWatch Logs group in the format `REQ user=u123 status=503 latency=842ms`. A developer needs to calculate the average latency and request count grouped by HTTP status code in 5-minute intervals without modifying application code or exporting logs outside CloudWatch. Which CloudWatch Logs Insights query approach fulfills this requirement?",
@@ -726,7 +831,9 @@
         "vi": "Nối lệnh `parse` (dùng glob hoặc regex named group) để trích xuất `status` và `latency`, sau đó nối tiếp `| stats avg(latency), count(*) by status, bin(5m)`."
       }
     ],
-    "answer": ["D"],
+    "answer": [
+      "D"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. CloudWatch Logs Insights automatically discovers fields in JSON logs, not unstructured `key=value` text lines unless `parse` is used, and `@message = 503` checks exact string equality.",
@@ -756,12 +863,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_4_1_012",
     "task_id": "4.1",
-    "skill_ids": ["4.1.3"],
+    "skill_ids": [
+      "4.1.3"
+    ],
     "difficulty": 1,
     "question": {
       "en": "Several terabytes of historical Application Load Balancer (ALB) access logs are stored in an Amazon S3 bucket partitioned by date. A developer needs to run ad-hoc SQL queries across the past 6 months of logs to identify client IP addresses triggering HTTP 504 errors, with the LEAST operational overhead and without loading data into a database cluster. Which solution meets these requirements?",
@@ -790,7 +905,9 @@
         "vi": "Truy vấn S3 bucket bằng `aws cloudtrail lookup-events` kèm bộ lọc khoảng thời gian."
       }
     ],
-    "answer": ["A"],
+    "answer": [
+      "A"
+    ],
     "option_explanations": {
       "A": {
         "en": "Correct. Amazon Athena runs serverless standard SQL directly over ALB logs in S3 using `RegexSerDe`, and partition projection eliminates manual partition management across date prefixes.",
@@ -820,12 +937,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_4_1_013",
     "task_id": "4.1",
-    "skill_ids": ["4.1.3"],
+    "skill_ids": [
+      "4.1.3"
+    ],
     "difficulty": 2,
     "question": {
       "en": "During a live reproduction test on a staging Amazon ECS service, a developer needs to watch newly ingested JSON log events where `errorCode` equals `\"ThrottlingException\"` in near real time as test traffic runs, with the LEAST setup and without writing Logs Insights aggregation queries. Which feature should the developer use?",
@@ -854,7 +979,9 @@
         "vi": "Bản đồ trace của CloudWatch Application Signals mà không dùng CloudWatch Logs."
       }
     ],
-    "answer": ["B"],
+    "answer": [
+      "B"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. Athena queries files stored in Amazon S3 in batch rather than tailing live CloudWatch Logs streams in real time.",
@@ -888,12 +1015,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_4_1_014",
     "task_id": "4.1",
-    "skill_ids": ["4.1.3"],
+    "skill_ids": [
+      "4.1.3"
+    ],
     "difficulty": 3,
     "question": {
       "en": "A compliance team needs to run ad-hoc SQL queries (`WHERE errorCode = 'AccessDenied'`) across 180 days of both management events and Amazon S3 data events spanning three AWS Regions. Why can the team NOT rely solely on `aws cloudtrail lookup-events` (CloudTrail Event History), and which AWS service should they configure instead? (Choose TWO.)",
@@ -927,7 +1062,10 @@
         "vi": "Bật AWS X-Ray active tracing trên các S3 bucket để dùng biểu thức filter của X-Ray truy vấn 180 ngày lời gọi IAM bị từ chối."
       }
     ],
-    "answer": ["A", "C"],
+    "answer": [
+      "A",
+      "C"
+    ],
     "option_explanations": {
       "A": {
         "en": "Correct. CloudTrail Event History has a 90-day retention window, is scoped per Region, records only management events, and `lookup-events` accepts one lookup attribute without direct `errorCode` filtering.",
@@ -965,12 +1103,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_4_1_015",
     "task_id": "4.1",
-    "skill_ids": ["4.1.4"],
+    "skill_ids": [
+      "4.1.4"
+    ],
     "difficulty": 2,
     "question": {
       "en": "An AWS CloudFormation stack deployment fails with a `CreationPolicy` timeout while provisioning a Linux Amazon EC2 instance that runs `cfn-init` and `cfn-signal`. Because CloudFormation automatically rolls back and terminates the EC2 instance on failure, the developer cannot log in to inspect `/var/log/cfn-init.log` or `/var/log/cloud-init-output.log`. What should the developer do to retain the instance and examine the bootstrap logs?",
@@ -999,7 +1145,9 @@
         "vi": "Tăng timeout của `CreationPolicy` lên 24 giờ để CloudFormation đẩy toàn bộ `/var/log/cfn-init.log` vào tab Events của stack."
       }
     ],
-    "answer": ["C"],
+    "answer": [
+      "C"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. `validate-template` checks only template syntax and parameters prior to deployment; it does not retrieve EC2 instance logs.",
@@ -1033,12 +1181,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_4_1_016",
     "task_id": "4.1",
-    "skill_ids": ["4.1.4"],
+    "skill_ids": [
+      "4.1.4"
+    ],
     "difficulty": 2,
     "question": {
       "en": "An Amazon ECS Fargate service deployment fails repeatedly before any application container starts. Running `aws ecs describe-tasks` shows the stopped reason `ResourceInitializationError: unable to pull secrets or registry auth` after a recent change added `secrets` referencing AWS Secrets Manager and a KMS-encrypted parameter in Systems Manager Parameter Store. Earlier, the same deployment had failed with `CannotPullContainerError`. Which IAM role and permissions should the developer check first?",
@@ -1067,7 +1223,9 @@
         "vi": "**Task Execution Role** (`executionRoleArn`), bảo đảm có `AmazonEC2ContainerRegistryReadOnly`, `secretsmanager:GetSecretValue`, `ssm:GetParameters` và `kms:Decrypt` (cùng VPC endpoint hoặc NAT Gateway cần thiết)."
       }
     ],
-    "answer": ["D"],
+    "answer": [
+      "D"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. The Task Role grants permissions to your application code inside the running container, not to the ECS container agent pulling images or injecting `secrets` at startup.",
@@ -1097,12 +1255,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_4_1_017",
     "task_id": "4.1",
-    "skill_ids": ["4.1.4"],
+    "skill_ids": [
+      "4.1.4"
+    ],
     "difficulty": 1,
     "question": {
       "en": "An AWS CodeDeploy deployment to Amazon EC2 instances repeatedly fails during the `ApplicationStart` lifecycle hook after running for roughly 5 minutes. How should the developer inspect the exact script `STDOUT`/`STDERR` output and resolve the failure?",
@@ -1131,7 +1297,9 @@
         "vi": "Truyền `--disable-rollback` vào `aws codedeploy create-deployment` để CodeDeploy tự động bỏ qua lỗi ở `ApplicationStart`."
       }
     ],
-    "answer": ["B"],
+    "answer": [
+      "B"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. `/var/log/eb-engine.log` is an Elastic Beanstalk log, and CodeBuild phases are unrelated to CodeDeploy EC2 lifecycle hook execution.",
@@ -1161,12 +1329,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_4_1_018",
     "task_id": "4.1",
-    "skill_ids": ["4.1.4"],
+    "skill_ids": [
+      "4.1.4"
+    ],
     "difficulty": 2,
     "question": {
       "en": "An AWS CodeBuild project triggered by AWS CodePipeline fails repeatedly with sparse output in the Build logs tab. The developer suspects either a `buildspec.yml` indentation error, a mismatched `artifacts.files` output path, or a service role permission issue, and wants to iterate rapidly without triggering the entire remote CodePipeline on every edit. Which TWO actions should the developer take? (Choose TWO.)",
@@ -1200,7 +1376,10 @@
         "vi": "Bật `dataTraceEnabled` trên Amazon API Gateway để ghi lại payload tải artifact của CodeBuild."
       }
     ],
-    "answer": ["B", "D"],
+    "answer": [
+      "B",
+      "D"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. You cannot SSH into standard CodeBuild containers to read `/var/log/eb-engine.log` (which belongs to Elastic Beanstalk).",
@@ -1242,12 +1421,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_4_1_019",
     "task_id": "4.1",
-    "skill_ids": ["4.1.5"],
+    "skill_ids": [
+      "4.1.5"
+    ],
     "difficulty": 2,
     "question": {
       "en": "Immediately after a release, multiple Amazon CloudWatch alarms enter `ALARM` across Amazon API Gateway, AWS Lambda, and Amazon DynamoDB. An on-call developer wants an AWS AI tool to automatically scan metrics, logs, X-Ray traces, Application Signals, and CloudTrail change events to surface root-cause hypotheses, support interactive 5 Whys analysis, and suggest AWS Systems Manager Automation runbooks—with ZERO upfront setup (24-hour data retention is acceptable). Which tool and configuration meets these requirements?",
@@ -1276,7 +1463,9 @@
         "vi": "AWS CloudTrail Event History lọc theo `errorCode` qua lệnh `aws cloudtrail lookup-events`."
       }
     ],
-    "answer": ["A"],
+    "answer": [
+      "A"
+    ],
     "option_explanations": {
       "A": {
         "en": "Correct. Amazon CloudWatch Investigations correlates metrics, logs, X-Ray traces, Application Signals, and CloudTrail change events, supports 5 Whys root cause analysis, and suggests SSM Automation runbooks; in zero-setup mode it requires no Investigation Group and retains data for 24 hours.",
@@ -1310,12 +1499,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_4_1_020",
     "task_id": "4.1",
-    "skill_ids": ["4.1.5"],
+    "skill_ids": [
+      "4.1.5"
+    ],
     "difficulty": 1,
     "question": {
       "en": "While deploying an AWS CloudFormation stack in the AWS Management Console, a developer encounters a red IAM authorization error banner. The developer wants an immediate explanation of the root cause and tailored remediation steps based on the exact console error message, target URL, and current IAM role context with the LEAST effort. Which AWS AI feature provides this directly in the console?",
@@ -1344,7 +1541,9 @@
         "vi": "Bật CloudWatch Transaction Search trên log group `aws/spans`."
       }
     ],
-    "answer": ["C"],
+    "answer": [
+      "C"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. Setting up Athena and querying CloudTrail Lake takes manual effort and does not provide instant AI explanations of console error banners.",
@@ -1374,12 +1573,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_4_1_021",
     "task_id": "4.1",
-    "skill_ids": ["4.1.5"],
+    "skill_ids": [
+      "4.1.5"
+    ],
     "difficulty": 2,
     "question": {
       "en": "A developer is using **Kiro** (AWS's spec-driven agentic IDE) to refactor a microservice and resolve failing unit tests. During an automated run, the agent repeatedly executes the same failing build/test tool command in a loop without resolving the root cause. Which action should the developer take inside Kiro to regain step-by-step control and diagnose why the agent's build/test tool calls are failing?",
@@ -1408,7 +1615,9 @@
         "vi": "Chuyển Kiro từ chế độ **Autopilot** sang **Supervised** để kiểm duyệt thủ công từng bước build/test bị lỗi và kiểm tra cấu hình workspace `.kiro/` hoặc thiết lập MCP server."
       }
     ],
-    "answer": ["D"],
+    "answer": [
+      "D"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. Language server diagnostics feed compiler/type/linter errors into Kiro's loop so fixes address real defects; disabling them hides errors rather than diagnosing tool failures.",
@@ -1438,12 +1647,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_4_1_022",
     "task_id": "4.1",
-    "skill_ids": ["4.1.5"],
+    "skill_ids": [
+      "4.1.5"
+    ],
     "difficulty": 3,
     "question": {
       "en": "A platform team is deploying Amazon CloudWatch Investigations for production root cause analysis. Security and governance policies require storing investigation data for 90 days encrypted with a customer-managed AWS KMS key, and granting on-call developers least-privilege IAM permissions to run investigations and execute suggested remediation steps without allowing them to administer investigation group settings. Which TWO actions meet these requirements? (Choose TWO.)",
@@ -1477,7 +1694,10 @@
         "vi": "Cấp cho lập trình viên trực sự cố AWS managed policy `AIOpsOperatorAccess`, chỉ dành `AIOpsConsoleAdminPolicy` cho quản trị viên."
       }
     ],
-    "answer": ["D", "E"],
+    "answer": [
+      "D",
+      "E"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. Zero-setup mode retains investigation data for only 24 hours and uses an AWS-owned key rather than a customer-managed KMS key.",
@@ -1515,6 +1735,86 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
+  },
+  {
+    "id": "AWS_Q_4_1_023",
+    "task_id": "4.1",
+    "skill_ids": [
+      "4.1.3"
+    ],
+    "difficulty": 2,
+    "question": {
+      "en": "A microservices application writes structured JSON logs to Amazon CloudWatch Logs containing `service`, `statusCode`, and `latencyMs` fields. During an incident, a developer needs to find the 10 slowest failed requests (`statusCode >= 500`) from the `checkout` service in the last hour. Which CloudWatch Logs Insights query returns the exact result?",
+      "vi": "Một ứng dụng microservice ghi log JSON có cấu trúc vào Amazon CloudWatch Logs với các trường `service`, `statusCode` và `latencyMs`. Khi xảy ra sự cố, lập trình viên cần tìm 10 request lỗi chậm nhất (`statusCode >= 500`) từ dịch vụ `checkout` trong 1 giờ qua. Truy vấn CloudWatch Logs Insights nào trả về đúng kết quả?"
+    },
+    "select_count": 1,
+    "options": [
+      {
+        "id": "A",
+        "en": "```text\nfields @timestamp, service, statusCode, latencyMs\n| filter service = \"checkout\" and statusCode >= 500\n| sort latencyMs desc\n| limit 10\n```",
+        "vi": "```text\nfields @timestamp, service, statusCode, latencyMs\n| filter service = \"checkout\" and statusCode >= 500\n| sort latencyMs desc\n| limit 10\n```"
+      },
+      {
+        "id": "B",
+        "en": "```text\nfields @timestamp, latencyMs\n| filter statusCode < 500\n| sort latencyMs asc\n| limit 10\n```",
+        "vi": "```text\nfields @timestamp, latencyMs\n| filter statusCode < 500\n| sort latencyMs asc\n| limit 10\n```"
+      },
+      {
+        "id": "C",
+        "en": "```text\nstats count(*) by service\n| limit 10\n```",
+        "vi": "```text\nstats count(*) by service\n| limit 10\n```"
+      },
+      {
+        "id": "D",
+        "en": "```text\nSELECT @timestamp, service, statusCode, latencyMs FROM logs WHERE service = 'checkout' ORDER BY latencyMs ASC LIMIT 10\n```",
+        "vi": "```text\nSELECT @timestamp, service, statusCode, latencyMs FROM logs WHERE service = 'checkout' ORDER BY latencyMs ASC LIMIT 10\n```"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "option_explanations": {
+      "A": {
+        "en": "Correct. CloudWatch Logs Insights automatically discovers JSON fields; piping `fields`, `filter service = \"checkout\" and statusCode >= 500`, `sort latencyMs desc`, and `limit 10` returns the 10 slowest 5xx requests.",
+        "vi": "Đúng. CloudWatch Logs Insights tự nhận diện trường JSON; nối lệnh `fields`, `filter service = \"checkout\" and statusCode >= 500`, `sort latencyMs desc` và `limit 10` trả về đúng 10 request 5xx chậm nhất."
+      },
+      "B": {
+        "en": "Incorrect. `statusCode < 500` and `sort latencyMs asc` return the fastest non-5xx requests, the exact opposite of what is needed.",
+        "vi": "Sai. `statusCode < 500` và `sort latencyMs asc` trả về các request không lỗi nhanh nhất, ngược hẳn yêu cầu."
+      },
+      "C": {
+        "en": "Incorrect. `stats count(*) by service` only counts events per service rather than listing the 10 slowest failed requests.",
+        "vi": "Sai. `stats count(*) by service` chỉ đếm số log theo service, không liệt kê 10 request lỗi chậm nhất."
+      },
+      "D": {
+        "en": "Incorrect. That query sorts `ASC` (fastest instead of slowest) and omits the `statusCode >= 500` filter.",
+        "vi": "Sai. Truy vấn này sắp xếp `ASC` (nhanh nhất thay vì chậm nhất) và thiếu bộ lọc `statusCode >= 500`."
+      }
+    },
+    "explanation": {
+      "en": "CloudWatch Logs Insights natively parses JSON log fields and uses pipe-delimited commands (`fields`, `filter`, `sort ... desc`, `limit`) for rapid root cause analysis.",
+      "vi": "CloudWatch Logs Insights tự phân tích các trường JSON trong log và dùng chuỗi lệnh nối bằng dấu `|` (`fields`, `filter`, `sort ... desc`, `limit`) để phân tích nguyên nhân gốc nhanh chóng."
+    },
+    "references": [
+      {
+        "title": "CloudWatch Logs Insights query syntax",
+        "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CWL_QuerySyntax.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [
+      {
+        "date": "2026-12-08",
+        "by": "author",
+        "note": "Phase 3 CloudWatch Logs Insights syntax"
+      }
+    ]
   }
 ]

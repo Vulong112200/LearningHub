@@ -234,4 +234,51 @@ def test_cert_import_and_full_api_flow(tmp_path):
     # mistake practice scoped to AWS
     m = c.post(f"/api/cert/{AWS}/attempts", json={"mode": "practice", "mistakes_only": True, "limit": 20}).json()
     assert [q["question_id"] for q in m["questions"]] == ["AWS_Q_1_2_001"]
+
+    # lesson progress tracking & personal notes
+    lp = c.put(f"/api/cert/{AWS}/lessons/AWS_L_1_2_01/progress", json={"completed": True, "note": "Cần nhớ 1800s"}).json()
+    assert lp["completed"] is True and lp["note"] == "Cần nhớ 1800s"
+    ov_after = c.get(f"/api/cert/{AWS}/overview").json()
+    assert ov_after["totals"]["lessons_completed"] == 1
+    assert c.put(f"/api/cert/{AWS}/lessons/AWS_L_1_2_01/progress", json={"completed": False}).json()["completed"] is False
+
+    # skill mastery stats & skill-level practice filtering
+    sk = c.get(f"/api/cert/{AWS}/skills/stats").json()
+    assert sk["2.1.7"]["status"] == "solid" and sk["1.2.2"]["status"] == "weak"
+    sk_att = c.post(f"/api/cert/{AWS}/attempts", json={"mode": "practice", "skill_id": "1.2.2", "limit": 10}).json()
+    assert [q["question_id"] for q in sk_att["questions"]] == ["AWS_Q_1_2_001"]
+    wk_att = c.post(f"/api/cert/{AWS}/attempts", json={"mode": "practice", "weak_skills_only": True, "limit": 10}).json()
+    assert [q["question_id"] for q in wk_att["questions"]] == ["AWS_Q_1_2_001"]
+
+    # multi-cert tracks endpoint & upcoming SAA-C03 overview (empty but valid, no 404)
+    trs = c.get("/api/cert/tracks").json()
+    assert {t["track"] for t in trs} >= {"AWS_DVA_C03", "AWS_SAA_C03"}
+    saa_ov = c.get("/api/cert/AWS_SAA_C03/overview").json()
+    assert saa_ov["has_content"] is False and len(saa_ov["domains"]) == 4
     conn.close()
+
+
+def test_multicert_id_isolation_and_fixed_mock_sets():
+    # SAA-C03 requires SAA_C03_ prefix so PKs never collide with DVA-C03
+    saa_idx = {"1.1": {"domain": "secure_architectures", "skills": {"1.1.1"}, "title": {"en": "T", "vi": "T"}}}
+    bad_saa = {**_sample_lesson("AWS_L_1_1_01", skill_ids=["1.1.1"]), "task_id": "1.1"}
+    good_saa = {**_sample_lesson("SAA_C03_L_1_1_01", skill_ids=["1.1.1"]), "task_id": "1.1"}
+    assert any(c == "bad_id" for c, _, _ in content.check_lesson(bad_saa, saa_idx, track="AWS_SAA_C03"))
+    assert content.check_lesson(good_saa, saa_idx, track="AWS_SAA_C03") == []
+
+    # unseen_first & deterministic non-overlapping mock sets
+    weights = {"development": 30, "security": 26, "testing_deployment": 22, "troubleshooting": 22}
+    qs = [
+        {"question_id": f"Q_{d}_{i:03d}", "section": d}
+        for d in weights for i in range(40)
+    ]
+    sets = cert_router.build_mock_sets(qs, weights, "AWS_DVA_C03", mock_size=65)
+    assert len(sets) == 2 and len(sets[0]) == 65 and len(sets[1]) == 65
+    ids0 = {q["question_id"] for q in sets[0]}
+    ids1 = {q["question_id"] for q in sets[1]}
+    assert ids0.isdisjoint(ids1)
+
+    by_dom = {d: [q for q in qs if q["section"] == d] for d in weights}
+    seen = {q["question_id"] for q in qs if int(q["question_id"].split("_")[-1]) < 30}
+    picked = cert_router.weighted_sample(by_dom, weights, 20, rng=random.Random(1), seen_ids=seen)
+    assert all(q["question_id"] not in seen for q in picked)

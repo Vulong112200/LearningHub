@@ -2,7 +2,9 @@
   {
     "id": "AWS_Q_1_2_001",
     "task_id": "1.2",
-    "skill_ids": ["1.2.1"],
+    "skill_ids": [
+      "1.2.1"
+    ],
     "difficulty": 2,
     "question": {
       "en": "A developer is building an AWS Lambda function that queries a private Amazon RDS for PostgreSQL database inside a VPC and reads reference files from Amazon S3. Company policy prohibits database traffic from traversing the public internet, and the team wants to avoid recurring hourly and data-processing charges for VPC networking components. Which configuration meets these requirements in the MOST cost-effective way?",
@@ -31,7 +33,9 @@
         "vi": "Giữ hàm Lambda bên ngoài VPC và bật public accessibility trên instance Amazon RDS kèm security group hạn chế."
       }
     ],
-    "answer": ["B"],
+    "answer": [
+      "B"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. A NAT Gateway incurs hourly and per-GB data-processing charges, which violates the requirement to avoid recurring VPC networking charges.",
@@ -61,12 +65,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_1_2_002",
     "task_id": "1.2",
-    "skill_ids": ["1.2.1"],
+    "skill_ids": [
+      "1.2.1"
+    ],
     "difficulty": 2,
     "question": {
       "en": "An e-commerce application uses an AWS Lambda function inside a VPC to query an Amazon Aurora MySQL DB cluster. During flash sales, Lambda scales to thousands of concurrent executions and the database rejects new connections with 'Too many connections' errors. Which solution resolves this issue with the LEAST operational overhead and minimal code changes?",
@@ -95,7 +107,9 @@
         "vi": "Đóng và mở lại kết nối cơ sở dữ liệu bên trong hàm handler của Lambda ở mỗi lần gọi."
       }
     ],
-    "answer": ["C"],
+    "answer": [
+      "C"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. Self-managing EC2 instances for connection pooling adds significant operational overhead, and PgBouncer is for PostgreSQL rather than MySQL.",
@@ -125,12 +139,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_1_2_003",
     "task_id": "1.2",
-    "skill_ids": ["1.2.1"],
+    "skill_ids": [
+      "1.2.1"
+    ],
     "difficulty": 1,
     "question": {
       "en": "A developer creates a new AWS Lambda function with the AWSLambdaBasicExecutionRole managed policy attached to its execution role. When the developer updates the function configuration to attach it to private subnets and a security group in a VPC, the update fails with an AccessDeniedException regarding network interfaces. Which action fixes this failure with the LEAST effort?",
@@ -159,7 +181,9 @@
         "vi": "Bật AmazonVPCFullAccess trên security group của RDS đích."
       }
     ],
-    "answer": ["A"],
+    "answer": [
+      "A"
+    ],
     "option_explanations": {
       "A": {
         "en": "Correct. Connecting a Lambda function to a VPC requires ec2:CreateNetworkInterface, ec2:DescribeNetworkInterfaces, and ec2:DeleteNetworkInterface permissions on its execution role, which AWSLambdaVPCAccessExecutionRole provides.",
@@ -189,12 +213,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_1_2_004",
     "task_id": "1.2",
-    "skill_ids": ["1.2.1"],
+    "skill_ids": [
+      "1.2.1"
+    ],
     "difficulty": 2,
     "question": {
       "en": "A developer configures an AWS Lambda function to query a private Amazon RDS database inside a VPC and also call an external third-party shipping REST API over HTTPS. The developer places the Lambda function in public subnets that have a route to an Internet Gateway, but calls to the external shipping API consistently time out. What should the developer do to fix the external API timeouts while keeping RDS access private?",
@@ -223,7 +255,9 @@
         "vi": "Chuyển hàm Lambda sang các private subnet có route 0.0.0.0/0 tới một NAT Gateway đặt trong public subnet, và bảo đảm cho phép outbound TCP cổng 443."
       }
     ],
-    "answer": ["D"],
+    "answer": [
+      "D"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. Lambda Hyperplane ENIs never receive public IPv4 addresses even if auto-assign public IP is enabled on the subnet, so traffic cannot route through an Internet Gateway.",
@@ -253,12 +287,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_1_2_005",
     "task_id": "1.2",
-    "skill_ids": ["1.2.1"],
+    "skill_ids": [
+      "1.2.1"
+    ],
     "difficulty": 3,
     "question": {
       "en": "A developer manages 40 AWS Lambda functions in the same AWS account that all connect to the same VPC to access internal microservices. Each function was configured with a different security group or a slightly different subset of private subnets, which is exhausting available IP addresses in the subnets and causing slow function updates. How can the developer minimize Hyperplane ENI consumption across these functions with the LEAST architectural disruption?",
@@ -287,7 +329,9 @@
         "vi": "Gộp cả 40 hàm Lambda thành một hàm Lambda nguyên khối duy nhất đứng sau Application Load Balancer."
       }
     ],
-    "answer": ["B"],
+    "answer": [
+      "B"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. Provisioned Concurrency pre-warms execution environments, which still attach to Hyperplane ENIs based on the function's subnet and security group combinations.",
@@ -317,12 +361,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_1_2_006",
     "task_id": "1.2",
-    "skill_ids": ["1.2.1"],
+    "skill_ids": [
+      "1.2.1"
+    ],
     "difficulty": 2,
     "question": {
       "en": "A developer attaches an AWS Lambda function to private subnets in a VPC so it can read cached session data from an Amazon ElastiCache for Redis cluster and retrieve an API key from AWS Secrets Manager. No internet access is allowed from the VPC. Which TWO configurations are required for the Lambda function to communicate with both services? (Choose TWO.)",
@@ -356,7 +408,10 @@
         "vi": "Thêm ARN của Secrets Manager vào danh sách subnet trong cấu hình VPC của hàm Lambda."
       }
     ],
-    "answer": ["A", "D"],
+    "answer": [
+      "A",
+      "D"
+    ],
     "option_explanations": {
       "A": {
         "en": "Correct. AWS Secrets Manager is accessed privately inside an isolated VPC via an AWS PrivateLink Interface VPC endpoint.",
@@ -390,12 +445,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_1_2_007",
     "task_id": "1.2",
-    "skill_ids": ["1.2.2"],
+    "skill_ids": [
+      "1.2.2"
+    ],
     "difficulty": 2,
     "question": {
       "en": "A developer deploys an AWS Lambda function in Python that parses and transforms large XML invoices using CPU-intensive cryptographic hashing. Currently, the function is configured with 256 MB of memory and takes an average of 24 seconds per invocation. The developer wants to reduce execution duration without modifying the application code. Which change directly speeds up this function?",
@@ -424,7 +487,9 @@
         "vi": "Cấu hình Reserved Concurrency trên hàm Lambda thành 100."
       }
     ],
-    "answer": ["C"],
+    "answer": [
+      "C"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. Timeout only controls the maximum allowed execution duration before termination and does not allocate additional compute power.",
@@ -454,12 +519,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_1_2_008",
     "task_id": "1.2",
-    "skill_ids": ["1.2.2"],
+    "skill_ids": [
+      "1.2.2"
+    ],
     "difficulty": 2,
     "question": {
       "en": "An AWS account runs two Lambda functions in the same AWS Region: a critical payment-processing function and a batch analytics function. During sudden bursts of analytics events, the batch analytics function consumes all available account concurrency and causes the payment-processing function to be throttled. Which configuration prevents the analytics function from starving the payment function at NO additional cost?",
@@ -488,7 +561,9 @@
         "vi": "Đặt MaximumEventAgeInSeconds trên hàm phân tích thành 60 giây."
       }
     ],
-    "answer": ["A"],
+    "answer": [
+      "A"
+    ],
     "option_explanations": {
       "A": {
         "en": "Correct. Reserved concurrency both guarantees a pool of concurrent executions for the payment function and caps the maximum concurrency of the analytics function, with no extra charge.",
@@ -518,12 +593,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_1_2_009",
     "task_id": "1.2",
-    "skill_ids": ["1.2.2"],
+    "skill_ids": [
+      "1.2.2"
+    ],
     "difficulty": 2,
     "question": {
       "en": "A development team maintains 15 Python AWS Lambda functions packaged as .zip archives. All 15 functions depend on the same internal logging library and third-party data parsing packages, totaling 40 MB unzipped. Currently, updating a shared library requires rebuilding and re-uploading every function's deployment package. Which approach reduces package duplication and simplifies dependency management with the LEAST operational overhead?",
@@ -552,7 +635,9 @@
         "vi": "Đóng gói các thư viện dùng chung vào một Lambda layer theo cấu trúc thư mục python/ và gắn phiên bản layer đó vào cả 15 hàm."
       }
     ],
-    "answer": ["D"],
+    "answer": [
+      "D"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. Using Amazon EFS requires placing all 15 functions in a VPC, managing mount targets, and paying EFS storage costs, adding unnecessary operational overhead.",
@@ -582,12 +667,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_1_2_010",
     "task_id": "1.2",
-    "skill_ids": ["1.2.2"],
+    "skill_ids": [
+      "1.2.2"
+    ],
     "difficulty": 3,
     "question": {
       "en": "A developer enables AWS Lambda SnapStart on a Java 21 function behind Amazon API Gateway to eliminate multi-second cold-start latency caused by Spring Boot initialization. After enabling SnapStart, the developer updates the API Gateway integration to point to the function's $LATEST qualifier and runs load tests, but cold starts remain unchanged. Why did SnapStart fail to improve cold-start latency, and how should the developer fix it?",
@@ -616,7 +709,9 @@
         "vi": "SnapStart chỉ lưu cache các tệp trong /tmp mà không lưu bộ nhớ JVM heap; hãy chuyển việc khởi tạo Spring Boot vào bên trong phương thức handler."
       }
     ],
-    "answer": ["B"],
+    "answer": [
+      "B"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. Lambda SnapStart supports Java 11+, Python 3.12+, and .NET 8+ managed runtimes, so Java 21 is supported.",
@@ -646,12 +741,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_1_2_011",
     "task_id": "1.2",
-    "skill_ids": ["1.2.2"],
+    "skill_ids": [
+      "1.2.2"
+    ],
     "difficulty": 2,
     "question": {
       "en": "A developer needs an AWS Lambda function to emit custom runtime telemetry and security audit events to an external monitoring backend without adding network flush latency to the synchronous response returned by the function handler. Which Lambda mechanism satisfies this requirement?",
@@ -680,7 +783,9 @@
         "vi": "Lưu các bản ghi telemetry vào biến môi trường của Lambda ở mỗi lần gọi để Lambda tự động xuất ra."
       }
     ],
-    "answer": ["C"],
+    "answer": [
+      "C"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. Lambda Destinations apply to asynchronous invocations (and ESM OnFailure), not synchronous invocations.",
@@ -710,12 +815,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_1_2_012",
     "task_id": "1.2",
-    "skill_ids": ["1.2.2"],
+    "skill_ids": [
+      "1.2.2"
+    ],
     "difficulty": 2,
     "question": {
       "en": "A developer builds an AWS Lambda function in Node.js that downloads 2 GB video clips from Amazon S3, transcodes them locally, and uploads the results back to S3. During testing, the function fails with an ENOSPC ('no space left on device') error when writing to /tmp, and cold/warm traces show the S3 client is being re-instantiated on every request. Which TWO changes resolve these issues with the LEAST operational overhead? (Choose TWO.)",
@@ -749,7 +862,10 @@
         "vi": "Di chuyển phần khởi tạo AWS SDK S3 client ra bên ngoài hàm handler để chỉ chạy một lần trong pha Init."
       }
     ],
-    "answer": ["B", "E"],
+    "answer": [
+      "B",
+      "E"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. Memory allocation controls RAM and CPU, whereas /tmp disk size is configured independently via ephemeral storage (defaulting to 512 MB regardless of memory).",
@@ -787,12 +903,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_1_2_013",
     "task_id": "1.2",
-    "skill_ids": ["1.2.2"],
+    "skill_ids": [
+      "1.2.2"
+    ],
     "difficulty": 3,
     "question": {
       "en": "A developer is configuring an AWS Lambda function that requires a 6 KB JSON feature-flag ruleset and an automatically rotated database password. When the developer attempts to place the entire JSON ruleset and password into Lambda environment variables, deployment fails with an environment variable size error, and security review flags plaintext credential storage. Which TWO actions follow AWS best practices to resolve both issues? (Choose TWO.)",
@@ -826,7 +950,10 @@
         "vi": "Bật encryption helper phía client trên console Lambda cho biến JSON 6 KB để vượt qua giới hạn 4 KB."
       }
     ],
-    "answer": ["A", "C"],
+    "answer": [
+      "A",
+      "C"
+    ],
     "option_explanations": {
       "A": {
         "en": "Correct. Lambda enforces a hard 4 KB aggregate limit across all environment variables, so large configurations should live in services like AppConfig or S3 with only a small pointer in env vars.",
@@ -860,12 +987,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_1_2_014",
     "task_id": "1.2",
-    "skill_ids": ["1.2.3"],
+    "skill_ids": [
+      "1.2.3"
+    ],
     "difficulty": 2,
     "question": {
       "en": "An Amazon S3 bucket invokes an AWS Lambda function asynchronously whenever a new image is uploaded. The development team needs successful processing metadata forwarded to a downstream Lambda function for indexing, and any failed invocations (after retries are exhausted) sent with the full error message, stack trace, and request context to an Amazon EventBridge event bus. Which solution achieves this with ZERO custom AWS SDK publishing code inside the function?",
@@ -894,7 +1029,9 @@
         "vi": "Cấu hình Dead-Letter Queue ở mức hàm trỏ tới một topic Amazon SNS rồi cho EventBridge event bus và hàm Lambda lập chỉ mục subscribe vào topic đó."
       }
     ],
-    "answer": ["A"],
+    "answer": [
+      "A"
+    ],
     "option_explanations": {
       "A": {
         "en": "Correct. Lambda Destinations support both OnSuccess and OnFailure routing for asynchronous invocations to targets including Lambda and EventBridge, automatically including requestContext, payload, and error/stackTrace details.",
@@ -928,12 +1065,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_1_2_015",
     "task_id": "1.2",
-    "skill_ids": ["1.2.3"],
+    "skill_ids": [
+      "1.2.3"
+    ],
     "difficulty": 2,
     "question": {
       "en": "An AWS Lambda function polls an Amazon SQS Standard queue with BatchSize set to 10. Occasionally, 1 message in a 10-message batch has malformed JSON and raises an exception, which causes Lambda to return the entire batch to the queue and reprocess all 9 valid messages again. How can the developer ensure only the failed message is retried while deleting the 9 successfully processed messages?",
@@ -962,7 +1107,9 @@
         "vi": "Bật ReportBatchItemFailures trong FunctionResponseTypes trên event source mapping của SQS và chỉ trả về messageId bị lỗi trong batchItemFailures."
       }
     ],
-    "answer": ["D"],
+    "answer": [
+      "D"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. BisectBatchOnFunctionError is supported for stream-based Event Source Mappings (Kinesis and DynamoDB Streams), not Amazon SQS.",
@@ -996,12 +1143,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_1_2_016",
     "task_id": "1.2",
-    "skill_ids": ["1.2.3"],
+    "skill_ids": [
+      "1.2.3"
+    ],
     "difficulty": 3,
     "question": {
       "en": "An AWS Lambda function consumes records from an Amazon Kinesis Data Stream using an Event Source Mapping with BatchSize set to 100. A single corrupted record enters a shard and causes the handler to throw an unhandled exception. Because Lambda retries failing stream batches until they succeed or expire, all newer valid records on that shard are blocked for hours. How should the developer isolate the bad record and keep the shard moving with the LEAST custom code?",
@@ -1030,7 +1185,9 @@
         "vi": "Giảm timeout của hàm Lambda xuống 3 giây để các batch lỗi tự động bị loại bỏ sau một lần thử."
       }
     ],
-    "answer": ["B"],
+    "answer": [
+      "B"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. DeadLetterConfig and MaximumEventAgeInSeconds apply to asynchronous invocations, not stream-based Event Source Mappings.",
@@ -1060,12 +1217,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_1_2_017",
     "task_id": "1.2",
-    "skill_ids": ["1.2.3"],
+    "skill_ids": [
+      "1.2.3"
+    ],
     "difficulty": 1,
     "question": {
       "en": "An Amazon SNS topic invokes an AWS Lambda function asynchronously to send time-sensitive price alerts. If downstream services are temporarily unavailable, the team wants Lambda to stop retrying queued events once they are older than 10 minutes instead of keeping them in the internal queue for up to 6 hours. Which API setting achieves this?",
@@ -1094,7 +1259,9 @@
         "vi": "Gọi UpdateEventSourceMapping với MaximumRecordAgeInSeconds bằng 600."
       }
     ],
-    "answer": ["C"],
+    "answer": [
+      "C"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. Setting ReservedConcurrentExecutions to 0 throttles all invocations immediately and does not configure async event age.",
@@ -1124,12 +1291,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_1_2_018",
     "task_id": "1.2",
-    "skill_ids": ["1.2.3"],
+    "skill_ids": [
+      "1.2.3"
+    ],
     "difficulty": 2,
     "question": {
       "en": "An Amazon SQS Standard queue triggers an AWS Lambda function via an Event Source Mapping. The Lambda function's timeout is configured to 90 seconds, and typical invocations take 45–60 seconds. The SQS queue currently uses the default VisibilityTimeout of 30 seconds and has no redrive policy. Developers observe duplicate processing of valid messages and infinite retry loops for unprocessable messages. Which TWO actions fix both issues? (Choose TWO.)",
@@ -1163,7 +1338,10 @@
         "vi": "Cấu hình SQS redrive policy kèm Dead-Letter Queue và maxReceiveCount ngay trên hàng đợi SQS nguồn."
       }
     ],
-    "answer": ["C", "E"],
+    "answer": [
+      "C",
+      "E"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. A Lambda function-level DLQ only applies to asynchronous invocations and is ignored for SQS Event Source Mappings.",
@@ -1197,12 +1375,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_1_2_019",
     "task_id": "1.2",
-    "skill_ids": ["1.2.3"],
+    "skill_ids": [
+      "1.2.3"
+    ],
     "difficulty": 2,
     "question": {
       "en": "An application invokes an AWS Lambda function asynchronously via the AWS SDK using InvocationType='Event' to credit loyalty points in Amazon DynamoDB. Because Lambda retries asynchronous function errors and guarantees at-least-once delivery, occasional duplicate events have double-credited customer accounts. Additionally, after retries are exhausted, the operations team needs failed events captured with full exception stack traces in an Amazon SQS queue. Which TWO steps satisfy these requirements? (Choose TWO.)",
@@ -1236,7 +1422,10 @@
         "vi": "Tắt thử lại bằng cách đặt MaximumRetryAttempts thành 0 để không bao giờ xảy ra giao nhận trùng lặp."
       }
     ],
-    "answer": ["B", "D"],
+    "answer": [
+      "B",
+      "D"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. Switching to synchronous RequestResponse blocks the caller and still does not make non-idempotent DynamoDB updates safe if the caller retries.",
@@ -1274,12 +1463,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_1_2_020",
     "task_id": "1.2",
-    "skill_ids": ["1.2.4"],
+    "skill_ids": [
+      "1.2.4"
+    ],
     "difficulty": 1,
     "question": {
       "en": "A developer uses AWS CloudFormation to create an Amazon EventBridge rule that targets an existing AWS Lambda function. When the rule matches events, CloudWatch metrics show FailedInvocations because EventBridge lacks permission to invoke the function. Which permission change resolves this issue?",
@@ -1308,7 +1505,9 @@
         "vi": "Gắn một IAM execution role có AdministratorAccess vào hàm Lambda."
       }
     ],
-    "answer": ["B"],
+    "answer": [
+      "B"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. The Lambda execution role defines what the Lambda function can call, not which external AWS services can invoke the function.",
@@ -1342,12 +1541,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_1_2_021",
     "task_id": "1.2",
-    "skill_ids": ["1.2.4"],
+    "skill_ids": [
+      "1.2.4"
+    ],
     "difficulty": 2,
     "question": {
       "en": "A developer configures an Amazon API Gateway REST API method with Lambda proxy integration pointing to an AWS Lambda function. When clients send GET requests, API Gateway returns HTTP 502 Bad Gateway errors even though Amazon CloudWatch Logs show the Lambda function completed without errors and returned {\"message\": \"ok\"}. What is the root cause and fix?",
@@ -1376,7 +1583,9 @@
         "vi": "Stage của API Gateway thiếu VTL response mapping template cho HTTP 200."
       }
     ],
-    "answer": ["A"],
+    "answer": [
+      "A"
+    ],
     "option_explanations": {
       "A": {
         "en": "Correct. In Lambda proxy integration, API Gateway expects a specific JSON response structure with statusCode (integer), optional headers, and body (string). Returning {\"message\": \"ok\"} without statusCode causes a 502 Bad Gateway.",
@@ -1406,12 +1615,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_1_2_022",
     "task_id": "1.2",
-    "skill_ids": ["1.2.4"],
+    "skill_ids": [
+      "1.2.4"
+    ],
     "difficulty": 2,
     "question": {
       "en": "An AWS Lambda function consumes changes from an Amazon DynamoDB table's stream via an Event Source Mapping. The table receives writes across thousands of distinct partition keys, and the team must strictly preserve the order of updates per partition key. During peak traffic, IteratorAge climbs because each shard is currently limited to processing one batch at a time. How can the developer increase processing concurrency while preserving per-partition-key ordering and without modifying the DynamoDB table?",
@@ -1440,7 +1657,9 @@
         "vi": "Tăng ParallelizationFactor trên Event Source Mapping của DynamoDB Streams (tối đa lên 10)."
       }
     ],
-    "answer": ["D"],
+    "answer": [
+      "D"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. ReportBatchItemFailures controls partial batch failure reporting and does not increase shard processing concurrency.",
@@ -1470,12 +1689,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_1_2_023",
     "task_id": "1.2",
-    "skill_ids": ["1.2.4"],
+    "skill_ids": [
+      "1.2.4"
+    ],
     "difficulty": 3,
     "question": {
       "en": "An AWS Lambda function is triggered by an Amazon DynamoDB table's stream to send welcome emails whenever a new user item is inserted with a status of 'VERIFIED'. Currently, 95% of stream records are MODIFY events or unverified users, and the Lambda handler discards them after checking the event body, resulting in high invocation costs. How can the developer eliminate unnecessary Lambda invocations with the LEAST operational overhead and code?",
@@ -1504,7 +1731,9 @@
         "vi": "Tạo một Lambda extension chặn sự kiện trước khi handler Python chạy và bỏ các bản ghi MODIFY."
       }
     ],
-    "answer": ["C"],
+    "answer": [
+      "C"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. KEYS_ONLY still triggers the Lambda function for every MODIFY and REMOVE event and omits the status attribute needed for filtering.",
@@ -1534,12 +1763,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_1_2_024",
     "task_id": "1.2",
-    "skill_ids": ["1.2.4"],
+    "skill_ids": [
+      "1.2.4"
+    ],
     "difficulty": 2,
     "question": {
       "en": "A developer operates an AWS Lambda function reading from a 4-shard Amazon Kinesis Data Stream. Three other consumer applications were recently added to the same stream, and all four consumers now experience ReadProvisionedThroughputExceeded throttling because they share each shard's 2 MB/second read limit. How can the developer give the Lambda function dedicated per-shard read throughput with minimal changes?",
@@ -1568,7 +1805,9 @@
         "vi": "Bật TumblingWindowInSeconds trên Event Source Mapping của Lambda."
       }
     ],
-    "answer": ["A"],
+    "answer": [
+      "A"
+    ],
     "option_explanations": {
       "A": {
         "en": "Correct. Enhanced fan-out gives each registered consumer a dedicated 2 MB/second per-shard HTTP/2 push stream, isolating the Lambda function from other consumers' read limits.",
@@ -1598,12 +1837,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_1_2_025",
     "task_id": "1.2",
-    "skill_ids": ["1.2.4"],
+    "skill_ids": [
+      "1.2.4"
+    ],
     "difficulty": 2,
     "question": {
       "en": "An upstream service synchronously invokes an AWS Lambda function (Function A) to validate 12 MB JSON order documents, which fails with a payload size exceeded error. After Function A completes validation asynchronously in a redesigned flow, its result must trigger Function B without writing AWS SDK Lambda-invoke boilerplate inside Function A. Which TWO changes fulfill both requirements? (Choose TWO.)",
@@ -1637,7 +1884,10 @@
         "vi": "Tăng mức cấp bộ nhớ của Hàm A lên 10.240 MB để Lambda nhận được payload sự kiện lớn hơn."
       }
     ],
-    "answer": ["A", "D"],
+    "answer": [
+      "A",
+      "D"
+    ],
     "option_explanations": {
       "A": {
         "en": "Correct. Lambda synchronous request payloads are limited to 6 MB (and asynchronous request payloads to 1 MB); storing the 12 MB payload in Amazon S3 and passing a pointer avoids the quota.",
@@ -1675,12 +1925,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_1_2_026",
     "task_id": "1.2",
-    "skill_ids": ["1.2.4"],
+    "skill_ids": [
+      "1.2.4"
+    ],
     "difficulty": 3,
     "question": {
       "en": "A developer manages two Amazon SQS Event Source Mappings in the same account. The first mapping polls an SQS FIFO queue with thousands of active MessageGroupIds and writes to a legacy downstream API that fails if more than 5 concurrent Lambda executions call it, without affecting other functions' regional concurrency. The second mapping polls an SQS Standard queue receiving thousands of tiny 500-byte telemetry messages per second, and the developer wants to reduce the total number of Lambda invocations per minute by packing far more than 10 messages into each batch. Which TWO Event Source Mapping configurations meet these requirements? (Choose TWO.)",
@@ -1714,7 +1972,10 @@
         "vi": "Đặt FunctionResponseTypes thành ReportBatchItemFailures trên Event Source Mapping của SQS Standard để gom hơn 10 message mỗi batch."
       }
     ],
-    "answer": ["B", "C"],
+    "answer": [
+      "B",
+      "C"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. Reserved concurrency reserves capacity from the account's regional concurrency pool and causes the SQS poller to receive throttling errors (returning messages to the queue); additionally, BatchSize=10 does not pack more than 10 messages per batch.",
@@ -1748,6 +2009,195 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
+  },
+  {
+    "id": "AWS_Q_1_2_027",
+    "task_id": "1.2",
+    "skill_ids": [
+      "1.2.1",
+      "1.2.2"
+    ],
+    "difficulty": 2,
+    "question": {
+      "en": "A developer is building an AWS Lambda function that processes 18 GB video transcoding reference assets and must share processed output files immediately across concurrent invocations. The team tried increasing `/tmp` ephemeral storage, but the limit is insufficient and files are not shared across instances. Which TWO actions should the developer take to meet these requirements? (Choose TWO.)",
+      "vi": "Một lập trình viên xây dựng hàm AWS Lambda xử lý 18 GB tệp tham chiếu chuyển mã video và cần chia sẻ ngay tệp kết quả giữa các lần gọi đồng thời. Nhóm đã thử tăng bộ nhớ tạm `/tmp` nhưng không đủ giới hạn và tệp không chia sẻ giữa các instance. Lập trình viên nên thực hiện HAI hành động nào? (Chọn HAI.)"
+    },
+    "select_count": 2,
+    "options": [
+      {
+        "id": "A",
+        "en": "Attach an Amazon EBS gp3 volume directly to the Lambda function in the function configuration.",
+        "vi": "Gắn trực tiếp ổ đĩa Amazon EBS gp3 vào hàm Lambda trong cấu hình hàm."
+      },
+      {
+        "id": "B",
+        "en": "Create an Amazon EFS file system with an EFS Access Point and mount it on the Lambda function under a `/mnt/` path.",
+        "vi": "Tạo hệ thống tệp Amazon EFS kèm EFS Access Point và gắn vào hàm Lambda dưới đường dẫn `/mnt/`."
+      },
+      {
+        "id": "C",
+        "en": "Increase Lambda `/tmp` ephemeral storage to 20,480 MB and enable shared `/tmp` mode.",
+        "vi": "Tăng bộ nhớ tạm `/tmp` của Lambda lên 20.480 MB và bật chế độ chia sẻ `/tmp`."
+      },
+      {
+        "id": "D",
+        "en": "Connect the Lambda function to the same VPC as the EFS mount targets and allow NFS (TCP port 2049) in the security groups.",
+        "vi": "Kết nối hàm Lambda vào cùng VPC với các EFS mount target và mở NFS (TCP cổng 2049) trong security group."
+      },
+      {
+        "id": "E",
+        "en": "Package the 18 GB assets inside a Lambda layer and attach the layer to the function.",
+        "vi": "Đóng gói 18 GB tài nguyên vào một Lambda layer và gắn layer đó vào hàm."
+      }
+    ],
+    "answer": [
+      "B",
+      "D"
+    ],
+    "option_explanations": {
+      "A": {
+        "en": "Incorrect. AWS Lambda does not support attaching Amazon EBS volumes directly.",
+        "vi": "Sai. AWS Lambda không hỗ trợ gắn trực tiếp ổ đĩa Amazon EBS."
+      },
+      "B": {
+        "en": "Correct. Amazon EFS provides elastic POSIX shared storage beyond the 10 GB `/tmp` limit and is mounted to Lambda at a `/mnt/...` path via an EFS Access Point.",
+        "vi": "Đúng. Amazon EFS cung cấp lưu trữ chia sẻ POSIX co giãn vượt giới hạn 10 GB `/tmp` và gắn vào Lambda tại đường dẫn `/mnt/...` qua EFS Access Point."
+      },
+      "C": {
+        "en": "Incorrect. Lambda `/tmp` storage has a maximum of 10,240 MB (10 GB) and cannot be shared across concurrent execution environments.",
+        "vi": "Sai. Bộ nhớ `/tmp` của Lambda tối đa 10.240 MB (10 GB) và không thể chia sẻ giữa các môi trường thực thi đồng thời."
+      },
+      "D": {
+        "en": "Correct. Mounting EFS requires Lambda to be attached to the VPC containing the EFS mount targets with security groups allowing TCP port 2049.",
+        "vi": "Đúng. Gắn EFS yêu cầu Lambda kết nối vào VPC chứa EFS mount target và security group cho phép TCP cổng 2049."
+      },
+      "E": {
+        "en": "Incorrect. Unzipped Lambda deployment packages plus all layers are capped at 250 MB, far below 18 GB.",
+        "vi": "Sai. Tổng gói triển khai giải nén cùng tất cả layer của Lambda giới hạn ở 250 MB, nhỏ hơn nhiều so với 18 GB."
+      }
+    },
+    "explanation": {
+      "en": "Amazon EFS is the native shared POSIX file system for AWS Lambda when workloads exceed the 10 GB `/tmp` cap or need shared state across concurrent executions. It requires VPC connectivity, TCP port 2049, an EFS Access Point, and a `/mnt/` mount path.",
+      "vi": "Amazon EFS là hệ thống tệp POSIX chia sẻ gốc cho AWS Lambda khi workload vượt mốc 10 GB `/tmp` hoặc cần chia sẻ dữ liệu giữa nhiều lần chạy đồng thời. Cần kết nối VPC, cổng TCP 2049, EFS Access Point và đường dẫn `/mnt/`."
+    },
+    "references": [
+      {
+        "title": "Using Amazon EFS with AWS Lambda",
+        "url": "https://docs.aws.amazon.com/lambda/latest/dg/services-efs.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [
+      {
+        "date": "2026-12-08",
+        "by": "author",
+        "note": "Phase 3 EFS scenario"
+      }
+    ]
+  },
+  {
+    "id": "AWS_Q_1_2_028",
+    "task_id": "1.2",
+    "skill_ids": [
+      "1.2.2"
+    ],
+    "difficulty": 2,
+    "question": {
+      "en": "A Java Spring Boot developer notices high cold-start latency and elevated p99 duration on an AWS Lambda function invoked synchronously by API Gateway. Which THREE optimizations reduce cold-start latency or execution duration without changing the compute service? (Choose THREE.)",
+      "vi": "Một lập trình viên Java Spring Boot nhận thấy độ trễ cold-start cao và thời gian p99 tăng mạnh ở một hàm AWS Lambda được API Gateway gọi đồng bộ. BA cách tối ưu nào giúp giảm độ trễ cold-start hoặc thời gian thực thi mà không đổi dịch vụ tính toán? (Chọn BA.)"
+    },
+    "select_count": 3,
+    "options": [
+      {
+        "id": "A",
+        "en": "Set `ReservedConcurrentExecutions` to 0 on the function to prevent cold starts.",
+        "vi": "Đặt `ReservedConcurrentExecutions` bằng 0 trên hàm để tránh cold start."
+      },
+      {
+        "id": "B",
+        "en": "Enable AWS Lambda SnapStart for Java (or configure Provisioned Concurrency on a published version/alias).",
+        "vi": "Bật AWS Lambda SnapStart cho Java (hoặc cấu hình Provisioned Concurrency trên một version/alias đã xuất bản)."
+      },
+      {
+        "id": "C",
+        "en": "Initialize AWS SDK clients and database connection pools outside the Lambda handler method so warm invocations reuse them.",
+        "vi": "Khởi tạo AWS SDK client và connection pool bên ngoài hàm handler của Lambda để các lần gọi ấm tái sử dụng."
+      },
+      {
+        "id": "D",
+        "en": "Create a new HTTP client inside the handler on every request to avoid stale sockets.",
+        "vi": "Tạo mới HTTP client bên trong handler ở mỗi request để tránh socket cũ."
+      },
+      {
+        "id": "E",
+        "en": "Increase allocated Lambda memory so the function receives proportionally more vCPU power.",
+        "vi": "Tăng bộ nhớ cấp phát cho Lambda để hàm nhận được năng lực vCPU lớn hơn tương ứng."
+      },
+      {
+        "id": "F",
+        "en": "Move the Lambda function into a VPC even though it only calls Amazon DynamoDB and Amazon S3.",
+        "vi": "Đưa hàm Lambda vào trong VPC mặc dù hàm chỉ gọi Amazon DynamoDB và Amazon S3."
+      }
+    ],
+    "answer": [
+      "B",
+      "C",
+      "E"
+    ],
+    "option_explanations": {
+      "A": {
+        "en": "Incorrect. Setting `ReservedConcurrentExecutions` to 0 throttles all invocations of the function.",
+        "vi": "Sai. Đặt `ReservedConcurrentExecutions` bằng 0 sẽ chặn (throttle) toàn bộ lời gọi hàm."
+      },
+      "B": {
+        "en": "Correct. Lambda SnapStart (for Java/.NET/Python) caches an encrypted Firecracker microVM snapshot after Init, and Provisioned Concurrency pre-initializes environments.",
+        "vi": "Đúng. Lambda SnapStart lưu snapshot microVM sau pha Init, còn Provisioned Concurrency khởi tạo sẵn môi trường thực thi."
+      },
+      "C": {
+        "en": "Correct. Initializing SDK clients outside the handler runs once during Init and is reused across warm invocations.",
+        "vi": "Đúng. Khởi tạo SDK client ngoài handler chỉ chạy một lần trong pha Init và được tái sử dụng cho các lần gọi ấm."
+      },
+      "D": {
+        "en": "Incorrect. Recreating HTTP/SDK clients on every invocation adds TLS/TCP handshake overhead and slows down every request.",
+        "vi": "Sai. Tạo mới HTTP/SDK client ở mỗi lần gọi làm tăng độ trễ handshake TCP/TLS và chậm mọi request."
+      },
+      "E": {
+        "en": "Correct. CPU scales linearly with memory in Lambda (1,769 MB = 1 vCPU), speeding up both initialization and execution.",
+        "vi": "Đúng. CPU tăng tuyến tính theo memory trên Lambda (1.769 MB = 1 vCPU), tăng tốc cả pha khởi tạo lẫn thực thi."
+      },
+      "F": {
+        "en": "Incorrect. Placing Lambda in a VPC unnecessarily adds networking configuration without improving performance when only accessing public AWS endpoints.",
+        "vi": "Sai. Đưa Lambda vào VPC không cần thiết chỉ làm phức tạp mạng mà không cải thiện hiệu năng khi chỉ gọi dịch vụ công khai như S3/DynamoDB."
+      }
+    },
+    "explanation": {
+      "en": "To optimize Lambda latency, hoist SDK/DB initialization outside the handler, use SnapStart or Provisioned Concurrency on published versions/aliases to eliminate cold starts, and right-size memory to increase CPU power.",
+      "vi": "Để tối ưu độ trễ Lambda, đưa phần khởi tạo SDK/DB ra ngoài handler, dùng SnapStart hoặc Provisioned Concurrency trên version/alias để loại bỏ cold start, và tăng memory để tăng vCPU."
+    },
+    "references": [
+      {
+        "title": "Improving startup performance with Lambda SnapStart",
+        "url": "https://docs.aws.amazon.com/lambda/latest/dg/snapstart.html"
+      },
+      {
+        "title": "Best practices for working with AWS Lambda functions",
+        "url": "https://docs.aws.amazon.com/lambda/latest/dg/best-practices.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [
+      {
+        "date": "2026-12-08",
+        "by": "author",
+        "note": "Phase 3 Choose THREE Lambda optimization"
+      }
+    ]
   }
 ]

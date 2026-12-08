@@ -26,6 +26,7 @@ def import_vstep(conn, data_dir: Path | None = None, review_path: Path | None = 
         ok = bool(c.get("audited")) and not any(s in ("error", "warning") for _, s, _ in iss)
         status, vby = ("verified", "ai") if ok else ("needs_review", None)
         payload = json.dumps({
+            "level": c.get("level") or ("B2" if "_B2_" in c["id"] else "B1"),
             "pos": c.get("pos"), "ipa": c.get("ipa"),
             "example_en": c.get("example_en"), "example_vi": c.get("example_vi"),
             "source": c.get("source"), "review_log": c.get("review_log", []),
@@ -52,8 +53,12 @@ def import_vstep(conn, data_dir: Path | None = None, review_path: Path | None = 
             "prep_seconds": t.get("prep_seconds"),
             "speak_seconds": t.get("speak_seconds"),
             "weight": t.get("weight"),
+            "exam_tag": t.get("exam_tag") or ("both" if t.get("work_context") else "vstep"),
+            "level": t.get("level") or "B2",
             "cues": t.get("cues", []),
             "outline_tips": t.get("outline_tips", []),
+            "template_en": t.get("template_en") or "",
+            "b2_checklist": t.get("b2_checklist", []),
             "work_context": bool(t.get("work_context")),
         }, ensure_ascii=False)
         conn.execute(
@@ -73,7 +78,7 @@ def import_vstep(conn, data_dir: Path | None = None, review_path: Path | None = 
             "INSERT INTO exams (exam_id, title, level, exam_type, source_type, is_official, duration_minutes, "
             "data_json, track, verification_status) VALUES (?,?,?,?,?,?,?,?,?,?) "
             "ON CONFLICT (exam_id) DO UPDATE SET title=excluded.title, level=excluded.level, track=excluded.track",
-            (BANK_EXAM, "Ngân hàng Listening & Reading VSTEP B1 (AI_GENERATED)", "B1", "question_bank",
+            (BANK_EXAM, "Ngân hàng Listening & Reading B2 (VSTEP · TOEIC · AI_GENERATED)", "B2", "question_bank",
              "AI_GENERATED", 0, None, json.dumps({"track": TRACK}, ensure_ascii=False), TRACK, "verified"))
     for p in passages:
         conn.execute("INSERT OR REPLACE INTO passages (passage_id, exam_id, text, source_page, image_asset_id) "
@@ -101,6 +106,8 @@ def import_vstep(conn, data_dir: Path | None = None, review_path: Path | None = 
             "option_explanations": q.get("option_explanations", {}),
             "passage_translation_vi": p_trans.get(q.get("passage_id")),
             "skill_tag": q.get("skill_tag"),
+            "exam_tag": q.get("exam_tag") or "vstep",
+            "level": q.get("level") or "B1-B2",
         }
         conn.execute(
             "INSERT INTO questions (question_id, exam_id, section, section_id, mondai_no, mondai_type, number, "
@@ -117,7 +124,7 @@ def import_vstep(conn, data_dir: Path | None = None, review_path: Path | None = 
              pos, q.get("passage_id"), q["question_en"], q.get("instruction"),
              json.dumps(opts, ensure_ascii=False), json.dumps([q["answer"]]), "single_choice",
              json.dumps(extra, ensure_ascii=False), q["explanation_vi"], "AI_GENERATED", q.get("transcript"),
-             "B1", "[]", "vstep_json", status, vby))
+             q.get("level") or "B1-B2", "[]", "vstep_json", status, vby))
         repo.replace_issues(conn, "question", qid, [(c, s, m, None) for c, s, m in iss])
         stats["questions"] += 1
         stats["verified_questions" if status == "verified" else "needs_review_questions"] += 1

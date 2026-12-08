@@ -18,7 +18,8 @@ Khung: `exam_guide.json` (nguyên văn exam guide chính thức, đọc 07/12/20
 - Số liệu dễ đổi (quota, giới hạn, giá trị mặc định, giá) đặt `"volatile": true` và phải có trong trang tham chiếu.
 
 ## File và định dạng (UTF-8, JSON hợp lệ, thụt 1 hoặc 2 dấu cách)
-Thư mục: `data/normalized/cert/aws_dva_c03/`. Ký hiệu `<d>_<t>` = task, ví dụ task 1.2 → `1_2`.
+Thư mục: `data/normalized/cert/<track>/` (ví dụ `aws_dva_c03/`, sau này `aws_saa_c03/`). Ký hiệu `<d>_<t>` = task, ví dụ task 1.2 → `1_2`.
+Quy chuẩn ID: `AWS_DVA_C03` giữ tương thích `AWS_L/C/Q_<d>_<t>_<nn(n)>` (hoặc `DVA_C03_...`); mọi chứng chỉ mới (như `AWS_SAA_C03`) **bắt buộc** dùng prefix mã kỳ thi (`SAA_C03_L_1_1_01`, `SAA_C03_C_1_1_001`, `SAA_C03_Q_1_1_001`) để không bao giờ trùng khóa chính SQLite.
 
 ### `topics/<d>_<t>.json` — bài học
 ```json
@@ -31,8 +32,8 @@ Thư mục: `data/normalized/cert/aws_dva_c03/`. Ký hiệu `<d>_<t>` = task, v�
       "title": {"en": "Configuring Lambda functions", "vi": "Cấu hình hàm Lambda"},
       "points": [
         {
-          "en": "Timeout is the maximum time a single invocation can run. The default is 3 seconds and the maximum is 900 seconds (15 minutes).",
-          "vi": "Timeout là thời gian tối đa một lần gọi được chạy. Mặc định 3 giây, tối đa 900 giây (15 phút).",
+          "en": "Timeout is the maximum time a single invocation can run. The default is 3 seconds and the maximum is 1,800 seconds (30 minutes) for on-demand event functions (3–900 seconds for Lambda Web Functions).",
+          "vi": "Timeout là thời gian tối đa một lần gọi được chạy. Mặc định 3 giây, tối đa 1.800 giây (30 phút) cho hàm sự kiện on-demand (3–900 giây cho Lambda Web Functions).",
           "quote": {"text": "<1–2 câu nguyên văn từ trang>", "url": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-timeout.html"},
           "references": [{"title": "Configure Lambda function timeout", "url": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-timeout.html"}],
           "volatile": true

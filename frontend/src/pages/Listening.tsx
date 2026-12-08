@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { api, type AttemptStart, type ExamOverview } from '../api'
-import { Button, ErrorBox, Loading, Panel, Tag } from '../ui'
+import { Button, ErrorBox, Loading, Panel, Tag, jaTrack, useJaLevel } from '../ui'
 import { MONDAI_LABEL } from './Exam'
 
 // Listening hub: launches the existing attempt engine (Exam.tsx) filtered to 聴解, plus exam strategy notes.
@@ -74,16 +74,19 @@ function Bullets({ items }: { items: ReactNode[] }) {
 }
 
 export default function Listening() {
+  const [jaLevel] = useJaLevel()
+  const track = jaTrack(jaLevel)
+  const listeningMin = jaLevel === 'N4' ? 35 : 30
   const [ov, setOv] = useState<ExamOverview | null>(null)
   const [err, setErr] = useState<unknown>(null)
   const [busy, setBusy] = useState(false)
   const [source, setSource] = useState<'all' | 'official' | 'past' | 'video'>('all')
   const [limit, setLimit] = useState(10)
-  useEffect(() => { api.exams().then(setOv).catch(setErr) }, [])
+  useEffect(() => { setOv(null); api.exams(track).then(setOv).catch(setErr) }, [track])
 
   const start = async (body: AttemptStart) => {
     setBusy(true)
-    try { location.hash = `#/exam?id=${(await api.startAttempt(body)).attempt_id}` } catch (e) { setErr(e) } finally { setBusy(false) }
+    try { location.hash = `#/exam?id=${(await api.startAttempt({ track, ...body })).attempt_id}` } catch (e) { setErr(e) } finally { setBusy(false) }
   }
   if (!ov) return err ? <ErrorBox error={err} /> : <Loading />
 
@@ -94,7 +97,7 @@ export default function Listening() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-xl font-semibold">Luyện nghe 聴解</h1>
+        <h1 className="text-xl font-bold tracking-tight">Luyện nghe 聴解 · JLPT {jaLevel}</h1>
         <p className="text-sm text-slate-500">
           Tất cả câu nghe dùng audio gốc. Ở chế độ Luyện tập, script kèm romaji và bản dịch hiện ra sau khi bạn trả lời.
           Ở chế độ Thi, script chỉ hiện sau khi nộp bài.
@@ -131,9 +134,12 @@ export default function Listening() {
       </Panel>
 
       <Panel title="Đề nghe đầy đủ (như thi thật)">
-        <div className="space-y-3">
+        {papers.length === 0 ? (
+          <p className="text-sm text-slate-500">Chưa có đề nghe đầy đủ cho JLPT {jaLevel}.</p>
+        ) : (
+        <div className="divide-y divide-slate-100 dark:divide-slate-800">
           {papers.map(e => (
-            <div key={e.exam_id} className="flex flex-wrap items-center gap-3">
+            <div key={e.exam_id} className="flex flex-wrap items-center gap-3 py-3 first:pt-0 last:pb-0">
               <div className="min-w-0 flex-1">
                 <div className="jp font-medium">{e.title}</div>
                 <div className="mt-1 flex flex-wrap gap-1.5 text-xs">
@@ -144,12 +150,13 @@ export default function Listening() {
               </div>
               <div className="flex flex-wrap gap-2">
                 <Button kind="primary" disabled={busy}
-                  onClick={() => start({ mode: 'exam', exam_id: e.exam_id, section: 'listening', timing: 'current' })}>Thi phần nghe (30 phút)</Button>
+                  onClick={() => start({ mode: 'exam', exam_id: e.exam_id, section: 'listening', timing: 'current' })}>Thi phần nghe ({listeningMin} phút)</Button>
                 <Button disabled={busy}
                   onClick={() => start({ mode: 'practice', exam_id: e.exam_id, section: 'listening', timing: 'none' })}>Luyện tập</Button>
               </div>
             </div>))}
         </div>
+        )}
       </Panel>
 
       <Panel title="Cách nghe từng dạng câu">

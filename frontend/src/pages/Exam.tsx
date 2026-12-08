@@ -1,12 +1,14 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { api, type Attempt, type AttemptStart, type AttemptSummary, type ExamOverview, type ExamQuestion, type GrammarDetail, type Section, type WeakPoints } from '../api'
-import { Button, ErrorBox, Loading, Panel, Tag, jaTrack, useJaLevel } from '../ui'
+import { Button, ConfirmDialog, ErrorBox, Loading, Panel, Tag, jaTrack, useJaLevel } from '../ui'
 
 export const SECTION_LABEL: Record<string, string> = {
   vocabulary: 'Từ vựng 文字・語彙', grammar_reading: 'Ngữ pháp・Đọc 文法・読解', listening: 'Nghe 聴解',
   reading: 'Reading (Đọc hiểu)',
   development: 'D1: Development with AWS Services', security: 'D2: Security',
   testing_deployment: 'D3: Testing and Deployment', troubleshooting: 'D4: Troubleshooting & Optimization',
+  secure_architectures: 'D1: Design Secure Architectures', resilient_architectures: 'D2: Design Resilient Architectures',
+  high_performing: 'D3: Design High-Performing Architectures', cost_optimized: 'D4: Design Cost-Optimized Architectures',
   exam: 'Bài thi tổng hợp',
 }
 const JA_SECTIONS: [string, string][] = [
@@ -131,8 +133,9 @@ function ExamHome() {
       )}
 
       <Panel title="Đề thi">
+        <div className="divide-y divide-slate-100 dark:divide-slate-800">
         {ov.exams.map(e => (
-          <div key={e.exam_id} className="flex flex-wrap items-center gap-3">
+          <div key={e.exam_id} className="flex flex-wrap items-center gap-3 py-3 first:pt-0 last:pb-0">
             <div className="min-w-0 flex-1">
               <div className="jp font-medium">{e.title}</div>
               <div className="mt-1 flex flex-wrap gap-1.5 text-xs">
@@ -150,6 +153,7 @@ function ExamHome() {
             </div>
           </div>
         ))}
+        </div>
       </Panel>
 
       <Panel title="Luyện theo phần / dạng câu (Mondai)">
@@ -325,11 +329,27 @@ function Runner({ a, setA, goBack, backLabel }: { a: Attempt; setA: (a: Attempt)
     } catch (e) { setErr(e); setA(a) }
   }
 
-  const finish = () => {
-    if (exam && !last) {
-      if (confirm(`Kết thúc phần "${sec.name}"? ${unanswered ? `Còn ${unanswered} câu chưa làm. ` : ''}Sau khi chuyển phần sẽ không quay lại được.`)) advance()
-    } else if (confirm(`Nộp bài? ${unanswered ? `Còn ${unanswered} câu chưa làm.` : 'Bạn đã làm hết các câu.'}`)) submit()
-  }
+  const [confirmOpen, setConfirmOpen] = useState(false)
+  const finish = () => setConfirmOpen(true)
+
+  // Keyboard shortcuts during exam/practice: ←/→ navigate, F flag, 1-4 pick single-choice option
+  useEffect(() => {
+    if (!q) return
+    const on = (e: KeyboardEvent) => {
+      if (confirmOpen || ['INPUT', 'SELECT', 'TEXTAREA'].includes((e.target as HTMLElement)?.tagName)) return
+      if (e.key === 'ArrowLeft') { e.preventDefault(); setI(k => Math.max(0, k - 1)) }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); setI(k => Math.min(visible.length - 1, k + 1)) }
+      else if (e.key.toLowerCase() === 'f') {
+        e.preventDefault()
+        void choose(q, null, !a.answers[q.question_id]?.flagged)
+      } else if (q.answer_type !== 'multiple_choice' && /^[1-9]$/.test(e.key)) {
+        const opt = q.options[Number(e.key) - 1]
+        if (opt) { e.preventDefault(); void choose(q, [opt.option_id]) }
+      }
+    }
+    addEventListener('keydown', on)
+    return () => removeEventListener('keydown', on)
+  }, [q, visible.length, confirmOpen, a])
 
   if (!q) return <Loading />
   const qIndex = visible.indexOf(q)
@@ -380,8 +400,22 @@ function Runner({ a, setA, goBack, backLabel }: { a: Attempt; setA: (a: Attempt)
             <Button disabled={qIndex === 0} onClick={() => setI(qIndex - 1)}>← Trước</Button>
             <Button disabled={qIndex >= visible.length - 1} onClick={() => setI(qIndex + 1)}>Sau →</Button>
           </div>
+          <p className="text-[11px] text-slate-400 dark:text-slate-500">
+            Phím tắt: ←/→ chuyển câu · 1–4 chọn đáp án · F gắn cờ
+          </p>
         </aside>
       </div>
+      <ConfirmDialog
+        open={confirmOpen}
+        title={exam && !last ? `Kết thúc phần "${sec.name}"?` : 'Xác nhận nộp bài'}
+        message={exam && !last
+          ? <>{unanswered ? `Còn ${unanswered} câu chưa làm. ` : 'Bạn đã trả lời hết các câu trong phần này. '}Sau khi chuyển sang phần tiếp theo sẽ không quay lại được.</>
+          : <>{unanswered ? `Còn ${unanswered} câu chưa làm. Bạn vẫn muốn nộp bài ngay bây giờ?` : 'Bạn đã làm hết tất cả các câu. Sẵn sàng nộp bài để chấm điểm?'}</>}
+        confirmLabel={exam && !last ? 'Chuyển phần →' : 'Nộp bài'}
+        busy={busy}
+        onCancel={() => setConfirmOpen(false)}
+        onConfirm={() => { setConfirmOpen(false); if (exam && !last) void advance(); else void submit() }}
+      />
     </div>
   )
 }
@@ -392,17 +426,51 @@ function Underline({ text, target }: { text: string; target?: string }) {
   return <>{text.slice(0, k)}<u className="decoration-2 underline-offset-4">{target}</u>{text.slice(k + target.length)}</>
 }
 
+/** Render text with fenced ```code``` blocks and inline `code` (used for AWS IAM JSON / SAM YAML / CLI questions). */
+function RichText({ text, className = '' }: { text: string; className?: string }) {
+  const parts = text.split(/(```[\s\S]*?```)/g)
+  return (
+    <div className={className}>
+      {parts.map((part, i) => {
+        if (part.startsWith('```') && part.endsWith('```')) {
+          const inner = part.slice(3, -3).replace(/^[a-zA-Z0-9_-]*\n/, '')
+          return (
+            <pre key={i} className="my-2 overflow-x-auto rounded-lg bg-slate-900 p-3 font-mono text-xs leading-relaxed text-slate-100">
+              <code>{inner}</code>
+            </pre>
+          )
+        }
+        if (!part) return null
+        const inline = part.split(/(`[^`]+`)/g)
+        return (
+          <span key={i} className="whitespace-pre-line">
+            {inline.map((seg, j) =>
+              seg.startsWith('`') && seg.endsWith('`')
+                ? <code key={j} className="rounded bg-slate-100 px-1 py-0.5 font-mono text-[0.88em] dark:bg-slate-800">{seg.slice(1, -1)}</code>
+                : seg,
+            )}
+          </span>
+        )
+      })}
+    </div>
+  )
+}
+
 function QuestionCard({ q, a, pos, onChoose, onFlag, practice, review }: {
   q: ExamQuestion; a: Attempt; pos: string; onChoose?: (selection: string[]) => void; onFlag?: () => void; practice?: boolean; review?: boolean
 }) {
   const st = a.answers[q.question_id]
   const revealed = !!q.correct_answer
+  const isCert = a.track.startsWith('AWS_')
   // multiple response ("Choose TWO"): exam mode saves every toggle; practice keeps a draft until "Chốt đáp án",
   // because practice grades on the first answer sent
   const multi = q.answer_type === 'multiple_choice'
   const hasVi = Boolean(q.extra.question_vi || q.options.some(o => o.text_vi) || q.extra.explanation_en)
   const [showVi, setShowVi] = useState(!a.mode || a.mode === 'practice' || !!review)
   const [draft, setDraft] = useState<string[]>([])
+  const [struck, setStruck] = useState<string[]>([])
+  useEffect(() => { setStruck([]) }, [q.question_id])
+  const toggleStrike = (o: string) => setStruck(prev => prev.includes(o) ? prev.filter(x => x !== o) : [...prev, o])
   const drafting = multi && practice && !st?.answer?.length
   const picked = drafting ? draft : st?.answer ?? []
   const toggle = (o: string) => {
@@ -528,25 +596,34 @@ function QuestionCard({ q, a, pos, onChoose, onFlag, practice, review }: {
         <summary className="cursor-pointer text-slate-500">Ảnh trang đề gốc (hình minh hoạ / lựa chọn dạng ảnh)</summary>
         <img src={api.assetUrl(q.image_asset_id!)} alt="Ảnh trang đề gốc" loading="lazy" className="mt-2 max-h-[480px] rounded border border-slate-200 dark:border-slate-700" />
       </details>}
-      {q.question_text && <p className="jp text-lg leading-relaxed"><Underline text={q.question_text} target={q.extra.target} /></p>}
-      {showVi && q.extra.question_vi && <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">{q.extra.question_vi}</p>}
+      {q.question_text && (isCert
+        ? <RichText text={q.question_text} className="text-[16px] leading-relaxed" />
+        : <p className="jp text-lg leading-relaxed"><Underline text={q.question_text} target={q.extra.target} /></p>)}
+      {showVi && q.extra.question_vi && <RichText text={q.extra.question_vi} className="text-sm leading-relaxed text-slate-600 dark:text-slate-300" />}
+      {isCert && !revealed && onChoose && (
+        <p className="text-[11px] text-slate-400">Mẹo phòng thi: chuột phải vào một phương án để gạch bỏ (loại trừ).</p>
+      )}
       {q.extra.options_audio_only && !revealed && <p className="text-xs text-slate-500">Các lựa chọn chỉ có trong audio. Nghe rồi chọn số.</p>}
 
-      <div className={`grid gap-2 ${multi ? '' : 'sm:grid-cols-2'}`} role={multi ? 'group' : 'radiogroup'} aria-label="Lựa chọn">
+      <div className={`grid gap-2 ${multi || isCert ? '' : 'sm:grid-cols-2'}`} role={multi ? 'group' : 'radiogroup'} aria-label="Lựa chọn">
         {q.options.map(o => {
           const mine = picked.includes(o.option_id)
           const right = revealed && q.correct_answer!.includes(o.option_id)
+          const isStruck = !revealed && struck.includes(o.option_id)
           const tone = revealed
             ? right ? 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/40' : mine ? 'border-rose-500 bg-rose-50 dark:bg-rose-950/40' : 'border-slate-200 dark:border-slate-700'
             : mine ? 'border-indigo-500 bg-indigo-50 dark:bg-indigo-950/40' : 'border-slate-200 hover:border-indigo-300 dark:border-slate-700'
           return (
             <button key={o.option_id} role={multi ? 'checkbox' : 'radio'} aria-checked={mine} disabled={!onChoose || (revealed && !review && practice)}
               onClick={() => toggle(o.option_id)}
-              className={`flex items-start gap-2 rounded-lg border-2 p-2.5 text-left transition-colors disabled:cursor-default ${tone}`}>
+              onContextMenu={e => { if (isCert && !revealed) { e.preventDefault(); toggleStrike(o.option_id) } }}
+              className={`flex items-start gap-2 rounded-lg border-2 p-2.5 text-left transition-colors disabled:cursor-default ${tone} ${isStruck ? 'opacity-50' : ''}`}>
               <span className={`mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center bg-slate-200 text-xs font-semibold dark:bg-slate-700 ${multi ? 'rounded' : 'rounded-full'}`}>{multi && mine ? '✓' : o.option_id}</span>
-              <span className="min-w-0">
-                <span className="jp block text-[17px]">{o.text || (q.extra.options_audio_only ? '(trong audio)' : q.extra.options_are_pictures || q.extra.options_are_glyph_images ? '(xem ảnh)' : '')}</span>
-                {showVi && o.text_vi && <span className="mt-0.5 block text-xs text-slate-500 dark:text-slate-400">{o.text_vi}</span>}
+              <span className="min-w-0 flex-1">
+                <span className={`${isCert ? 'text-[15px]' : 'jp text-[17px]'} block ${isStruck ? 'line-through' : ''}`}>
+                  {o.text || (q.extra.options_audio_only ? '(trong audio)' : q.extra.options_are_pictures || q.extra.options_are_glyph_images ? '(xem ảnh)' : '')}
+                </span>
+                {showVi && o.text_vi && <span className={`mt-0.5 block text-xs text-slate-500 dark:text-slate-400 ${isStruck ? 'line-through' : ''}`}>{o.text_vi}</span>}
                 {revealed && q.extra.option_explanations_en?.[o.option_id] &&
                   <span className="mt-0.5 block text-xs text-slate-700 dark:text-slate-200">{q.extra.option_explanations_en[o.option_id]}</span>}
                 {revealed && q.extra.option_explanations?.[o.option_id] &&
@@ -626,8 +703,8 @@ function Result({ a, goBack, backLabel, openId }: { a: Attempt; goBack: () => vo
         </div>
         <div className="mt-4 grid gap-4 md:grid-cols-2">
           <BucketTable title="Theo phần" rows={Object.entries(r.by_section).map(([k, b]) => [SECTION_LABEL[k] ?? k, b])} />
-          <BucketTable title={a.track === 'AWS_DVA_C03' ? 'Theo Task' : a.track === 'VSTEP_B1' ? 'Theo Part' : 'Theo dạng câu (Mondai)'}
-            rows={r.by_mondai.map(b => [a.track === 'AWS_DVA_C03'
+          <BucketTable title={a.track.startsWith('AWS_') ? 'Theo Task' : a.track === 'VSTEP_B1' ? 'Theo Part' : 'Theo dạng câu (Mondai)'}
+            rows={r.by_mondai.map(b => [a.track.startsWith('AWS_')
               ? `Task ${b.mondai_type ?? '?'}`
               : a.track === 'VSTEP_B1'
                 ? `${b.section === 'listening' ? 'Listening' : 'Reading'} · Part ${b.mondai_no ?? '?'}`

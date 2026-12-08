@@ -22,10 +22,18 @@ def main(argv: list[str]) -> None:
     elif cmd == "build-reference":
         from .validation import reference
         print(reference.build())
-    elif cmd == "cert-check":            # python -m hub cert-check [task_id ...]  (rules for certification content)
+    elif cmd == "cert-check":            # python -m hub cert-check [TRACK] [task_id ...] [--volatile] [--check-urls]
         from .modules.cert import content
-        tasks = set(argv[1:])
-        r = content.check_track("AWS_DVA_C03")
+        args = argv[1:]
+        show_volatile = "--volatile" in args
+        check_urls = "--check-urls" in args
+        args = [a for a in args if a not in ("--volatile", "--check-urls")]
+        track = "AWS_DVA_C03"
+        if args and args[0] in content.cert_tracks():
+            track = args[0]
+            args = args[1:]
+        tasks = set(args)
+        r = content.check_track(track)
         bad = 0
         for kind in ("lessons", "cards", "questions"):
             for i, iss in r[kind].items():
@@ -37,8 +45,42 @@ def main(argv: list[str]) -> None:
         for c in r["coverage"]:
             if not tasks or any(c.startswith(f"skill {t}.") for t in tasks):
                 print("coverage", c)
-        print(json.dumps(r["counts"]), "errors:", bad)
-    elif cmd == "cert-import":           # python -m hub cert-import [AWS_DVA_C03]
+        if show_volatile:
+            data = content.load_track(track)
+            vols = [(l["id"], l["task_id"], p["en"][:90], [ref["url"] for ref in p.get("references", [])])
+                    for l in data["lessons"] if not l.get("excluded")
+                    for p in l.get("points", []) if p.get("volatile")]
+            print(f"\n--- Volatile items ({len(vols)}) ---")
+            for lid, tid, txt, urls in vols:
+                print(f"{lid} (Task {tid}): {txt}... | {urls[0] if urls else ''}")
+        if check_urls:
+            import urllib.request
+            data = content.load_track(track)
+            urls = sorted({
+                ref["url"]
+                for grp in (
+                    [p for l in data["lessons"] for p in l.get("points", [])],
+                    data["cards"],
+                    data["questions"],
+                )
+                for item in grp
+                for ref in item.get("references", [])
+                if ref.get("url")
+            })
+            broken = []
+            for u in urls:
+                try:
+                    req = urllib.request.Request(u, method="HEAD", headers={"User-Agent": "LearningHub-CertCheck/1.0"})
+                    with urllib.request.urlopen(req, timeout=8) as resp:
+                        if resp.status >= 400:
+                            broken.append((resp.status, u))
+                except Exception as ex:
+                    broken.append((str(ex), u))
+            print(f"\n--- URL check ({len(urls)} unique URLs, {len(broken)} issues) ---")
+            for st, u in broken[:50]:
+                print(f"BROKEN  {st}  {u}")
+        print(json.dumps({"track": track, **r["counts"]}), "errors:", bad)
+    elif cmd == "cert-import":           # python -m hub cert-import [AWS_DVA_C03|AWS_SAA_C03]
         from .modules.cert import importer
         track = argv[1] if len(argv) > 1 else "AWS_DVA_C03"
         print(json.dumps(importer.import_track(connect(), track), ensure_ascii=False))

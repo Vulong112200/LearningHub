@@ -2,7 +2,9 @@
   {
     "id": "AWS_Q_2_2_001",
     "task_id": "2.2",
-    "skill_ids": ["2.2.1"],
+    "skill_ids": [
+      "2.2.1"
+    ],
     "difficulty": 1,
     "question": {
       "en": "A developer stores customer invoices in an Amazon S3 bucket. Compliance requires that all requests to the bucket use HTTPS (TLS) and any unencrypted HTTP request be rejected. Currently, objects are encrypted at rest with SSE-S3 by default and S3 Block Public Access is enabled, but HTTP requests still succeed. Which solution enforces encryption in transit with the LEAST operational overhead?",
@@ -31,7 +33,9 @@
         "vi": "Thêm một statement vào S3 bucket policy với Effect là Deny khi condition key aws:SecureTransport có giá trị false."
       }
     ],
-    "answer": ["D"],
+    "answer": [
+      "D"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. S3 Block Public Access prevents public access and S3 Transfer Acceleration speeds up transfers, neither of which rejects plain HTTP requests.",
@@ -61,12 +65,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_2_2_002",
     "task_id": "2.2",
-    "skill_ids": ["2.2.1"],
+    "skill_ids": [
+      "2.2.1"
+    ],
     "difficulty": 2,
     "question": {
       "en": "A developer changed an Amazon S3 bucket's default encryption setting from SSE-S3 to SSE-KMS using a customer managed AWS KMS key to satisfy a new audit policy. Several days later, an audit script reveals that millions of older objects uploaded prior to the change are still encrypted with SSE-S3. The developer needs all existing objects in the bucket to be encrypted with the customer managed KMS key without changing object key names and with the LEAST operational overhead. Which solution meets this requirement?",
@@ -95,7 +107,9 @@
         "vi": "Tải toàn bộ object hiện có về một Amazon EC2 instance rồi tải lên lại tuần tự bằng script tự viết."
       }
     ],
-    "answer": ["B"],
+    "answer": [
+      "B"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. Changing a bucket's default encryption never retroactively alters the encryption type of existing objects.",
@@ -125,12 +139,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_2_2_003",
     "task_id": "2.2",
-    "skill_ids": ["2.2.1"],
+    "skill_ids": [
+      "2.2.1"
+    ],
     "difficulty": 2,
     "question": {
       "en": "A payment processing service runs on Amazon EC2 instances behind an AWS load balancer. Security compliance requires strict end-to-end TLS encryption where the load balancer never decrypts client payloads and forwards raw encrypted TLS traffic directly to the EC2 backend instances on port 443. Which load balancer configuration meets this requirement?",
@@ -159,7 +181,9 @@
         "vi": "Cấu hình Network Load Balancer với TLS listener trên cổng 443 dùng chứng chỉ ACM để kết thúc kết nối trước khi chuyển tiếp."
       }
     ],
-    "answer": ["A"],
+    "answer": [
+      "A"
+    ],
     "option_explanations": {
       "A": {
         "en": "Correct. An NLB TCP listener on port 443 operates at Layer 4 and passes encrypted TLS traffic straight through to the targets without decrypting it.",
@@ -189,12 +213,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_2_2_004",
     "task_id": "2.2",
-    "skill_ids": ["2.2.1"],
+    "skill_ids": [
+      "2.2.1"
+    ],
     "difficulty": 2,
     "question": {
       "en": "A developer is deploying a serverless application using AWS Lambda and Amazon DynamoDB to store and process payment metadata. Security policy requires that DynamoDB table data (including indexes and backups) and Lambda environment variables be encrypted at rest using customer managed AWS KMS keys, and that a sensitive partner API key stored in a Lambda environment variable also be encrypted in transit before the Lambda runtime receives it. Which TWO actions meet these requirements? (Choose TWO.)",
@@ -228,7 +260,10 @@
         "vi": "Gắn một chứng chỉ private của AWS Certificate Manager (ACM) vào hàm Lambda để Lambda tự động giải mã biến môi trường trong bộ nhớ."
       }
     ],
-    "answer": ["A", "C"],
+    "answer": [
+      "A",
+      "C"
+    ],
     "option_explanations": {
       "A": {
         "en": "Correct. Both DynamoDB tables (including indexes, streams, global tables, and backups) and Lambda environment variables support switching from default AWS keys to customer managed KMS keys for encryption at rest.",
@@ -266,12 +301,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_2_2_005",
     "task_id": "2.2",
-    "skill_ids": ["2.2.2"],
+    "skill_ids": [
+      "2.2.2"
+    ],
     "difficulty": 1,
     "question": {
       "en": "A developer requested and validated a public SSL/TLS certificate in AWS Certificate Manager (ACM) in the eu-west-1 Region for the domain cdn.example.com. When configuring an Amazon CloudFront distribution for cdn.example.com, the certificate does not appear in the CloudFront SSL certificate selection list. How should the developer resolve this issue?",
@@ -300,7 +343,9 @@
         "vi": "Chờ tối đa 6 giờ để CloudFront nhân bản chứng chỉ ACM theo Region ra toàn bộ edge location trên toàn cầu."
       }
     ],
-    "answer": ["C"],
+    "answer": [
+      "C"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. ACM certificates are Regional resources and cannot be copied between AWS Regions.",
@@ -330,12 +375,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_2_2_006",
     "task_id": "2.2",
-    "skill_ids": ["2.2.2"],
+    "skill_ids": [
+      "2.2.2"
+    ],
     "difficulty": 2,
     "question": {
       "en": "A developer manages a public HTTPS web application behind an Application Load Balancer (ALB) and needs an SSL/TLS certificate that covers app.example.com, api.example.com, and future subdomains. The certificate must renew automatically without manual approval or service interruption, with the LEAST operational overhead and cost. Which solution meets these requirements?",
@@ -364,7 +417,9 @@
         "vi": "Tạo root CA và subordinate CA trong AWS Private CA, cấp chứng chỉ cho *.example.com và gắn vào ALB công khai."
       }
     ],
-    "answer": ["A"],
+    "answer": [
+      "A"
+    ],
     "option_explanations": {
       "A": {
         "en": "Correct. Public ACM certificates have no additional charge, wildcard certificates cover unlimited subdomains at that level, and DNS validation enables ACM to renew the associated certificate automatically with the same ARN.",
@@ -398,12 +453,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_2_2_007",
     "task_id": "2.2",
-    "skill_ids": ["2.2.2"],
+    "skill_ids": [
+      "2.2.2"
+    ],
     "difficulty": 2,
     "question": {
       "en": "A developer imported a third-party SSL/TLS certificate into AWS Certificate Manager (ACM) and attached it to an Application Load Balancer HTTPS listener. After receiving an Amazon EventBridge expiration notification, the developer obtains a renewed certificate from the external CA and needs to update the ALB without changing the certificate ARN or causing downtime. What should the developer do?",
@@ -432,7 +495,9 @@
         "vi": "Reimport chứng chỉ mới đè lên chứng chỉ đã import hiện có trong ACM để giữ nguyên ARN và các liên kết với ALB."
       }
     ],
-    "answer": ["D"],
+    "answer": [
+      "D"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. ACM does not support DNS validation or managed renewal for imported third-party certificates.",
@@ -462,12 +527,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_2_2_008",
     "task_id": "2.2",
-    "skill_ids": ["2.2.2"],
+    "skill_ids": [
+      "2.2.2"
+    ],
     "difficulty": 3,
     "question": {
       "en": "A company runs internal microservices across multiple AWS accounts and Regions as well as on-premises containers. The security team wants a private certificate authority hierarchy with root and subordinate CAs to issue X.509 certificates for internal TLS without running an on-premises CA. Some private certificates will be attached to internal Application Load Balancers, while others will be exported for on-premises containers and automatically renewed when eligible. Which TWO statements accurately describe how to implement this with AWS Private CA and ACM? (Choose TWO.)",
@@ -501,7 +574,10 @@
         "vi": "Yêu cầu các chứng chỉ riêng thông qua ACM gắn với private CA đó để các chứng chỉ liên kết với ALB hoặc được export đủ điều kiện gia hạn có quản lý của ACM."
       }
     ],
-    "answer": ["B", "E"],
+    "answer": [
+      "B",
+      "E"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. Private CAs in AWS Private CA are Regional resources and cannot be copied between Regions.",
@@ -543,12 +619,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_2_2_009",
     "task_id": "2.2",
-    "skill_ids": ["2.2.3"],
+    "skill_ids": [
+      "2.2.3"
+    ],
     "difficulty": 2,
     "question": {
       "en": "A medical research team uploads sensitive genomics files to an Amazon S3 bucket. Strict data sovereignty rules prohibit AWS from ever seeing plaintext data or having access to the keys used to encrypt or decrypt objects, even transiently during upload or download. The development team wants a supported library that automatically generates a unique data key per object and handles encryption during PutObject and GetObject. Which solution meets these requirements?",
@@ -577,7 +661,9 @@
         "vi": "Dùng mã hoá mặc định SSE-S3 kết hợp bucket policy bắt buộc aws:SecureTransport bằng true."
       }
     ],
-    "answer": ["C"],
+    "answer": [
+      "C"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. With SSE-KMS, S3 receives plaintext over TLS and performs encryption/decryption server-side using AWS KMS.",
@@ -607,12 +693,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_2_2_010",
     "task_id": "2.2",
-    "skill_ids": ["2.2.3"],
+    "skill_ids": [
+      "2.2.3"
+    ],
     "difficulty": 2,
     "question": {
       "en": "A developer configures an Amazon S3 bucket to store millions of small IoT telemetry files daily using SSE-KMS with a customer managed KMS key so key usage is audited in CloudTrail and objects can be shared across AWS accounts. After launch, the team sees high AWS KMS API charges and occasional KMS throttling errors because S3 calls KMS for every object upload and download. Which change reduces KMS request traffic and costs by up to 99% while preserving SSE-KMS and cross-account sharing?",
@@ -641,7 +735,9 @@
         "vi": "Chuyển bucket từ SSE-KMS sang SSE-C để client tự gửi khoá mã hoá trực tiếp mà không gọi KMS."
       }
     ],
-    "answer": ["A"],
+    "answer": [
+      "A"
+    ],
     "option_explanations": {
       "A": {
         "en": "Correct. S3 Bucket Keys generate short-lived bucket-level keys from KMS to create data keys for objects locally within S3, cutting KMS request traffic and costs by up to 99% while keeping SSE-KMS and cross-account customer managed key support.",
@@ -675,12 +771,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_2_2_011",
     "task_id": "2.2",
-    "skill_ids": ["2.2.3"],
+    "skill_ids": [
+      "2.2.3"
+    ],
     "difficulty": 2,
     "question": {
       "en": "A defense contractor stores regulated artifacts in an Amazon S3 bucket under a mandate requiring two independent layers of server-side AES-256 encryption using separate keys, while allowing AWS services to read authorized objects and auditing KMS usage in AWS CloudTrail. In addition, any PutObject request that does not explicitly specify this dual-layer encryption header must be denied. Which configuration meets all requirements?",
@@ -709,7 +813,9 @@
         "vi": "Cấu hình DSSE-KMS và thêm bucket policy từ chối s3:PutObject khi s3:x-amz-server-side-encryption không bằng aws:kms:dsse."
       }
     ],
-    "answer": ["D"],
+    "answer": [
+      "D"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. Standard SSE-KMS applies a single layer of server-side encryption, not two independent layers.",
@@ -743,12 +849,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_2_2_012",
     "task_id": "2.2",
-    "skill_ids": ["2.2.3"],
+    "skill_ids": [
+      "2.2.3"
+    ],
     "difficulty": 2,
     "question": {
       "en": "A developer is configuring an Amazon S3 bucket with SSE-KMS using a specific customer managed KMS key so objects can be shared with another AWS account and key usage is audited in CloudTrail. Which TWO requirements or behaviors apply to this configuration? (Choose TWO.)",
@@ -782,7 +896,10 @@
         "vi": "SSE-C được bật mặc định trên mọi general purpose S3 bucket mới và cho phép người dùng xem, tải xuống object trực tiếp trên S3 console."
       }
     ],
-    "answer": ["B", "D"],
+    "answer": [
+      "B",
+      "D"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. Objects encrypted with the AWS managed key (aws/s3) cannot be shared cross-account; a customer managed key is required for cross-account access.",
@@ -820,12 +937,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_2_2_013",
     "task_id": "2.2",
-    "skill_ids": ["2.2.4"],
+    "skill_ids": [
+      "2.2.4"
+    ],
     "difficulty": 1,
     "question": {
       "en": "A developer is writing an AWS Lambda function that encrypts 25 MB PDF contracts before uploading them to storage. Calling the AWS KMS Encrypt API directly with the PDF bytes and a symmetric customer managed KMS key fails because the payload exceeds the 4,096-byte limit. Which approach resolves this limitation using AWS KMS?",
@@ -854,7 +979,9 @@
         "vi": "Tạo một KMS grant bằng CreateGrant để nâng giới hạn dung lượng payload tối đa của API Encrypt cho execution role của Lambda."
       }
     ],
-    "answer": ["B"],
+    "answer": [
+      "B"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. Asymmetric RSA KMS keys encrypt even less data per Encrypt call (for example, 446 bytes for RSA_4096 with RSAES_OAEP_SHA_256).",
@@ -892,12 +1019,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_2_2_014",
     "task_id": "2.2",
-    "skill_ids": ["2.2.4"],
+    "skill_ids": [
+      "2.2.4"
+    ],
     "difficulty": 2,
     "question": {
       "en": "A developer attaches an IAM permissions policy to an application's IAM role allowing kms:Decrypt and kms:GenerateDataKey on a customer managed KMS key in the same AWS account. There are no explicit Deny statements in any IAM policy or SCP, yet calls to KMS Decrypt fail with AccessDeniedException. What is the most likely cause?",
@@ -926,7 +1061,9 @@
         "vi": "Ứng dụng dùng AWS Encryption SDK để giải mã bản mã tạo bởi KMS Encrypt, vốn yêu cầu quyền kms:Encrypt thay thế."
       }
     ],
-    "answer": ["C"],
+    "answer": [
+      "C"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. KMS key rotation changes only the backing key material; the key ID and key ARN remain unchanged.",
@@ -960,12 +1097,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_2_2_015",
     "task_id": "2.2",
-    "skill_ids": ["2.2.4"],
+    "skill_ids": [
+      "2.2.4"
+    ],
     "difficulty": 3,
     "question": {
       "en": "An application needs to grant a temporary worker IAM role permission to decrypt data using a customer managed KMS key without modifying the KMS key policy or any IAM policies. The developer calls CreateGrant and immediately invokes KMS Decrypt with the worker role, but requests intermittently fail with AccessDeniedException during the first few seconds before succeeding. Which change eliminates this race condition?",
@@ -994,7 +1139,9 @@
         "vi": "Thay khoá KMS đối xứng bằng khoá KMS bất đối xứng vì grant trên khoá bất đối xứng có tính nhất quán mạnh."
       }
     ],
-    "answer": ["A"],
+    "answer": [
+      "A"
+    ],
     "option_explanations": {
       "A": {
         "en": "Correct. KMS grants are eventually consistent and can take seconds to propagate, so passing the grant token returned by CreateGrant in the GrantTokens parameter makes the new grant permissions usable immediately.",
@@ -1024,12 +1171,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_2_2_016",
     "task_id": "2.2",
-    "skill_ids": ["2.2.4"],
+    "skill_ids": [
+      "2.2.4"
+    ],
     "difficulty": 3,
     "question": {
       "en": "An AWS Lambda function in Account A writes objects to an Amazon S3 bucket in Account B that uses SSE-KMS with a symmetric customer managed KMS key in Account B. Small 50 KB PutObject uploads from the Lambda function succeed, but 120 MB multipart uploads fail with AccessDenied. Meanwhile, Account B wants to enable automatic annual key rotation on the KMS key. Which TWO statements are true for this scenario? (Choose TWO.)",
@@ -1063,7 +1218,10 @@
         "vi": "Đổi bucket policy sang yêu cầu quyền kms:GenerateDataKeyWithoutPlaintext sẽ xử lý lỗi AccessDenied khi multipart upload cross-account."
       }
     ],
-    "answer": ["C", "D"],
+    "answer": [
+      "C",
+      "D"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. Plain key IDs and alias names resolve in the caller's own account; cross-account KMS usage requires the full key ARN or alias ARN.",
@@ -1105,12 +1263,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_2_2_017",
     "task_id": "2.2",
-    "skill_ids": ["2.2.5"],
+    "skill_ids": [
+      "2.2.5"
+    ],
     "difficulty": 1,
     "question": {
       "en": "A team of 12 developers needs SSH access to Amazon EC2 Linux instances in a development environment. Security policy prohibits sharing long-lived private key files among team members and requires that SSH access be controlled by IAM policies and every connection request be audited in AWS CloudTrail. Which solution meets these requirements with the LEAST operational overhead?",
@@ -1139,7 +1305,9 @@
         "vi": "Tạo một cặp khoá ED25519 duy nhất cho cả instance Linux lẫn Windows và phân phát qua AWS Secrets Manager."
       }
     ],
-    "answer": ["B"],
+    "answer": [
+      "B"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. Storing long-lived .pem private keys in a shared bucket violates the security policy and creates key-rotation and revocation overhead.",
@@ -1173,12 +1341,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_2_2_018",
     "task_id": "2.2",
-    "skill_ids": ["2.2.5"],
+    "skill_ids": [
+      "2.2.5"
+    ],
     "difficulty": 2,
     "question": {
       "en": "A developer provisions a new Amazon EC2 Linux development instance via an AWS CloudFormation template that creates a new AWS::EC2::KeyPair resource. After the stack finishes deploying, where does AWS automatically store the generated private key so an authorized developer can retrieve it?",
@@ -1207,7 +1383,9 @@
         "vi": "Trong AWS Systems Manager Parameter Store tại đường dẫn /ec2/keypair/<key_pair_id>, lấy ra bằng lệnh aws ssm get-parameter --with-decryption."
       }
     ],
-    "answer": ["D"],
+    "answer": [
+      "D"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. EC2 Instance Connect pushes temporary public keys to instance metadata for 60 seconds; CloudFormation does not place private keys in instance metadata.",
@@ -1237,12 +1415,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_2_2_019",
     "task_id": "2.2",
-    "skill_ids": ["2.2.5"],
+    "skill_ids": [
+      "2.2.5"
+    ],
     "difficulty": 2,
     "question": {
       "en": "A developer is building an internal microservice packaged as a Docker container and needs a development TLS certificate, certificate chain, and private key installed directly inside the container running on EC2 and locally. The organization already has an AWS Private CA. Which approach provides the exportable certificate and encrypted private key with the LEAST operational overhead?",
@@ -1271,7 +1457,9 @@
         "vi": "Lưu private key của root CA vào parameter String tier Standard của Parameter Store và tự ký chứng chỉ bên trong container."
       }
     ],
-    "answer": ["C"],
+    "answer": [
+      "C"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. Public ACM certificates cannot be exported; aws acm export-certificate works only for private certificates issued with AWS Private CA.",
@@ -1301,12 +1489,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_2_2_020",
     "task_id": "2.2",
-    "skill_ids": ["2.2.5"],
+    "skill_ids": [
+      "2.2.5"
+    ],
     "difficulty": 2,
     "question": {
       "en": "A developer is provisioning Amazon Linux and Windows Server EC2 instances for a development team using key pairs created via the AWS CLI and ssh-keygen. Which TWO statements accurately describe EC2 key pair behavior and supported formats? (Choose TWO.)",
@@ -1340,7 +1536,10 @@
         "vi": "Trên instance Linux, EC2 đặt public key vào ~/.ssh/authorized_keys ở lần khởi động đầu, còn trên instance Windows, private key RSA dùng để giải mã mật khẩu Administrator."
       }
     ],
-    "answer": ["A", "E"],
+    "answer": [
+      "A",
+      "E"
+    ],
     "option_explanations": {
       "A": {
         "en": "Correct. ImportKeyPair accepts only the public key generated by third-party tools like ssh-keygen, supporting RSA and ED25519 (Linux only) while rejecting DSA.",
@@ -1378,12 +1577,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_2_2_021",
     "task_id": "2.2",
-    "skill_ids": ["2.2.6"],
+    "skill_ids": [
+      "2.2.6"
+    ],
     "difficulty": 1,
     "question": {
       "en": "A healthcare startup stores millions of uploaded documents across multiple Amazon S3 general purpose buckets. The security team needs to automatically inspect object contents to discover unredacted PII and PHI (such as national IDs, credit card numbers, and medical identifiers) and emit findings to Amazon EventBridge to trigger an automated AWS Lambda quarantine workflow. Which AWS service should the developer enable?",
@@ -1412,7 +1619,9 @@
         "vi": "Data protection policy của Amazon CloudWatch Logs."
       }
     ],
-    "answer": ["C"],
+    "answer": [
+      "C"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. Amazon GuardDuty detects anomalous or malicious API activity from logs such as CloudTrail S3 data events; it does not inspect object payloads for PII or PHI.",
@@ -1446,12 +1655,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_2_2_022",
     "task_id": "2.2",
-    "skill_ids": ["2.2.6"],
+    "skill_ids": [
+      "2.2.6"
+    ],
     "difficulty": 2,
     "question": {
       "en": "A Spring Boot microservice running on Amazon ECS accidentally logs customer credit card numbers and Social Security numbers to an Amazon CloudWatch Logs log group. The developer must ensure that engineers querying CloudWatch Logs Insights as well as downstream metric filters and subscription filters see masked values instead of plaintext PII, with the FEWEST application code changes. Only a small compliance team should be allowed to view the unmasked log data. Which solution meets these requirements?",
@@ -1480,7 +1697,9 @@
         "vi": "Gắn AWS managed policy CloudWatchLogsFullAccess cho mọi kỹ sư và từ chối quyền logs:FilterLogEvents trên log group."
       }
     ],
-    "answer": ["A"],
+    "answer": [
+      "A"
+    ],
     "option_explanations": {
       "A": {
         "en": "Correct. A CloudWatch Logs data protection policy masks matching PII at ingestion across all egress points (Logs Insights, metric filters, subscription filters), and only principals with logs:Unmask can view unmasked data.",
@@ -1514,12 +1733,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_2_2_023",
     "task_id": "2.2",
-    "skill_ids": ["2.2.6"],
+    "skill_ids": [
+      "2.2.6"
+    ],
     "difficulty": 3,
     "question": {
       "en": "A developer applies a CloudWatch Logs data protection policy with PII managed data identifiers to an existing application log group. Later, a senior developer runs a CloudWatch Logs Insights query spanning the past 7 days and observes that log events from 3 days ago still show unmasked PII, whereas events logged after the policy was applied are masked. Meanwhile, a junior developer whose IAM role uses the CloudWatchLogsFullAccess managed policy can still unmask even the newest log events. What explains BOTH observations?",
@@ -1548,7 +1775,9 @@
         "vi": "Data protection policy chỉ phát hiện và che dữ liệu nhạy cảm tại thời điểm tiếp nhận log (nên các event đã nhận trước đó vẫn chưa che), và managed policy CloudWatchLogsFullAccess có sẵn quyền logs:Unmask."
       }
     ],
-    "answer": ["D"],
+    "answer": [
+      "D"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. Data protection policies mask at all egress points by default (including Logs Insights), and logs:Unmask is not granted unless included in an IAM policy.",
@@ -1582,12 +1811,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_2_2_024",
     "task_id": "2.2",
-    "skill_ids": ["2.2.6"],
+    "skill_ids": [
+      "2.2.6"
+    ],
     "difficulty": 2,
     "question": {
       "en": "A developer stores sensitive configuration values in AWS Systems Manager Parameter Store as SecureString parameters and in AWS Lambda environment variables, all encrypted with customer managed AWS KMS keys. The security team requires that support engineers with lambda:GetFunctionConfiguration and ssm:GetParameter permissions cannot read plaintext sensitive values, and that a billing microservice IAM role can decrypt only the /billing/prod/api-key parameter even though the same KMS key encrypts other parameters. Which TWO controls meet these requirements? (Choose TWO.)",
@@ -1621,7 +1858,10 @@
         "vi": "Mã hoá /billing/prod/api-key bằng AWS managed key (aws/ssm) rồi sửa key policy của nó để chỉ cho phép role của microservice thanh toán."
       }
     ],
-    "answer": ["B", "C"],
+    "answer": [
+      "B",
+      "C"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. String parameters store values in plaintext, allowing anyone with ssm:GetParameter to read the sensitive values.",
@@ -1663,12 +1903,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_2_2_025",
     "task_id": "2.2",
-    "skill_ids": ["2.2.7"],
+    "skill_ids": [
+      "2.2.7"
+    ],
     "difficulty": 1,
     "question": {
       "en": "A Java Spring Boot service running on Amazon ECS connects to an Amazon RDS for PostgreSQL database. Security compliance mandates that database credentials must never be hard-coded in source code and must rotate automatically every 30 days. Which solution meets these requirements with the LEAST operational overhead?",
@@ -1697,7 +1945,9 @@
         "vi": "Lưu mật khẩu cơ sở dữ liệu trong AWS AppConfig và cấu hình triển khai feature flag 30 ngày để đổi mật khẩu RDS instance."
       }
     ],
-    "answer": ["B"],
+    "answer": [
+      "B"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. AWS Systems Manager Parameter Store does not provide automatic credential rotation.",
@@ -1731,12 +1981,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_2_2_026",
     "task_id": "2.2",
-    "skill_ids": ["2.2.7"],
+    "skill_ids": [
+      "2.2.7"
+    ],
     "difficulty": 2,
     "question": {
       "en": "An AWS Lambda function calls AWS Secrets Manager GetSecretValue during every invocation to retrieve an OAuth client secret. Traffic has surged to thousands of requests per second, increasing both Secrets Manager API costs and invocation latency. How can the developer cache the secret locally in the Lambda execution environment with the FEWEST code changes?",
@@ -1765,7 +2023,9 @@
         "vi": "Cấu hình Secrets Manager tự động ghi đè biến môi trường của hàm Lambda mỗi khi secret được truy cập."
       }
     ],
-    "answer": ["B"],
+    "answer": [
+      "B"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. Storing an OAuth secret as an unencrypted String parameter violates security best practices and still makes remote API calls on every invocation.",
@@ -1795,12 +2055,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_2_2_027",
     "task_id": "2.2",
-    "skill_ids": ["2.2.7"],
+    "skill_ids": [
+      "2.2.7"
+    ],
     "difficulty": 3,
     "question": {
       "en": "A developer configures Lambda-based automatic rotation in AWS Secrets Manager for a high-availability Amazon RDS MySQL database. The application cannot tolerate even a brief window of rejected connections while credentials switch during rotation, and a superuser secret is available to manage database users. Which rotation strategy should the developer choose, and which staging label is assigned to the newly created secret version during createSecret before finishSecret promotes it to AWSCURRENT?",
@@ -1829,7 +2097,9 @@
         "vi": "Chiến lược alternating users; phiên bản mới tạo ban đầu nhận nhãn staging AWSPENDING."
       }
     ],
-    "answer": ["D"],
+    "answer": [
+      "D"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. The single-user strategy carries a small risk of denied database calls during the switch window, and new versions start with AWSPENDING, not AWSPREVIOUS.",
@@ -1863,12 +2133,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_2_2_028",
     "task_id": "2.2",
-    "skill_ids": ["2.2.7"],
+    "skill_ids": [
+      "2.2.7"
+    ],
     "difficulty": 2,
     "question": {
       "en": "A developer is consolidating configuration and secrets for a legacy service that already calls AWS Systems Manager GetParameter with WithDecryption=true and cannot be modified to call the Secrets Manager SDK. The service needs to read both a 6 KB encrypted JSON configuration blob and a database password managed in AWS Secrets Manager. Meanwhile, non-secret static service endpoint URLs must be stored at the lowest possible cost. Which TWO approaches meet these requirements? (Choose TWO.)",
@@ -1902,7 +2180,10 @@
         "vi": "Chuyển mật khẩu cơ sở dữ liệu từ Secrets Manager sang parameter StringList tier Standard của Parameter Store và giữ nguyên cơ chế xoay vòng của Secrets Manager gắn với Parameter Store."
       }
     ],
-    "answer": ["A", "D"],
+    "answer": [
+      "A",
+      "D"
+    ],
     "option_explanations": {
       "A": {
         "en": "Correct. Standard Parameter Store parameters support up to 4 KB, whereas Advanced tier parameters support up to 8 KB and encrypt SecureString values using envelope encryption with the AWS Encryption SDK (requiring kms:GenerateDataKey to write and kms:Decrypt to read).",
@@ -1944,6 +2225,259 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
+  },
+  {
+    "id": "AWS_Q_2_2_029",
+    "task_id": "2.2",
+    "skill_ids": [
+      "2.2.1",
+      "2.2.4"
+    ],
+    "difficulty": 3,
+    "question": {
+      "en": "An application uploads objects to an Amazon S3 bucket configured with default SSE-KMS encryption using a customer-managed AWS KMS key. The Lambda execution role has `s3:PutObject` and `kms:Decrypt` permissions, and the KMS key policy allows the account root, yet every `PutObject` call fails with `AccessDenied`. Which missing KMS permission causes this failure?",
+      "vi": "Một ứng dụng tải object lên S3 bucket có bật mã hóa mặc định SSE-KMS bằng customer-managed KMS key. Execution role của Lambda đã có quyền `s3:PutObject` và `kms:Decrypt`, và KMS key policy đã cho phép account root, nhưng mọi lệnh `PutObject` vẫn lỗi `AccessDenied`. Thiếu quyền KMS nào gây ra lỗi này?"
+    },
+    "select_count": 1,
+    "options": [
+      {
+        "id": "A",
+        "en": "`kms:RotateKeyOnDemand` on the customer-managed KMS key ARN.",
+        "vi": "`kms:RotateKeyOnDemand` trên ARN của customer-managed KMS key."
+      },
+      {
+        "id": "B",
+        "en": "`kms:GenerateDataKey` on the customer-managed KMS key ARN.",
+        "vi": "`kms:GenerateDataKey` trên ARN của customer-managed KMS key."
+      },
+      {
+        "id": "C",
+        "en": "`kms:ScheduleKeyDeletion` on the customer-managed KMS key ARN.",
+        "vi": "`kms:ScheduleKeyDeletion` trên ARN của customer-managed KMS key."
+      },
+      {
+        "id": "D",
+        "en": "`kms:CreateKey` on `Resource: \"*\"`.",
+        "vi": "`kms:CreateKey` trên `Resource: \"*\"`."
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "option_explanations": {
+      "A": {
+        "en": "Incorrect. `kms:RotateKeyOnDemand` triggers key rotation, not data key generation for uploads.",
+        "vi": "Sai. `kms:RotateKeyOnDemand` kích hoạt xoay khóa, không sinh data key cho lệnh upload."
+      },
+      "B": {
+        "en": "Correct. Uploading an object to an SSE-KMS encrypted S3 bucket requires `kms:GenerateDataKey` so S3 can request a data key to encrypt the object via envelope encryption (multipart uploads also require `kms:Decrypt`).",
+        "vi": "Đúng. Tải object lên S3 bucket mã hóa SSE-KMS cần `kms:GenerateDataKey` để S3 yêu cầu data key mã hóa object theo envelope encryption (multipart upload cần thêm `kms:Decrypt`)."
+      },
+      "C": {
+        "en": "Incorrect. `kms:ScheduleKeyDeletion` schedules key deletion and has nothing to do with object encryption.",
+        "vi": "Sai. `kms:ScheduleKeyDeletion` dùng để lên lịch xóa khóa, không liên quan mã hóa object."
+      },
+      "D": {
+        "en": "Incorrect. `kms:CreateKey` creates a new KMS key and is not needed to encrypt S3 objects with an existing key.",
+        "vi": "Sai. `kms:CreateKey` dùng để tạo KMS key mới, không cần khi mã hóa object S3 bằng key sẵn có."
+      }
+    },
+    "explanation": {
+      "en": "When writing objects to an S3 bucket encrypted with a customer-managed KMS key (SSE-KMS), the caller needs `kms:GenerateDataKey` (and `kms:Decrypt` for multipart uploads and reading objects).",
+      "vi": "Khi ghi object lên S3 bucket mã hóa bằng customer-managed KMS key (SSE-KMS), caller cần quyền `kms:GenerateDataKey` (và `kms:Decrypt` cho multipart upload cũng như khi đọc object)."
+    },
+    "references": [
+      {
+        "title": "Protecting data with server-side encryption with AWS KMS keys (SSE-KMS)",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingKMSEncryption.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [
+      {
+        "date": "2026-12-08",
+        "by": "author",
+        "note": "Phase 3 KMS GenerateDataKey S3"
+      }
+    ]
+  },
+  {
+    "id": "AWS_Q_2_2_030",
+    "task_id": "2.2",
+    "skill_ids": [
+      "2.2.1"
+    ],
+    "difficulty": 3,
+    "question": {
+      "en": "A security audit requires an Amazon S3 bucket (`finance-records`) to reject any request sent over unencrypted HTTP (non-TLS). Which S3 bucket policy statement enforces encryption in transit?",
+      "vi": "Một đợt kiểm toán bảo mật yêu cầu S3 bucket (`finance-records`) phải từ chối mọi request gửi qua HTTP không mã hóa (không dùng TLS). Statement nào trong S3 bucket policy áp đặt mã hóa khi truyền (encryption in transit)?"
+    },
+    "select_count": 1,
+    "options": [
+      {
+        "id": "A",
+        "en": "Enable S3 Default Encryption with SSE-S3 on the bucket properties.",
+        "vi": "Bật S3 Default Encryption với SSE-S3 trong thuộc tính của bucket."
+      },
+      {
+        "id": "B",
+        "en": "```json\n{\n  \"Effect\": \"Deny\",\n  \"Principal\": \"*\",\n  \"Action\": \"s3:PutObject\",\n  \"Resource\": \"arn:aws:s3:::finance-records/*\",\n  \"Condition\": {\"StringNotEquals\": {\"s3:x-amz-server-side-encryption\": \"aws:kms\"}}\n}\n```",
+        "vi": "```json\n{\n  \"Effect\": \"Deny\",\n  \"Principal\": \"*\",\n  \"Action\": \"s3:PutObject\",\n  \"Resource\": \"arn:aws:s3:::finance-records/*\",\n  \"Condition\": {\"StringNotEquals\": {\"s3:x-amz-server-side-encryption\": \"aws:kms\"}}\n}\n```"
+      },
+      {
+        "id": "C",
+        "en": "```json\n{\n  \"Effect\": \"Deny\",\n  \"Principal\": \"*\",\n  \"Action\": \"s3:*\",\n  \"Resource\": [\"arn:aws:s3:::finance-records\", \"arn:aws:s3:::finance-records/*\"],\n  \"Condition\": {\"Bool\": {\"aws:SecureTransport\": \"false\"}}\n}\n```",
+        "vi": "```json\n{\n  \"Effect\": \"Deny\",\n  \"Principal\": \"*\",\n  \"Action\": \"s3:*\",\n  \"Resource\": [\"arn:aws:s3:::finance-records\", \"arn:aws:s3:::finance-records/*\"],\n  \"Condition\": {\"Bool\": {\"aws:SecureTransport\": \"false\"}}\n}\n```"
+      },
+      {
+        "id": "D",
+        "en": "```json\n{\n  \"Effect\": \"Allow\",\n  \"Principal\": \"*\",\n  \"Action\": \"s3:*\",\n  \"Resource\": \"arn:aws:s3:::finance-records/*\",\n  \"Condition\": {\"Bool\": {\"aws:SecureTransport\": \"true\"}}\n}\n```",
+        "vi": "```json\n{\n  \"Effect\": \"Allow\",\n  \"Principal\": \"*\",\n  \"Action\": \"s3:*\",\n  \"Resource\": \"arn:aws:s3:::finance-records/*\",\n  \"Condition\": {\"Bool\": {\"aws:SecureTransport\": \"true\"}}\n}\n```"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "option_explanations": {
+      "A": {
+        "en": "Incorrect. S3 Default Encryption only encrypts objects at rest, not in transit.",
+        "vi": "Sai. S3 Default Encryption chỉ mã hóa dữ liệu khi lưu trữ, không ép TLS khi truyền."
+      },
+      "B": {
+        "en": "Incorrect. `s3:x-amz-server-side-encryption` enforces encryption at rest (SSE-KMS), not encryption in transit (TLS).",
+        "vi": "Sai. `s3:x-amz-server-side-encryption` ép mã hóa khi lưu trữ (SSE-KMS), không ép mã hóa khi truyền (TLS)."
+      },
+      "C": {
+        "en": "Correct. Explicitly denying `s3:*` on both the bucket and objects when `aws:SecureTransport` is `false` blocks all non-HTTPS traffic.",
+        "vi": "Đúng. Từ chối tường minh `s3:*` trên cả bucket và object khi `aws:SecureTransport` là `false` sẽ chặn toàn bộ lưu lượng không dùng HTTPS."
+      },
+      "D": {
+        "en": "Incorrect. `Allow` with `Principal: \"*\"` opens the bucket publicly to everyone over HTTPS and does not deny HTTP calls permitted by IAM policies.",
+        "vi": "Sai. `Allow` với `Principal: \"*\"` sẽ mở công khai bucket cho tất cả mọi người qua HTTPS và không chặn lời gọi HTTP nếu IAM policy đã cho phép."
+      }
+    },
+    "explanation": {
+      "en": "Enforce TLS (encryption in transit) on Amazon S3 with an explicit `Deny` bucket policy conditioned on `\"Bool\": {\"aws:SecureTransport\": \"false\"}` covering both the bucket and `/*` object ARNs.",
+      "vi": "Ép dùng TLS (mã hóa khi truyền) trên S3 bằng bucket policy `Deny` tường minh với điều kiện `\"Bool\": {\"aws:SecureTransport\": \"false\"}` áp trên cả ARN bucket và `/*`."
+    },
+    "references": [
+      {
+        "title": "Enforcing encryption in transit with Amazon S3 bucket policies",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/security-best-practices.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [
+      {
+        "date": "2026-12-08",
+        "by": "author",
+        "note": "Phase 3 S3 SecureTransport JSON"
+      }
+    ]
+  },
+  {
+    "id": "AWS_Q_2_2_031",
+    "task_id": "2.2",
+    "skill_ids": [
+      "2.2.7"
+    ],
+    "difficulty": 2,
+    "question": {
+      "en": "A developer must store database credentials, API keys, and non-sensitive feature flags for a Spring Boot application on AWS. Which THREE statements correctly compare AWS Secrets Manager and AWS Systems Manager Parameter Store? (Choose THREE.)",
+      "vi": "Một lập trình viên cần lưu thông tin đăng nhập database, API key và các feature flag không nhạy cảm cho ứng dụng Spring Boot trên AWS. BA phát biểu nào so sánh chính xác AWS Secrets Manager và AWS Systems Manager Parameter Store? (Chọn BA.)"
+    },
+    "select_count": 3,
+    "options": [
+      {
+        "id": "A",
+        "en": "SSM Parameter Store Standard tier stores up to 10,000 parameters (including KMS-encrypted `SecureString` values up to 4 KB) at no additional charge.",
+        "vi": "SSM Parameter Store gói Standard lưu tới 10.000 tham số (gồm `SecureString` mã hóa KMS tối đa 4 KB) mà không tính phí thêm."
+      },
+      {
+        "id": "B",
+        "en": "AWS Secrets Manager is free of charge for unlimited secrets and API calls.",
+        "vi": "AWS Secrets Manager miễn phí cho số lượng secret và lời gọi API không giới hạn."
+      },
+      {
+        "id": "C",
+        "en": "SSM Parameter Store has built-in native RDS password rotation without writing any custom rotation Lambda.",
+        "vi": "SSM Parameter Store có sẵn tính năng tự động xoay mật khẩu RDS mà không cần viết hàm Lambda xoay vòng."
+      },
+      {
+        "id": "D",
+        "en": "Application code should cache fetched secrets/parameters in memory (or use the AWS Parameters and Secrets Lambda Extension) rather than calling the API on every single request.",
+        "vi": "Mã ứng dụng nên cache secret/parameter trong bộ nhớ (hoặc dùng AWS Parameters and Secrets Lambda Extension) thay vì gọi API ở mỗi request."
+      },
+      {
+        "id": "E",
+        "en": "SSM Parameter Store cannot encrypt parameter values with AWS KMS.",
+        "vi": "SSM Parameter Store không thể mã hóa giá trị tham số bằng AWS KMS."
+      },
+      {
+        "id": "F",
+        "en": "AWS Secrets Manager provides built-in automatic secret rotation (including native integration with Amazon RDS and Aurora).",
+        "vi": "AWS Secrets Manager hỗ trợ xoay vòng bí mật tự động tích hợp sẵn (bao gồm tích hợp gốc với Amazon RDS và Aurora)."
+      }
+    ],
+    "answer": [
+      "A",
+      "D",
+      "F"
+    ],
+    "option_explanations": {
+      "A": {
+        "en": "Correct. Standard parameters in SSM Parameter Store (up to 10,000 parameters, 4 KB each, including KMS `SecureString`) have no additional storage charge.",
+        "vi": "Đúng. Gói Standard của SSM Parameter Store (tới 10.000 tham số, mỗi tham số 4 KB, gồm `SecureString` KMS) không mất thêm phí lưu trữ."
+      },
+      "B": {
+        "en": "Incorrect. Secrets Manager charges per secret per month plus per 10,000 API calls.",
+        "vi": "Sai. Secrets Manager tính phí theo từng secret mỗi tháng và theo mỗi 10.000 lượt gọi API."
+      },
+      "C": {
+        "en": "Incorrect. Parameter Store does not have native RDS secret rotation; you would have to build custom automation.",
+        "vi": "Sai. Parameter Store không có xoay mật khẩu RDS gốc; phải tự xây dựng quy trình tự động hóa."
+      },
+      "D": {
+        "en": "Correct. Caching reduces latency, API cost, and avoids throttling limits.",
+        "vi": "Đúng. Caching giúp giảm độ trễ, giảm chi phí gọi API và tránh bị throttle."
+      },
+      "E": {
+        "en": "Incorrect. Parameter Store supports KMS encryption via the `SecureString` parameter type.",
+        "vi": "Sai. Parameter Store hỗ trợ mã hóa KMS qua kiểu tham số `SecureString`."
+      },
+      "F": {
+        "en": "Correct. Native automatic rotation (especially for RDS, Aurora, DocumentDB, Redshift) is a core differentiator of Secrets Manager.",
+        "vi": "Đúng. Tự động xoay vòng tích hợp sẵn (đặc biệt cho RDS/Aurora) là điểm khác biệt cốt lõi của Secrets Manager."
+      }
+    },
+    "explanation": {
+      "en": "Choose Secrets Manager when you need built-in automatic rotation (e.g., RDS credentials); choose SSM Parameter Store (`SecureString` / `String`) for cost-effective hierarchical configuration and secrets without native rotation. Always cache values.",
+      "vi": "Chọn Secrets Manager khi cần tự động xoay vòng (như mật khẩu RDS); chọn SSM Parameter Store (`SecureString` / `String`) cho cấu hình phân cấp tiết kiệm chi phí. Luôn cache giá trị khi đọc."
+    },
+    "references": [
+      {
+        "title": "AWS Secrets Manager User Guide",
+        "url": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html"
+      },
+      {
+        "title": "AWS Systems Manager Parameter Store",
+        "url": "https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-parameter-store.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [
+      {
+        "date": "2026-12-08",
+        "by": "author",
+        "note": "Phase 3 Choose THREE Secrets vs Parameter Store"
+      }
+    ]
   }
 ]

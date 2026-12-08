@@ -2,7 +2,9 @@
   {
     "id": "AWS_Q_1_3_001",
     "task_id": "1.3",
-    "skill_ids": ["1.3.1"],
+    "skill_ids": [
+      "1.3.1"
+    ],
     "difficulty": 2,
     "question": {
       "en": "An e-commerce application stores temporary shopping cart items in Amazon DynamoDB. Expired items must be deleted automatically after 24 hours without consuming Write Capacity Units (WCUs), and only the expired items must be archived to Amazon S3 for analytics. Which solution meets these requirements with the LEAST operational overhead?",
@@ -31,7 +33,9 @@
         "vi": "Cấu hình rule hết hạn của Amazon S3 Lifecycle trên bucket sao lưu DynamoDB để xoá các giỏ hàng hết hạn."
       }
     ],
-    "answer": ["B"],
+    "answer": [
+      "B"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. Running a scheduled Scan consumes Read Capacity Units (RCUs), and calling DeleteItem consumes WCUs.",
@@ -76,7 +80,9 @@
   {
     "id": "AWS_Q_1_3_002",
     "task_id": "1.3",
-    "skill_ids": ["1.3.1"],
+    "skill_ids": [
+      "1.3.1"
+    ],
     "difficulty": 2,
     "question": {
       "en": "A developer enabled Amazon DynamoDB Time to Live (TTL) on an epoch_expiry attribute so promotional vouchers expire at midnight UTC. However, testers notice that GetItem and Query calls at 12:30 AM UTC still return expired vouchers. The application must enforce immediate expiration while keeping background cleanup WCU-free. What should the developer do?",
@@ -105,7 +111,9 @@
         "vi": "Tắt DynamoDB TTL và cấu hình chính sách hết hạn Amazon S3 Lifecycle cho bảng DynamoDB."
       }
     ],
-    "answer": ["C"],
+    "answer": [
+      "C"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. DynamoDB TTL expects Unix epoch time in seconds; storing milliseconds creates timestamps thousands of years in the future.",
@@ -146,7 +154,9 @@
   {
     "id": "AWS_Q_1_3_003",
     "task_id": "1.3",
-    "skill_ids": ["1.3.1"],
+    "skill_ids": [
+      "1.3.1"
+    ],
     "difficulty": 2,
     "question": {
       "en": "A media platform stores millions of user-uploaded files ranging from 50 KB to 50 MB in Amazon S3. Access patterns are unpredictable: some older files suddenly go viral and are read heavily months after upload, while most files are rarely accessed. The team wants to optimize storage costs with NO retrieval fees and the LEAST operational overhead. Which S3 storage class should the developer use?",
@@ -175,7 +185,9 @@
         "vi": "Dùng storage class S3 Intelligent-Tiering mà không cần tự viết rule chuyển tầng."
       }
     ],
-    "answer": ["D"],
+    "answer": [
+      "D"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. S3 Standard-IA charges per-GB retrieval fees when older files suddenly become popular, and objects under 128 KB are not transitioned by default.",
@@ -216,7 +228,9 @@
   {
     "id": "AWS_Q_1_3_004",
     "task_id": "1.3",
-    "skill_ids": ["1.3.1"],
+    "skill_ids": [
+      "1.3.1"
+    ],
     "difficulty": 3,
     "question": {
       "en": "An application stores nightly customer report exports in a versioning-enabled Amazon S3 bucket. Although an S3 Lifecycle rule expires current object versions after 90 days, total storage bills keep growing because old versions accumulate and large failed uploads leave orphaned parts. Which S3 Lifecycle actions should the developer add to eliminate this unneeded storage cost?",
@@ -245,7 +259,9 @@
         "vi": "Chuyển các object hiện tại sang S3 Intelligent-Tiering và gỡ bỏ hành động Expiration hiện có."
       }
     ],
-    "answer": ["A"],
+    "answer": [
+      "A"
+    ],
     "option_explanations": {
       "A": {
         "en": "Correct. In a versioned bucket, Expiration only inserts a delete marker; NoncurrentVersionExpiration permanently deletes older versions, ExpiredObjectDeleteMarker cleans up orphaned delete markers, and AbortIncompleteMultipartUpload deletes abandoned multipart upload parts.",
@@ -290,7 +306,9 @@
   {
     "id": "AWS_Q_1_3_005",
     "task_id": "1.3",
-    "skill_ids": ["1.3.1"],
+    "skill_ids": [
+      "1.3.1"
+    ],
     "difficulty": 1,
     "question": {
       "en": "A financial application writes regulatory audit logs to Amazon S3 that must follow strict write-once-read-many (WORM) retention for 7 years. Company compliance rules specify that no user—including IAM administrators and the AWS account root user—may delete or overwrite any log object before the 7-year retention period expires. Which S3 configuration meets this requirement?",
@@ -319,7 +337,9 @@
         "vi": "Bật S3 Versioning và cấu hình S3 Lifecycle chuyển sang S3 Glacier Deep Archive sau 1 ngày."
       }
     ],
-    "answer": ["C"],
+    "answer": [
+      "C"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. The AWS account root user or privileged administrators can modify or remove the bucket policy and delete objects.",
@@ -360,7 +380,9 @@
   {
     "id": "AWS_Q_1_3_006",
     "task_id": "1.3",
-    "skill_ids": ["1.3.1"],
+    "skill_ids": [
+      "1.3.1"
+    ],
     "difficulty": 2,
     "question": {
       "en": "A developer is auditing data retention across an event-driven application using Amazon CloudWatch Logs, Amazon Kinesis Data Streams, and Amazon SQS. Requirements specify retaining CloudWatch log events for 1 year, allowing consumers to replay Kinesis records up to 7 days after ingestion, and keeping unprocessed SQS messages for 10 days. Which TWO configurations satisfy these requirements? (Choose TWO.)",
@@ -394,7 +416,10 @@
         "vi": "Cấu hình VisibilityTimeout trên Kinesis Data Stream thành 168 giờ (7 ngày)."
       }
     ],
-    "answer": ["A", "D"],
+    "answer": [
+      "A",
+      "D"
+    ],
     "option_explanations": {
       "A": {
         "en": "Correct. CloudWatch Logs supports a 365-day retention setting (up to 10 years), and SQS supports MessageRetentionPeriod from 60 seconds up to 1,209,600 seconds (14 days).",
@@ -447,7 +472,9 @@
   {
     "id": "AWS_Q_1_3_007",
     "task_id": "1.3",
-    "skill_ids": ["1.3.2"],
+    "skill_ids": [
+      "1.3.2"
+    ],
     "difficulty": 2,
     "question": {
       "en": "A developer runs a serverless API using AWS Lambda functions connected to an Amazon Aurora MySQL cluster. During flash sales, Lambda concurrency spikes rapidly and causes 'Too many connections' errors on the database. Which solution resolves the connection exhaustion with the FEWEST application code changes?",
@@ -476,7 +503,9 @@
         "vi": "Thay Aurora MySQL bằng Amazon ElastiCache for Memcached làm cơ sở dữ liệu giao dịch bền vững."
       }
     ],
-    "answer": ["A"],
+    "answer": [
+      "A"
+    ],
     "option_explanations": {
       "A": {
         "en": "Correct. Amazon RDS Proxy pools and shares database connections from bursty Lambda invocations, preventing connection exhaustion and requiring only a connection endpoint update.",
@@ -517,7 +546,9 @@
   {
     "id": "AWS_Q_1_3_008",
     "task_id": "1.3",
-    "skill_ids": ["1.3.2"],
+    "skill_ids": [
+      "1.3.2"
+    ],
     "difficulty": 2,
     "question": {
       "en": "An order management service uses Amazon RDS for PostgreSQL in a Multi-AZ deployment. Internal analytics dashboards run heavy multi-table SQL reporting queries during business hours, degrading checkout response times on the primary DB instance. Which action offloads the reporting queries with the LEAST operational overhead?",
@@ -546,7 +577,9 @@
         "vi": "Chuyển các truy vấn dashboard sang Amazon ElastiCache for Redis OSS mà không cần cơ sở dữ liệu quan hệ."
       }
     ],
-    "answer": ["B"],
+    "answer": [
+      "B"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. The Multi-AZ standby instance exists solely for synchronous failover and cannot be queried directly.",
@@ -591,7 +624,9 @@
   {
     "id": "AWS_Q_1_3_009",
     "task_id": "1.3",
-    "skill_ids": ["1.3.2"],
+    "skill_ids": [
+      "1.3.2"
+    ],
     "difficulty": 2,
     "question": {
       "en": "A customer support application stores ticket metadata in Amazon DynamoDB and needs to attach diagnostic bundles ranging from 2 MB to 25 MB to each ticket. Attempting to include the binary diagnostic bundle directly in the PutItem payload fails with a ValidationException. Which design change resolves this issue while keeping ticket metadata fast to query?",
@@ -620,7 +655,9 @@
         "vi": "Tải gói chẩn đoán lên Amazon S3 rồi lưu S3 object key hoặc URI cùng metadata cần tìm kiếm trong item DynamoDB."
       }
     ],
-    "answer": ["D"],
+    "answer": [
+      "D"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. The 400 KB maximum item size in DynamoDB applies regardless of whether On-Demand or Provisioned capacity mode is used.",
@@ -665,7 +702,9 @@
   {
     "id": "AWS_Q_1_3_010",
     "task_id": "1.3",
-    "skill_ids": ["1.3.2"],
+    "skill_ids": [
+      "1.3.2"
+    ],
     "difficulty": 1,
     "question": {
       "en": "A developer is launching a new trivia microservice that experiences near-zero traffic overnight but suffers sudden, unpredictable 100x spikes during live television broadcasts. All database operations are simple key-value lookups and updates by UserId requiring single-digit millisecond latency with NO capacity planning. Which AWS data store configuration is BEST suited for this workload?",
@@ -694,7 +733,9 @@
         "vi": "Amazon S3 Standard truy cập qua các lệnh gọi HTTP REST."
       }
     ],
-    "answer": ["C"],
+    "answer": [
+      "C"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. Amazon RDS requires provisioning fixed compute instances and does not scale instantly to zero-to-100x bursts without capacity planning.",
@@ -739,7 +780,9 @@
   {
     "id": "AWS_Q_1_3_011",
     "task_id": "1.3",
-    "skill_ids": ["1.3.2"],
+    "skill_ids": [
+      "1.3.2"
+    ],
     "difficulty": 1,
     "question": {
       "en": "A banking team is developing an internal accounting system with normalized tables for customers, invoices, line items, and tax rules. The application relies on foreign-key constraints, strict multi-table ACID transactions, and ad-hoc SQL joins across all four tables. Which AWS data store should the team choose?",
@@ -768,7 +811,9 @@
         "vi": "Amazon S3 bật S3 Versioning."
       }
     ],
-    "answer": ["A"],
+    "answer": [
+      "A"
+    ],
     "option_explanations": {
       "A": {
         "en": "Correct. Amazon RDS and Amazon Aurora are managed relational databases designed for normalized schemas, foreign keys, ad-hoc multi-table SQL joins, and strict ACID transactions.",
@@ -809,7 +854,9 @@
   {
     "id": "AWS_Q_1_3_012",
     "task_id": "1.3",
-    "skill_ids": ["1.3.2"],
+    "skill_ids": [
+      "1.3.2"
+    ],
     "difficulty": 2,
     "question": {
       "en": "A video platform needs to upload user videos up to 20 GB to Amazon S3 and track searchable video metadata (title, creator, upload date) in Amazon DynamoDB. Single-request S3 PutObject calls fail for files larger than 5 GB. Which TWO actions should the developer implement? (Choose TWO.)",
@@ -843,7 +890,10 @@
         "vi": "Lưu object video đã tải lên trong Amazon S3 và chỉ lưu URI bucket/key của S3 cùng metadata tìm kiếm được vào DynamoDB."
       }
     ],
-    "answer": ["B", "E"],
+    "answer": [
+      "B",
+      "E"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. The 5 GB maximum size for a single S3 PUT operation is a hard service limit that cannot be increased.",
@@ -892,7 +942,9 @@
   {
     "id": "AWS_Q_1_3_013",
     "task_id": "1.3",
-    "skill_ids": ["1.3.2"],
+    "skill_ids": [
+      "1.3.2"
+    ],
     "difficulty": 3,
     "question": {
       "en": "A multiplayer game backend has two distinct data access patterns: (1) durable player profile records retrieved by PlayerId with consistent single-digit millisecond latency, and (2) ephemeral real-time API rate-limiting counters and pub/sub match notifications requiring sub-millisecond in-memory latency. Which TWO data stores match these access patterns? (Choose TWO.)",
@@ -926,7 +978,10 @@
         "vi": "Dùng Amazon ElastiCache for Memcached làm cơ sở dữ liệu chính bền vững cho hồ sơ người chơi và thông báo pub/sub."
       }
     ],
-    "answer": ["C", "D"],
+    "answer": [
+      "C",
+      "D"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. Amazon S3 does not provide sub-millisecond in-memory counters or pub/sub messaging.",
@@ -979,7 +1034,9 @@
   {
     "id": "AWS_Q_1_3_014",
     "task_id": "1.3",
-    "skill_ids": ["1.3.3"],
+    "skill_ids": [
+      "1.3.3"
+    ],
     "difficulty": 2,
     "question": {
       "en": "A product catalog service runs inside a VPC and reads heavily from Amazon DynamoDB using eventually consistent GetItem and Query calls. To handle upcoming holiday traffic, the team must reduce DynamoDB read latency to microseconds with the FEWEST application code changes. Which caching solution should the developer implement?",
@@ -1008,7 +1065,9 @@
         "vi": "Cấu hình Amazon RDS Proxy trước bảng DynamoDB để cache các item nóng trong bộ nhớ."
       }
     ],
-    "answer": ["C"],
+    "answer": [
+      "C"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. ElastiCache is a side-cache requiring explicit cache-aside code changes across read and write paths.",
@@ -1053,7 +1112,9 @@
   {
     "id": "AWS_Q_1_3_015",
     "task_id": "1.3",
-    "skill_ids": ["1.3.3"],
+    "skill_ids": [
+      "1.3.3"
+    ],
     "difficulty": 3,
     "question": {
       "en": "After integrating Amazon DynamoDB Accelerator (DAX), a developer observes two behaviors in production: (1) fraud-check reads passing ConsistentRead=true still show millisecond DynamoDB latencies rather than microsecond cache latencies, and (2) after an item is updated via DAX, a repeated Query with identical parameters returns old results until the Query Cache TTL expires. What explains BOTH observations?",
@@ -1082,7 +1143,9 @@
         "vi": "DAX chỉ cache các lệnh đọc strongly consistent trên Global Secondary Index và không hỗ trợ cache Query trên bảng chính."
       }
     ],
-    "answer": ["B"],
+    "answer": [
+      "B"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. DAX is a write-through cache that updates the Item Cache on writes and caches Query results in its Query Cache.",
@@ -1127,7 +1190,9 @@
   {
     "id": "AWS_Q_1_3_016",
     "task_id": "1.3",
-    "skill_ids": ["1.3.3"],
+    "skill_ids": [
+      "1.3.3"
+    ],
     "difficulty": 2,
     "question": {
       "en": "A developer is optimizing an application backed by Amazon Aurora PostgreSQL. In addition to caching hot database query results, the cache must store real-time player leaderboards using sorted sets, support geospatial indexes, and provide Multi-AZ replication with automatic failover and snapshots. Which caching service and engine should the developer choose?",
@@ -1156,7 +1221,9 @@
         "vi": "Amazon ElastiCache for Valkey hoặc Redis OSS."
       }
     ],
-    "answer": ["D"],
+    "answer": [
+      "D"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. DAX works exclusively with Amazon DynamoDB, not Aurora PostgreSQL, and does not provide sorted sets or geospatial structures.",
@@ -1201,7 +1268,9 @@
   {
     "id": "AWS_Q_1_3_017",
     "task_id": "1.3",
-    "skill_ids": ["1.3.3"],
+    "skill_ids": [
+      "1.3.3"
+    ],
     "difficulty": 2,
     "question": {
       "en": "A developer uses Amazon ElastiCache with a Lazy Loading (cache-aside) pattern in front of Amazon RDS to cache infrequently changing product descriptions. Because product updates only go to RDS and no expiration is set on cache keys, users keep seeing stale descriptions for days until cache memory fills up and evicts keys. How should the developer bound staleness while keeping memory usage efficient and avoiding write-path latency?",
@@ -1230,7 +1299,9 @@
         "vi": "Thay ElastiCache bằng Amazon DynamoDB Accelerator (DAX) đặt trước Amazon RDS."
       }
     ],
-    "answer": ["A"],
+    "answer": [
+      "A"
+    ],
     "option_explanations": {
       "A": {
         "en": "Correct. Adding a TTL to Lazy Loading ensures cached items expire after a bounded window without slowing down RDS writes or filling cache memory with unread items.",
@@ -1271,7 +1342,9 @@
   {
     "id": "AWS_Q_1_3_018",
     "task_id": "1.3",
-    "skill_ids": ["1.3.3"],
+    "skill_ids": [
+      "1.3.3"
+    ],
     "difficulty": 2,
     "question": {
       "en": "A developer builds a global storefront backed by an Amazon API Gateway REST API (with GET /catalog and POST /orders endpoints) and an Amazon S3 bucket storing static product images. The developer must cache GET /catalog responses (under 500 KB) for 5 minutes to cut Lambda invocations, never cache POST /orders, and cache static S3 images close to global users with the LEAST operational overhead. Which TWO caching solutions should the developer configure? (Choose TWO.)",
@@ -1305,7 +1378,10 @@
         "vi": "Bật ghi đè cache ở mức phương thức cho POST /orders trong API Gateway với TTL 3.600 giây."
       }
     ],
-    "answer": ["B", "D"],
+    "answer": [
+      "B",
+      "D"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. DAX only caches Amazon DynamoDB requests and cannot cache Amazon S3 objects.",
@@ -1354,7 +1430,9 @@
   {
     "id": "AWS_Q_1_3_019",
     "task_id": "1.3",
-    "skill_ids": ["1.3.3"],
+    "skill_ids": [
+      "1.3.3"
+    ],
     "difficulty": 2,
     "question": {
       "en": "An enterprise uses two different backend databases across two microservices: (1) an Amazon DynamoDB service that needs in-memory sorted sets and cross-item aggregations that DAX cannot compute, and (2) an Amazon RDS reporting service that needs simple key-value object caching with multi-threaded scaling across large multi-core cache nodes, where persistence and replication are not required. Which TWO caching solutions best match these requirements? (Choose TWO.)",
@@ -1388,7 +1466,10 @@
         "vi": "Dùng Amazon API Gateway stage caching để thay thế cả hai tầng cache bộ nhớ."
       }
     ],
-    "answer": ["A", "C"],
+    "answer": [
+      "A",
+      "C"
+    ],
     "option_explanations": {
       "A": {
         "en": "Correct. Because DAX only caches DynamoDB item/query results without custom data structures, ElastiCache for Valkey or Redis OSS is used alongside DynamoDB when sorted sets or aggregations are required.",
@@ -1437,7 +1518,9 @@
   {
     "id": "AWS_Q_1_3_020",
     "task_id": "1.3",
-    "skill_ids": ["1.3.4"],
+    "skill_ids": [
+      "1.3.4"
+    ],
     "difficulty": 2,
     "question": {
       "en": "An IoT ingestion pipeline writes millions of sensor events per hour into Amazon DynamoDB using SensorModel (which has only 5 distinct values) as the partition key and EventTimestamp as the sort key. Even though total provisioned WCUs appear adequate, write requests frequently fail with ProvisionedThroughputExceededException. How should the developer resolve this hot-partition bottleneck?",
@@ -1466,7 +1549,9 @@
         "vi": "Dùng một partition key có độ phân biệt cao (high-cardinality) như DeviceId, hoặc áp dụng write sharding bằng cách gắn hậu tố ngẫu nhiên hay tính toán (như _0 đến _9) vào partition key."
       }
     ],
-    "answer": ["D"],
+    "answer": [
+      "D"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. ConsistentRead is a parameter for read operations, not PutItem writes, and does not distribute partition keys.",
@@ -1511,7 +1596,9 @@
   {
     "id": "AWS_Q_1_3_021",
     "task_id": "1.3",
-    "skill_ids": ["1.3.4"],
+    "skill_ids": [
+      "1.3.4"
+    ],
     "difficulty": 1,
     "question": {
       "en": "An existing production Amazon DynamoDB table named Orders uses OrderId as its partition key and has been in service for months. A new feature requires querying orders by CustomerEmail sorted by OrderDate with low latency. Which change supports this new access pattern without recreating the table?",
@@ -1540,7 +1627,9 @@
         "vi": "Chạy Scan kèm FilterExpression trên CustomerEmail mỗi khi tải trang khách hàng."
       }
     ],
-    "answer": ["B"],
+    "answer": [
+      "B"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. LSIs can only be created at table creation time and must use the same partition key (OrderId) as the base table.",
@@ -1585,7 +1674,9 @@
   {
     "id": "AWS_Q_1_3_022",
     "task_id": "1.3",
-    "skill_ids": ["1.3.4"],
+    "skill_ids": [
+      "1.3.4"
+    ],
     "difficulty": 3,
     "question": {
       "en": "A developer adds a Global Secondary Index (GSI) with ALL attribute projection to a provisioned DynamoDB table that handles heavy write traffic. Soon after deployment, PutItem and UpdateItem calls to the base table begin throttling even though CloudWatch shows the base table still has plenty of unused WCUs. What is the root cause and how should the developer fix it?",
@@ -1614,7 +1705,9 @@
         "vi": "Các lệnh Query trên bảng chính đang dùng FilterExpression mà thiếu ProjectionExpression; thêm ProjectionExpression vào mọi Query."
       }
     ],
-    "answer": ["C"],
+    "answer": [
+      "C"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. The 10 GB item collection limit applies to Local Secondary Indexes (LSIs), not GSIs.",
@@ -1655,7 +1748,9 @@
   {
     "id": "AWS_Q_1_3_023",
     "task_id": "1.3",
-    "skill_ids": ["1.3.4"],
+    "skill_ids": [
+      "1.3.4"
+    ],
     "difficulty": 2,
     "question": {
       "en": "A developer calls DynamoDB Query with KeyConditionExpression for CustomerId = :cid and a FilterExpression for Status = 'SHIPPED'. Several responses return zero items alongside a non-null LastEvaluatedKey, even though shipped orders exist for that customer. Why does this happen and how should the developer fix it?",
@@ -1684,7 +1779,9 @@
         "vi": "Chế độ đọc eventually consistent âm thầm bỏ qua trang trống; bật ConsistentRead=true trên yêu cầu Query."
       }
     ],
-    "answer": ["A"],
+    "answer": [
+      "A"
+    ],
     "option_explanations": {
       "A": {
         "en": "Correct. A single Query reads at most 1 MB of data before FilterExpression runs; if none of the items in that 1 MB page match the filter, Items is empty while LastEvaluatedKey indicates more data remains to paginate with ExclusiveStartKey.",
@@ -1729,7 +1826,9 @@
   {
     "id": "AWS_Q_1_3_024",
     "task_id": "1.3",
-    "skill_ids": ["1.3.4"],
+    "skill_ids": [
+      "1.3.4"
+    ],
     "difficulty": 3,
     "question": {
       "en": "A developer is creating a new DynamoDB table for an accounting ledger with AccountId as the partition key and TransactionId as the sort key. Each AccountId holds at most 2 GB of data. The application must also query transactions for a specific AccountId sorted by PostingDate using strongly consistent reads (ConsistentRead=true) with minimal RCU consumption. Which index design meets these requirements?",
@@ -1758,7 +1857,9 @@
         "vi": "Định nghĩa Local Secondary Index (LSI) ngay lúc tạo bảng với AccountId làm partition key và PostingDate làm sort key, rồi Query LSI với ConsistentRead=true."
       }
     ],
-    "answer": ["D"],
+    "answer": [
+      "D"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. Global Secondary Indexes only support eventually consistent reads and reject ConsistentRead=true requests.",
@@ -1803,7 +1904,9 @@
   {
     "id": "AWS_Q_1_3_025",
     "task_id": "1.3",
-    "skill_ids": ["1.3.4"],
+    "skill_ids": [
+      "1.3.4"
+    ],
     "difficulty": 2,
     "question": {
       "en": "A reporting API reads 3 KB items from Amazon DynamoDB and currently consumes far more Read Capacity Units (RCUs) than expected. The code executes a Scan with a FilterExpression and ProjectionExpression while setting ConsistentRead=true, even though the dashboard can tolerate slight replication delay after writes. Which TWO changes will reduce RCU consumption? (Choose TWO.)",
@@ -1837,7 +1940,10 @@
         "vi": "Chuyển thao tác đọc từ ConsistentRead=true sang Eventually Consistent Read (ConsistentRead=false)."
       }
     ],
-    "answer": ["B", "E"],
+    "answer": [
+      "B",
+      "E"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. ProjectionExpression runs after DynamoDB reads the full items from storage, so it reduces network payload but does not reduce RCUs consumed.",
@@ -1890,7 +1996,9 @@
   {
     "id": "AWS_Q_1_3_026",
     "task_id": "1.3",
-    "skill_ids": ["1.3.4"],
+    "skill_ids": [
+      "1.3.4"
+    ],
     "difficulty": 2,
     "question": {
       "en": "A developer is designing a composite-key Amazon DynamoDB table (CustomerId as partition key, OrderTimestamp as sort key) along with Global Secondary Indexes (GSIs). Which TWO statements accurately describe DynamoDB Query conditions and GSI configuration? (Choose TWO.)",
@@ -1924,7 +2032,10 @@
         "vi": "KeyConditionExpression của Query bắt buộc dùng điều kiện bằng (=) chính xác trên CustomerId và có thể dùng các toán tử so sánh như =, <, <=, >, >=, BETWEEN hoặc begins_with trên OrderTimestamp."
       }
     ],
-    "answer": ["C", "E"],
+    "answer": [
+      "C",
+      "E"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. Query KeyConditionExpression only accepts an exact equality (=) condition on the partition key, never IN or !=.",
@@ -1967,6 +2078,248 @@
         "date": "2026-12-07",
         "by": "author",
         "note": "authored scenario bank"
+      }
+    ]
+  },
+  {
+    "id": "AWS_Q_1_3_027",
+    "task_id": "1.3",
+    "skill_ids": [
+      "1.3.4"
+    ],
+    "difficulty": 3,
+    "question": {
+      "en": "A developer queries an Amazon DynamoDB table (`Orders`, partition key `CustomerId`, sort key `OrderDate`) using the following AWS SDK parameters:\n```json\n{\n  \"TableName\": \"Orders\",\n  \"KeyConditionExpression\": \"CustomerId = :c\",\n  \"FilterExpression\": \"OrderStatus = :s\",\n  \"ExpressionAttributeValues\": {\n    \":c\": {\"S\": \"CUST-42\"},\n    \":s\": {\"S\": \"FAILED\"}\n  }\n}\n```\nEach customer has 5,000 orders, only 3 of which have `OrderStatus = FAILED`. The query consumes high Read Capacity Units (RCUs) and returns multiple empty pages. Why is this happening, and how should the developer optimize it?",
+      "vi": "Một lập trình viên truy vấn bảng Amazon DynamoDB (`Orders`, partition key `CustomerId`, sort key `OrderDate`) bằng tham số AWS SDK sau:\n```json\n{\n  \"TableName\": \"Orders\",\n  \"KeyConditionExpression\": \"CustomerId = :c\",\n  \"FilterExpression\": \"OrderStatus = :s\",\n  \"ExpressionAttributeValues\": {\n    \":c\": {\"S\": \"CUST-42\"},\n    \":s\": {\"S\": \"FAILED\"}\n  }\n}\n```\nMỗi khách hàng có 5.000 đơn hàng, chỉ 3 đơn có `OrderStatus = FAILED`. Truy vấn tiêu tốn nhiều RCU và trả về nhiều trang rỗng. Vì sao xảy ra hiện tượng này và cần tối ưu thế nào?"
+    },
+    "select_count": 1,
+    "options": [
+      {
+        "id": "A",
+        "en": "`FilterExpression` is applied after DynamoDB reads items matching `KeyConditionExpression`; create a GSI (or LSI) with `OrderStatus` as a key attribute (or composite sort key) and query that index.",
+        "vi": "`FilterExpression` được áp dụng sau khi DynamoDB đã đọc các item khớp `KeyConditionExpression`; hãy tạo GSI (hoặc LSI) dùng `OrderStatus` làm khóa (hoặc composite sort key) và truy vấn index đó."
+      },
+      {
+        "id": "B",
+        "en": "Set `Limit` to 3 on the `Query` call so DynamoDB scans only until 3 `FAILED` orders are found without consuming RCUs for other items.",
+        "vi": "Đặt `Limit` bằng 3 trên lệnh `Query` để DynamoDB chỉ tìm đủ 3 đơn `FAILED` mà không tốn RCU cho item khác."
+      },
+      {
+        "id": "C",
+        "en": "Move `OrderStatus = :s` into `ProjectionExpression` so DynamoDB stops charging RCUs for non-matching items.",
+        "vi": "Chuyển `OrderStatus = :s` vào `ProjectionExpression` để DynamoDB không tính RCU cho item không khớp."
+      },
+      {
+        "id": "D",
+        "en": "Replace `Query` with `Scan` and set `ConsistentRead` to `true` so DynamoDB filters before reading.",
+        "vi": "Thay `Query` bằng `Scan` và đặt `ConsistentRead` thành `true` để DynamoDB lọc trước khi đọc."
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "option_explanations": {
+      "A": {
+        "en": "Correct. DynamoDB evaluates `FilterExpression` after reading items from disk, so all 5,000 items consume RCUs (and a 1 MB page can have 0 matching items). Indexing `OrderStatus` in a GSI/LSI lets `KeyConditionExpression` read only the 3 matching items.",
+        "vi": "Đúng. DynamoDB áp `FilterExpression` sau khi đọc item từ đĩa nên cả 5.000 item đều tốn RCU (và trang 1 MB có thể trả về 0 item khớp). Đưa `OrderStatus` vào khóa GSI/LSI giúp `KeyConditionExpression` chỉ đọc đúng 3 item."
+      },
+      "B": {
+        "en": "Incorrect. `Limit` caps the number of items evaluated BEFORE `FilterExpression` is applied, so `Limit: 3` inspects only 3 items total and may return 0 results.",
+        "vi": "Sai. `Limit` giới hạn số item được đọc TRƯỚC khi áp `FilterExpression`, nên `Limit: 3` chỉ kiểm tra 3 item và dễ trả về 0 kết quả."
+      },
+      "C": {
+        "en": "Incorrect. `ProjectionExpression` only selects which attributes are returned in the response; it does not filter items or reduce RCU consumption.",
+        "vi": "Sai. `ProjectionExpression` chỉ chọn thuộc tính trả về, không lọc item hay giảm RCU."
+      },
+      "D": {
+        "en": "Incorrect. `Scan` reads the entire table and `ConsistentRead: true` doubles RCU consumption.",
+        "vi": "Sai. `Scan` đọc toàn bộ bảng và `ConsistentRead: true` làm gấp đôi RCU tiêu thụ."
+      }
+    },
+    "explanation": {
+      "en": "In DynamoDB, `FilterExpression` runs after items are read, so it does not reduce RCU consumption and can produce empty pages when few items match. Create an index (GSI or LSI) keyed on `OrderStatus` so `KeyConditionExpression` narrows reads directly.",
+      "vi": "Trong DynamoDB, `FilterExpression` chạy sau khi đã đọc dữ liệu nên không giảm RCU và có thể trả về trang rỗng. Hãy tạo GSI/LSI có `OrderStatus` trong khóa để `KeyConditionExpression` lọc ngay từ tầng đọc."
+    },
+    "references": [
+      {
+        "title": "Query operations in DynamoDB",
+        "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Query.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [
+      {
+        "date": "2026-12-08",
+        "by": "author",
+        "note": "Phase 3 DynamoDB JSON query scenario"
+      }
+    ]
+  },
+  {
+    "id": "AWS_Q_1_3_028",
+    "task_id": "1.3",
+    "skill_ids": [
+      "1.3.4"
+    ],
+    "difficulty": 2,
+    "question": {
+      "en": "A banking microservice on AWS must transfer funds between two accounts stored as separate items in Amazon DynamoDB. The operation must either debit the source account AND credit the destination account together, or fail completely if the source balance is insufficient. Which DynamoDB API meets this requirement with the LEAST custom rollback code?",
+      "vi": "Một microservice ngân hàng trên AWS cần chuyển tiền giữa hai tài khoản lưu ở hai item riêng trong Amazon DynamoDB. Thao tác phải trừ tiền tài khoản nguồn VÀ cộng tiền tài khoản đích cùng lúc, hoặc thất bại hoàn toàn nếu số dư nguồn không đủ. API DynamoDB nào đáp ứng với ÍT MÃ ROLLBACK TỰ VIẾT NHẤT?"
+    },
+    "select_count": 1,
+    "options": [
+      {
+        "id": "A",
+        "en": "Call `BatchWriteItem` with both `PutRequest` operations in a single request.",
+        "vi": "Gọi `BatchWriteItem` với cả hai thao tác `PutRequest` trong một request duy nhất."
+      },
+      {
+        "id": "B",
+        "en": "Call `TransactWriteItems` with two `Update` actions and a `ConditionExpression` checking sufficient balance on the source item.",
+        "vi": "Gọi `TransactWriteItems` với hai thao tác `Update` và `ConditionExpression` kiểm tra đủ số dư trên item nguồn."
+      },
+      {
+        "id": "C",
+        "en": "Call `UpdateItem` twice sequentially with `ReturnValues: ALL_OLD` and manually compensate on error.",
+        "vi": "Gọi `UpdateItem` hai lần tuần tự với `ReturnValues: ALL_OLD` và tự hoàn tác khi có lỗi."
+      },
+      {
+        "id": "D",
+        "en": "Enable DynamoDB Streams and apply the credit asynchronously in a Lambda trigger.",
+        "vi": "Bật DynamoDB Streams và cộng tiền bất đồng bộ trong một hàm Lambda trigger."
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "option_explanations": {
+      "A": {
+        "en": "Incorrect. `BatchWriteItem` is NOT atomic—individual writes can succeed while others fail, and it does not support `ConditionExpression` or `Update`.",
+        "vi": "Sai. `BatchWriteItem` KHÔNG có tính nguyên tử (atomic)—từng lệnh ghi có thể thành công/thất bại độc lập và không hỗ trợ `ConditionExpression` hay `Update`."
+      },
+      "B": {
+        "en": "Correct. `TransactWriteItems` provides ACID all-or-nothing atomicity across up to 100 items, supporting `Update` and `ConditionExpression`.",
+        "vi": "Đúng. `TransactWriteItems` cung cấp tính nguyên tử ACID tất cả-hoặc-không cho tối đa 100 item, hỗ trợ `Update` và `ConditionExpression`."
+      },
+      "C": {
+        "en": "Incorrect. Sequential `UpdateItem` calls are not atomic and require complex custom rollback logic if the process crashes midway.",
+        "vi": "Sai. Hai lệnh `UpdateItem` tuần tự không nguyên tử và đòi hỏi mã rollback phức tạp nếu ứng dụng lỗi giữa chừng."
+      },
+      "D": {
+        "en": "Incorrect. Asynchronous stream processing is eventually consistent and cannot guarantee atomic all-or-nothing execution.",
+        "vi": "Sai. Xử lý bất đồng bộ qua Streams chỉ nhất quán cuối cùng, không đảm bảo nguyên tử tức thời."
+      }
+    },
+    "explanation": {
+      "en": "`TransactWriteItems` executes coordinated all-or-nothing ACID writes across multiple DynamoDB items with condition checks, whereas `BatchWriteItem` has no atomicity and does not support condition expressions.",
+      "vi": "`TransactWriteItems` thực thi ghi ACID tất cả-hoặc-không trên nhiều item DynamoDB kèm kiểm tra điều kiện, trong khi `BatchWriteItem` không nguyên tử và không hỗ trợ điều kiện."
+    },
+    "references": [
+      {
+        "title": "Amazon DynamoDB transactions",
+        "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/transaction-apis.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [
+      {
+        "date": "2026-12-08",
+        "by": "author",
+        "note": "Phase 3 DynamoDB Transactions"
+      }
+    ]
+  },
+  {
+    "id": "AWS_Q_1_3_029",
+    "task_id": "1.3",
+    "skill_ids": [
+      "1.3.3"
+    ],
+    "difficulty": 2,
+    "question": {
+      "en": "An application uses Amazon DynamoDB for product catalog data and needs to reduce read latency from milliseconds to microseconds for read-heavy item lookups. Which THREE statements accurately distinguish Amazon DynamoDB Accelerator (DAX) from Amazon ElastiCache? (Choose THREE.)",
+      "vi": "Một ứng dụng dùng Amazon DynamoDB cho danh mục sản phẩm và muốn giảm độ trễ đọc từ mili-giây xuống micro-giây cho các truy vấn đọc nhiều. BA phát biểu nào phân biệt chính xác Amazon DynamoDB Accelerator (DAX) với Amazon ElastiCache? (Chọn BA.)"
+    },
+    "select_count": 3,
+    "options": [
+      {
+        "id": "A",
+        "en": "DAX is not suitable for applications that require strongly consistent reads (DAX passes strongly consistent reads straight to DynamoDB without caching them).",
+        "vi": "DAX không phù hợp cho ứng dụng cần strongly consistent read (DAX chuyển thẳng lời gọi strongly consistent tới DynamoDB mà không cache)."
+      },
+      {
+        "id": "B",
+        "en": "DAX automatically caches SQL queries from Amazon Aurora and Amazon RDS without any client SDK changes.",
+        "vi": "DAX tự động cache các truy vấn SQL từ Amazon Aurora và Amazon RDS mà không cần đổi client SDK."
+      },
+      {
+        "id": "C",
+        "en": "ElastiCache automatically intercepts DynamoDB API calls without modifying application code.",
+        "vi": "ElastiCache tự động chặn và xử lý lời gọi API DynamoDB mà không cần sửa mã ứng dụng."
+      },
+      {
+        "id": "D",
+        "en": "DAX replaces DynamoDB persistent storage so you can delete the underlying DynamoDB table after enabling DAX.",
+        "vi": "DAX thay thế lưu trữ bền vững của DynamoDB nên có thể xóa bảng DynamoDB nền sau khi bật DAX."
+      },
+      {
+        "id": "E",
+        "en": "DAX is API-compatible with DynamoDB (`GetItem`, `BatchGetItem`, `Query`, `Scan`) and acts as a write-through cache requiring minimal application code changes.",
+        "vi": "DAX tương thích API với DynamoDB (`GetItem`, `BatchGetItem`, `Query`, `Scan`) và hoạt động như write-through cache, cần thay đổi mã tối thiểu."
+      },
+      {
+        "id": "F",
+        "en": "Amazon ElastiCache (Valkey/Redis OSS) is better when you need to cache aggregated computation results, leaderboards, or data from non-DynamoDB stores like Amazon RDS.",
+        "vi": "Amazon ElastiCache (Valkey/Redis OSS) phù hợp hơn khi cần cache kết quả tính toán tổng hợp, bảng xếp hạng (leaderboard) hoặc dữ liệu từ nguồn ngoài DynamoDB như Amazon RDS."
+      }
+    ],
+    "answer": [
+      "A",
+      "E",
+      "F"
+    ],
+    "option_explanations": {
+      "A": {
+        "en": "Correct. Strongly consistent reads bypass DAX cache and go directly to DynamoDB.",
+        "vi": "Đúng. Đọc nhất quán mạnh (strongly consistent read) bỏ qua cache DAX và đi thẳng xuống DynamoDB."
+      },
+      "B": {
+        "en": "Incorrect. DAX works exclusively with Amazon DynamoDB, not RDS or Aurora.",
+        "vi": "Sai. DAX chỉ hoạt động với Amazon DynamoDB, không hỗ trợ RDS hay Aurora."
+      },
+      "C": {
+        "en": "Incorrect. Using ElastiCache requires explicit cache-aside/write-through logic in application code.",
+        "vi": "Sai. Dùng ElastiCache đòi hỏi lập trình viên tự viết logic cache-aside/write-through trong mã ứng dụng."
+      },
+      "D": {
+        "en": "Incorrect. DAX is only an in-memory cache layer in front of DynamoDB, not a replacement for the table.",
+        "vi": "Sai. DAX chỉ là lớp cache phía trước DynamoDB, không thay thế bảng dữ liệu."
+      },
+      "E": {
+        "en": "Correct. DAX is an in-memory, API-compatible write-through cache specifically built for DynamoDB.",
+        "vi": "Đúng. DAX là bộ nhớ đệm trong RAM tương thích API, ghi xuyên (write-through) xây dựng riêng cho DynamoDB."
+      },
+      "F": {
+        "en": "Correct. ElastiCache supports arbitrary key-value structures, sorted sets (leaderboards), aggregated results, and works with any database.",
+        "vi": "Đúng. ElastiCache hỗ trợ cấu trúc dữ liệu đa dạng, sorted set (leaderboard), kết quả tổng hợp và dùng được với mọi cơ sở dữ liệu."
+      }
+    },
+    "explanation": {
+      "en": "DAX is a DynamoDB-only, API-compatible write-through cache ideal for eventually consistent microsecond reads with minimal code changes. ElastiCache is a general-purpose cache ideal for aggregations, complex data structures, or RDS/Aurora.",
+      "vi": "DAX là write-through cache tương thích API dành riêng cho DynamoDB (tối ưu cho đọc eventually consistent tốc độ micro-giây). ElastiCache là cache đa năng cho kết quả tổng hợp, cấu trúc dữ liệu phức tạp hoặc RDS/Aurora."
+    },
+    "references": [
+      {
+        "title": "In-memory acceleration with DynamoDB Accelerator (DAX)",
+        "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [
+      {
+        "date": "2026-12-08",
+        "by": "author",
+        "note": "Phase 3 Choose THREE caching comparison"
       }
     ]
   }

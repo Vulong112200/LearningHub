@@ -2,7 +2,9 @@
   {
     "id": "AWS_Q_3_2_001",
     "task_id": "3.2",
-    "skill_ids": ["3.2.1"],
+    "skill_ids": [
+      "3.2.1"
+    ],
     "difficulty": 2,
     "question": {
       "en": "A developer maintains an AWS SAM template (template.yaml) for a serverless microservice. During pre-commit validation, `aws cloudformation validate-template` succeeded, yet stack deployment failed because an `AWS::Lambda::Function` resource specified an invalid `MemorySize` value and a broken `!Ref` target. How can the developer catch invalid resource property schemas and broken references locally before packaging or deploying with the LEAST operational overhead?",
@@ -31,7 +33,9 @@
         "vi": "Triển khai template lên một tài khoản AWS sandbox tạm thời sau mỗi lần lưu mã để kiểm tra trực tiếp thuộc tính tài nguyên."
       }
     ],
-    "answer": ["C"],
+    "answer": [
+      "C"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. The `aws cloudformation validate-template` API only checks JSON/YAML syntax and top-level template structure; it does not validate detailed resource property constraints or broken `!Ref` targets.",
@@ -65,12 +69,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_3_2_002",
     "task_id": "3.2",
-    "skill_ids": ["3.2.1"],
+    "skill_ids": [
+      "3.2.1"
+    ],
     "difficulty": 2,
     "question": {
       "en": "A developer is writing an AWS CDK v2 TypeScript application that provisions an Amazon S3 bucket and an Amazon SQS queue. Security policy requires automated CI unit tests to fail immediately if `BlockPublicAcls` is missing from the synthesized S3 bucket or if a prohibited `AccessControl` property is present, WITHOUT deploying any AWS resources or making network calls to AWS. Which testing approach meets these requirements?",
@@ -99,7 +111,9 @@
         "vi": "Truyền đầu ra của `cdk synth` vào lệnh `aws cloudformation validate-template` trong job CI."
       }
     ],
-    "answer": ["B"],
+    "answer": [
+      "B"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. Deploying the stack via `cdk deploy` provisions real AWS resources and makes live AWS API calls, violating the constraint.",
@@ -133,12 +147,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_3_2_003",
     "task_id": "3.2",
-    "skill_ids": ["3.2.1"],
+    "skill_ids": [
+      "3.2.1"
+    ],
     "difficulty": 3,
     "question": {
       "en": "A developer is iterating on a serverless application in AWS SAM where Lambda functions read from a private Amazon RDS database inside a VPC and rely on fine-grained IAM permissions to access Amazon DynamoDB. Local tests using `sam local invoke` pass, but IAM authorization failures and VPC routing issues are only discovered after slow full `sam deploy` CloudFormation updates. Which workflow lets the developer test code and template updates against live cloud IAM and VPC resources with the LEAST feedback latency?",
@@ -167,7 +189,9 @@
         "vi": "Chạy `sam sync --watch` trỏ tới một stack phát triển riêng trên AWS Cloud để bỏ qua chu trình cập nhật CloudFormation đầy đủ khi đang phát triển."
       }
     ],
-    "answer": ["D"],
+    "answer": [
+      "D"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. `sam local start-api` still runs local Docker containers and cannot reproduce AWS IAM authorization enforcement or private VPC networking.",
@@ -197,12 +221,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_3_2_004",
     "task_id": "3.2",
-    "skill_ids": ["3.2.1"],
+    "skill_ids": [
+      "3.2.1"
+    ],
     "difficulty": 2,
     "question": {
       "en": "A developer is building a test and deployment workflow for an AWS SAM application deployed via AWS CloudFormation. The developer needs to (1) run an existing AWS SDK integration test suite locally against containerized Lambda functions by only overriding the endpoint URL, and (2) perform pre-deployment validation and preview exact add, modify, or replace actions before executing a production CloudFormation stack update. Which TWO actions meet these requirements? (Choose TWO.)",
@@ -236,7 +268,10 @@
         "vi": "Chạy `sam local generate-event` để mô phỏng chạy thử việc cập nhật CloudFormation stack."
       }
     ],
-    "answer": ["A", "C"],
+    "answer": [
+      "A",
+      "C"
+    ],
     "option_explanations": {
       "A": {
         "en": "Correct. `sam local start-lambda` starts a local Lambda service endpoint (default `http://127.0.0.1:3001`) that accepts standard AWS SDK Lambda invocation calls.",
@@ -274,12 +309,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_3_2_005",
     "task_id": "3.2",
-    "skill_ids": ["3.2.2"],
+    "skill_ids": [
+      "3.2.2"
+    ],
     "difficulty": 1,
     "question": {
       "en": "A frontend team needs to run browser integration tests against a shared HTTPS REST API endpoint returning predefined JSON payloads while the backend microservices are still under development. The solution must require ZERO backend compute resources and incur the LEAST operational overhead. Which solution should the developer implement?",
@@ -308,7 +351,9 @@
         "vi": "Để trình chạy test frontend gọi trực tiếp `aws apigateway test-invoke-method` cho mỗi request API."
       }
     ],
-    "answer": ["A"],
+    "answer": [
+      "A"
+    ],
     "option_explanations": {
       "A": {
         "en": "Correct. An API Gateway REST API `MOCK` integration returns responses directly from API Gateway mapping templates over a shared HTTPS endpoint without invoking any backend compute.",
@@ -338,12 +383,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_3_2_006",
     "task_id": "3.2",
-    "skill_ids": ["3.2.2"],
+    "skill_ids": [
+      "3.2.2"
+    ],
     "difficulty": 2,
     "question": {
       "en": "A developer created an Amazon API Gateway REST API `MOCK` integration to simulate an external inventory service during integration tests. An Integration Response and Method Response are configured for HTTP `200`, yet every `application/json` request sent to the mock endpoint fails with an `HTTP 500 Internal Server Error`. What is the MOST likely cause?",
@@ -372,7 +425,9 @@
         "vi": "Method CORS preflight `OPTIONS` chưa được triển khai cùng với method mock `GET`."
       }
     ],
-    "answer": ["C"],
+    "answer": [
+      "C"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. There is no `apigateway:InvokeMock` IAM permission, and `MOCK` integrations do not require an IAM role to invoke a backend.",
@@ -402,12 +457,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_3_2_007",
     "task_id": "3.2",
-    "skill_ids": ["3.2.2"],
+    "skill_ids": [
+      "3.2.2"
+    ],
     "difficulty": 3,
     "question": {
       "en": "A developer is authoring an AWS Step Functions workflow in Amazon States Language (ASL) where a Task state invokes an external service integration and defines `Retry` and `Catch` rules plus `ResultPath` transformations. Before deploying the state machine to an AWS account, the developer wants to verify how the state handles a simulated failure from the external dependency. Which AWS capability fulfills this requirement?",
@@ -436,7 +499,9 @@
         "vi": "Gọi API `TestState` của Step Functions, truyền định nghĩa state và tham số `mock` cấu hình trường `errorOutput`."
       }
     ],
-    "answer": ["D"],
+    "answer": [
+      "D"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. Deploying the state machine violates the requirement to test the state before deploying it.",
@@ -470,12 +535,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_3_2_008",
     "task_id": "3.2",
-    "skill_ids": ["3.2.2"],
+    "skill_ids": [
+      "3.2.2"
+    ],
     "difficulty": 2,
     "question": {
       "en": "A developer is configuring an Amazon API Gateway REST API `MOCK` integration (defined via OpenAPI/CDK) to deterministically simulate both `200 OK` and `400 Bad Request` responses from an external partner API depending on an incoming request parameter, while strictly rejecting requests whose `Content-Type` has no matching template. Which TWO configurations are required? (Choose TWO.)",
@@ -509,7 +582,10 @@
         "vi": "Đặt `passthroughBehavior` thành `NEVER` trên Integration Request và ánh xạ cả hai mã trạng thái `200` và `400` ở Integration Response lẫn Method Response."
       }
     ],
-    "answer": ["B", "E"],
+    "answer": [
+      "B",
+      "E"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. Lambda authorizers evaluate caller identity and return IAM policies; they do not drive `MOCK` integration response status codes.",
@@ -543,12 +619,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_3_2_009",
     "task_id": "3.2",
-    "skill_ids": ["3.2.3"],
+    "skill_ids": [
+      "3.2.3"
+    ],
     "difficulty": 1,
     "question": {
       "en": "A team of developers tests an AWS Lambda function from the AWS Lambda console in a shared development AWS account and Region. Currently, each developer manually copies JSON test payloads from a wiki page and saves them locally in the console, leading to inconsistent test inputs. How can the team share standardized JSON test events directly inside the Lambda console with the LEAST operational overhead?",
@@ -577,7 +661,9 @@
         "vi": "Cấu hình `sam local generate-event` ngay trong tab Test của Lambda console để tự động đồng bộ mẫu cho cả nhóm."
       }
     ],
-    "answer": ["B"],
+    "answer": [
+      "B"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. Private test events in the Lambda console are visible only to the user who created them, not to teammates.",
@@ -607,12 +693,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_3_2_010",
     "task_id": "3.2",
-    "skill_ids": ["3.2.3"],
+    "skill_ids": [
+      "3.2.3"
+    ],
     "difficulty": 2,
     "question": {
       "en": "A developer writes a shell script using AWS CLI v2 to run an integration test against a deployed AWS Lambda function: `aws lambda invoke --function-name orderHandler --payload file://event.json response.json`. When executed, the command immediately fails with an `Invalid base64` parameter error on `--payload`. Which change resolves the error with the FEWEST modifications?",
@@ -641,7 +735,9 @@
         "vi": "Chuyển `event.json` thành stage variable của Amazon API Gateway rồi gọi `test-invoke-method`."
       }
     ],
-    "answer": ["A"],
+    "answer": [
+      "A"
+    ],
     "option_explanations": {
       "A": {
         "en": "Correct. AWS CLI v2 expects base64-encoded binary parameters by default; passing `--cli-binary-format raw-in-base64-out` lets you pass raw unencoded JSON files directly to `--payload`.",
@@ -671,12 +767,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_3_2_011",
     "task_id": "3.2",
-    "skill_ids": ["3.2.3"],
+    "skill_ids": [
+      "3.2.3"
+    ],
     "difficulty": 2,
     "question": {
       "en": "A developer updated an Amazon API Gateway REST API method's Velocity Template Language (VTL) mapping template and stage variable reference (`${stageVariables.targetEnv}`). The CI pipeline must run an automated script to verify the rendered response status, headers, body, and detailed execution log BEFORE deploying the API changes to any live stage. Which AWS CLI command should the script invoke?",
@@ -705,7 +809,9 @@
         "vi": "Chạy `aws apigateway test-invoke-method` truyền các tham số `--rest-api-id`, `--resource-id`, `--http-method`, `--body` và `--stage-variables`."
       }
     ],
-    "answer": ["D"],
+    "answer": [
+      "D"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. `create-deployment` deploys the API to a stage, violating the requirement to test before deploying to any stage, and `curl` does not return the internal API Gateway mapping trace log.",
@@ -739,12 +845,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_3_2_012",
     "task_id": "3.2",
-    "skill_ids": ["3.2.3"],
+    "skill_ids": [
+      "3.2.3"
+    ],
     "difficulty": 2,
     "question": {
       "en": "A developer is testing an AWS Lambda function that processes Amazon DynamoDB Streams updates. The developer needs to (1) generate an accurate DynamoDB Streams JSON test event locally without writing the nested structure by hand and run it locally, and (2) simulate an asynchronous invocation against the deployed Lambda function in AWS using a local JSON file (`event.json`). Which TWO commands accomplish these tasks? (Choose TWO.)",
@@ -778,7 +892,10 @@
         "vi": "Chạy `aws apigateway test-invoke-method` với `event.json` làm request body để kích hoạt hàm Lambda bất đồng bộ."
       }
     ],
-    "answer": ["A", "D"],
+    "answer": [
+      "A",
+      "D"
+    ],
     "option_explanations": {
       "A": {
         "en": "Correct. `sam local generate-event dynamodb update` generates a realistic DynamoDB Streams update payload that can be piped directly into `sam local invoke --event - <LogicalId>`.",
@@ -816,12 +933,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_3_2_013",
     "task_id": "3.2",
-    "skill_ids": ["3.2.4"],
+    "skill_ids": [
+      "3.2.4"
+    ],
     "difficulty": 2,
     "question": {
       "en": "A developer uses a single Amazon API Gateway REST API with two stages—`dev` and `prod`—to invoke `dev` and `prod` aliases of an AWS Lambda function (`orderFn`). Each stage defines a `lambdaAlias` stage variable set to `dev` or `prod`, and the integration URI references `orderFn:${stageVariables.lambdaAlias}`. When testing requests to both stages, API Gateway returns HTTP `500 Internal Server Error` (`Invalid permissions on Lambda function`). What must the developer configure to fix this?",
@@ -850,7 +975,9 @@
         "vi": "Trỏ cả hai alias `dev` và `prod` của Lambda về `$LATEST` để API Gateway dùng chung một ngữ cảnh thực thi."
       }
     ],
-    "answer": ["C"],
+    "answer": [
+      "C"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. When API Gateway invokes a qualified Lambda alias ARN via a stage variable, permission on the unqualified function or `$LATEST` does not grant access to the alias.",
@@ -884,12 +1011,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_3_2_014",
     "task_id": "3.2",
-    "skill_ids": ["3.2.4"],
+    "skill_ids": [
+      "3.2.4"
+    ],
     "difficulty": 3,
     "question": {
       "en": "A developer exposes an AWS Lambda function through a Lambda Function URL attached to a `live` alias. Currently, `live` points to published version `4`. After uploading new code to `$LATEST`, the developer tries to update the `live` alias with a routing configuration that sends 90% of traffic to version `4` and 10% to `$LATEST`, but the API rejects the update. Why did the update fail, and how should the developer fix it?",
@@ -918,7 +1053,9 @@
         "vi": "Weighted alias của Lambda mặc định chỉ nhận tỷ lệ chia 50/50; hãy dùng AWS CodeDeploy để cấu hình chia tải 90/10."
       }
     ],
-    "answer": ["B"],
+    "answer": [
+      "B"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. `$LATEST` is mutable and is never permitted in a Lambda weighted alias routing configuration regardless of concurrency settings.",
@@ -952,12 +1089,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_3_2_015",
     "task_id": "3.2",
-    "skill_ids": ["3.2.4"],
+    "skill_ids": [
+      "3.2.4"
+    ],
     "difficulty": 1,
     "question": {
       "en": "A team deploys containerized applications from Amazon ECR across `test`, `staging`, and `prod` environments. Recently, a developer's build script accidentally pushed an unverified image with an existing release tag (`v1.4.2`), overwriting the verified image used by `prod`. Which Amazon ECR configuration prevents existing tags from being overwritten with the LEAST operational overhead?",
@@ -986,7 +1131,9 @@
         "vi": "Chạy `copilot env init` kèm cờ môi trường bất biến để khoá tag trong ECS task definition."
       }
     ],
-    "answer": ["A"],
+    "answer": [
+      "A"
+    ],
     "option_explanations": {
       "A": {
         "en": "Correct. Setting image tag mutability to `IMMUTABLE` makes Amazon ECR reject any attempt to push an image using an already-existing tag with `ImageTagAlreadyExistsException`.",
@@ -1016,12 +1163,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_3_2_016",
     "task_id": "3.2",
-    "skill_ids": ["3.2.4"],
+    "skill_ids": [
+      "3.2.4"
+    ],
     "difficulty": 2,
     "question": {
       "en": "A product team hosts its web frontend with AWS Amplify Hosting and exposes a REST API with Amazon API Gateway. To streamline pre-release verification, the team needs (1) isolated, ephemeral preview URLs automatically created whenever a Git pull request is opened or updated, and (2) gradual live traffic validation on an API Gateway stage by routing 15% of requests to a new deployment with isolated stage variables before full promotion. Which TWO configurations meet these requirements? (Choose TWO.)",
@@ -1055,7 +1210,10 @@
         "vi": "Cấu hình canary release deployment trên stage của API Gateway nhận 15% lưu lượng kèm stage variable riêng cho canary, rồi nâng cấp hoặc điều chỉnh qua `aws apigateway update-stage`."
       }
     ],
-    "answer": ["C", "E"],
+    "answer": [
+      "C",
+      "E"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. AWS Copilot provisions ECS/Fargate environments, not Amplify Hosting pull request preview URLs.",
@@ -1093,12 +1251,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_3_2_017",
     "task_id": "3.2",
-    "skill_ids": ["3.2.5"],
+    "skill_ids": [
+      "3.2.5"
+    ],
     "difficulty": 2,
     "question": {
       "en": "A Java developer wants to rapidly raise unit test coverage for an existing `DiscountCalculator` class—covering normal paths, boundary conditions, and exception handling with JUnit 5 and Mockito—while reviewing all generated test code before accepting it into the repository. Which approach achieves this with the LEAST manual effort?",
@@ -1127,7 +1293,9 @@
         "vi": "Mở `DiscountCalculator.java` trong IDE được hỗ trợ, gọi tính năng sinh unit test của Amazon Q Developer để tạo test JUnit 5/Mockito và kiểm tra giao diện diff trước khi chấp nhận."
       }
     ],
-    "answer": ["D"],
+    "answer": [
+      "D"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. API Gateway `MOCK` integrations return predefined HTTP responses; they do not generate Java unit tests.",
@@ -1157,12 +1325,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_3_2_018",
     "task_id": "3.2",
-    "skill_ids": ["3.2.5"],
+    "skill_ids": [
+      "3.2.5"
+    ],
     "difficulty": 2,
     "question": {
       "en": "A development team uses Kiro to build a Spring Boot microservice. Developers want `mvn test` to execute automatically whenever a Java source file is saved in the workspace so regression errors are caught immediately without running commands manually or waiting for CI. Which Kiro configuration satisfies this requirement?",
@@ -1191,7 +1367,9 @@
         "vi": "Cấu hình chạy `aws cloudformation create-change-set` cục bộ mỗi khi lưu file Java."
       }
     ],
-    "answer": ["B"],
+    "answer": [
+      "B"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. `.kiro/specs/tasks.md` defines implementation and testing tasks for spec-driven development; `reports:` is an AWS CodeBuild `buildspec.yml` section, not a file-save hook.",
@@ -1221,12 +1399,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_3_2_019",
     "task_id": "3.2",
-    "skill_ids": ["3.2.5"],
+    "skill_ids": [
+      "3.2.5"
+    ],
     "difficulty": 2,
     "question": {
       "en": "A team combines developer-written and AI-generated unit tests in a Java application built inside an AWS CodePipeline workflow. Both test suites output JUnit XML test results and JaCoCo code coverage reports. The team wants a centralized view in AWS to inspect test pass/fail trends, failure details, and code coverage metrics across builds with the LEAST operational overhead. Which solution meets this requirement?",
@@ -1255,7 +1441,9 @@
         "vi": "Tải các báo cáo JaCoCo lên làm Lambda shareable test event trong EventBridge registry `lambda-testevent-schemas`."
       }
     ],
-    "answer": ["C"],
+    "answer": [
+      "C"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. `.kiro/steering/` stores project guidelines that steer AI agent behavior; it is not a CI/CD test reporting dashboard.",
@@ -1285,12 +1473,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_3_2_020",
     "task_id": "3.2",
-    "skill_ids": ["3.2.5"],
+    "skill_ids": [
+      "3.2.5"
+    ],
     "difficulty": 3,
     "question": {
       "en": "An engineering team adopts Kiro and Amazon Q Developer across a multi-developer repository to accelerate test authoring. Management requires that (1) AI agents consistently generate tests using the team's mandated testing framework, mocking conventions, and quality standards across sessions, and (2) AI-generated unit tests and source changes are checked for logic defects and testability issues before merging. Which TWO practices meet these requirements? (Choose TWO.)",
@@ -1324,7 +1520,10 @@
         "vi": "Xoá khối `reports` khỏi `buildspec.yml` của AWS CodeBuild để các bài test do AI sinh không cần theo dõi hồi quy."
       }
     ],
-    "answer": ["B", "D"],
+    "answer": [
+      "B",
+      "D"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. Automated unit tests should isolate external dependencies with mocks rather than connecting to live production databases or storing production secrets.",
@@ -1362,6 +1561,111 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
+  },
+  {
+    "id": "AWS_Q_3_2_021",
+    "task_id": "3.2",
+    "skill_ids": [
+      "3.2.1",
+      "3.2.3"
+    ],
+    "difficulty": 2,
+    "question": {
+      "en": "A serverless team uses AWS SAM, AWS CDK, and AWS Step Functions. They want fast automated validation and unit/component tests before deploying to a shared AWS environment. Which THREE approaches are supported natively by AWS tooling? (Choose THREE.)",
+      "vi": "Một nhóm serverless dùng AWS SAM, AWS CDK và AWS Step Functions. Họ muốn kiểm chứng và chạy unit/component test tự động thật nhanh trước khi triển khai lên môi trường AWS dùng chung. BA cách tiếp cận nào được công cụ AWS hỗ trợ gốc? (Chọn BA.)"
+    },
+    "select_count": 3,
+    "options": [
+      {
+        "id": "A",
+        "en": "Use `aws-cdk-lib/assertions` (`Template.fromStack(stack)`) to run in-memory fine-grained assertions on synthesized CloudFormation templates.",
+        "vi": "Dùng `aws-cdk-lib/assertions` (`Template.fromStack(stack)`) để chạy kiểm thử chi tiết trong bộ nhớ trên template CloudFormation tổng hợp."
+      },
+      {
+        "id": "B",
+        "en": "Run `aws cloudformation validate-template` to verify IAM runtime permissions and execute Lambda handler unit tests.",
+        "vi": "Chạy `aws cloudformation validate-template` để kiểm tra quyền IAM lúc chạy và chạy unit test cho hàm Lambda."
+      },
+      {
+        "id": "C",
+        "en": "Run `sam validate --lint` to validate SAM templates against the CloudFormation Linter (`cfn-lint`) and `sam local invoke` with JSON test events.",
+        "vi": "Chạy `sam validate --lint` để kiểm tra template SAM bằng `cfn-lint` và `sam local invoke` với sự kiện JSON mẫu."
+      },
+      {
+        "id": "D",
+        "en": "Use `sam local start-api` to execute real IAM cross-account SCP evaluations locally without an AWS account.",
+        "vi": "Dùng `sam local start-api` để đánh giá chính xác SCP liên tài khoản của IAM ngay trên máy cục bộ mà không cần tài khoản AWS."
+      },
+      {
+        "id": "E",
+        "en": "Call the AWS Step Functions `TestState` API to test an individual ASL state definition (`InputPath`, `Parameters`, `ResultPath`, error handling) without deploying a state machine.",
+        "vi": "Gọi API `TestState` của AWS Step Functions để kiểm thử từng state ASL (`InputPath`, `Parameters`, `ResultPath`, xử lý lỗi) mà không cần deploy state machine."
+      },
+      {
+        "id": "F",
+        "en": "Deploy every pull request directly to the production stack first and roll back if CloudWatch Alarms fire.",
+        "vi": "Deploy trực tiếp mọi pull request lên stack production trước rồi rollback nếu CloudWatch Alarm kích hoạt."
+      }
+    ],
+    "answer": [
+      "A",
+      "C",
+      "E"
+    ],
+    "option_explanations": {
+      "A": {
+        "en": "Correct. `Template.fromStack(stack)` in `aws-cdk-lib/assertions` verifies generated CloudFormation resources in memory without deploying.",
+        "vi": "Đúng. `Template.fromStack(stack)` trong `aws-cdk-lib/assertions` kiểm chứng tài nguyên CloudFormation sinh ra ngay trong bộ nhớ."
+      },
+      "B": {
+        "en": "Incorrect. `aws cloudformation validate-template` only checks syntax/basic structure, not runtime IAM permissions or Lambda code.",
+        "vi": "Sai. `aws cloudformation validate-template` chỉ kiểm tra cú pháp cơ bản, không chạy code Lambda hay kiểm tra quyền IAM thực thi."
+      },
+      "C": {
+        "en": "Correct. `sam validate --lint` checks template schemas via `cfn-lint`, and `sam local invoke` runs Lambda functions locally in Docker with JSON event payloads.",
+        "vi": "Đúng. `sam validate --lint` kiểm tra schema bằng `cfn-lint` và `sam local invoke` chạy thử Lambda cục bộ bằng Docker với payload JSON."
+      },
+      "D": {
+        "en": "Incorrect. Local Docker emulation via SAM CLI cannot evaluate live IAM/SCP policies; use `sam sync` against a dev AWS stack for cloud integration tests.",
+        "vi": "Sai. Giả lập Docker cục bộ của SAM CLI không đánh giá được IAM/SCP thật; cần dùng `sam sync` lên stack dev."
+      },
+      "E": {
+        "en": "Correct. Step Functions `TestState` API validates single ASL states in isolation without deploying a full state machine.",
+        "vi": "Đúng. API `TestState` của Step Functions kiểm thử độc lập từng state ASL mà không cần triển khai cả state machine."
+      },
+      "F": {
+        "en": "Incorrect. Testing pull requests directly in production violates safe CI/CD testing practices.",
+        "vi": "Sai. Kiểm thử pull request trực tiếp trên production vi phạm quy trình CI/CD an toàn."
+      }
+    },
+    "explanation": {
+      "en": "AWS provides fast pre-deployment testing via `sam validate --lint` / `sam local invoke`, CDK `Template.fromStack(stack)` assertions, and Step Functions `TestState` API.",
+      "vi": "AWS hỗ trợ kiểm thử nhanh trước triển khai bằng `sam validate --lint` / `sam local invoke`, CDK `Template.fromStack(stack)` assertions và Step Functions `TestState` API."
+    },
+    "references": [
+      {
+        "title": "Testing AWS CDK applications",
+        "url": "https://docs.aws.amazon.com/cdk/v2/guide/testing.html"
+      },
+      {
+        "title": "Testing state machines with TestState API",
+        "url": "https://docs.aws.amazon.com/step-functions/latest/dg/test-state.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [
+      {
+        "date": "2026-12-08",
+        "by": "author",
+        "note": "Phase 3 Choose THREE IaC & serverless testing"
+      }
+    ]
   }
 ]

@@ -1,0 +1,38 @@
+[
+  {
+    "key": "api_lambda",
+    "task_ref": "1.2",
+    "title": "Serverless API: API Gateway + Lambda + DynamoDB + SQS DLQ",
+    "summary_vi": "Dựng API bất đồng bộ bằng Lambda, Event Source Mapping, DynamoDB (partition/sort key + GSI) và DLQ/Destinations."
+  },
+  {
+    "key": "spring_ecs_rds",
+    "task_ref": "3.3",
+    "title": "Spring Boot trên ECS Fargate + ALB + RDS PostgreSQL + S3",
+    "summary_vi": "Đóng gói Docker lên ECR, triển khai ECS Fargate sau ALB, lưu tệp trên S3 dùng presigned URL, nối RDS trong private subnet."
+  },
+  {
+    "key": "iam_secrets_kms",
+    "task_ref": "2.1",
+    "title": "IAM least privilege + Secrets Manager + KMS + Parameter Store",
+    "summary_vi": "Bỏ credential cứng: dùng IAM role, đọc DB password từ Secrets Manager (xoay khoá), mã hoá bằng KMS, cấu hình theo môi trường qua Parameter Store / AppConfig."
+  },
+  {
+    "key": "bedrock_guardrails",
+    "task_ref": "2.3",
+    "title": "AI bảo mật: Amazon Bedrock + Guardrails + Interface VPC Endpoint",
+    "summary_vi": "Gọi Bedrock Converse API từ Lambda trong private subnet qua PrivateLink, áp IAM least privilege theo model ARN, bật Bedrock Guardrails lọc PII và chống prompt injection."
+  },
+  {
+    "key": "cicd_pipeline",
+    "task_ref": "3.3",
+    "title": "CI/CD tự động: CodeBuild + CodeDeploy (Blue/Green hoặc Canary) + CodePipeline",
+    "summary_vi": "Tự động build, chạy unit/integration test, triển khai theo chiến lược canary/blue-green và rollback khi CloudWatch Alarm báo lỗi."
+  },
+  {
+    "key": "observability",
+    "task_ref": "4.2",
+    "title": "Observability: Structured Logs + CloudWatch Logs Insights + X-Ray + Custom Metrics",
+    "summary_vi": "Ghi JSON log có correlation ID, truy vấn bằng Logs Insights, bật X-Ray tracing xuyên API Gateway/Lambda/DynamoDB và đặt alarm."
+  }
+]

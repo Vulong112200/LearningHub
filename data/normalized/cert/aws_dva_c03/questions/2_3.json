@@ -2,7 +2,9 @@
   {
     "id": "AWS_Q_2_3_001",
     "task_id": "2.3",
-    "skill_ids": ["2.3.1"],
+    "skill_ids": [
+      "2.3.1"
+    ],
     "difficulty": 2,
     "question": {
       "en": "A developer deploys an AWS Lambda function that invokes a third-party foundation model on Amazon Bedrock distributed through AWS Marketplace for the first time in the AWS account. The function already has bedrock:InvokeModel permission, but the invocation fails with AccessDeniedException referencing a Marketplace subscription. Which IAM change resolves this issue with the LEAST operational overhead and follows least privilege?",
@@ -31,7 +33,9 @@
         "vi": "Thay thế quyền bedrock:InvokeModel bằng bedrock:CreateProvisionedModelThroughput trên execution role của Lambda."
       }
     ],
-    "answer": ["B"],
+    "answer": [
+      "B"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. Amazon Bedrock retired the manual Model Access console toggle and the PutFoundationModelEntitlement IAM permission, so adding it has no effect on AWS Marketplace subscriptions.",
@@ -61,12 +65,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_2_3_002",
     "task_id": "2.3",
-    "skill_ids": ["2.3.1"],
+    "skill_ids": [
+      "2.3.1"
+    ],
     "difficulty": 2,
     "question": {
       "en": "A developer is updating an application to call the Amazon Bedrock Converse and ConverseStream APIs through a cross-region system-defined inference profile. The security team requires a least-privilege IAM policy scoped only to the inference profile and its underlying foundation models. Which IAM policy configuration meets these requirements?",
@@ -95,7 +107,9 @@
         "vi": "Cho phép bedrock:ApplyGuardrail trên ARN của inference-profile."
       }
     ],
-    "answer": ["C"],
+    "answer": [
+      "C"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. Converse and ConverseStream are governed by bedrock:InvokeModel and bedrock:InvokeModelWithResponseStream IAM actions, and using Resource \"*\" violates least privilege.",
@@ -129,12 +143,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_2_3_003",
     "task_id": "2.3",
-    "skill_ids": ["2.3.1"],
+    "skill_ids": [
+      "2.3.1"
+    ],
     "difficulty": 1,
     "question": {
       "en": "An engineering organization wants to grant 120 developers access to Amazon Q Developer Pro across the AWS Management Console, IDEs, and AWS CLI. Administrators must integrate with an existing corporate SAML identity provider (IdP), centrally provision licenses, and revoke access immediately when an employee leaves. Which approach meets these requirements?",
@@ -163,7 +185,9 @@
         "vi": "Cấu hình Amazon Cognito Identity Pool để cấp STS token tạm thời cho IDE cục bộ của lập trình viên."
       }
     ],
-    "answer": ["A"],
+    "answer": [
+      "A"
+    ],
     "option_explanations": {
       "A": {
         "en": "Correct. Amazon Q Developer Pro uses AWS IAM Identity Center to integrate with external IdPs and centrally provision, monitor, and revoke workforce subscriptions across console, IDE, and CLI.",
@@ -193,12 +217,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_2_3_004",
     "task_id": "2.3",
-    "skill_ids": ["2.3.1"],
+    "skill_ids": [
+      "2.3.1"
+    ],
     "difficulty": 3,
     "question": {
       "en": "A company manages 30 AWS accounts in AWS Organizations. Developers in member accounts must be allowed to invoke only one approved Anthropic model in Amazon Bedrock, while all other foundation models must be blocked even if a developer role has broad Allow permissions. Additionally, the platform team wants to avoid having every member account individually submit the Anthropic first-time use/EULA form. Which TWO actions meet these requirements? (Choose TWO.)",
@@ -232,7 +264,10 @@
         "vi": "Gắn một SCP có câu lệnh Deny tường minh cho cả bedrock:InvokeModel lẫn bedrock:InvokeModelWithResponseStream sử dụng NotResource cho ARN của model Anthropic đã duyệt."
       }
     ],
-    "answer": ["D", "E"],
+    "answer": [
+      "D",
+      "E"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. The PutFoundationModelEntitlement permission has been retired and has no effect in IAM policies or SCPs.",
@@ -270,12 +305,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_2_3_005",
     "task_id": "2.3",
-    "skill_ids": ["2.3.2"],
+    "skill_ids": [
+      "2.3.2"
+    ],
     "difficulty": 1,
     "question": {
       "en": "An AWS Lambda function running inside private subnets of an Amazon VPC needs to invoke the Amazon Bedrock Runtime API to summarize internal documents. Company security policy strictly prohibits API traffic from traversing the public internet and forbids attaching an Internet Gateway or NAT Gateway to the VPC. Which solution meets these requirements?",
@@ -304,7 +347,9 @@
         "vi": "Tạo một interface VPC endpoint (AWS PrivateLink) cho Amazon Bedrock Runtime bên trong các private subnet của VPC."
       }
     ],
-    "answer": ["D"],
+    "answer": [
+      "D"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. Using an Internet Gateway violates the policy against internet gateways and routes traffic over the public internet.",
@@ -334,12 +379,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_2_3_006",
     "task_id": "2.3",
-    "skill_ids": ["2.3.2"],
+    "skill_ids": [
+      "2.3.2"
+    ],
     "difficulty": 2,
     "question": {
       "en": "A company has deployed an AWS PrivateLink interface VPC endpoint for Amazon Bedrock Runtime in a shared VPC used by multiple microservices. Even if a microservice's IAM role is misconfigured with broad permissions, the security team wants to enforce at the network boundary that only the billing-service IAM role can invoke one specific model ARN through that VPC endpoint. Which configuration achieves this with the LEAST operational overhead?",
@@ -368,7 +421,9 @@
         "vi": "Bật tính năng Denied Topics của Amazon Bedrock Guardrails để chặn các request đến từ những microservice khác ngoài billing."
       }
     ],
-    "answer": ["B"],
+    "answer": [
+      "B"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. Running and patching EC2 reverse proxies adds significant operational overhead and cannot natively evaluate AWS SigV4 IAM permissions as cleanly as a VPC endpoint policy.",
@@ -398,12 +453,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_2_3_007",
     "task_id": "2.3",
-    "skill_ids": ["2.3.2"],
+    "skill_ids": [
+      "2.3.2"
+    ],
     "difficulty": 2,
     "question": {
       "en": "A small startup allows five developers to use Amazon Q Developer and Kiro CLI in their local IDEs with individual free-tier AWS Builder ID accounts while an IAM Identity Center rollout is still months away. During a security review, the team discovers that proprietary source code context sent to these tools may be collected by AWS for service improvement. Which action stops content collection immediately with the FEWEST infrastructure changes?",
@@ -432,7 +495,9 @@
         "vi": "Gắn một IAM policy từ chối q:SendTelemetry cho root user của tài khoản AWS."
       }
     ],
-    "answer": ["C"],
+    "answer": [
+      "C"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. Only enterprise/Pro subscriptions managed via IAM Identity Center are automatically opted out; individual free-tier setups enable content sharing and telemetry by default.",
@@ -466,12 +531,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_2_3_008",
     "task_id": "2.3",
-    "skill_ids": ["2.3.2"],
+    "skill_ids": [
+      "2.3.2"
+    ],
     "difficulty": 2,
     "question": {
       "en": "A healthcare analytics team is fine-tuning an Amazon Bedrock foundation model using sensitive clinical summaries and will invoke the resulting custom model from an application inside a private VPC. Security requirements state that training artifacts and custom models must be encrypted at rest with customer-controlled keys, inference traffic must never cross the public internet, and fine-tuning data must never improve public base models. Which TWO configurations or facts satisfy these requirements? (Choose TWO.)",
@@ -505,7 +578,10 @@
         "vi": "Mua Provisioned Throughput cho mọi model vì chế độ on-demand của Bedrock chia sẻ prompt của khách hàng cho nhà cung cấp bên thứ ba để huấn luyện."
       }
     ],
-    "answer": ["A", "C"],
+    "answer": [
+      "A",
+      "C"
+    ],
     "option_explanations": {
       "A": {
         "en": "Correct. Amazon Bedrock supports customer-managed AWS KMS keys for custom models and artifacts, executes customization on a private isolated copy dedicated to your account, and never uses prompts, outputs, or fine-tuning data to train base models.",
@@ -543,12 +619,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_2_3_009",
     "task_id": "2.3",
-    "skill_ids": ["2.3.3"],
+    "skill_ids": [
+      "2.3.3"
+    ],
     "difficulty": 2,
     "question": {
       "en": "A customer service chatbot built on Amazon Bedrock assists users with order tracking. Customers occasionally paste their email addresses and phone numbers into chat messages. The product team wants the chatbot to continue answering the customer's question normally while automatically replacing detected email addresses and phone numbers with placeholders such as <EMAIL> and <PHONE> before the text reaches the foundation model or the user interface. Which Amazon Bedrock Guardrails configuration meets this requirement with the FEWEST code changes?",
@@ -577,7 +661,9 @@
         "vi": "Thêm ký tự \"@\" và \"-\" vào Word Filter trong Amazon Bedrock Guardrails."
       }
     ],
-    "answer": ["A"],
+    "answer": [
+      "A"
+    ],
     "option_explanations": {
       "A": {
         "en": "Correct. Setting Sensitive Information Filters to MASK (Anonymize) replaces detected PII entities with placeholders like <EMAIL> and <PHONE> so the interaction continues without exposing raw PII.",
@@ -607,12 +693,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_2_3_010",
     "task_id": "2.3",
-    "skill_ids": ["2.3.3"],
+    "skill_ids": [
+      "2.3.3"
+    ],
     "difficulty": 2,
     "question": {
       "en": "A developer uses the Amazon Bedrock InvokeModel API with an Amazon Bedrock Guardrail that has the Prompt Attacks content filter enabled to detect prompt injection and jailbreak attempts. However, the developer's trusted system prompt contains conditional instructions that cause the guardrail to falsely block benign user requests. How should the developer resolve the false positives while keeping full prompt-attack protection on user input?",
@@ -641,7 +735,9 @@
         "vi": "Chỉ bọc phần đầu vào chưa tin cậy của người dùng bằng thẻ gắn nhãn của Amazon Bedrock Guardrails (<amazon-bedrock-guardrails-guardContent_...>) hoặc khối guardContent trong Converse để guardrail chỉ đánh giá phần dữ liệu người dùng."
       }
     ],
-    "answer": ["D"],
+    "answer": [
+      "D"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. Setting Prompt Attacks to NONE disables prompt injection and jailbreak detection on incoming user prompts.",
@@ -675,12 +771,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_2_3_011",
     "task_id": "2.3",
-    "skill_ids": ["2.3.3"],
+    "skill_ids": [
+      "2.3.3"
+    ],
     "difficulty": 3,
     "question": {
       "en": "A security architect requires that every backend microservice invoking Amazon Bedrock foundation models via Converse or InvokeModel MUST apply version 3 of an approved Amazon Bedrock Guardrail. Even if a developer forgets to include guardrail parameters in application code, the AWS API itself must reject the request. Which IAM policy design enforces this requirement?",
@@ -709,7 +813,9 @@
         "vi": "Cấp bedrock:InvokeModel trên Resource \"arn:aws:bedrock:*:*:guardrail/*\" mà không khai báo ARN của foundation-model."
       }
     ],
-    "answer": ["C"],
+    "answer": [
+      "C"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. Without an IAM Condition, developers can still call the Bedrock API directly without passing guardrailConfig and bypass the wrapper.",
@@ -739,12 +845,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_2_3_012",
     "task_id": "2.3",
-    "skill_ids": ["2.3.3"],
+    "skill_ids": [
+      "2.3.3"
+    ],
     "difficulty": 2,
     "question": {
       "en": "A fintech team hosts an open-weight LLM on Amazon EKS rather than calling Amazon Bedrock foundation models. The team wants to apply centralized AWS-managed safety controls—blocking unauthorized financial advice topics and masking PII in both incoming prompts and generated responses—without moving inference off EKS. Which TWO actions meet these requirements with least-privilege IAM permissions? (Choose TWO.)",
@@ -778,7 +892,10 @@
         "vi": "Cấp cho role của workload EKS quyền bedrock:ApplyGuardrail và gọi API độc lập ApplyGuardrail cho cả nguồn INPUT và OUTPUT bao quanh các lời gọi LLM trên EKS."
       }
     ],
-    "answer": ["B", "E"],
+    "answer": [
+      "B",
+      "E"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. Evaluating text with ApplyGuardrail requires the bedrock:ApplyGuardrail IAM permission; bedrock:InvokeModel does not authorize ApplyGuardrail.",
@@ -816,12 +933,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_2_3_013",
     "task_id": "2.3",
-    "skill_ids": ["2.3.4"],
+    "skill_ids": [
+      "2.3.4"
+    ],
     "difficulty": 2,
     "question": {
       "en": "A developer creates an Amazon Bedrock Agent that invokes an AWS Lambda action group function to query internal inventory. During a security audit, an engineer warns that the Lambda resource-based policy allows Principal bedrock.amazonaws.com to invoke the function without conditions, creating a cross-service confused-deputy risk where another Bedrock Agent or another AWS account could trigger the function. How should the developer fix this?",
@@ -850,7 +975,9 @@
         "vi": "Đặt tham số temperature của foundation model trên Bedrock Agent bằng 0 để agent không thể gọi các hàm ngoài ý muốn."
       }
     ],
-    "answer": ["B"],
+    "answer": [
+      "B"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. Amazon Bedrock Agents require a Lambda resource-based policy granting bedrock.amazonaws.com lambda:InvokeFunction permission to invoke action group functions.",
@@ -880,12 +1007,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_2_3_014",
     "task_id": "2.3",
-    "skill_ids": ["2.3.4"],
+    "skill_ids": [
+      "2.3.4"
+    ],
     "difficulty": 2,
     "question": {
       "en": "A banking application uses an Amazon Bedrock Agent to assist customers. Read-only balance inquiries run via an AWS Lambda action group, but wire transfer requests must NOT be executed by Lambda; instead, the application backend must receive the parsed transfer parameters, run custom server-side authorization and fraud checks against private internal APIs, execute the transfer directly, and pass the outcome back to resume the agent conversation. Which Bedrock Agent feature supports this workflow?",
@@ -914,7 +1049,9 @@
         "vi": "Bật kiểm tra Automated Reasoning của Bedrock Guardrails trên hàm Lambda của agent."
       }
     ],
-    "answer": ["A"],
+    "answer": [
+      "A"
+    ],
     "option_explanations": {
       "A": {
         "en": "Correct. Return of Control (ROC) pauses InvokeAgent and returns a returnControl payload with the target parameters and invocationId to the caller, allowing the backend to run custom validation/APIs and resume via sessionState.returnControlInvocationResults.",
@@ -944,12 +1081,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_2_3_015",
     "task_id": "2.3",
-    "skill_ids": ["2.3.4"],
+    "skill_ids": [
+      "2.3.4"
+    ],
     "difficulty": 3,
     "question": {
       "en": "A developer is deploying an autonomous AI coding and support agent that handles multi-tenant user sessions and invokes internal Model Context Protocol (MCP) tools. Security architects mandate two strict controls: (1) each concurrent user session must run in hardware-isolated compute, memory, and filesystem that are scrubbed when the session ends, and (2) tool authorization rules—such as blocking refunds above $500 unless the user's JWT has an admin claim—must be enforced deterministically so prompt injection cannot bypass them. Which AWS architecture meets both requirements?",
@@ -978,7 +1123,9 @@
         "vi": "Triển khai agent trên Amazon Bedrock AgentCore Runtime (cô lập mỗi phiên trong một Firecracker microVM riêng biệt) và định tuyến các tool MCP qua AgentCore Gateway được kiểm soát bởi Policy in AgentCore viết bằng ngôn ngữ Cedar."
       }
     ],
-    "answer": ["D"],
+    "answer": [
+      "D"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. A shared container does not provide hardware-level per-session isolation, and LLM system prompts are probabilistic and vulnerable to prompt injection.",
@@ -1016,12 +1163,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_2_3_016",
     "task_id": "2.3",
-    "skill_ids": ["2.3.4"],
+    "skill_ids": [
+      "2.3.4"
+    ],
     "difficulty": 2,
     "question": {
       "en": "A developer is building an enterprise productivity assistant using Amazon Bedrock Agents and Amazon Bedrock AgentCore. Two requirements apply: (1) before the Bedrock Agent executes a destructive \"delete_ticket\" Lambda action group function, the end user must explicitly confirm yes or no, and (2) when calling external SaaS APIs such as Slack or GitHub on behalf of the signed-in user, OAuth access and refresh tokens must be encrypted with AWS KMS and automatically refreshed without storing secrets in agent code or exposing tokens in the LLM context. Which TWO solutions meet these requirements? (Choose TWO.)",
@@ -1055,7 +1210,10 @@
         "vi": "Bật AWS CloudTrail Insights để gửi thông báo xin phê duyệt từ con người mỗi khi hàm delete_ticket được gọi."
       }
     ],
-    "answer": ["B", "D"],
+    "answer": [
+      "B",
+      "D"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. Placing OAuth refresh tokens in the LLM prompt exposes sensitive credentials in model inputs, traces, and logs.",
@@ -1093,12 +1251,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_2_3_017",
     "task_id": "2.3",
-    "skill_ids": ["2.3.5"],
+    "skill_ids": [
+      "2.3.5"
+    ],
     "difficulty": 1,
     "question": {
       "en": "A compliance team needs an immutable audit trail showing which IAM principal invoked Amazon Bedrock APIs (such as InvokeModel or PutModelInvocationLoggingConfiguration), at what timestamp, and from which source IP address. However, security policy strictly forbids storing any user prompt text or model completion text in these audit logs. Which logging mechanism meets these requirements with the LEAST operational overhead?",
@@ -1127,7 +1293,9 @@
         "vi": "Bật Amazon VPC Flow Logs trên subnet chứa interface VPC endpoint của Bedrock để đọc nội dung prompt đã mã hoá TLS."
       }
     ],
-    "answer": ["B"],
+    "answer": [
+      "B"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. Setting textDataDeliveryEnabled to true writes full prompt text and model completions to S3, violating the compliance ban on storing prompt/completion content.",
@@ -1161,12 +1329,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_2_3_018",
     "task_id": "2.3",
-    "skill_ids": ["2.3.5"],
+    "skill_ids": [
+      "2.3.5"
+    ],
     "difficulty": 2,
     "question": {
       "en": "A developer enables Amazon Bedrock Model Invocation Logging to deliver text logs to an Amazon CloudWatch Logs log group for latency and token troubleshooting. Because user prompts occasionally include Social Security Numbers and credit card numbers, security requires that developers see masked values by default across the CloudWatch Console and Logs Insights, while only members of a SecurityAuditor IAM role can view the unmasked values during investigations. Which solution meets these requirements with the LEAST operational overhead?",
@@ -1195,7 +1371,9 @@
         "vi": "Đặt thời hạn lưu giữ (retention) của log group thành 1 ngày để lập trình viên không truy vấn được các SSN cũ trong CloudWatch Logs Insights."
       }
     ],
-    "answer": ["C"],
+    "answer": [
+      "C"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. KMS encryption protects log data at rest, but any developer with permission to read the log group (and kms:Decrypt) still sees cleartext SSNs and credit card numbers.",
@@ -1229,12 +1407,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_2_3_019",
     "task_id": "2.3",
-    "skill_ids": ["2.3.5"],
+    "skill_ids": [
+      "2.3.5"
+    ],
     "difficulty": 3,
     "question": {
       "en": "A developer is calling the Amazon Bedrock PutModelInvocationLoggingConfiguration API to send logs to Amazon CloudWatch Logs. The application processes both long text documents (which can exceed CloudWatch Logs event size limits) and multimodal image/embedding calls, but security policy prohibits persisting image or embedding payloads in logs while requiring oversized text payloads to be securely retained for auditing. Which configuration meets these requirements?",
@@ -1263,7 +1449,9 @@
         "vi": "Cấu hình cloudWatchConfig tự động chuyển các sự kiện log Bedrock quá cỡ sang một bảng Amazon DynamoDB."
       }
     ],
-    "answer": ["A"],
+    "answer": [
+      "A"
+    ],
     "option_explanations": {
       "A": {
         "en": "Correct. Inside cloudWatchConfig, largeDataDeliveryS3Config delivers oversized payloads exceeding CloudWatch Logs limits to a dedicated S3 bucket (secured with KMS and bucket policies), while setting imageDataDeliveryEnabled and embeddingDataDeliveryEnabled to false stops image and embedding payloads from being written.",
@@ -1297,12 +1485,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_2_3_020",
     "task_id": "2.3",
-    "skill_ids": ["2.3.5"],
+    "skill_ids": [
+      "2.3.5"
+    ],
     "difficulty": 2,
     "question": {
       "en": "During a pre-production security review of an AI-enabled financial application using Amazon Bedrock and Amazon Bedrock Guardrails, auditors find two logging gaps: (1) developers enabled verbose guardrail tracing (trace: enabled_full) in production-like application logs that record raw user prompts containing account numbers, and (2) the S3 bucket and CloudWatch Logs log group receiving Bedrock Model Invocation Logging lack customer-controlled encryption keys and allow overly broad read access. Which TWO remediations address these findings? (Choose TWO.)",
@@ -1336,7 +1532,10 @@
         "vi": "Tắt TLS trên endpoint của Amazon Bedrock Runtime để các thiết bị giám sát mạng có thể che chuỗi nhạy cảm trên đường truyền."
       }
     ],
-    "answer": ["A", "C"],
+    "answer": [
+      "A",
+      "C"
+    ],
     "option_explanations": {
       "A": {
         "en": "Correct. Avoiding verbose guardrail traces (trace: enabled_full) in unredacted application logs prevents sensitive prompt details from leaking into standard application log streams.",
@@ -1370,6 +1569,170 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
+  },
+  {
+    "id": "AWS_Q_2_3_021",
+    "task_id": "2.3",
+    "skill_ids": [
+      "2.3.1"
+    ],
+    "difficulty": 3,
+    "question": {
+      "en": "A developer attaches this IAM policy to a Lambda function that calls the Amazon Bedrock `Converse` API using a US cross-region inference profile (`us.anthropic.claude-3-7-sonnet-20250219-v1:0`):\n```json\n{\n  \"Version\": \"2012-10-17\",\n  \"Statement\": [\n    {\n      \"Effect\": \"Allow\",\n      \"Action\": \"bedrock:InvokeModel\",\n      \"Resource\": \"arn:aws:bedrock:us-east-1:111122223333:inference-profile/us.anthropic.claude-3-7-sonnet-20250219-v1:0\"\n    }\n  ]\n}\n```\nThe call fails with `AccessDeniedException`. Why does it fail, and how should the developer fix it?",
+      "vi": "Một lập trình viên gắn IAM policy sau cho hàm Lambda gọi API `Converse` của Amazon Bedrock qua một cross-region inference profile (`us.anthropic.claude-3-7-sonnet-20250219-v1:0`):\n```json\n{\n  \"Version\": \"2012-10-17\",\n  \"Statement\": [\n    {\n      \"Effect\": \"Allow\",\n      \"Action\": \"bedrock:InvokeModel\",\n      \"Resource\": \"arn:aws:bedrock:us-east-1:111122223333:inference-profile/us.anthropic.claude-3-7-sonnet-20250219-v1:0\"\n    }\n  ]\n}\n```\nLời gọi thất bại với `AccessDeniedException`. Vì sao lỗi và cần sửa thế nào?"
+    },
+    "select_count": 1,
+    "options": [
+      {
+        "id": "A",
+        "en": "Add the underlying foundation-model ARNs across the destination Regions in the inference profile (e.g., `arn:aws:bedrock:us-*::foundation-model/anthropic.claude-3-7-sonnet-20250219-v1:0`) to `Resource` alongside the inference-profile ARN.",
+        "vi": "Bổ sung thêm các ARN foundation-model nền ở các Region đích trong inference profile (ví dụ `arn:aws:bedrock:us-*::foundation-model/anthropic.claude-3-7-sonnet-20250219-v1:0`) vào `Resource` cùng với ARN của inference-profile."
+      },
+      {
+        "id": "B",
+        "en": "Replace `bedrock:InvokeModel` with `bedrock:Converse` because `Converse` has a separate IAM action name.",
+        "vi": "Thay `bedrock:InvokeModel` bằng `bedrock:Converse` vì `Converse` có tên IAM action riêng."
+      },
+      {
+        "id": "C",
+        "en": "Add `PutFoundationModelEntitlement` to `Action` to unlock the model.",
+        "vi": "Thêm `PutFoundationModelEntitlement` vào `Action` để mở khóa model."
+      },
+      {
+        "id": "D",
+        "en": "Add `bedrock:ApplyGuardrail` to `Action` so the inference profile can route requests.",
+        "vi": "Thêm `bedrock:ApplyGuardrail` vào `Action` để inference profile có thể định tuyến request."
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "option_explanations": {
+      "A": {
+        "en": "Correct. Calling Bedrock through an inference profile requires IAM permission on BOTH the inference-profile ARN AND the underlying foundation-model ARNs in the routed Regions.",
+        "vi": "Đúng. Gọi Bedrock qua inference profile đòi hỏi quyền IAM trên CẢ ARN inference-profile lẫn ARN foundation-model nền tại các Region được định tuyến."
+      },
+      "B": {
+        "en": "Incorrect. `Converse` is governed by `bedrock:InvokeModel` (there is no `bedrock:Converse` IAM action).",
+        "vi": "Sai. `Converse` dùng quyền `bedrock:InvokeModel` (không có IAM action tên `bedrock:Converse`)."
+      },
+      "C": {
+        "en": "Incorrect. `PutFoundationModelEntitlement` has been retired.",
+        "vi": "Sai. Quyền `PutFoundationModelEntitlement` đã bị loại bỏ."
+      },
+      "D": {
+        "en": "Incorrect. `bedrock:ApplyGuardrail` is only needed when invoking Bedrock Guardrails.",
+        "vi": "Sai. `bedrock:ApplyGuardrail` chỉ cần khi gọi Bedrock Guardrails."
+      }
+    },
+    "explanation": {
+      "en": "When invoking Amazon Bedrock via a cross-region inference profile, IAM authorizes against both the inference-profile ARN and the underlying foundation-model ARNs across the destination Regions.",
+      "vi": "Khi gọi Amazon Bedrock qua cross-region inference profile, IAM kiểm tra quyền trên cả ARN inference-profile và ARN foundation-model nền ở các Region đích."
+    },
+    "references": [
+      {
+        "title": "Identity-based policy examples for Amazon Bedrock",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/security_iam_id-based-policy-examples.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [
+      {
+        "date": "2026-12-08",
+        "by": "author",
+        "note": "Phase 3 Bedrock inference profile IAM JSON"
+      }
+    ]
+  },
+  {
+    "id": "AWS_Q_2_3_022",
+    "task_id": "2.3",
+    "skill_ids": [
+      "2.3.4"
+    ],
+    "difficulty": 3,
+    "question": {
+      "en": "A developer deploys a multi-tenant AI customer-support agent using Amazon Bedrock AgentCore that can look up orders and issue refunds. Security requires strict tenant session isolation so one user's memory/execution state cannot leak to another, and requires human approval before any refund exceeding $500 is executed. Which TWO controls meet these requirements? (Choose TWO.)",
+      "vi": "Một lập trình viên triển khai AI agent hỗ trợ khách hàng đa khách hàng (multi-tenant) bằng Amazon Bedrock AgentCore có thể tra cứu đơn hàng và hoàn tiền. Đội bảo mật yêu cầu cô lập phiên nghiêm ngặt để trạng thái thực thi/bộ nhớ của người dùng này không rò rỉ sang người khác, và yêu cầu con người phê duyệt trước khi thực hiện hoàn tiền trên 500 USD. HAI biện pháp nào đáp ứng? (Chọn HAI.)"
+    },
+    "select_count": 2,
+    "options": [
+      {
+        "id": "A",
+        "en": "Run each user session in an isolated runtime session (dedicated microVM/session boundary in AgentCore Runtime) keyed by a unique per-user session ID.",
+        "vi": "Chạy mỗi phiên người dùng trong một phiên runtime cô lập (ranh giới microVM/phiên riêng trong AgentCore Runtime) gắn với session ID duy nhất theo người dùng."
+      },
+      {
+        "id": "B",
+        "en": "Rely solely on a sentence in the system prompt asking the model not to issue refunds above $500.",
+        "vi": "Chỉ dựa vào một câu trong system prompt yêu cầu mô hình không hoàn tiền trên 500 USD."
+      },
+      {
+        "id": "C",
+        "en": "Implement tool-use authorization with a human-in-the-loop approval flow (such as return-of-control / approval step) before invoking the high-value refund tool.",
+        "vi": "Triển khai phân quyền dùng tool kết hợp luồng phê duyệt có con người tham gia (human-in-the-loop) trước khi gọi tool hoàn tiền giá trị lớn."
+      },
+      {
+        "id": "D",
+        "en": "Reuse a single shared static session ID across all customers to reduce cold-start overhead.",
+        "vi": "Dùng chung một session ID tĩnh cho mọi khách hàng để giảm độ trễ cold-start."
+      },
+      {
+        "id": "E",
+        "en": "Grant the agent execution role `AdministratorAccess` so every tool invocation succeeds without authorization checks.",
+        "vi": "Cấp `AdministratorAccess` cho execution role của agent để mọi lệnh gọi tool không bị chặn phân quyền."
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "option_explanations": {
+      "A": {
+        "en": "Correct. Dedicated per-session isolation in AgentCore Runtime prevents cross-tenant memory, file, and state leakage.",
+        "vi": "Đúng. Cô lập theo từng phiên trong AgentCore Runtime ngăn rò rỉ bộ nhớ, tệp và trạng thái giữa các tenant."
+      },
+      "B": {
+        "en": "Incorrect. Prompt instructions alone can be bypassed via prompt injection and cannot substitute for programmatic authorization or human approval.",
+        "vi": "Sai. Chỉ dặn trong system prompt có thể bị vượt qua bằng prompt injection, không thể thay thế kiểm soát phân quyền và phê duyệt."
+      },
+      "C": {
+        "en": "Correct. Sensitive actions like high-value refunds must be enforced outside the LLM via tool-use authorization and human-in-the-loop approval.",
+        "vi": "Đúng. Hành động nhạy cảm như hoàn tiền lớn phải được kiểm soát ngoài LLM bằng phân quyền tool và phê duyệt có con người tham gia."
+      },
+      "D": {
+        "en": "Incorrect. Sharing a session ID across users directly breaks tenant isolation and leaks conversation state.",
+        "vi": "Sai. Dùng chung session ID giữa nhiều người dùng phá vỡ hoàn toàn tính cô lập và làm rò rỉ dữ liệu."
+      },
+      "E": {
+        "en": "Incorrect. `AdministratorAccess` violates least privilege and allows unchecked sensitive operations.",
+        "vi": "Sai. `AdministratorAccess` vi phạm nguyên tắc ít đặc quyền nhất."
+      }
+    },
+    "explanation": {
+      "en": "Securing AI agents requires infrastructure-enforced session isolation (per-user isolated sessions in Bedrock AgentCore Runtime), least-privilege tool authorization, and human-in-the-loop approval for sensitive actions—never relying solely on prompt wording.",
+      "vi": "Bảo mật AI agent đòi hỏi cô lập phiên ở tầng hạ tầng (phiên cô lập theo người dùng trên Bedrock AgentCore Runtime), phân quyền tool ít đặc quyền và phê duyệt có con người cho hành động nhạy cảm."
+    },
+    "references": [
+      {
+        "title": "Security in Amazon Bedrock AgentCore",
+        "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/security.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [
+      {
+        "date": "2026-12-08",
+        "by": "author",
+        "note": "Phase 3 Bedrock AgentCore security"
+      }
+    ]
   }
 ]

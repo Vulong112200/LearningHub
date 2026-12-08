@@ -11,25 +11,70 @@ import re
 from pathlib import Path
 
 from ...db import ROOT
+from ...learning import profiles
 
 CERT_DIR = ROOT / "data" / "normalized" / "cert"
-TRACK_DIRS = {"AWS_DVA_C03": CERT_DIR / "aws_dva_c03"}
 REVIEW_DIR = ROOT / "data" / "normalized" / "ai_review"
+
+
+def cert_tracks() -> list[str]:
+    """All registered certification tracks from profiles.PROFILES."""
+    return [k for k, p in profiles.PROFILES.items() if p.get("subject") == "cert"]
+
+
+def track_dir(track: str) -> Path:
+    return CERT_DIR / track.lower()
+
+
+def review_file(track: str) -> Path:
+    return REVIEW_DIR / f"{track.lower()}_questions_review.json"
+
+
+def labs_file(track: str) -> Path:
+    return track_dir(track) / "labs.json"
+
+
+def track_id_prefix(track: str) -> str:
+    """Short unique prefix for entity IDs so multiple AWS certs never collide on SQLite PRIMARY KEYs.
+    E.g. AWS_DVA_C03 -> DVA_C03, AWS_SAA_C03 -> SAA_C03."""
+    return track[4:] if track.startswith("AWS_") else track
+
+
+# Backward-compatible mapping of all registered cert tracks -> data directory
+TRACK_DIRS = {t: track_dir(t) for t in cert_tracks()}
 
 OFFICIAL_URL = re.compile(r"^https://(docs\.aws\.amazon\.com|aws\.amazon\.com|repost\.aws/knowledge-center)/\S+$")
 OPTION_IDS = "ABCDEF"
 CHOOSE = {2: "(Choose TWO.)", 3: "(Choose THREE.)"}
-_ID = {"lesson": re.compile(r"^AWS_L_\d_\d_\d{2}$"), "card": re.compile(r"^AWS_C_\d_\d_\d{3}$"),
-       "question": re.compile(r"^AWS_Q_\d_\d_\d{3}$")}
+
+
+def _id_regex(kind: str, track: str | None = None) -> re.Pattern:
+    """ID pattern for lesson/card/question.
+    - AWS_DVA_C03 accepts both legacy `AWS_{L|C|Q}_...` and prefixed `DVA_C03_{L|C|Q}_...` for backward compatibility.
+    - Every other cert track (e.g. AWS_SAA_C03) requires `<PREFIX>_{L|C|Q}_...` to prevent PK collisions."""
+    tag, digits = {"lesson": ("L", r"\d{2}"), "card": ("C", r"\d{3}"), "question": ("Q", r"\d{3}")}[kind]
+    if track is None or track == "AWS_DVA_C03":
+        prefixes = "AWS|DVA_C03" if track == "AWS_DVA_C03" else r"[A-Z0-9_]+"
+    else:
+        prefixes = re.escape(track_id_prefix(track))
+    return re.compile(rf"^(?:{prefixes})_{tag}_\d{{1,2}}_\d{{1,2}}_{digits}$")
+
+
+_ID = {k: _id_regex(k) for k in ("lesson", "card", "question")}
 
 
 def load_json(path: Path):
     return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
 
 
+def load_labs(track: str, data_dir: Path | None = None) -> list[dict]:
+    d = data_dir or track_dir(track)
+    return load_json(d / "labs.json") or []
+
+
 def load_track(track: str, data_dir: Path | None = None) -> dict:
     """{guide, lessons:[...], cards:[...], questions:[...]} with task_id stamped on lessons from their file."""
-    d = data_dir or TRACK_DIRS[track]
+    d = data_dir or track_dir(track)
     out = {"guide": load_json(d / "exam_guide.json"), "lessons": [], "cards": [], "questions": []}
     for f in sorted((d / "topics").glob("*.json")) if (d / "topics").exists() else []:
         t = load_json(f)
@@ -64,10 +109,11 @@ def _refs(refs, where: str) -> list:
     return out
 
 
-def check_lesson(x: dict, index: dict) -> list:
+def check_lesson(x: dict, index: dict, track: str | None = None) -> list:
     issues = []
-    if not _ID["lesson"].match(x.get("id", "")):
-        issues.append(("bad_id", "error", f"id {x.get('id')} sai mẫu AWS_L_<d>_<t>_<nn>"))
+    if not _id_regex("lesson", track).match(x.get("id", "")):
+        pfx = track_id_prefix(track) if track and track != "AWS_DVA_C03" else "AWS/DVA_C03"
+        issues.append(("bad_id", "error", f"id {x.get('id')} sai mẫu {pfx}_L_<d>_<t>_<nn>"))
     task = index.get(x.get("task_id"))
     if not task:
         return issues + [("unknown_task", "error", f"task {x.get('task_id')} không có trong exam guide")]
@@ -89,10 +135,11 @@ def check_lesson(x: dict, index: dict) -> list:
     return issues
 
 
-def check_card(c: dict, index: dict) -> list:
+def check_card(c: dict, index: dict, track: str | None = None) -> list:
     issues = []
-    if not _ID["card"].match(c.get("id", "")):
-        issues.append(("bad_id", "error", f"id {c.get('id')} sai mẫu AWS_C_<d>_<t>_<nnn>"))
+    if not _id_regex("card", track).match(c.get("id", "")):
+        pfx = track_id_prefix(track) if track and track != "AWS_DVA_C03" else "AWS/DVA_C03"
+        issues.append(("bad_id", "error", f"id {c.get('id')} sai mẫu {pfx}_C_<d>_<t>_<nnn>"))
     task = index.get(c.get("task_id"))
     if not task:
         return issues + [("unknown_task", "error", f"task {c.get('task_id')} không có trong exam guide")]
@@ -101,10 +148,11 @@ def check_card(c: dict, index: dict) -> list:
     return issues + _bi(c.get("front"), "front") + _bi(c.get("back"), "back") + _refs(c.get("references"), "card")
 
 
-def check_question(q: dict, index: dict) -> list:
+def check_question(q: dict, index: dict, track: str | None = None) -> list:
     issues = []
-    if not _ID["question"].match(q.get("id", "")):
-        issues.append(("bad_id", "error", f"id {q.get('id')} sai mẫu AWS_Q_<d>_<t>_<nnn>"))
+    if not _id_regex("question", track).match(q.get("id", "")):
+        pfx = track_id_prefix(track) if track and track != "AWS_DVA_C03" else "AWS/DVA_C03"
+        issues.append(("bad_id", "error", f"id {q.get('id')} sai mẫu {pfx}_Q_<d>_<t>_<nnn>"))
     task = index.get(q.get("task_id"))
     if not task:
         return issues + [("unknown_task", "error", f"task {q.get('task_id')} không có trong exam guide")]
@@ -146,6 +194,9 @@ def check_question(q: dict, index: dict) -> list:
 def check_track(track: str, data_dir: Path | None = None) -> dict:
     """Every rule over every file + coverage and duplicates. {kind: {id: issues}}, plus 'coverage' problems."""
     data = load_track(track, data_dir)
+    if not data["guide"]:
+        return {"lessons": {}, "cards": {}, "questions": {}, "coverage": [f"Thiếu exam_guide.json cho {track}"],
+                "counts": {"lessons": 0, "cards": 0, "questions": 0}}
     index = guide_index(data["guide"])
     out: dict = {"lessons": {}, "cards": {}, "questions": {}, "coverage": [], "counts": {}}
     seen: dict[str, set] = {"lessons": set(), "cards": set(), "questions": set()}
@@ -154,7 +205,7 @@ def check_track(track: str, data_dir: Path | None = None) -> dict:
         for x in data[kind]:
             if x.get("excluded"):
                 continue
-            iss = fn(x, index)
+            iss = fn(x, index, track=track)
             if x.get("id") in seen[kind]:
                 iss.append(("duplicate_id", "error", f"id {x.get('id')} lặp"))
             seen[kind].add(x.get("id"))

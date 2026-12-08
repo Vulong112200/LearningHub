@@ -10,15 +10,30 @@ const CRITERIA: [string, string][] = [
   ['discourse', 'Discourse Management (Mạch lạc & phát triển ý)'],
 ]
 const PART_LABEL: Record<string, string> = {
-  part1: 'Part 1 · Social Interaction (Tương tác xã hội · 3 phút)',
-  part2: 'Part 2 · Solution Discussion (Thảo luận giải pháp · 1p chuẩn bị + 3p nói)',
-  part3: 'Part 3 · Topic Development (Phát triển chủ đề · 1p chuẩn bị + 4p nói)',
+  part1: 'VSTEP Part 1 · Social Interaction (Tương tác xã hội · 3 phút)',
+  part2: 'VSTEP Part 2 · Solution Discussion (Thảo luận giải pháp · 1p chuẩn bị + 3p nói)',
+  part3: 'VSTEP Part 3 · Topic Development (Phát triển chủ đề · 1p chuẩn bị + 4p nói)',
+  toeic_pic: 'TOEIC Speaking Q3–4 · Describe a Picture (45s chuẩn bị + 30–45s nói)',
+  toeic_info: 'TOEIC Speaking Q8–10 · Information Provided (45s đọc bảng + 3 câu hỏi)',
+  toeic_opinion: 'TOEIC Speaking Q11 · Express an Opinion (30s chuẩn bị + 60s nói)',
 }
 const fmt = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`
+
+function speakModel(text: string) {
+  try {
+    if (typeof speechSynthesis === 'undefined') return
+    speechSynthesis.cancel()
+    const u = new SpeechSynthesisUtterance(text)
+    u.lang = 'en-US'
+    u.rate = 0.95
+    speechSynthesis.speak(u)
+  } catch { /* ignore */ }
+}
 
 export default function EnSpeaking() {
   const [tasks, setTasks] = useState<EnTask[] | null>(null)
   const [subs, setSubs] = useState<EnSubmission[]>([])
+  const [examFilter, setExamFilter] = useState<'all' | 'vstep' | 'toeic'>('all')
   const [selId, setSelId] = useState('')
   const [recording, setRecording] = useState(false)
   const [seconds, setSeconds] = useState(0)
@@ -82,7 +97,8 @@ export default function EnSpeaking() {
   if (err) return <ErrorBox error={err} />
   if (!tasks) return <Loading />
 
-  const task = tasks.find(t => t.id === selId) ?? tasks[0]
+  const filteredTasks = tasks.filter(t => examFilter === 'all' || t.exam_tag === examFilter)
+  const task = filteredTasks.find(t => t.id === selId) ?? filteredTasks[0] ?? tasks[0]
   const hasRubric = Object.keys(scores).length > 0
   const avg = hasRubric
     ? Math.round((Object.values(scores).reduce((a, b) => a + b, 0) / Object.values(scores).length) * 2) / 2
@@ -109,29 +125,44 @@ export default function EnSpeaking() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-xl font-semibold">Luyện Nói · VSTEP B1 (Part 1 · 2 · 3)</h1>
-        <p className="text-sm text-slate-500">
-          Ghi âm trực tiếp trên trình duyệt (lưu cục bộ tại <code>data/user_audio/</code>, không đẩy lên Git), nghe lại và tự chấm theo 5 tiêu chí VSTEP. Nếu gõ kèm bản tự chép (transcript), skill <code>/cham-viet-vstep</code> có thể sửa diễn đạt giúp bạn.
-        </p>
+      <div className="flex flex-wrap items-end justify-between gap-2">
+        <div>
+          <h1 className="text-xl font-semibold">Luyện Nói B2 · VSTEP (P1–P3) & TOEIC Speaking</h1>
+          <p className="text-sm text-slate-500">
+            Ghi âm trực tiếp trên trình duyệt, nghe lại câu mẫu B2 để luyện ngữ điệu và tự chấm theo 5 tiêu chí. Mục tiêu B2: <b>≥ 6.0/10 VSTEP</b> · <b>≥ 160/200 TOEIC</b>.
+          </p>
+        </div>
+        <a href="#/en/playbook" className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800">
+          Xem Khung Nói & Fillers B2 →
+        </a>
       </div>
 
       <div className="grid gap-4 lg:grid-cols-[320px_1fr]">
-        <Panel title={`Đề luyện nói (${tasks.length})`}>
-          {tasks.length === 0 ? (
-            <p className="text-sm text-slate-500">Chưa nhập đề Speaking. Chạy <code>python -m hub en-import</code>.</p>
+        <Panel title={`Đề luyện nói (${filteredTasks.length}/${tasks.length})`}>
+          <div className="mb-2.5 flex flex-wrap gap-1">
+            {([['all', 'Tất cả'], ['vstep', 'VSTEP'], ['toeic', 'TOEIC']] as const).map(([k, lbl]) => (
+              <button key={k} type="button" onClick={() => setExamFilter(k)}
+                className={`rounded-md px-2 py-1 text-xs font-medium ${examFilter === k ? 'bg-teal-600 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300'}`}>
+                {lbl}
+              </button>
+            ))}
+          </div>
+          {filteredTasks.length === 0 ? (
+            <p className="text-sm text-slate-500">Không có đề phù hợp bộ lọc này.</p>
           ) : (
             <ul className="max-h-[520px] space-y-1.5 overflow-y-auto text-sm">
-              {tasks.map(t => (
+              {filteredTasks.map(t => (
                 <li key={t.id}>
                   <button type="button" onClick={() => setSelId(t.id)}
                     className={`w-full rounded-lg border p-2.5 text-left transition-colors ${t.id === task?.id
-                      ? 'border-indigo-500 bg-indigo-50/70 dark:bg-indigo-950/40'
+                      ? 'border-teal-500 bg-teal-50/70 dark:bg-teal-950/40'
                       : 'border-slate-200 hover:bg-slate-50 dark:border-slate-800 dark:hover:bg-slate-800/60'}`}>
                     <div className="flex flex-wrap items-center gap-1.5 text-xs">
-                      <Tag tone="indigo">{t.part.toUpperCase()}</Tag>
+                      <Tag tone={t.exam_tag === 'toeic' ? 'teal' : 'indigo'}>
+                        {t.exam_tag === 'toeic' ? 'TOEIC' : t.part.toUpperCase()}
+                      </Tag>
                       {t.prep_seconds ? <Tag>Chuẩn bị {t.prep_seconds}s</Tag> : null}
-                      {t.speak_seconds ? <Tag>Nói {Math.round(t.speak_seconds / 60)}p</Tag> : null}
+                      {t.speak_seconds ? <Tag>Nói {t.speak_seconds >= 60 ? `${Math.round(t.speak_seconds / 60)}p` : `${t.speak_seconds}s`}</Tag> : null}
                     </div>
                     <div className="mt-1 font-medium">{t.title}</div>
                   </button>
@@ -151,6 +182,29 @@ export default function EnSpeaking() {
                   <span className="text-slate-500">Ý gợi ý:</span>
                   {task.cues.map(c => <Tag key={c}>{c}</Tag>)}
                 </div>
+              )}
+              {task.template_en && (
+                <details className="mt-3 rounded-lg border border-teal-200/80 bg-teal-50/40 p-2.5 text-xs dark:border-teal-900 dark:bg-teal-950/30">
+                  <summary className="cursor-pointer font-semibold text-teal-800 dark:text-teal-200">
+                    Khung trả lời mẫu B2 (bấm để xem & nghe đọc mẫu)
+                  </summary>
+                  <pre className="mt-2 whitespace-pre-wrap font-sans text-xs leading-relaxed text-slate-700 dark:text-slate-200">
+                    {task.template_en}
+                  </pre>
+                  <div className="mt-2">
+                    <Button onClick={() => speakModel(task.template_en!)}>🔊 Nghe đọc mẫu (TTS)</Button>
+                  </div>
+                </details>
+              )}
+              {task.b2_checklist && task.b2_checklist.length > 0 && (
+                <details className="mt-2 text-xs">
+                  <summary className="cursor-pointer font-medium text-slate-600 dark:text-slate-300">
+                    Checklist tự soát Speaking B2 ({task.b2_checklist.length} mục)
+                  </summary>
+                  <ul className="mt-1.5 space-y-1 text-slate-600 dark:text-slate-300">
+                    {task.b2_checklist.map(item => <li key={item}>☐ {item}</li>)}
+                  </ul>
+                </details>
               )}
             </Panel>
           )}
@@ -226,7 +280,7 @@ export default function EnSpeaking() {
                   </span>
                   <span className="flex flex-wrap gap-1.5 text-xs">
                     {s.duration_seconds != null && <Tag>{fmt(s.duration_seconds)}</Tag>}
-                    {s.overall_score != null ? <Tag tone={s.overall_score >= 4 ? 'emerald' : 'rose'}>{s.overall_score}/10</Tag> : <Tag>Chưa chấm</Tag>}
+                    {s.overall_score != null ? <Tag tone={s.overall_score >= 6 ? 'emerald' : s.overall_score >= 4 ? 'amber' : 'rose'}>{s.overall_score}/10</Tag> : <Tag>Chưa chấm</Tag>}
                   </span>
                 </div>
                 {s.has_audio && <audio controls preload="none" src={api.enAudioUrl(s.id)} className="mt-2 w-full" />}

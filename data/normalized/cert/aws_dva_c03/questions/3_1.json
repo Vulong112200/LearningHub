@@ -2,7 +2,9 @@
   {
     "id": "AWS_Q_3_1_001",
     "task_id": "3.1",
-    "skill_ids": ["3.1.1"],
+    "skill_ids": [
+      "3.1.1"
+    ],
     "difficulty": 2,
     "question": {
       "en": "A developer builds a Python AWS Lambda deployment package on a macOS laptop by running pip install into a local build folder, zipping it with the handler code, and uploading the .zip archive. When invoked on the Python 3.12 runtime, the function immediately fails with an invalid ELF header error for a compiled C-extension library. Which solution fixes the issue with the FEWEST code changes?",
@@ -31,7 +33,9 @@
         "vi": "Tăng bộ nhớ của hàm Lambda lên 3.008 MB và chuyển kiến trúc từ x86_64 sang arm64 mà không cần build lại."
       }
     ],
-    "answer": ["B"],
+    "answer": [
+      "B"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. Uploading via Amazon S3 avoids the 50 MB direct upload limit, but it does not change the macOS Mach-O binaries inside the archive, which still fail on Amazon Linux.",
@@ -72,7 +76,9 @@
   {
     "id": "AWS_Q_3_1_002",
     "task_id": "3.1",
-    "skill_ids": ["3.1.1"],
+    "skill_ids": [
+      "3.1.1"
+    ],
     "difficulty": 2,
     "question": {
       "en": "A developer adds a computer-vision inference library and model weights to an AWS Lambda function, increasing the uncompressed package size to 620 MB. Uploading the .zip package via Amazon S3 fails during deployment because the unzipped size limit is exceeded. The team wants to keep running the workload on AWS Lambda with the LEAST operational overhead. Which approach should the developer take?",
@@ -101,7 +107,9 @@
         "vi": "Triển khai mã suy luận lên một Amazon EC2 Auto Scaling group phía sau Application Load Balancer thay vì Lambda."
       }
     ],
-    "answer": ["C"],
+    "answer": [
+      "C"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. The 250 MB unzipped quota applies to the combined total of the function code plus all attached Lambda layers, so splitting 620 MB across layers still fails.",
@@ -146,7 +154,9 @@
   {
     "id": "AWS_Q_3_1_003",
     "task_id": "3.1",
-    "skill_ids": ["3.1.1"],
+    "skill_ids": [
+      "3.1.1"
+    ],
     "difficulty": 2,
     "question": {
       "en": "A development team uses an AWS CodeArtifact repository named app-npm that already links to an internal shared-libs upstream repository within the same CodeArtifact domain. When the developer tries to add an external connection from app-npm directly to the public npmjs.com registry so developers can pull both internal and public packages from one endpoint, the configuration fails. Which setup satisfies this requirement with the LEAST operational overhead?",
@@ -175,7 +185,9 @@
         "vi": "Cấu hình .npmrc trên mọi máy lập trình viên và container build với hai bearer token CodeArtifact riêng rồi chạy npm install hai lần."
       }
     ],
-    "answer": ["A"],
+    "answer": [
+      "A"
+    ],
     "option_explanations": {
       "A": {
         "en": "Correct. A CodeArtifact repository cannot have both an external connection and upstream repositories directly on the same repository, so placing the external connection on a dedicated upstream repository in the same domain and linking app-npm to both upstreams resolves the issue cleanly.",
@@ -220,7 +232,9 @@
   {
     "id": "AWS_Q_3_1_004",
     "task_id": "3.1",
-    "skill_ids": ["3.1.1"],
+    "skill_ids": [
+      "3.1.1"
+    ],
     "difficulty": 3,
     "question": {
       "en": "A team maintains eight Python AWS Lambda functions that all depend on the same 35 MB internal utility library, while each function's handler code is under 1 MB. Builds run in AWS CodeBuild, where repeated downloads of third-party packages slow down every build. The team wants to minimize each function's deployment package size and speed up repeated CodeBuild runs without violating Lambda quotas. Which TWO actions meet these requirements? (Choose TWO.)",
@@ -254,7 +268,10 @@
         "vi": "Truyền nội dung thư viện 35 MB qua biến môi trường Lambda để handler import trực tiếp từ bộ nhớ."
       }
     ],
-    "answer": ["A", "D"],
+    "answer": [
+      "A",
+      "D"
+    ],
     "option_explanations": {
       "A": {
         "en": "Correct. Packaging Python libraries under python/ inside a Lambda layer extracts them into /opt at runtime, keeps every function's .zip under 1 MB, and stays well within the 5-layer and 250 MB unzipped limits.",
@@ -303,7 +320,9 @@
   {
     "id": "AWS_Q_3_1_005",
     "task_id": "3.1",
-    "skill_ids": ["3.1.2"],
+    "skill_ids": [
+      "3.1.2"
+    ],
     "difficulty": 2,
     "question": {
       "en": "A developer configures an AWS CodeBuild project using a standard managed Amazon Linux image to build a Docker image from a Dockerfile and push it to Amazon ECR. The CodeBuild service role already has AmazonEC2ContainerRegistryPowerUser permissions, and buildspec.yml authenticates with aws ecr get-login-password. However, the build fails at docker build with the error: Cannot connect to the Docker daemon at unix:///var/run/docker.sock. Which configuration change resolves this error with the LEAST effort?",
@@ -332,7 +351,9 @@
         "vi": "Bật privilegedMode: true trong cấu hình môi trường (environment) của project CodeBuild."
       }
     ],
-    "answer": ["D"],
+    "answer": [
+      "D"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. For Amazon ECR docker login, the literal username must always be `AWS`, and the error occurs locally at `docker build` before pushing.",
@@ -377,7 +398,9 @@
   {
     "id": "AWS_Q_3_1_006",
     "task_id": "3.1",
-    "skill_ids": ["3.1.2"],
+    "skill_ids": [
+      "3.1.2"
+    ],
     "difficulty": 1,
     "question": {
       "en": "A release team stores production container images in a private Amazon ECR repository. During a hotfix, a developer accidentally pushes a new image with the existing tag v3.1.0, overwriting the previous production digest and leaving the older image untagged. Which Amazon ECR setting prevents existing image tags from being overwritten in future pushes?",
@@ -406,7 +429,9 @@
         "vi": "Tạo một pull through cache rule của ECR trỏ tới repository đó."
       }
     ],
-    "answer": ["A"],
+    "answer": [
+      "A"
+    ],
     "option_explanations": {
       "A": {
         "en": "Correct. Setting image tag mutability to `IMMUTABLE` ensures that pushing an image with a tag that already exists in the repository fails with `ImageTagAlreadyExistsException`.",
@@ -447,7 +472,9 @@
   {
     "id": "AWS_Q_3_1_007",
     "task_id": "3.1",
-    "skill_ids": ["3.1.2"],
+    "skill_ids": [
+      "3.1.2"
+    ],
     "difficulty": 3,
     "question": {
       "en": "A developer authors an Amazon ECR lifecycle policy JSON document with two rules: Rule 1 has rulePriority 1, tagStatus set to any, and countType imageCountMoreThan 20; Rule 2 has rulePriority 2, tagStatus set to untagged, and countType sinceImagePushed 7 days. When the developer attempts to apply the policy, Amazon ECR rejects it with a validation error. Why does ECR reject this lifecycle policy?",
@@ -476,7 +503,9 @@
         "vi": "ECR lifecycle policy yêu cầu image tag mutability của repository phải đặt là IMMUTABLE trước khi lưu bất kỳ rule nào."
       }
     ],
-    "answer": ["C"],
+    "answer": [
+      "C"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. A single ECR lifecycle policy can contain multiple rules using different `countType` values such as `imageCountMoreThan` and `sinceImagePushed`.",
@@ -521,7 +550,9 @@
   {
     "id": "AWS_Q_3_1_008",
     "task_id": "3.1",
-    "skill_ids": ["3.1.2"],
+    "skill_ids": [
+      "3.1.2"
+    ],
     "difficulty": 2,
     "question": {
       "en": "A development team builds Java and Node.js container images in CI/CD, using base images from Docker Hub and pushing final images to private Amazon ECR repositories. Recently, CI/CD builds hit Docker Hub pull rate limits, and security compliance now requires continuous vulnerability scanning covering both OS packages and Java/npm application dependencies. Which TWO Amazon ECR features should the team configure with the LEAST operational overhead? (Choose TWO.)",
@@ -555,7 +586,10 @@
         "vi": "Tạo một pull through cache rule của Amazon ECR cho Docker Hub để các base image được lưu cache trong private repository ECR."
       }
     ],
-    "answer": ["B", "E"],
+    "answer": [
+      "B",
+      "E"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. ECR Basic scanning uses open-source CVE databases and scans OS packages only, not programming language dependencies like Java or npm.",
@@ -604,7 +638,9 @@
   {
     "id": "AWS_Q_3_1_009",
     "task_id": "3.1",
-    "skill_ids": ["3.1.3"],
+    "skill_ids": [
+      "3.1.3"
+    ],
     "difficulty": 2,
     "question": {
       "en": "A developer needs to integrate an AWS CodePipeline pipeline with a private repository hosted on GitHub Enterprise Cloud. Security policy prohibits storing long-lived personal access tokens or static OAuth secrets in AWS CloudFormation templates, pipeline definitions, or AWS Secrets Manager. Which integration method meets these requirements?",
@@ -633,7 +669,9 @@
         "vi": "Tạo một kết nối AWS CodeConnections tới GitHub Enterprise Cloud và tham chiếu ConnectionArn của nó trong source action CodeStarSourceConnection."
       }
     ],
-    "answer": ["D"],
+    "answer": [
+      "D"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. The legacy GitHub version 1 action relies on OAuth tokens embedded in the pipeline configuration, which violates the security policy.",
@@ -678,7 +716,9 @@
   {
     "id": "AWS_Q_3_1_010",
     "task_id": "3.1",
-    "skill_ids": ["3.1.3"],
+    "skill_ids": [
+      "3.1.3"
+    ],
     "difficulty": 3,
     "question": {
       "en": "A monorepo hosted on Bitbucket Cloud contains services/payments/, services/inventory/, and docs/. A developer wants an AWS CodePipeline pipeline connected through AWS CodeConnections to run automatically ONLY when commits are pushed to the main or release/* branches affecting files under services/payments/**, and to skip runs when commits only modify docs/** or README.md. Which configuration meets these requirements with the LEAST operational overhead?",
@@ -707,7 +747,9 @@
         "vi": "Định tuyến webhook của Bitbucket tới Amazon API Gateway nối với một hàm Lambda tuỳ chỉnh để kiểm tra Git diff trước khi gọi StartPipelineExecution."
       }
     ],
-    "answer": ["B"],
+    "answer": [
+      "B"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. CodePipeline V1 pipelines do not support pipeline-level `triggers` with `gitConfiguration`; only V2 pipelines support trigger filtering.",
@@ -752,7 +794,9 @@
   {
     "id": "AWS_Q_3_1_011",
     "task_id": "3.1",
-    "skill_ids": ["3.1.3"],
+    "skill_ids": [
+      "3.1.3"
+    ],
     "difficulty": 1,
     "question": {
       "en": "A frontend team hosts a single-page web application in GitLab and deploys the main and staging branches using AWS Amplify Hosting. Product reviewers want every pull request opened against main to automatically deploy to an isolated temporary URL for testing, and have that preview environment automatically deleted once the pull request is merged or closed. Which solution achieves this with the LEAST operational overhead?",
@@ -781,7 +825,9 @@
         "vi": "Triển khai một pipeline AWS CodePipeline V2 riêng để khởi chạy dịch vụ Amazon ECS Fargate cho mỗi pull request."
       }
     ],
-    "answer": ["C"],
+    "answer": [
+      "C"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. Building custom webhook handlers and CloudFormation lifecycle automation adds significant maintenance overhead for a built-in Amplify capability.",
@@ -826,7 +872,9 @@
   {
     "id": "AWS_Q_3_1_012",
     "task_id": "3.1",
-    "skill_ids": ["3.1.3"],
+    "skill_ids": [
+      "3.1.3"
+    ],
     "difficulty": 2,
     "question": {
       "en": "A company is building an AWS-native CI/CD workflow for its containerized microservices. The team requires that: (1) developers must obtain peer code review and required approvals before code changes can be merged into the release branch in AWS CodeCommit, and (2) an AWS CodePipeline pipeline must automatically start a deployment whenever a new container image tag is pushed to a specific Amazon ECR repository. Which TWO configurations meet these requirements? (Choose TWO.)",
@@ -860,7 +908,10 @@
         "vi": "Kết nối AWS Amplify Hosting với repository Amazon ECR để mỗi lần push container image sẽ tạo Pull Request preview."
       }
     ],
-    "answer": ["A", "C"],
+    "answer": [
+      "A",
+      "C"
+    ],
     "option_explanations": {
       "A": {
         "en": "Correct. AWS CodeCommit supports native pull requests and approval rules so teams can review diffs, comment, and block merges until required peer approvals are satisfied.",
@@ -909,7 +960,9 @@
   {
     "id": "AWS_Q_3_1_013",
     "task_id": "3.1",
-    "skill_ids": ["3.1.4"],
+    "skill_ids": [
+      "3.1.4"
+    ],
     "difficulty": 2,
     "question": {
       "en": "A developer needs to store 150 environment-specific configuration settings (each under 2 KB) organized hierarchically by environment, such as /dev/orders/timeout and /prod/orders/timeout. Most values are plaintext strings, while 10 static internal webhook tokens require AWS KMS encryption at rest with no automatic rotation needed. Which solution meets these requirements in the MOST cost-effective way?",
@@ -938,7 +991,9 @@
         "vi": "Lưu cả 150 thiết lập bao gồm các webhook token dưới dạng biến stage plaintext trong Amazon API Gateway."
       }
     ],
-    "answer": ["A"],
+    "answer": [
+      "A"
+    ],
     "option_explanations": {
       "A": {
         "en": "Correct. SSM Parameter Store Standard tier has no monthly per-parameter charge, supports up to 4 KB per value and 10,000 parameters per Region, organizes paths hierarchically, and supports `SecureString` with AWS KMS.",
@@ -983,7 +1038,9 @@
   {
     "id": "AWS_Q_3_1_014",
     "task_id": "3.1",
-    "skill_ids": ["3.1.4"],
+    "skill_ids": [
+      "3.1.4"
+    ],
     "difficulty": 2,
     "question": {
       "en": "A team wants to toggle a new recommendation algorithm on for 5% of production users first, validate every configuration update against a JSON Schema before rollout so syntax errors are rejected, and automatically halt and roll back the change if an Amazon CloudWatch error-rate alarm fires during a 10-minute bake time—all without redeploying application code. Which AWS service provides these capabilities out of the box?",
@@ -1012,7 +1069,9 @@
         "vi": "AWS AppConfig"
       }
     ],
-    "answer": ["D"],
+    "answer": [
+      "D"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. Parameter Store stores key-value configuration, but it lacks JSON Schema pre-deployment validators, percentage rollout strategies, bake time, and automatic CloudWatch alarm rollback.",
@@ -1057,7 +1116,9 @@
   {
     "id": "AWS_Q_3_1_015",
     "task_id": "3.1",
-    "skill_ids": ["3.1.4"],
+    "skill_ids": [
+      "3.1.4"
+    ],
     "difficulty": 3,
     "question": {
       "en": "A high-throughput AWS Lambda function invokes AWS Secrets Manager's GetSecretValue API inside its handler on every request to ensure it always picks up rotated database credentials. This pattern causes high tail latency and excessive Secrets Manager API charges. The developer wants to cache the secret locally across invocations using an AWS-managed Lambda extension with built-in SSRF protection. Which implementation meets these requirements?",
@@ -1086,7 +1147,9 @@
         "vi": "Ghi secret ra một Amazon S3 bucket ở lần cold start rồi đọc đối tượng S3 đó ở mọi lần gọi tiếp theo."
       }
     ],
-    "answer": ["B"],
+    "answer": [
+      "B"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. The AWS AppConfig Agent Lambda extension runs on `localhost:2772` for AppConfig configurations and feature flags, not for Secrets Manager secrets.",
@@ -1127,7 +1190,9 @@
   {
     "id": "AWS_Q_3_1_016",
     "task_id": "3.1",
-    "skill_ids": ["3.1.4"],
+    "skill_ids": [
+      "3.1.4"
+    ],
     "difficulty": 2,
     "question": {
       "en": "A developer manages an Amazon API Gateway REST API with dev, staging, and prod stages backed by matching AWS Lambda aliases (dev, staging, prod). The backend Lambda function also connects to an Amazon RDS PostgreSQL database whose password must rotate automatically every 30 days. The developer wants to map each API stage to its corresponding Lambda alias without duplicating API definitions and implement automatic database credential rotation. Which TWO approaches meet these requirements? (Choose TWO.)",
@@ -1161,7 +1226,10 @@
         "vi": "Dùng AWS AppConfig Agent Lambda extension ở cổng 2772 để tự động xoay vòng mật khẩu cơ sở dữ liệu RDS mỗi 30 ngày."
       }
     ],
-    "answer": ["B", "D"],
+    "answer": [
+      "B",
+      "D"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. API Gateway stage variables are not designed for secrets; AWS documentation explicitly warns against storing credentials or sensitive secrets in stage variables.",
@@ -1210,7 +1278,9 @@
   {
     "id": "AWS_Q_3_1_017",
     "task_id": "3.1",
-    "skill_ids": ["3.1.5"],
+    "skill_ids": [
+      "3.1.5"
+    ],
     "difficulty": 2,
     "question": {
       "en": "A developer creates an Amazon API Gateway REST API in ap-southeast-1 using the default Edge-optimized endpoint type to serve globally distributed mobile clients. When configuring a custom domain name (api.example.com) in the API Gateway console, an existing public AWS Certificate Manager (ACM) certificate issued in ap-southeast-1 does not appear in the certificate drop-down list. How can the developer attach a custom domain while keeping the Edge-optimized endpoint?",
@@ -1239,7 +1309,9 @@
         "vi": "Thay REST API bằng HTTP API vì HTTP API cho phép custom domain Edge-optimized dùng chứng chỉ ACM ở mọi Region."
       }
     ],
-    "answer": ["C"],
+    "answer": [
+      "C"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. Private endpoints are only accessible from inside a VPC via PrivateLink, not for globally distributed public mobile clients, and the requirement is to keep the Edge-optimized endpoint.",
@@ -1284,7 +1356,9 @@
   {
     "id": "AWS_Q_3_1_018",
     "task_id": "3.1",
-    "skill_ids": ["3.1.5"],
+    "skill_ids": [
+      "3.1.5"
+    ],
     "difficulty": 2,
     "question": {
       "en": "An enterprise application running on Amazon ECS tasks inside a private VPC subnet must call an internal Amazon API Gateway REST API. Security policy requires that API traffic never traverse the public internet and that the API accepts requests only when they arrive through a specific interface VPC endpoint in that VPC. Which configuration meets these requirements?",
@@ -1313,7 +1387,9 @@
         "vi": "Cấu hình HTTP API với endpoint Regional và gắn resource policy dùng aws:SourceVpc để giữ lưu lượng trong nội bộ VPC."
       }
     ],
-    "answer": ["B"],
+    "answer": [
+      "B"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. A Regional endpoint is a public endpoint reached over the public internet via the NAT Gateway, violating the private-connectivity requirement.",
@@ -1358,7 +1434,9 @@
   {
     "id": "AWS_Q_3_1_019",
     "task_id": "3.1",
-    "skill_ids": ["3.1.5"],
+    "skill_ids": [
+      "3.1.5"
+    ],
     "difficulty": 1,
     "question": {
       "en": "A developer is designing a new public API on Amazon API Gateway in front of AWS Lambda and Amazon DynamoDB. The API must cache GET responses at the API Gateway stage level for 600 seconds, validate JSON request bodies against a schema model before invoking Lambda, and associate directly with an AWS WAF web ACL. Which API Gateway API type should the developer choose?",
@@ -1387,7 +1465,9 @@
         "vi": "HTTP API với tính năng stage caching bật trong phần cài đặt stage"
       }
     ],
-    "answer": ["A"],
+    "answer": [
+      "A"
+    ],
     "option_explanations": {
       "A": {
         "en": "Correct. Only REST APIs support stage-level response caching (up to 3,600 seconds), model-based request validation, and direct AWS WAF web ACL association.",
@@ -1432,7 +1512,9 @@
   {
     "id": "AWS_Q_3_1_020",
     "task_id": "3.1",
-    "skill_ids": ["3.1.5"],
+    "skill_ids": [
+      "3.1.5"
+    ],
     "difficulty": 3,
     "question": {
       "en": "A developer manages a production REST API stage named prod in Amazon API Gateway with stage caching enabled (300-second TTL). For an upcoming backend release, the developer wants to shift 10% of live prod traffic to a new API deployment with overridden stage variables while ensuring the canary deployment does NOT share cached responses with the base prod stage. Additionally, GET /catalog requests include a ?currency=USD query parameter whose responses must be cached separately per currency value. Which TWO configurations meet these requirements? (Choose TWO.)",
@@ -1466,7 +1548,10 @@
         "vi": "Cấu hình currency làm tham số query string cache key trong phần integration request và cache key parameters của method GET /catalog."
       }
     ],
-    "answer": ["C", "E"],
+    "answer": [
+      "C",
+      "E"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. The maximum stage cache TTL in API Gateway REST API is 3,600 seconds, and increasing TTL does not isolate the canary cache or split traffic.",
@@ -1509,6 +1594,155 @@
         "date": "2026-12-07",
         "by": "author",
         "note": "authored scenario bank"
+      }
+    ]
+  },
+  {
+    "id": "AWS_Q_3_1_021",
+    "task_id": "3.1",
+    "skill_ids": [
+      "3.1.1"
+    ],
+    "difficulty": 2,
+    "question": {
+      "en": "A developer needs to quickly test an AWS CLI command and package a small Python script in a browser-based shell that inherits their current AWS Management Console IAM permissions without provisioning an EC2 bastion host or configuring local access keys. Which AWS service should the developer use, and what storage persists between sessions?",
+      "vi": "Một lập trình viên cần chạy nhanh lệnh AWS CLI và đóng gói một script Python nhỏ trên shell trình duyệt kế thừa sẵn quyền IAM từ AWS Management Console mà không cần tạo EC2 bastion hay cấu hình access key cục bộ. Nên dùng dịch vụ AWS nào và phần lưu trữ nào được giữ lại giữa các phiên?"
+    },
+    "select_count": 1,
+    "options": [
+      {
+        "id": "A",
+        "en": "Use AWS CloudShell; up to 1 GB of persistent storage in the `$HOME` directory is retained per AWS Region across sessions.",
+        "vi": "Dùng AWS CloudShell; tối đa 1 GB lưu trữ bền vững trong thư mục `$HOME` được giữ lại theo từng Region giữa các phiên."
+      },
+      {
+        "id": "B",
+        "en": "Use AWS CodeBuild; it provides an interactive browser terminal with persistent `$HOME` storage.",
+        "vi": "Dùng AWS CodeBuild; dịch vụ này cung cấp terminal trình duyệt tương tác kèm `$HOME` bền vững."
+      },
+      {
+        "id": "C",
+        "en": "Use Amazon EC2 Instance Connect; it requires no EC2 instance and persists 1 GB in S3 automatically.",
+        "vi": "Dùng Amazon EC2 Instance Connect; dịch vụ không cần EC2 instance và tự lưu 1 GB vào S3."
+      },
+      {
+        "id": "D",
+        "en": "Use AWS CloudShell; all files written anywhere under `/tmp` and `/etc` persist permanently across all Regions.",
+        "vi": "Dùng AWS CloudShell; mọi tệp ghi trong `/tmp` và `/etc` được lưu vĩnh viễn xuyên mọi Region."
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "option_explanations": {
+      "A": {
+        "en": "Correct. AWS CloudShell is a browser-based, pre-authenticated shell inheriting console IAM credentials with 1 GB of persistent `$HOME` storage per Region.",
+        "vi": "Đúng. AWS CloudShell là shell trên trình duyệt xác thực sẵn theo quyền console, có 1 GB lưu trữ bền vững ở `$HOME` cho mỗi Region."
+      },
+      "B": {
+        "en": "Incorrect. CodeBuild is a managed CI build service, not an interactive pre-authenticated console shell.",
+        "vi": "Sai. CodeBuild là dịch vụ build CI, không phải shell tương tác trên console."
+      },
+      "C": {
+        "en": "Incorrect. EC2 Instance Connect requires an existing EC2 instance to connect to.",
+        "vi": "Sai. EC2 Instance Connect cần có sẵn một EC2 instance để kết nối."
+      },
+      "D": {
+        "en": "Incorrect. Files outside `$HOME` are ephemeral and recycled when the shell environment stops; storage is regional, not global.",
+        "vi": "Sai. Tệp nằm ngoài `$HOME` là tạm thời và bị xóa khi phiên dừng; lưu trữ chỉ theo từng Region."
+      }
+    },
+    "explanation": {
+      "en": "AWS CloudShell provides a browser-based shell pre-authenticated with your console IAM credentials, pre-installed with AWS CLI/SDKs, and 1 GB of persistent `$HOME` storage per Region.",
+      "vi": "AWS CloudShell cung cấp shell trên trình duyệt xác thực sẵn bằng quyền IAM console, cài sẵn AWS CLI/SDK và 1 GB lưu trữ bền vững tại `$HOME` theo mỗi Region."
+    },
+    "references": [
+      {
+        "title": "What is AWS CloudShell?",
+        "url": "https://docs.aws.amazon.com/cloudshell/latest/userguide/welcome.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [
+      {
+        "date": "2026-12-08",
+        "by": "author",
+        "note": "Phase 3 AWS CloudShell coverage"
+      }
+    ]
+  },
+  {
+    "id": "AWS_Q_3_1_022",
+    "task_id": "3.1",
+    "skill_ids": [
+      "3.1.1",
+      "3.1.2"
+    ],
+    "difficulty": 3,
+    "question": {
+      "en": "A developer uses AWS CodeBuild inside AWS CodePipeline to compile a Java Spring Boot JAR (`target/app.jar`) and pass it to the Deploy stage. The `buildspec.yml` file is:\n```yaml\nversion: 0.2\nphases:\n  build:\n    commands:\n      - mvn package -DskipTests\nartifacts:\n  files:\n    - app.jar\n```\nThe `mvn package` command succeeds, but the CodeBuild job fails in the `UPLOAD_ARTIFACTS` phase with `CLIENT_ERROR: no matching artifact paths found`. How should the developer fix `buildspec.yml`?",
+      "vi": "Một lập trình viên dùng AWS CodeBuild trong AWS CodePipeline để build tệp JAR Spring Boot (`target/app.jar`) chuyển sang bước Deploy. Tệp `buildspec.yml` như sau:\n```yaml\nversion: 0.2\nphases:\n  build:\n    commands:\n      - mvn package -DskipTests\nartifacts:\n  files:\n    - app.jar\n```\nLệnh `mvn package` thành công nhưng CodeBuild lỗi ở pha `UPLOAD_ARTIFACTS` với `CLIENT_ERROR: no matching artifact paths found`. Cần sửa `buildspec.yml` thế nào?"
+    },
+    "select_count": 1,
+    "options": [
+      {
+        "id": "A",
+        "en": "Move `mvn package` from `build` to `post_build` so artifacts are uploaded before Maven runs.",
+        "vi": "Chuyển `mvn package` từ `build` sang `post_build` để artifact được upload trước khi Maven chạy."
+      },
+      {
+        "id": "B",
+        "en": "Add `discard-paths: no` without changing `files: [app.jar]`.",
+        "vi": "Thêm `discard-paths: no` mà không đổi `files: [app.jar]`."
+      },
+      {
+        "id": "C",
+        "en": "Change `version: 0.2` to `version: 0.1` so CodeBuild searches subdirectories automatically.",
+        "vi": "Đổi `version: 0.2` thành `version: 0.1` để CodeBuild tự tìm trong thư mục con."
+      },
+      {
+        "id": "D",
+        "en": "Specify `target/app.jar` under `artifacts.files` (or set `base-directory: target` with `files: [app.jar]`).",
+        "vi": "Chỉ định `target/app.jar` trong `artifacts.files` (hoặc đặt `base-directory: target` cùng `files: [app.jar]`)."
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "option_explanations": {
+      "A": {
+        "en": "Incorrect. `UPLOAD_ARTIFACTS` runs after `post_build`, and moving the command does not fix the wrong artifact path.",
+        "vi": "Sai. Pha `UPLOAD_ARTIFACTS` chạy sau `post_build` và đổi pha không sửa được đường dẫn artifact sai."
+      },
+      "B": {
+        "en": "Incorrect. `discard-paths` controls whether directory structure is flattened during packaging; it does not locate a file that doesn't match `files`.",
+        "vi": "Sai. `discard-paths` chỉ kiểm soát việc làm phẳng cấu trúc thư mục khi đóng gói, không tìm được tệp sai đường dẫn."
+      },
+      "C": {
+        "en": "Incorrect. `version: 0.1` is legacy and does not search arbitrary subdirectories for `app.jar`.",
+        "vi": "Sai. `version: 0.1` là phiên bản cũ và không tự quét thư mục con cho `app.jar`."
+      },
+      "D": {
+        "en": "Correct. `artifacts.files` resolves paths relative to the build root (or `base-directory`). Because Maven writes to `target/app.jar`, specifying `target/app.jar` or `base-directory: target` resolves the path.",
+        "vi": "Đúng. `artifacts.files` tìm đường dẫn tương đối theo thư mục gốc build (hoặc `base-directory`). Vì Maven xuất ra `target/app.jar`, cần ghi `target/app.jar` hoặc `base-directory: target`."
+      }
+    },
+    "explanation": {
+      "en": "In CodeBuild `buildspec.yml`, `artifacts.files` matches paths relative to the source root or `base-directory`. Always match the actual build output path (e.g., `target/app.jar` or `base-directory: target`).",
+      "vi": "Trong `buildspec.yml` của CodeBuild, `artifacts.files` so khớp đường dẫn tương đối từ thư mục gốc hoặc `base-directory`. Cần trỏ đúng đường dẫn xuất ra của build (`target/app.jar` hoặc `base-directory: target`)."
+    },
+    "references": [
+      {
+        "title": "Build specification reference for CodeBuild",
+        "url": "https://docs.aws.amazon.com/codebuild/latest/userguide/build-spec-ref.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [
+      {
+        "date": "2026-12-08",
+        "by": "author",
+        "note": "Phase 3 buildspec.yml YAML debugging"
       }
     ]
   }

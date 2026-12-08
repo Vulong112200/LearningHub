@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useState } from 'react'
 import { api, type CertOverview } from '../../api'
-import { Button, ErrorBox, Loading, Panel, Tag } from '../../ui'
+import { Button, ErrorBox, Loading, Panel, Tag, useCertTrack } from '../../ui'
 
-const TRACK = 'AWS_DVA_C03' as const
 const INPUT = 'w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-sm dark:border-slate-700 dark:bg-slate-800'
 
 export default function CertLabs() {
+  const [track] = useCertTrack()
   const [ov, setOv] = useState<CertOverview | null>(null)
   const [err, setErr] = useState<unknown>(null)
   const [title, setTitle] = useState('')
@@ -16,18 +16,20 @@ export default function CertLabs() {
   const [busy, setBusy] = useState(false)
 
   const reload = useCallback(() => {
-    api.certOverview(TRACK).then(setOv).catch(setErr)
-  }, [])
-  useEffect(() => { reload() }, [reload])
+    api.certOverview(track).then(setOv).catch(setErr)
+  }, [track])
+  useEffect(() => { setOv(null); reload() }, [reload])
 
   if (err) return <ErrorBox error={err} />
   if (!ov) return <Loading />
+
+  const examCode = ov.guide?.exam_code ?? ov.track.short_code ?? track
 
   const save = async (e: React.FormEvent) => {
     e.preventDefault(); setBusy(true)
     try {
       await api.addProgressLab({
-        track: TRACK, title: title.trim(), task_ref: taskRef.trim() || null,
+        track, title: title.trim(), task_ref: taskRef.trim() || null,
         url: url.trim() || null, note: note.trim() || null, done_at: doneAt,
       })
       setTitle(''); setTaskRef(''); setUrl(''); setNote(''); reload()
@@ -37,28 +39,30 @@ export default function CertLabs() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-xl font-semibold">Lab thực hành & Minh chứng · AWS DVA-C03</h1>
+        <h1 className="text-xl font-semibold">Lab thực hành & Minh chứng · {examCode}</h1>
         <p className="text-sm text-slate-500">
           Quy tắc chuyển pha: có lab / sản phẩm chạy thật trên AWS. Mọi minh chứng lưu chung với bảng Tiến độ (<a href="#/progress" className="text-indigo-600 hover:underline dark:text-indigo-300">#/progress</a>).
         </p>
       </div>
 
-      <Panel title="Gợi ý bộ Lab trọng tâm (Spring Boot + AWS DVA-C03)">
-        <ul className="divide-y divide-slate-100 text-sm dark:divide-slate-800">
-          {ov.suggested_labs.map(s => (
-            <li key={s.key} className="flex flex-wrap items-start justify-between gap-3 py-2.5">
-              <div className="min-w-0 flex-1">
-                <div className="flex flex-wrap items-center gap-2">
-                  <Tag tone="indigo">Task {s.task_ref}</Tag>
-                  <span className="font-medium">{s.title}</span>
+      {ov.suggested_labs.length > 0 && (
+        <Panel title={`Gợi ý bộ Lab trọng tâm (${examCode})`}>
+          <ul className="divide-y divide-slate-100 text-sm dark:divide-slate-800">
+            {ov.suggested_labs.map(s => (
+              <li key={s.key} className="flex flex-wrap items-start justify-between gap-3 py-2.5">
+                <div className="min-w-0 flex-1">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <Tag tone="indigo">Task {s.task_ref}</Tag>
+                    <span className="font-medium">{s.title}</span>
+                  </div>
+                  <p className="mt-1 text-xs text-slate-600 dark:text-slate-300">{s.summary_vi}</p>
                 </div>
-                <p className="mt-1 text-xs text-slate-600 dark:text-slate-300">{s.summary_vi}</p>
-              </div>
-              <Button onClick={() => { setTitle(s.title); setTaskRef(s.task_ref) }}>Điền vào form</Button>
-            </li>
-          ))}
-        </ul>
-      </Panel>
+                <Button onClick={() => { setTitle(s.title); setTaskRef(s.task_ref) }}>Điền vào form</Button>
+              </li>
+            ))}
+          </ul>
+        </Panel>
+      )}
 
       <div className="grid gap-4 lg:grid-cols-2">
         <Panel title="Ghi nhận Lab đã hoàn thành">
@@ -81,7 +85,7 @@ export default function CertLabs() {
 
         <Panel title={`Minh chứng đã lưu (${ov.labs.length})`}>
           {ov.labs.length === 0 ? (
-            <p className="text-sm text-slate-500">Chưa có minh chứng lab nào cho AWS DVA-C03.</p>
+            <p className="text-sm text-slate-500">Chưa có minh chứng lab nào cho {examCode}.</p>
           ) : (
             <ul className="space-y-2 text-sm">
               {ov.labs.map(l => (

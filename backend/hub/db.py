@@ -352,6 +352,13 @@ CREATE TABLE IF NOT EXISTS lessons (
   updated_at TEXT
 );
 CREATE INDEX IF NOT EXISTS lessons_track ON lessons(track, section, unit);
+CREATE TABLE IF NOT EXISTS lesson_progress (
+  lesson_id TEXT PRIMARY KEY,
+  track TEXT NOT NULL,
+  completed_at TEXT NOT NULL,
+  note TEXT
+);
+CREATE INDEX IF NOT EXISTS lesson_progress_track ON lesson_progress(track);
 CREATE TABLE IF NOT EXISTS cards (        -- SRS entity 'card', direction 'front_back'
   id TEXT PRIMARY KEY,                    -- AWS_C_1_2_001
   track TEXT NOT NULL,
@@ -454,9 +461,13 @@ def _widen_srs_directions(conn: sqlite3.Connection) -> None:
         conn.execute("PRAGMA foreign_keys = ON")
 
 
-TRACKS = (   # track, subject, title, position (see learning/profiles.py for the exam structure)
-    ("JLPT_N5", "ja", "Tiếng Nhật · JLPT N5", 1), ("JLPT_N4", "ja", "Tiếng Nhật · JLPT N4", 2),
-    ("VSTEP_B1", "en", "Tiếng Anh · VSTEP B1", 3), ("AWS_DVA_C03", "cert", "AWS Developer Associate (DVA-C03)", 4))
+TRACKS = (   # track, subject, title, position, default_active (see learning/profiles.py for the exam structure)
+    ("JLPT_N5", "ja", "Tiếng Nhật · JLPT N5", 1, 1),
+    ("JLPT_N4", "ja", "Tiếng Nhật · JLPT N4", 2, 1),
+    ("VSTEP_B1", "en", "Tiếng Anh · VSTEP B1", 3, 1),
+    ("AWS_DVA_C03", "cert", "AWS Developer Associate (DVA-C03)", 4, 1),
+    ("AWS_SAA_C03", "cert", "AWS Solutions Architect Associate (SAA-C03)", 5, 0),
+)
 
 
 def migrate(conn: sqlite3.Connection) -> None:
@@ -473,7 +484,9 @@ def migrate(conn: sqlite3.Connection) -> None:
             conn.execute(f"ALTER TABLE {table} ADD COLUMN {column}")
     # 5 correct in a row = mastered in every mode (ADR-030); fixes cards classified by the mode of their last review
     conn.execute("UPDATE srs_cards SET status='mastered' WHERE reps>=5 AND status='reviewing'")
-    conn.executemany("INSERT OR IGNORE INTO tracks (track, subject, title_vi, position) VALUES (?,?,?,?)", TRACKS)
+    conn.executemany(
+        "INSERT OR IGNORE INTO tracks (track, subject, title_vi, position, active) VALUES (?,?,?,?,?)", TRACKS
+    )
     conn.execute("CREATE INDEX IF NOT EXISTS exams_track ON exams(track)")
     conn.execute("CREATE INDEX IF NOT EXISTS attempts_track ON exam_attempts(track)")
     conn.commit()

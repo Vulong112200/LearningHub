@@ -16,7 +16,7 @@ from ...learning import profiles
 from . import content
 
 USER_OWNED = ("user", "pending_user")
-REVIEW_FILES = {"AWS_DVA_C03": content.REVIEW_DIR / "aws_dva_c03_questions_review.json"}
+REVIEW_FILES = {t: content.review_file(t) for t in content.cert_tracks()}
 
 
 def question_consensus(answer: list[str], review_entry: dict | None) -> tuple[bool, str]:
@@ -70,7 +70,7 @@ def import_track(conn, track: str = "AWS_DVA_C03", data_dir: Path | None = None,
         raise FileNotFoundError(f"Thiếu exam_guide.json cho track {track}")
     index = content.guide_index(data["guide"])
     prof = profiles.get(track)
-    reviews = _load_reviews(review_path if review_path is not None else REVIEW_FILES.get(track))
+    reviews = _load_reviews(review_path if review_path is not None else content.review_file(track))
     now = repo.iso()
 
     stats = {
@@ -101,7 +101,7 @@ def import_track(conn, track: str = "AWS_DVA_C03", data_dir: Path | None = None,
         if x.get("excluded"):
             status, vby, issues = "rejected", None, []
         else:
-            issues = content.check_lesson(x, index)
+            issues = content.check_lesson(x, index, track=track)
             if lid in seen_l:
                 issues.append(("duplicate_id", "error", f"id {lid} lặp"))
             seen_l.add(lid)
@@ -139,7 +139,7 @@ def import_track(conn, track: str = "AWS_DVA_C03", data_dir: Path | None = None,
         if c.get("excluded"):
             status, vby, issues = "rejected", None, []
         else:
-            issues = content.check_card(c, index)
+            issues = content.check_card(c, index, track=track)
             if cid in seen_c:
                 issues.append(("duplicate_id", "error", f"id {cid} lặp"))
             seen_c.add(cid)
@@ -208,7 +208,7 @@ def import_track(conn, track: str = "AWS_DVA_C03", data_dir: Path | None = None,
         if q.get("excluded"):
             status, vby, issues = "rejected", None, []
         else:
-            issues = content.check_question(q, index)
+            issues = content.check_question(q, index, track=track)
             if qid in seen_q:
                 issues.append(("duplicate_id", "error", f"id {qid} lặp"))
             seen_q.add(qid)

@@ -39,55 +39,76 @@ function EnLRHome() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-xl font-semibold">Listening & Reading · VSTEP B1</h1>
-        <p className="text-sm text-slate-500">
-          Câu hỏi do AI biên soạn theo cấu trúc VSTEP.3-5 (<code>AI_GENERATED</code>, đã qua 2 AI giải mù độc lập). Phần Listening phát bằng giọng máy trình duyệt (TTS), ẩn transcript cho đến khi trả lời hoặc nộp bài.
-        </p>
+      <div className="flex flex-wrap items-end justify-between gap-2">
+        <div>
+          <h1 className="text-xl font-semibold">Listening & Reading B2 · VSTEP & TOEIC</h1>
+          <p className="text-sm text-slate-500">
+            Ngân hàng câu hỏi chuẩn B2 cho cả VSTEP.3-5 và TOEIC (<code>AI_GENERATED</code>, đã kiểm chứng 2 vòng độc lập). Phần Listening phát TTS trình duyệt và ẩn transcript trong chế độ Thi.
+          </p>
+        </div>
+        <a href="#/en/playbook" className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800">
+          Mẹo bẫy Nghe · Đọc B2 →
+        </a>
       </div>
       {err != null && <ErrorBox error={err} />}
 
-      <div className="grid gap-4 md:grid-cols-3">
-        <Panel title="Thi thử Listening (35 câu · 40 phút)">
+      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+        <Panel title="VSTEP Listening (40 phút)">
           <p className="mb-3 text-xs text-slate-500">
-            Part 1 (8 thông báo ngắn) · Part 2 (12 hội thoại) · Part 3 (15 bài nói). Ngân hàng hiện có <b>{lTotal}</b> câu verified.
+            Part 1–3 chuẩn VSTEP + bài nói B2. Ngân hàng hiện có <b>{lTotal}</b> câu verified.
           </p>
           <div className="flex flex-wrap gap-2">
             <Button kind="primary" disabled={busy || lTotal === 0}
-              onClick={() => start({ mode: 'exam', section: 'listening', limit: 35, timing: 'current' })}>
-              Thi Listening (40p)
+              onClick={() => start({ mode: 'exam', section: 'listening', exam_tag: 'vstep', limit: 35, timing: 'current' })}>
+              Thi VSTEP (40p)
             </Button>
             <Button disabled={busy || lTotal === 0}
-              onClick={() => start({ mode: 'practice', section: 'listening', limit: 35 })}>
+              onClick={() => start({ mode: 'practice', section: 'listening', limit: 20 })}>
               Luyện tập
             </Button>
           </div>
         </Panel>
 
-        <Panel title="Thi thử Reading (40 câu · 60 phút)">
+        <Panel title="VSTEP Reading (60 phút)">
           <p className="mb-3 text-xs text-slate-500">
-            4 bài đọc hiểu (Part 1–4), mỗi bài 10 câu trắc nghiệm giữ nguyên nhóm đoạn văn. Ngân hàng hiện có <b>{rTotal}</b> câu verified.
+            Đọc hiểu học thuật B1–B2 (giữ nguyên nhóm bài đọc). Ngân hàng hiện có <b>{rTotal}</b> câu verified.
           </p>
           <div className="flex flex-wrap gap-2">
             <Button kind="primary" disabled={busy || rTotal === 0}
-              onClick={() => start({ mode: 'exam', section: 'reading', limit: 40, timing: 'current' })}>
-              Thi Reading (60p)
+              onClick={() => start({ mode: 'exam', section: 'reading', exam_tag: 'vstep', limit: 40, timing: 'current' })}>
+              Thi VSTEP (60p)
             </Button>
             <Button disabled={busy || rTotal === 0}
-              onClick={() => start({ mode: 'practice', section: 'reading', limit: 40 })}>
+              onClick={() => start({ mode: 'practice', section: 'reading', limit: 20 })}>
               Luyện tập
             </Button>
           </div>
         </Panel>
 
-        <Panel title="Đề gộp Nghe + Đọc (75 câu · 40/60 phút)">
+        <Panel title="Luyện nhanh TOEIC B2">
           <p className="mb-3 text-xs text-slate-500">
-            Làm trọn 2 phần chấm tự động để nhận ước lượng thang 0–10 và bậc CEFR (B1 từ 4.0).
+            Bẫy chuyển ý Part 2–3 + Ngữ pháp/Từ loại Part 5 & Email/Chính sách công sở Part 6–7 (<b>{ov.questions_by_tag?.toeic ?? 0}</b> câu).
+          </p>
+          <div className="flex flex-wrap gap-2">
+            <Button kind="primary" disabled={busy || !(ov.questions_by_tag?.toeic)}
+              onClick={() => start({ mode: 'practice', exam_tag: 'toeic', limit: 30 })}>
+              Luyện TOEIC B2
+            </Button>
+            <Button disabled={busy || !(ov.questions_by_tag?.toeic)}
+              onClick={() => start({ mode: 'exam', exam_tag: 'toeic', limit: 30, timing: 'custom', time_limit_min: 25 })}>
+              Thi nhanh 25p
+            </Button>
+          </div>
+        </Panel>
+
+        <Panel title="Đề gộp & Ôn câu sai">
+          <p className="mb-3 text-xs text-slate-500">
+            Làm đề gộp Nghe + Đọc để ước lượng bậc CEFR (Mục tiêu <b>B2 ≥ 6.0/10</b>).
           </p>
           <div className="flex flex-wrap gap-2">
             <Button kind="primary" disabled={busy || total === 0}
               onClick={() => start({ mode: 'exam', limit: 75, timing: 'current' })}>
-              Thi cả Nghe + Đọc
+              Thi gộp Nghe+Đọc
             </Button>
             <Button disabled={busy || ov.exam.mistakes_pending === 0}
               onClick={() => start({ mode: 'practice', mistakes_only: true, limit: 200 })}>
@@ -97,8 +118,15 @@ function EnLRHome() {
         </Panel>
       </div>
 
-      <Panel title="Tuỳ chỉnh luyện theo Kỹ năng / Part">
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <Panel title="Tuỳ chỉnh luyện theo Format / Kỹ năng / Part">
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+          <label className="block text-sm"><span className="mb-1 block text-xs text-slate-500">Format đề</span>
+            <select value={f.exam_tag ?? ''} onChange={e => setF({ ...f, exam_tag: (e.target.value || undefined) as EnAttemptStart['exam_tag'] })} className={INPUT}>
+              <option value="">Tất cả (VSTEP + TOEIC)</option>
+              <option value="vstep">Chỉ VSTEP ({ov.questions_by_tag?.vstep ?? 0})</option>
+              <option value="toeic">Chỉ TOEIC B2 ({ov.questions_by_tag?.toeic ?? 0})</option>
+            </select>
+          </label>
           <label className="block text-sm"><span className="mb-1 block text-xs text-slate-500">Kỹ năng</span>
             <select value={f.section ?? ''} onChange={e => setF({ ...f, section: (e.target.value || undefined) as EnAttemptStart['section'], part: undefined })} className={INPUT}>
               <option value="">Cả Listening + Reading ({total})</option>

@@ -2,7 +2,9 @@
   {
     "id": "AWS_Q_4_2_001",
     "task_id": "4.2",
-    "skill_ids": ["4.2.1"],
+    "skill_ids": [
+      "4.2.1"
+    ],
     "difficulty": 2,
     "question": {
       "en": "A developer maintains several AWS Lambda functions for a checkout service. During production incidents, the team needs to temporarily change application log verbosity from INFO to DEBUG, filter Lambda platform system logs separately from application logs, and query JSON fields in Amazon CloudWatch Logs Insights without modifying or redeploying function code. Which solution meets these requirements with the LEAST operational overhead?",
@@ -31,7 +33,9 @@
         "vi": "Giữ `LogFormat` ở chế độ `Text` và đẩy gói triển khai mới lên Lambda mỗi khi đội ngũ cần chuyển đổi giữa mức log INFO và DEBUG."
       }
     ],
-    "answer": ["B"],
+    "answer": [
+      "B"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. Reading DynamoDB on every invocation adds latency, cost, and custom code, and application code cannot independently filter Lambda platform system logs.",
@@ -61,12 +65,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_4_2_002",
     "task_id": "4.2",
-    "skill_ids": ["4.2.1"],
+    "skill_ids": [
+      "4.2.1"
+    ],
     "difficulty": 2,
     "question": {
       "en": "A developer created an Amazon CloudWatch log group using the Essentials (Infrequent Access) log class to reduce ingestion costs for an order API. Later, the security team asks to stream real-time error events from that log group to Amazon OpenSearch Service via a subscription filter and watch live events with CloudWatch Logs Live Tail. Adding the subscription filter fails. How should the developer resolve this?",
@@ -95,7 +107,9 @@
         "vi": "Cấu hình một CloudWatch Logs metric filter trên log group Essentials để chuyển tiếp trực tiếp các payload lỗi khớp mẫu sang OpenSearch Service."
       }
     ],
-    "answer": ["C"],
+    "answer": [
+      "C"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. The CloudWatch Logs log class must be chosen at log group creation time and cannot be changed afterward; no API converts an existing log group's class.",
@@ -125,12 +139,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_4_2_003",
     "task_id": "4.2",
-    "skill_ids": ["4.2.1"],
+    "skill_ids": [
+      "4.2.1"
+    ],
     "difficulty": 2,
     "question": {
       "en": "A developer discovers that an API running on AWS Lambda occasionally writes user email addresses and credit card numbers into structured JSON logs stored in Amazon CloudWatch Logs. Compliance requires automatically masking these sensitive fields before developers can view them in CloudWatch Logs Insights, Live Tail, or subscription filters, while still permitting a designated security auditor role to view the unmasked values during investigations. Which solution meets these requirements with the LEAST development effort?",
@@ -159,7 +181,9 @@
         "vi": "Áp dụng chính sách CloudWatch Logs Data Protection với các managed data identifier cho email và số thẻ tín dụng, đồng thời chỉ cấp quyền `logs:Unmask` cho role kiểm toán bảo mật."
       }
     ],
-    "answer": ["D"],
+    "answer": [
+      "D"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. KMS encrypts the entire log group at rest; denying `kms:Decrypt` (or rather, CloudWatch Logs uses the key service-side) does not selectively mask PII/PCI fields while letting developers query non-sensitive log attributes.",
@@ -189,12 +213,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_4_2_004",
     "task_id": "4.2",
-    "skill_ids": ["4.2.1"],
+    "skill_ids": [
+      "4.2.1"
+    ],
     "difficulty": 2,
     "question": {
       "en": "A team runs containerized microservices on Amazon ECS with AWS Fargate. Containers emit structured JSON logs to `stdout`, including high-volume `/health` probe logs that inflate Amazon CloudWatch Logs ingestion bills. The team wants to drop `/health` log lines before ingestion, enrich remaining logs with ECS task metadata, and route error logs simultaneously to Amazon S3 and CloudWatch Logs without modifying application code. Which logging configuration meets these requirements?",
@@ -223,7 +255,9 @@
         "vi": "Chuyển CloudWatch log group sang log class Essentials và gắn subscription filter để loại bỏ bản ghi `/health` trước khi bị tính phí."
       }
     ],
-    "answer": ["A"],
+    "answer": [
+      "A"
+    ],
     "option_explanations": {
       "A": {
         "en": "Correct. FireLens on Amazon ECS uses Fluent Bit or Fluentd (`awsfirelens` log driver) to filter out unwanted logs prior to CloudWatch ingestion, enrich logs with ECS metadata, and route to multiple destinations such as CloudWatch Logs and Amazon S3.",
@@ -257,12 +291,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_4_2_005",
     "task_id": "4.2",
-    "skill_ids": ["4.2.1"],
+    "skill_ids": [
+      "4.2.1"
+    ],
     "difficulty": 2,
     "question": {
       "en": "A serverless order-processing application on AWS Lambda writes unstructured plain-text logs to Amazon CloudWatch Logs. Developers struggle to correlate user actions across invocations in CloudWatch Logs Insights without fragile regular expressions, and log storage costs grow steadily because log groups use the default retention configuration. Which TWO actions follow AWS logging best practices to fix both issues? (Choose TWO.)",
@@ -296,7 +338,10 @@
         "vi": "Đặt `SystemLogLevel` của Lambda thành `WARN` và giữ nguyên lệnh `print` văn bản thuần để CloudWatch Logs Insights tự động phân tích chuỗi tách theo khoảng trắng."
       }
     ],
-    "answer": ["A", "D"],
+    "answer": [
+      "A",
+      "D"
+    ],
     "option_explanations": {
       "A": {
         "en": "Correct. Structured JSON logging with libraries like Powertools for AWS Lambda (Logger) attaches consistent context (`correlation_id`, `orderId`, cold-start flags), allowing CloudWatch Logs Insights to query fields directly without regex.",
@@ -334,12 +379,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_4_2_006",
     "task_id": "4.2",
-    "skill_ids": ["4.2.2"],
+    "skill_ids": [
+      "4.2.2"
+    ],
     "difficulty": 2,
     "question": {
       "en": "An AWS Lambda function processes up to 5,000 checkout requests per second. A developer wants to emit custom business metrics (`OrdersCompleted` and `CartValue`) from inside the function handler without adding synchronous HTTPS API call latency to each invocation or building a custom metric aggregation worker. Which approach meets these requirements with the LOWEST execution latency?",
@@ -368,7 +421,9 @@
         "vi": "Gắn các giá trị số tuỳ chỉnh vào trường AWS X-Ray Metadata và cấu hình X-Ray xuất chúng thành CloudWatch metric."
       }
     ],
-    "answer": ["B"],
+    "answer": [
+      "B"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. `PutMetricData` makes a synchronous HTTPS POST call to the CloudWatch endpoint on every invocation, adding network latency and risking throttling at 5,000 requests/second.",
@@ -402,12 +457,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_4_2_007",
     "task_id": "4.2",
-    "skill_ids": ["4.2.2"],
+    "skill_ids": [
+      "4.2.2"
+    ],
     "difficulty": 2,
     "question": {
       "en": "A developer publishes a custom `QueueDepth` metric from a payment worker to Amazon CloudWatch using `PutMetricData` with default settings. The operations team tries to create a CloudWatch alarm that evaluates every 10 seconds to react rapidly to sudden spikes, but CloudWatch does not alarm at sub-minute granularity. Which change enables 10-second alarm evaluation?",
@@ -436,7 +499,9 @@
         "vi": "Bật Detailed Monitoring trên tài nguyên CloudWatch alarm để nó lấy mẫu các custom metric độ phân giải tiêu chuẩn mỗi 10 giây."
       }
     ],
-    "answer": ["C"],
+    "answer": [
+      "C"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. `StorageResolution=60` is standard 1-minute resolution, which only supports alarm periods of 60 seconds or multiples of 60.",
@@ -466,12 +531,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_4_2_008",
     "task_id": "4.2",
-    "skill_ids": ["4.2.2"],
+    "skill_ids": [
+      "4.2.2"
+    ],
     "difficulty": 1,
     "question": {
       "en": "A legacy Java application running on Amazon EC2 streams its text logs to a Standard Amazon CloudWatch log group via the Unified CloudWatch Agent. The team cannot modify the application source code, yet they need a custom metric counting `HTTP 503` errors and an alarm triggered when the count exceeds 10 in 5 minutes. Which solution meets this requirement with NO application code changes?",
@@ -500,7 +573,9 @@
         "vi": "Chuyển log group sang log class Essentials và tạo CloudWatch Logs Insights alarm trực tiếp từ một truy vấn đã lưu."
       }
     ],
-    "answer": ["A"],
+    "answer": [
+      "A"
+    ],
     "option_explanations": {
       "A": {
         "en": "Correct. CloudWatch Logs Metric Filters turn matching patterns in a Standard log group into numeric CloudWatch metrics that can drive alarms without touching application code.",
@@ -530,12 +605,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_4_2_009",
     "task_id": "4.2",
-    "skill_ids": ["4.2.2"],
+    "skill_ids": [
+      "4.2.2"
+    ],
     "difficulty": 3,
     "question": {
       "en": "A developer implemented custom business metrics using CloudWatch Embedded Metric Format (EMF) and `PutMetricData` for a microservice. After deployment, CloudWatch custom metric charges surged dramatically, and some `PutMetricData` requests began failing validation. Investigation reveals that `orderId` and `userId` were included in metric dimensions and the custom namespace was prefixed with `AWS/Orders`. Which TWO actions fix these issues according to CloudWatch specifications? (Choose TWO.)",
@@ -569,7 +652,10 @@
         "vi": "Đổi tên namespace sang tiền tố tuỳ chỉnh không bắt đầu bằng `AWS/` (như `OrderService/Checkout`) và giới hạn dimension ở các thuộc tính hữu hạn như `Environment` và `PaymentMethod`."
       }
     ],
-    "answer": ["B", "E"],
+    "answer": [
+      "B",
+      "E"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. The `AWS/` namespace prefix is reserved for AWS services; custom metrics must not use namespaces starting with `AWS/`.",
@@ -607,12 +693,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_4_2_010",
     "task_id": "4.2",
-    "skill_ids": ["4.2.3"],
+    "skill_ids": [
+      "4.2.3"
+    ],
     "difficulty": 2,
     "question": {
       "en": "A developer configures an Amazon CloudWatch metric alarm on a custom `WorkerHeartbeat` metric emitted every minute by a background batch processor. During an outage, the worker process crashed and stopped emitting the metric, yet the CloudWatch alarm transitioned to `INSUFFICIENT_DATA` instead of `ALARM`, so no Amazon SNS page was sent. How should the developer configure the alarm so a missing heartbeat immediately triggers `ALARM`?",
@@ -641,7 +735,9 @@
         "vi": "Đặt `TreatMissingData` thành `breaching` trên alarm `WorkerHeartbeat`."
       }
     ],
-    "answer": ["D"],
+    "answer": [
+      "D"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. `notBreaching` treats missing data as within the threshold (healthy), which is appropriate for sparse error metrics rather than heartbeat metrics.",
@@ -671,12 +767,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_4_2_011",
     "task_id": "4.2",
-    "skill_ids": ["4.2.3"],
+    "skill_ids": [
+      "4.2.3"
+    ],
     "difficulty": 2,
     "question": {
       "en": "A fast-growing application previously suffered an outage when AWS Lambda concurrent executions hit the account's regional Service Quota limit unexpectedly. The team wants to receive proactive notifications via an Amazon SNS topic whenever concurrent execution usage reaches 80% of the current quota so they can request an increase in advance. Which solution meets these requirements with the LEAST operational overhead?",
@@ -705,7 +809,9 @@
         "vi": "Cấu hình cảnh báo sử dụng trong AWS Budgets để theo dõi GB-giây của Lambda so với hạn mức concurrency theo Region của tài khoản."
       }
     ],
-    "answer": ["A"],
+    "answer": [
+      "A"
+    ],
     "option_explanations": {
       "A": {
         "en": "Correct. CloudWatch tracks quota consumption in the `AWS/Usage` namespace (`ResourceCount`) and provides `SERVICE_QUOTA()` metric math—and Service Quotas supports creating percentage-based utilization alarms directly against an SNS topic without custom code.",
@@ -739,12 +845,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_4_2_012",
     "task_id": "4.2",
-    "skill_ids": ["4.2.3"],
+    "skill_ids": [
+      "4.2.3"
+    ],
     "difficulty": 1,
     "question": {
       "en": "A development team deploys microservices using AWS CodePipeline and AWS CodeDeploy. They want team members to receive Slack messages and email notifications whenever a deployment succeeds or fails (`DeploymentSucceeded`, `DeploymentFailed`), without writing custom Lambda parsing code. Which approach meets this requirement with the LEAST effort?",
@@ -773,7 +887,9 @@
         "vi": "Gọi kiểm tra `codepipeline:GetPipelineState` mỗi 60 giây từ một Amazon ECS scheduled task và tự định dạng tin nhắn Slack bằng Python."
       }
     ],
-    "answer": ["C"],
+    "answer": [
+      "C"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. A manual approval action pauses pipeline execution and does not automatically notify on deployment failure or completion.",
@@ -807,12 +923,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_4_2_013",
     "task_id": "4.2",
-    "skill_ids": ["4.2.3"],
+    "skill_ids": [
+      "4.2.3"
+    ],
     "difficulty": 3,
     "question": {
       "en": "A platform team needs an automated incident workflow triggered only when an AWS CodeDeploy deployment for production deployment groups enters the `FAILURE` state. Unlike standard alerts, the solution must filter strictly on `detail.state` equal to `FAILURE` and production deployment group names, transform the JSON payload to inject a runbook URL, and invoke an AWS Step Functions state machine. Which service configuration meets these requirements?",
@@ -841,7 +965,9 @@
         "vi": "Gắn một Amazon SNS topic vào trigger của CodeDeploy deployment group và đăng ký trực tiếp Step Functions state machine qua giao thức HTTPS."
       }
     ],
-    "answer": ["B"],
+    "answer": [
+      "B"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. Developer Tools notification rules target Amazon SNS topics or AWS Chatbot clients, do not support fine-grained JSON filtering on specific `detail` attributes like deployment group names, and do not invoke Step Functions directly with input transformation.",
@@ -871,12 +997,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_4_2_014",
     "task_id": "4.2",
-    "skill_ids": ["4.2.3"],
+    "skill_ids": [
+      "4.2.3"
+    ],
     "difficulty": 2,
     "question": {
       "en": "An operations team receives excessive alert notifications because transient single-metric spikes trigger individual Amazon CloudWatch alarms even when the overall service remains healthy. Meanwhile, the engineering manager wants proactive notifications when forecasted monthly AWS charges are projected to exceed the team's budget. Which TWO native AWS configurations meet both requirements? (Choose TWO.)",
@@ -910,7 +1044,10 @@
         "vi": "Cấu hình một AWS Budgets cost budget gắn thông báo tới Amazon SNS topic (hoặc email người nhận) khi chi phí thực tế hoặc dự báo vượt ngưỡng."
       }
     ],
-    "answer": ["C", "E"],
+    "answer": [
+      "C",
+      "E"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. `TreatMissingData=ignore` only affects intervals with missing data points; it does not prevent individual alarms from firing when metrics breach thresholds.",
@@ -948,12 +1085,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_4_2_015",
     "task_id": "4.2",
-    "skill_ids": ["4.2.4"],
+    "skill_ids": [
+      "4.2.4"
+    ],
     "difficulty": 1,
     "question": {
       "en": "A developer is instrumenting a distributed checkout API with AWS X-Ray. Support engineers need to filter and group traces in the X-Ray console by `customerTier` and `orderId`, and also inspect the full nested JSON request payload inside an individual trace when troubleshooting errors. How should the developer attach these values to X-Ray segments?",
@@ -982,7 +1127,9 @@
         "vi": "Ghi `customerTier` và `orderId` dưới dạng X-Ray Annotations, và ghi JSON request payload lồng nhau dưới dạng X-Ray Metadata."
       }
     ],
-    "answer": ["D"],
+    "answer": [
+      "D"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. Metadata is unindexed (cannot be used in X-Ray filter expressions), and Annotations only accept scalar string, number, or boolean values rather than nested JSON objects.",
@@ -1016,12 +1163,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_4_2_016",
     "task_id": "4.2",
-    "skill_ids": ["4.2.4"],
+    "skill_ids": [
+      "4.2.4"
+    ],
     "difficulty": 2,
     "question": {
       "en": "A developer enabled Active Tracing on an AWS Lambda function. When viewing the AWS X-Ray Service Map, the Lambda invocation node appears, but subsegments for the function's downstream calls to Amazon DynamoDB and an external third-party REST API are missing. Which action is required so these downstream subsegments appear in X-Ray?",
@@ -1050,7 +1205,9 @@
         "vi": "Bật Amazon DynamoDB Streams trên bảng đích vì DynamoDB không phát X-Ray segment nếu thiếu Streams."
       }
     ],
-    "answer": ["A"],
+    "answer": [
+      "A"
+    ],
     "option_explanations": {
       "A": {
         "en": "Correct. Lambda Active Tracing traces only the Lambda service and handler invocation; capturing downstream AWS SDK and HTTP subsegments requires instrumenting the clients with ADOT/OpenTelemetry or the X-Ray SDK alongside `xray:PutTraceSegments` and `xray:PutTelemetryRecords` IAM permissions.",
@@ -1084,12 +1241,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_4_2_017",
     "task_id": "4.2",
-    "skill_ids": ["4.2.4"],
+    "skill_ids": [
+      "4.2.4"
+    ],
     "difficulty": 2,
     "question": {
       "en": "An e-commerce application instrumented with AWS Distro for OpenTelemetry (ADOT) and AWS X-Ray currently uses the default sampling behavior (1 request per second reservoir plus 5% of additional requests). During a promotional event, high-frequency `/health` requests consume tracing budget while `/checkout` transactions need a higher capture rate. The team must adjust sampling rates immediately without redeploying application code. Which solution meets these requirements?",
@@ -1118,7 +1283,9 @@
         "vi": "Gắn một IAM deny policy chặn quyền `xray:PutTraceSegments` bất cứ khi nào đường dẫn HTTP là `/health`."
       }
     ],
-    "answer": ["C"],
+    "answer": [
+      "C"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. Hardcoding sampling in middleware requires modifying and redeploying application containers, violating the no-redeployment requirement.",
@@ -1152,12 +1319,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_4_2_018",
     "task_id": "4.2",
-    "skill_ids": ["4.2.4"],
+    "skill_ids": [
+      "4.2.4"
+    ],
     "difficulty": 3,
     "question": {
       "en": "A developer operates an event-driven architecture spanning AWS Lambda, Amazon ECS, Amazon SQS, and Amazon EventBridge. The team wants standards-based OpenTelemetry auto-instrumentation without adding manual tracing SDK calls to business logic, and also needs the ability to query 100% of spans in Amazon CloudWatch Logs rather than only sampled traces. Which TWO steps meet these requirements? (Choose TWO.)",
@@ -1191,7 +1366,10 @@
         "vi": "Cấu hình `StorageResolution=1` trên các CloudWatch log group của Lambda để lập chỉ mục mọi trace span thành metric 1 giây."
       }
     ],
-    "answer": ["B", "D"],
+    "answer": [
+      "B",
+      "D"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. The legacy X-Ray SDK is in maintenance mode, requires manual code instrumentation, and does not provide OpenTelemetry auto-instrumentation.",
@@ -1233,12 +1411,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_4_2_019",
     "task_id": "4.2",
-    "skill_ids": ["4.2.5"],
+    "skill_ids": [
+      "4.2.5"
+    ],
     "difficulty": 2,
     "question": {
       "en": "A developer deploys a Java microservice on Amazon EKS behind an Application Load Balancer. The application takes 90 seconds to load an in-memory cache during startup and occasionally pauses accepting traffic for 10 seconds while refreshing the cache. Currently, using the same deep dependency endpoint for both `livenessProbe` and `readinessProbe` causes Kubernetes to restart Pods during startup and during brief shared-database hiccups, wiping in-memory state. Which probe configuration resolves this?",
@@ -1267,7 +1453,9 @@
         "vi": "Tắt toàn bộ các Kubernetes probe và chỉ dựa vào health check của ALB target group để khởi động lại các container bị deadlock."
       }
     ],
-    "answer": ["B"],
+    "answer": [
+      "B"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. Without `readinessProbe`, Kubernetes keeps routing traffic to overloaded Pods, and stretching `livenessProbe` delays deadlock detection.",
@@ -1297,12 +1485,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_4_2_020",
     "task_id": "4.2",
-    "skill_ids": ["4.2.5"],
+    "skill_ids": [
+      "4.2.5"
+    ],
     "difficulty": 2,
     "question": {
       "en": "An application runs in an Amazon EC2 Auto Scaling group behind an Application Load Balancer (ALB). Newly launched instances require 4 minutes to run user-data bootstrap scripts and warm up the application, but instances are entering a terminate-and-relaunch loop before finishing startup. In addition, an instance whose web server process crashed previously remained in service because EC2 status checks still passed. Which Auto Scaling configuration fixes both issues?",
@@ -1331,7 +1527,9 @@
         "vi": "Đặt `HealthCheckType` thành `ELB` và tăng `HealthCheckGracePeriod` lên tối thiểu `300` giây để dài hơn thời gian khởi động và làm nóng ứng dụng."
       }
     ],
-    "answer": ["D"],
+    "answer": [
+      "D"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. `EC2` health checks do not detect crashed application processes when the OS is healthy, and a 60-second grace period does not cover a 4-minute startup.",
@@ -1361,12 +1559,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_4_2_021",
     "task_id": "4.2",
-    "skill_ids": ["4.2.5"],
+    "skill_ids": [
+      "4.2.5"
+    ],
     "difficulty": 2,
     "question": {
       "en": "An Amazon ECS service running behind an Application Load Balancer experiences two health-check problems: first, whenever the shared Amazon RDS database has brief high CPU, the ALB `/health` check—which executes a heavy `SELECT COUNT(*)` query—fails across all tasks and triggers cascading target replacement; second, newly launched containers that need 90 seconds to initialize are killed prematurely by ECS container-level `healthCheck` retries. Which TWO changes resolve these issues? (Choose TWO.)",
@@ -1400,7 +1606,10 @@
         "vi": "Cấu hình `startupProbe` của Kubernetes bên trong JSON của ECS task definition để tạm dừng các probe của ALB."
       }
     ],
-    "answer": ["A", "C"],
+    "answer": [
+      "A",
+      "C"
+    ],
     "option_explanations": {
       "A": {
         "en": "Correct. Keeping the ALB target group health check endpoint lightweight prevents transient database contention from marking healthy application containers unhealthy and triggering cascading replacement.",
@@ -1438,12 +1647,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_4_2_022",
     "task_id": "4.2",
-    "skill_ids": ["4.2.5"],
+    "skill_ids": [
+      "4.2.5"
+    ],
     "difficulty": 2,
     "question": {
       "en": "A global platform team uses Amazon Route 53 for multi-Region failover and needs Route 53 to monitor the health of a private internal endpoint inside a VPC without exposing that endpoint to the public internet. Separately, the team wants to continuously verify a multi-step checkout API workflow and detect broken journeys overnight when live customer traffic is zero. Which TWO AWS configurations meet these requirements? (Choose TWO.)",
@@ -1477,7 +1694,10 @@
         "vi": "Tạo một Amazon CloudWatch Synthetics Canary chạy script Node.js hoặc Python theo lịch qua Lambda để kiểm thử luồng thanh toán nhiều bước và cảnh báo khi `SuccessPercent` giảm hoặc độ trễ tăng."
       }
     ],
-    "answer": ["C", "E"],
+    "answer": [
+      "C",
+      "E"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. Route 53 external health checkers run from public AWS locations and cannot reach private RFC 1918 IP addresses inside a VPC.",
@@ -1515,6 +1735,161 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
+  },
+  {
+    "id": "AWS_Q_4_2_023",
+    "task_id": "4.2",
+    "skill_ids": [
+      "4.2.4"
+    ],
+    "difficulty": 2,
+    "question": {
+      "en": "A developer instruments an AWS Lambda function with AWS X-Ray to trace checkout requests. Support engineers must be able to search and filter traces in the X-Ray console by `orderId` and `tenantTier`, while also attaching a large nested JSON payload (`cartSnapshot`) for inspection only after opening a specific trace. How should the developer record these fields?",
+      "vi": "Một lập trình viên gắn AWS X-Ray vào hàm AWS Lambda để trace các request thanh toán. Kỹ sư hỗ trợ cần tìm kiếm và lọc trace trên X-Ray console theo `orderId` và `tenantTier`, đồng thời đính kèm một payload JSON lồng nhau lớn (`cartSnapshot`) chỉ để xem chi tiết sau khi mở một trace cụ thể. Nên ghi các trường này thế nào?"
+    },
+    "select_count": 1,
+    "options": [
+      {
+        "id": "A",
+        "en": "Record `orderId` and `tenantTier` as X-Ray **annotations** (indexed for filter expressions) and `cartSnapshot` as X-Ray **metadata** (not indexed, supports complex objects).",
+        "vi": "Ghi `orderId` và `tenantTier` dưới dạng **annotations** của X-Ray (được lập chỉ mục để lọc) và `cartSnapshot` dưới dạng **metadata** (không lập chỉ mục, hỗ trợ object phức tạp)."
+      },
+      {
+        "id": "B",
+        "en": "Record `orderId` and `tenantTier` as X-Ray **metadata** and `cartSnapshot` as an X-Ray **annotation**.",
+        "vi": "Ghi `orderId` và `tenantTier` dưới dạng **metadata** và `cartSnapshot` dưới dạng **annotation**."
+      },
+      {
+        "id": "C",
+        "en": "Record all three fields as X-Ray **annotations** because annotations support arbitrarily large nested JSON objects.",
+        "vi": "Ghi cả ba trường dưới dạng **annotations** vì annotation hỗ trợ object JSON lồng nhau kích thước bất kỳ."
+      },
+      {
+        "id": "D",
+        "en": "Record all three fields as X-Ray **metadata** and use `metadata.orderId = \"...\"` in X-Ray filter expressions.",
+        "vi": "Ghi cả ba trường dưới dạng **metadata** và dùng `metadata.orderId = \"...\"` trong biểu thức lọc X-Ray."
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "option_explanations": {
+      "A": {
+        "en": "Correct. X-Ray annotations are key-value pairs (string, number, boolean) indexed for filter expressions (`annotation.orderId = \"...\"`), while metadata is not indexed and can store nested JSON objects.",
+        "vi": "Đúng. Annotations của X-Ray là cặp key-value (chuỗi, số, boolean) được lập chỉ mục để tìm kiếm/lọc, còn metadata không lập chỉ mục và lưu được object JSON lồng nhau."
+      },
+      "B": {
+        "en": "Incorrect. Metadata is not indexed for search, and annotations only accept simple scalar values (strings, numbers, booleans), not nested JSON objects.",
+        "vi": "Sai. Metadata không thể lọc tìm, còn annotation chỉ nhận giá trị đơn giản (chuỗi, số, boolean), không nhận object JSON lồng nhau."
+      },
+      "C": {
+        "en": "Incorrect. Annotations do not accept nested JSON objects and are limited to 50 per trace.",
+        "vi": "Sai. Annotation không hỗ trợ object JSON lồng nhau và giới hạn 50 annotation mỗi trace."
+      },
+      "D": {
+        "en": "Incorrect. X-Ray does not index metadata, so you cannot filter traces by `metadata.orderId`.",
+        "vi": "Sai. X-Ray không lập chỉ mục metadata nên không thể lọc trace theo `metadata.orderId`."
+      }
+    },
+    "explanation": {
+      "en": "In AWS X-Ray, use **annotations** for simple scalar values you want to search and filter on, and **metadata** for extra diagnostic context or nested JSON objects that do not need to be indexed.",
+      "vi": "Trong AWS X-Ray, dùng **annotations** cho giá trị đơn cần tìm kiếm/lọc, và dùng **metadata** cho ngữ cảnh chẩn đoán bổ sung hoặc object JSON lồng nhau không cần lập chỉ mục."
+    },
+    "references": [
+      {
+        "title": "AWS X-Ray annotations and metadata",
+        "url": "https://docs.aws.amazon.com/xray/latest/devguide/xray-concepts.html#xray-concepts-annotations"
+      }
+    ],
+    "audited": true,
+    "review_log": [
+      {
+        "date": "2026-12-08",
+        "by": "author",
+        "note": "Phase 3 X-Ray annotations vs metadata"
+      }
+    ]
+  },
+  {
+    "id": "AWS_Q_4_2_024",
+    "task_id": "4.2",
+    "skill_ids": [
+      "4.2.1",
+      "4.2.2"
+    ],
+    "difficulty": 2,
+    "question": {
+      "en": "A high-throughput AWS Lambda function needs to emit custom business metrics (`OrdersProcessed`, `CheckoutValue`) to Amazon CloudWatch without adding synchronous `cloudwatch:PutMetricData` network latency to each invocation. Which approach meets this requirement with the LEAST operational overhead?",
+      "vi": "Một hàm AWS Lambda có thông lượng cao cần phát ra các custom metric nghiệp vụ (`OrdersProcessed`, `CheckoutValue`) lên Amazon CloudWatch mà không thêm độ trễ mạng đồng bộ từ lời gọi `cloudwatch:PutMetricData` vào mỗi lần thực thi. Cách tiếp cận nào đáp ứng với ÍT CÔNG VẬN HÀNH NHẤT?"
+    },
+    "select_count": 1,
+    "options": [
+      {
+        "id": "A",
+        "en": "Call `cloudwatch:PutMetricData` synchronously inside the Lambda handler for every order.",
+        "vi": "Gọi `cloudwatch:PutMetricData` đồng bộ bên trong handler của Lambda cho từng đơn hàng."
+      },
+      {
+        "id": "B",
+        "en": "Write metrics to Amazon S3 as CSV files and run an hourly Amazon Athena query to push them to CloudWatch.",
+        "vi": "Ghi metric thành tệp CSV lên Amazon S3 và chạy truy vấn Amazon Athena mỗi giờ để đẩy sang CloudWatch."
+      },
+      {
+        "id": "C",
+        "en": "Write structured JSON logs to `stdout` formatted with CloudWatch Embedded Metric Format (EMF) so CloudWatch Logs automatically extracts the custom metrics asynchronously.",
+        "vi": "Ghi log JSON có cấu trúc ra `stdout` theo định dạng CloudWatch Embedded Metric Format (EMF) để CloudWatch Logs tự động trích xuất custom metric bất đồng bộ."
+      },
+      {
+        "id": "D",
+        "en": "Install the CloudWatch Agent daemon inside the Lambda execution environment.",
+        "vi": "Cài đặt daemon CloudWatch Agent bên trong môi trường thực thi Lambda."
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "option_explanations": {
+      "A": {
+        "en": "Incorrect. Synchronous `PutMetricData` calls add network latency to every invocation and can hit API throttling at high throughput.",
+        "vi": "Sai. Gọi đồng bộ `PutMetricData` làm tăng độ trễ mạng cho mọi lần chạy và dễ chạm giới hạn throttle khi thông lượng cao."
+      },
+      "B": {
+        "en": "Incorrect. Writing CSV to S3 and querying with Athena adds unnecessary latency and operational complexity.",
+        "vi": "Sai. Ghi CSV lên S3 rồi truy vấn bằng Athena gây trễ cao và phức tạp vận hành không cần thiết."
+      },
+      "C": {
+        "en": "Correct. CloudWatch Embedded Metric Format (EMF) lets Lambda emit structured JSON logs to `stdout` that CloudWatch asynchronously converts into custom metrics with zero synchronous API call latency.",
+        "vi": "Đúng. CloudWatch Embedded Metric Format (EMF) cho phép Lambda ghi log JSON ra `stdout` và CloudWatch tự động chuyển bất đồng bộ thành custom metric mà không tốn độ trễ gọi API đồng bộ."
+      },
+      "D": {
+        "en": "Incorrect. The CloudWatch Agent daemon is for EC2/on-premises/ECS sidecars, not installed as a daemon inside Lambda.",
+        "vi": "Sai. CloudWatch Agent dành cho EC2/on-premises/ECS, không cài dạng daemon bên trong Lambda."
+      }
+    },
+    "explanation": {
+      "en": "CloudWatch Embedded Metric Format (EMF) is the AWS-recommended serverless pattern for emitting custom metrics asynchronously from Lambda via structured JSON logs without `PutMetricData` latency.",
+      "vi": "CloudWatch Embedded Metric Format (EMF) là mẫu serverless chuẩn AWS để phát custom metric bất đồng bộ từ Lambda qua log JSON có cấu trúc mà không tốn độ trễ `PutMetricData`."
+    },
+    "references": [
+      {
+        "title": "Embedding metrics within logs (CloudWatch EMF)",
+        "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Embedded_Metric_Format_Specification.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [
+      {
+        "date": "2026-12-08",
+        "by": "author",
+        "note": "Phase 3 CloudWatch EMF custom metrics"
+      }
+    ]
   }
 ]

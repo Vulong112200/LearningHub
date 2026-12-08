@@ -28,6 +28,20 @@ def _write_vstep_fixtures(tmp_path: Path) -> tuple[Path, Path]:
          "source": "CEFR-B1", "audited": True}
     ]), encoding="utf-8")
 
+    (d / "vocabulary_b2.json").write_text(json.dumps([
+        {"id": "EN_C_B2_001", "level": "B2", "topic": "business_toeic", "pos": "verb", "ipa": "/ˈstriːm.laɪn/",
+         "front": {"en": "streamline", "vi": "tinh gọn quy trình"},
+         "back": {"en": "To make a process more efficient.", "vi": "Làm quy trình gọn gàng và hiệu quả hơn."},
+         "example_en": "Automation helps streamline invoicing.", "example_vi": "Tự động hóa giúp tinh gọn việc xuất hóa đơn.",
+         "source": "CEFR-B2", "audited": True}
+    ]), encoding="utf-8")
+
+    (d / "b2_playbook.json").write_text(json.dumps({
+        "version": "B2-test", "title": "B2 Playbook", "subtitle": "VSTEP + TOEIC",
+        "score_mapping": [], "roadmap": [], "writing_templates": [], "speaking_templates": [],
+        "grammar_b2": [], "lr_tactics": {"listening": [], "reading": []},
+    }), encoding="utf-8")
+
     (d / "tasks.json").write_text(json.dumps([
         {"id": "EN_W_T1_01", "skill": "writing", "part": "task1", "title": "Email explaining a delay",
          "prompt_en": "Write an email (>=120 words) to your manager explaining why the API release is delayed by 2 days.",
@@ -75,7 +89,7 @@ def test_vstep_check_import_and_full_api(tmp_path, monkeypatch):
     d, rev = _write_vstep_fixtures(tmp_path)
     chk = content.check_vstep(d)
     assert chk["cards"] == {} and chk["tasks"] == {} and chk["questions"] == {}
-    assert chk["counts"] == {"cards": 1, "tasks": 2, "passages": 1, "questions": 2}
+    assert chk["counts"] == {"cards": 2, "tasks": 2, "passages": 1, "questions": 2}
 
     monkeypatch.setattr(content, "EN_DIR", d)
     monkeypatch.setattr(en_router, "USER_AUDIO_DIR", tmp_path / "user_audio")
@@ -83,18 +97,24 @@ def test_vstep_check_import_and_full_api(tmp_path, monkeypatch):
 
     conn = db.connect(":memory:")
     res = importer.import_vstep(conn, data_dir=d, review_path=rev)
-    assert res["cards"] == 1 and res["srs_added"] == 1 and res["tasks"] == 2 and res["verified_questions"] == 2
+    assert res["cards"] == 2 and res["srs_added"] == 2 and res["tasks"] == 2 and res["verified_questions"] == 2
 
     api.set_conn(conn)
     c = TestClient(api.app)
 
     ov = c.get("/api/en/overview").json()
-    assert ov["srs"]["total"] == 1
+    assert ov["srs"]["total"] == 2
+    assert ov["cards_by_level"] == {"B1": 1, "B2": 1}
     assert ov["questions"]["listening"]["verified"] == 1
     assert ov["questions"]["reading"]["verified"] == 1
 
-    # SRS card due + answer
-    due = c.get("/api/en/cards/due").json()
+    pb = c.get("/api/en/playbook")
+    assert pb.status_code == 200 and pb.json()["title"] == "B2 Playbook"
+
+    # SRS card due + level filter + answer
+    due_b2 = c.get("/api/en/cards/due?level=B2").json()
+    assert len(due_b2) == 1 and due_b2[0]["front_en"] == "streamline" and due_b2[0]["level"] == "B2"
+    due = c.get("/api/en/cards/due?level=B1").json()
     assert len(due) == 1 and due[0]["front_en"] == "deadline"
     c.post(f"/api/srs/cards/{due[0]['card_id']}/answer", json={"rating": "good"})
     assert len(c.get("/api/en/cards/cram?source=studied").json()) == 1
@@ -139,3 +159,13 @@ def test_vstep_check_import_and_full_api(tmp_path, monkeypatch):
     assert len(c.get("/api/en/errors").json()) == 1
     assert c.delete(f"/api/en/errors/{err['id']}").status_code == 200
     conn.close()
+
+
+def test_real_english_b2_dataset_is_clean():
+    chk = content.check_vstep()
+    assert chk["cards"] == {} and chk["tasks"] == {} and chk["questions"] == {}
+    assert chk["counts"]["cards"] >= 400
+    assert chk["counts"]["tasks"] >= 33
+    assert chk["counts"]["questions"] >= 115
+    pb = content.load_json(content.EN_DIR / "b2_playbook.json")
+    assert pb and len(pb["grammar_b2"]) >= 12 and len(pb["writing_templates"]) >= 4 and len(pb["speaking_templates"]) >= 5

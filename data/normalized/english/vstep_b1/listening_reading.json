@@ -23,6 +23,30 @@
       "part": 4,
       "text": "[1] Contactless cards, mobile wallets, and instant bank transfers have made everyday transactions faster and more convenient than ever before. Consumers now pay for groceries, transit tickets, and utility bills with a single tap on a smartphone screen, even at small neighborhood market stalls. Yet this rapid shift toward cashless living has also created new opportunities for online fraud, making the combination of technical safeguards and informed consumer habits essential.\n\n[2] Behind the scenes, modern payment platforms rely on layered security tools to protect financial data. Two-factor authentication requires users to confirm their identity with a second factor—such as a fingerprint scan or a temporary verification code—in addition to a password, stopping criminals who obtain stolen login credentials. Meanwhile, tokenization replaces sensitive sixteen-digit card numbers with unique digital tokens during checkout, ensuring that intercepted transaction records cannot be reused to make unauthorized purchases elsewhere. Combining biometric checks with tokenization greatly narrows the window in which stolen data holds any value.\n\n[3] Because strong encryption is difficult to break directly, scammers increasingly rely on social engineering to trick users into handing over access voluntarily. Phishing messages often imitate trusted banks, parcel couriers, or tax offices, inventing urgent problems such as a suspended account or an unpaid delivery fee to pressure recipients into clicking deceptive links. Fraudsters even copy official logos and seasonal tax deadlines so fake alerts blend seamlessly into ordinary inbox traffic. Once a victim types personal passwords or one-time passcodes onto a counterfeit webpage, attackers gain immediate control over the real account.\n\n[4] To strengthen consumer protection, financial regulators and banks have expanded automated fraud monitoring, customizable spending caps, and clearer dispute procedures for unauthorized transfers. Enabling instant transaction alerts also allows cardholders to notice suspicious charges within seconds rather than weeks later. Even so, cybersecurity specialists stress that technical defenses alone cannot protect individuals who share verification codes or act hastily on unverified alerts. Checking account notices directly inside an official banking application rather than following links in text messages remains one of the safest habits consumers can adopt.",
       "translation_vi": "[1] Thẻ không chạm, ví điện tử trên di động và chuyển khoản ngân hàng tức thời đã giúp các giao dịch hàng ngày trở nên nhanh chóng và thuận tiện hơn bao giờ hết. Người tiêu dùng hiện thanh toán tiền thực phẩm, vé giao thông và hóa đơn tiện ích chỉ bằng một cú chạm trên màn hình điện thoại thông minh, ngay cả tại các sạp chợ nhỏ trong khu dân cư. Tuy vậy, sự chuyển dịch nhanh chóng sang đời sống không tiền mặt này cũng tạo ra những cơ hội mới cho gian lận trực tuyến, khiến sự kết hợp giữa các biện pháp bảo vệ kỹ thuật và thói quen hiểu biết của người tiêu dùng trở nên thiết yếu.\n\n[2] Ở tầng kỹ thuật phía sau, các nền tảng thanh toán hiện đại dựa vào những công cụ bảo mật nhiều lớp để bảo vệ dữ liệu tài chính. Xác thực hai yếu tố yêu cầu người dùng xác nhận danh tính bằng yếu tố thứ hai — chẳng hạn như quét vân tay hoặc mã xác minh tạm thời — bên cạnh mật khẩu, giúp ngăn chặn tội phạm có được thông tin đăng nhập bị đánh cắp. Trong khi đó, mã hóa token thay thế số thẻ mười sáu chữ số nhạy cảm bằng các mã token kỹ thuật số duy nhất khi thanh toán, đảm bảo rằng dữ liệu giao dịch bị chặn giữa đường không thể bị tái sử dụng để mua hàng trái phép ở nơi khác. Việc kết hợp kiểm tra sinh trắc học với mã hóa token giúp thu hẹp đáng kể khoảng thời gian mà dữ liệu bị đánh cắp còn giá trị sử dụng.\n\n[3] Vì mã hóa mạnh rất khó bị phá vỡ trực tiếp, kẻ lừa đảo ngày càng dựa vào kỹ nghệ xã hội (social engineering) để đánh lừa người dùng tự nguyện trao quyền truy cập. Các tin nhắn lừa đảo (phishing) thường giả mạo ngân hàng uy tín, đơn vị giao nhận bưu kiện hoặc cơ quan thuế, bịa ra những vấn đề khẩn cấp như tài khoản bị khóa hay phí giao hàng chưa thanh toán để gây áp lực buộc người nhận nhấp vào liên kết giả mạo. Kẻ gian thậm chí sao chép biểu tượng chính thức và các mốc thời hạn thuế theo mùa để cảnh báo giả hòa lẫn tự nhiên vào hộp thư thông thường. Một khi nạn nhân nhập mật khẩu cá nhân hoặc mã dùng một lần lên trang web giả, kẻ tấn công sẽ chiếm quyền kiểm soát ngay lập tức đối với tài khoản thật.\n\n[4] Nhằm tăng cường bảo vệ người tiêu dùng, các cơ quan quản lý tài chính và ngân hàng đã mở rộng hệ thống giám sát gian lận tự động, hạn mức chi tiêu tùy chỉnh và quy trình khiếu nại rõ ràng hơn đối với các giao dịch chuyển tiền trái phép. Bật thông báo giao dịch tức thời cũng giúp chủ thẻ phát hiện các khoản phí đáng ngờ chỉ trong vài giây thay vì nhiều tuần sau đó. Dù vậy, các chuyên gia an ninh mạng nhấn mạnh rằng chỉ riêng hàng rào kỹ thuật không thể bảo vệ những cá nhân chia sẻ mã xác minh hoặc hành động vội vàng trước các cảnh báo chưa được kiểm chứng. Kiểm tra thông báo tài khoản trực tiếp bên trong ứng dụng ngân hàng chính thức thay vì đi theo liên kết trong tin nhắn văn bản vẫn là một trong những thói quen an toàn nhất mà người tiêu dùng có thể áp dụng."
+    },
+    {
+      "passage_id": "EN_P_05",
+      "part": 2,
+      "exam_tag": "toeic",
+      "level": "B2",
+      "text": "MEMO — To: All Engineering & Operations Staff | From: IT Infrastructure Team | Subject: Scheduled Cloud Migration\n\nAs part of our annual infrastructure upgrade, we will migrate the internal HR portal and time-tracking database to a new cloud environment this Saturday, November 14, from 10:00 PM to 4:00 AM. During this six-hour window, both systems will be temporarily unavailable. However, corporate email and instant messaging platforms will continue to operate normally without disruption.\n\nTo avoid data loss, all employees are required to submit their weekly timesheets no later than 5:00 PM on Friday. In addition, department managers should verify that any automated payroll scripts pointing to the legacy server are updated with the new endpoint URL provided in the attached guide. Should you encounter any login issues on Monday morning, please submit a priority ticket through the Helpdesk app rather than emailing individual engineers directly.",
+      "translation_vi": "THÔNG BÁO NỘI BỘ — Gửi: Toàn bộ nhân sự Kỹ thuật & Vận hành | Từ: Đội Hạ tầng IT | Chủ đề: Lịch chuyển đổi Cloud\n\nTrong khuôn khổ nâng cấp hạ tầng hằng năm, chúng tôi sẽ chuyển cổng nhân sự nội bộ và cơ sở dữ liệu chấm công sang môi trường đám mây mới vào thứ Bảy 14/11 từ 22:00 đến 4:00 sáng. Trong khung 6 giờ này, cả hai hệ thống sẽ tạm ngừng hoạt động. Tuy nhiên, email công ty và ứng dụng nhắn tin vẫn hoạt động bình thường không bị gián đoạn.\n\nĐể tránh mất dữ liệu, toàn bộ nhân viên bắt buộc nộp bảng chấm công tuần chậm nhất 17:00 thứ Sáu. Ngoài ra, trưởng bộ phận cần kiểm tra để đảm bảo mọi script tính lương tự động trỏ tới máy chủ cũ đều được cập nhật URL endpoint mới trong tài liệu đính kèm. Nếu gặp sự cố đăng nhập vào sáng thứ Hai, vui lòng gửi ticket ưu tiên qua ứng dụng Helpdesk thay vì gửi email trực tiếp cho từng kỹ sư."
+    },
+    {
+      "passage_id": "EN_P_06",
+      "part": 3,
+      "exam_tag": "toeic",
+      "level": "B2",
+      "text": "NOTICE — Updated Hybrid Work & Learning Stipend Policy (Effective January 1)\n\nFollowing feedback from last quarter's employee engagement survey, Apex Solutions is revising its workplace policy to better support work-life balance and continuous skill development. Under the new framework, eligible full-time employees may work remotely up to three days per week, provided that they coordinate with their team leads to maintain Tuesday and Thursday as core in-office collaboration days.\n\nFurthermore, the company is introducing an annual $600 professional learning stipend. Staff may use this allowance to cover tuition for accredited language programs, technical certifications such as AWS or cloud security exams, and verified online study platforms. To qualify for reimbursement, employees must obtain pre-approval from their manager before enrolling and submit official payment receipts within 30 days of purchase. Please note that hardware accessories, including monitors and keyboards, are covered under a separate home-office equipment budget and cannot be claimed using the learning stipend.",
+      "translation_vi": "THÔNG BÁO — Cập nhật Chính sách Làm việc Kết hợp & Trợ cấp Học tập (Hiệu lực từ 01/01)\n\nTiếp thu phản hồi từ khảo sát nhân viên quý trước, Apex Solutions điều chỉnh chính sách nơi làm việc nhằm hỗ trợ tốt hơn sự cân bằng công việc–cuộc sống và phát triển kỹ năng liên tục. Theo khung mới, nhân viên toàn thời gian đủ điều kiện có thể làm việc từ xa tối đa 3 ngày/tuần, miễn là phối hợp với trưởng nhóm để giữ thứ Ba và thứ Năm làm hai ngày cộng tác chính tại văn phòng.\n\nHơn nữa, công ty triển khai gói trợ cấp học tập chuyên môn 600 USD/năm. Nhân viên có thể dùng khoản này cho học phí các chương trình ngoại ngữ được công nhận, chứng chỉ kỹ thuật như AWS hoặc bảo mật đám mây, và nền tảng học trực tuyến uy tín. Để đủ điều kiện hoàn tiền, nhân viên phải xin phê duyệt trước từ quản lý trước khi đăng ký và nộp hóa đơn thanh toán chính thức trong vòng 30 ngày kể từ ngày mua. Lưu ý rằng phụ kiện phần cứng như màn hình và bàn phím thuộc ngân sách thiết bị làm việc tại nhà riêng biệt và không được thanh toán bằng gói trợ cấp học tập."
+    },
+    {
+      "passage_id": "EN_P_07",
+      "part": 4,
+      "exam_tag": "vstep",
+      "level": "B2",
+      "text": "For decades, linguists and psychologists debated whether learning a second language as an adult could match the cognitive benefits observed in childhood bilinguals. Recent neuroimaging studies, however, paint an encouraging picture: adults who actively maintain a second language—even when they start practicing seriously in their thirties—develop measurable improvements in executive function, the brain's control center responsible for switching tasks, filtering distractions, and solving complex problems.\n\nIn multinational workplaces, this mental agility translates into tangible career advantages. Consider software engineers who work in Japanese or European subsidiaries while reading technical documentation in English. Although many of them initially feel that their English vocabulary has become rusty due to years of focusing on another language, researchers emphasize that passive knowledge rarely disappears completely. Instead, it remains stored in long-term memory and can be reactivated relatively quickly through structured retrieval practice, such as spaced-repetition flashcards and timed writing exercises.\n\nNevertheless, bridging the gap between passive comprehension and active production—particularly in formal writing and timed speaking—requires deliberate strategy. Learners often stall at an intermediate plateau because they consume articles or videos passively without forcing their brains to construct original sentences under time constraints. Language coaches therefore recommend shifting at least half of weekly study time toward output tasks: drafting concise emails, organizing short persuasive essays, and recording two-minute spoken summaries. When combined with consistent feedback on recurring grammatical errors, this balanced approach enables busy professionals to reach upper-intermediate (B2) proficiency within several months without sacrificing full-time work commitments.",
+      "translation_vi": "Trong nhiều thập kỷ, các nhà ngôn ngữ học và tâm lý học tranh luận liệu việc học ngoại ngữ thứ hai khi trưởng thành có mang lại lợi ích nhận thức tương đương song ngữ từ nhỏ hay không. Tuy nhiên, các nghiên cứu hình ảnh thần kinh gần đây vẽ nên bức tranh đầy khích lệ: người trưởng thành chủ động duy trì ngoại ngữ thứ hai—ngay cả khi bắt đầu luyện nghiêm túc ở tuổi 30—vẫn cải thiện rõ rệt chức năng điều hành (executive function), trung tâm kiểm soát của não giúp chuyển đổi tác vụ, lọc nhiễu và giải quyết vấn đề phức tạp.\n\nTrong môi trường làm việc đa quốc gia, sự linh hoạt trí tuệ này chuyển hóa thành lợi thế nghề nghiệp rõ rệt. Hãy xét các kỹ sư phần mềm làm việc ở công ty Nhật hoặc châu Âu trong khi vẫn đọc tài liệu kỹ thuật bằng tiếng Anh. Dù nhiều người ban đầu cảm thấy vốn từ tiếng Anh bị mai một sau nhiều năm tập trung ngôn ngữ khác, các nhà nghiên cứu nhấn mạnh kiến thức thụ động hiếm khi biến mất hoàn toàn. Thay vào đó, nó vẫn nằm trong trí nhớ dài hạn và có thể được kích hoạt lại khá nhanh qua luyện truy xuất có cấu trúc như thẻ lặp lại ngắt quãng (SRS) và bài tập viết bấm giờ.\n\nTuy vậy, thu hẹp khoảng cách giữa hiểu thụ động và sản xuất chủ động—đặc biệt ở viết trang trọng và nói bấm giờ—đòi hỏi chiến lược có chủ đích. Người học thường bị chững ở ngưỡng trung cấp vì chỉ đọc báo hoặc xem video thụ động mà không buộc não tự tạo câu dưới áp lực thời gian. Vì thế, các chuyên gia khuyên chuyển ít nhất một nửa thời lượng học hằng tuần sang kỹ năng đầu ra: soạn email súc tích, lập bố cục bài luận ngắn và ghi âm tóm tắt nói hai phút. Khi kết hợp với phản hồi đều đặn cho các lỗi ngữ pháp lặp lại, cách tiếp cận cân bằng này giúp người đi làm bận rộn đạt trình độ trung cao cấp (B2) chỉ trong vài tháng mà không ảnh hưởng công việc toàn thời gian."
     }
   ],
   "questions": [
@@ -59,7 +83,9 @@
         "C": "Sai: trung tâm đào tạo tầng 3 không được nhắc tới.",
         "D": "Sai: nhân viên phải mang thẻ tới cửa vào để quét, không phải họp trực tuyến."
       },
-      "audited": true
+      "audited": true,
+      "exam_tag": "vstep",
+      "level": "B1-B2"
     },
     {
       "id": "EN_Q_L_002",
@@ -94,7 +120,9 @@
         "C": "Sai: lịch vẫn là ngày mai (thứ Năm), không chuyển sang thứ Sáu.",
         "D": "Đúng: người gọi xác nhận lịch khám và nhắc đến sớm 10 phút."
       },
-      "audited": true
+      "audited": true,
+      "exam_tag": "vstep",
+      "level": "B1-B2"
     },
     {
       "id": "EN_Q_L_003",
@@ -129,7 +157,9 @@
         "C": "Sai: số 4 nằm trong giờ khởi hành (4:40 PM), không phải số sân ga.",
         "D": "Sai: 15 là số phút trước giờ chạy để bắt đầu lên tàu."
       },
-      "audited": true
+      "audited": true,
+      "exam_tag": "vstep",
+      "level": "B1-B2"
     },
     {
       "id": "EN_Q_L_004",
@@ -164,7 +194,9 @@
         "C": "Đúng: đóng cửa sớm để kiểm kê hàng hóa hằng tháng.",
         "D": "Sai: các quầy thanh toán phía trước vẫn hoạt động bình thường đến 9:20 tối."
       },
-      "audited": true
+      "audited": true,
+      "exam_tag": "vstep",
+      "level": "B1-B2"
     },
     {
       "id": "EN_Q_L_005",
@@ -199,7 +231,9 @@
         "C": "Sai: việc ký gửi thực hiện ngay tại cửa lên máy bay, không cần quay lại quầy thủ tục chính.",
         "D": "Sai: không có thông tin đổi sang chuyến bay sau."
       },
-      "audited": true
+      "audited": true,
+      "exam_tag": "vstep",
+      "level": "B1-B2"
     },
     {
       "id": "EN_Q_L_006",
@@ -234,7 +268,9 @@
         "C": "Sai: khu trưng bày chuyên đề đóng lúc 4:30, tòa nhà chính đóng lúc 5:00 chứ không mở đến 5:30.",
         "D": "Sai: ba lô và ô nên gửi ở tủ khóa miễn phí bên cạnh quầy gửi áo."
       },
-      "audited": true
+      "audited": true,
+      "exam_tag": "vstep",
+      "level": "B1-B2"
     },
     {
       "id": "EN_Q_L_007",
@@ -269,7 +305,9 @@
         "C": "Sai: buổi sáng thang máy số 2 vẫn hoạt động bình thường.",
         "D": "Đúng: từ 1:00 PM đến 3:30 PM ngày thứ Tư."
       },
-      "audited": true
+      "audited": true,
+      "exam_tag": "vstep",
+      "level": "B1-B2"
     },
     {
       "id": "EN_Q_L_008",
@@ -304,7 +342,9 @@
         "C": "Đúng: người tham gia chỉ cần mang bình nước và khăn tay nhỏ.",
         "D": "Sai: lớp học đã chuyển từ Studio A lên sân thượng và không yêu cầu thẻ riêng cho Studio A."
       },
-      "audited": true
+      "audited": true,
+      "exam_tag": "vstep",
+      "level": "B1-B2"
     },
     {
       "id": "EN_Q_L_009",
@@ -339,7 +379,9 @@
         "C": "Sai: buổi tập huấn chuyển từ sáng thứ Ba sang chiều thứ Năm.",
         "D": "Sai: không nhắc đến việc giảng viên bận đến thứ Sáu."
       },
-      "audited": true
+      "audited": true,
+      "exam_tag": "vstep",
+      "level": "B1-B2"
     },
     {
       "id": "EN_Q_L_010",
@@ -374,7 +416,9 @@
         "C": "Đúng: chiều thứ Năm từ 2:00 đến 4:30.",
         "D": "Sai: không phải sáng thứ Năm và buổi họp tài chính nằm vào thứ Ba."
       },
-      "audited": true
+      "audited": true,
+      "exam_tag": "vstep",
+      "level": "B1-B2"
     },
     {
       "id": "EN_Q_L_011",
@@ -409,7 +453,9 @@
         "C": "Sai: 15 là số lượng dự kiến ban đầu, không phải số người học trực tuyến.",
         "D": "Đúng: 28 người đăng ký vượt quá quy mô dự kiến ban đầu."
       },
-      "audited": true
+      "audited": true,
+      "exam_tag": "vstep",
+      "level": "B1-B2"
     },
     {
       "id": "EN_Q_L_012",
@@ -444,7 +490,9 @@
         "C": "Sai: không có yêu cầu in 28 bản báo cáo quý.",
         "D": "Sai: phòng lab đã có sẵn máy tính cho mọi người, không cần đặt trước."
       },
-      "audited": true
+      "audited": true,
+      "exam_tag": "vstep",
+      "level": "B1-B2"
     },
     {
       "id": "EN_Q_L_013",
@@ -479,7 +527,9 @@
         "C": "Đúng: nhãn vận chuyển bị thiếu số nhà/số căn hộ đầy đủ.",
         "D": "Sai: đơn hàng chỉ bị đình lại chứ không bị hủy."
       },
-      "audited": true
+      "audited": true,
+      "exam_tag": "vstep",
+      "level": "B1-B2"
     },
     {
       "id": "EN_Q_L_014",
@@ -514,7 +564,9 @@
         "C": "Sai: tên đường (Nguyen Trai Street) vẫn hiển thị trên hệ thống.",
         "D": "Sai: mã đơn hàng TD-4092 vẫn tra cứu được bình thường."
       },
-      "audited": true
+      "audited": true,
+      "exam_tag": "vstep",
+      "level": "B1-B2"
     },
     {
       "id": "EN_Q_L_015",
@@ -549,7 +601,9 @@
         "C": "Sai: không giao theo giờ đặt hàng.",
         "D": "Sai: không có khung giờ 6 giờ tối."
       },
-      "audited": true
+      "audited": true,
+      "exam_tag": "vstep",
+      "level": "B1-B2"
     },
     {
       "id": "EN_Q_L_016",
@@ -584,7 +638,9 @@
         "C": "Sai: không phải hoàn tiền phí vận chuyển.",
         "D": "Đúng: Rachel tặng khoản tín dụng 10 đô la vào tài khoản cửa hàng."
       },
-      "audited": true
+      "audited": true,
+      "exam_tag": "vstep",
+      "level": "B1-B2"
     },
     {
       "id": "EN_Q_L_017",
@@ -619,7 +675,9 @@
         "C": "Sai: không phải ngày mai trước giờ học.",
         "D": "Đúng: hạn thuyết trình là thứ Tư tuần tới."
       },
-      "audited": true
+      "audited": true,
+      "exam_tag": "vstep",
+      "level": "B1-B2"
     },
     {
       "id": "EN_Q_L_018",
@@ -654,7 +712,9 @@
         "C": "Sai: năng lượng mặt trời là phần của Elena.",
         "D": "Sai: phần mở đầu về nhiên liệu hóa thạch suy giảm do Elena phụ trách."
       },
-      "audited": true
+      "audited": true,
+      "exam_tag": "vstep",
+      "level": "B1-B2"
     },
     {
       "id": "EN_Q_L_019",
@@ -689,7 +749,9 @@
         "C": "Đúng: Sam đảm nhận phần kết thúc với các khuyến nghị chính sách.",
         "D": "Sai: phần kết được giao riêng cho Sam."
       },
-      "audited": true
+      "audited": true,
+      "exam_tag": "vstep",
+      "level": "B1-B2"
     },
     {
       "id": "EN_Q_L_020",
@@ -724,7 +786,9 @@
         "C": "Sai: 4 phút là thời lượng nói mỗi người, không phải giới hạn 4 slide.",
         "D": "Sai: hai bạn thống nhất dùng mẫu slide chuẩn của lớp."
       },
-      "audited": true
+      "audited": true,
+      "exam_tag": "vstep",
+      "level": "B1-B2"
     },
     {
       "id": "EN_Q_L_021",
@@ -759,7 +823,9 @@
         "C": "Sai: diễn giả chỉ nêu thực tế nhiều người làm 6–8 tiếng mỗi ngày, không cấm làm việc.",
         "D": "Sai: nội dung nói về môi trường văn phòng, không phải chấn thương chạy bộ."
       },
-      "audited": true
+      "audited": true,
+      "exam_tag": "vstep",
+      "level": "B1-B2"
     },
     {
       "id": "EN_Q_L_022",
@@ -794,7 +860,9 @@
         "C": "Sai: không khuyên nâng đầu gối cao hơn hông.",
         "D": "Đúng: bàn chân đặt phẳng trên sàn và đầu gối gập góc khoảng 90 độ."
       },
-      "audited": true
+      "audited": true,
+      "exam_tag": "vstep",
+      "level": "B1-B2"
     },
     {
       "id": "EN_Q_L_023",
@@ -829,7 +897,9 @@
         "C": "Sai: không liên quan đến độ sáng màn hình.",
         "D": "Sai: bài nói không đề cập đến tốc độ gõ phím."
       },
-      "audited": true
+      "audited": true,
+      "exam_tag": "vstep",
+      "level": "B1-B2"
     },
     {
       "id": "EN_Q_L_024",
@@ -864,7 +934,9 @@
         "C": "Đúng: nhìn một vật cách 20 feet trong 20 giây.",
         "D": "Sai: uống nước và chỉnh ghế không nằm trong quy tắc 20-20-20."
       },
-      "audited": true
+      "audited": true,
+      "exam_tag": "vstep",
+      "level": "B1-B2"
     },
     {
       "id": "EN_Q_L_025",
@@ -899,7 +971,9 @@
         "C": "Sai: bài nói không so sánh bàn đứng với bàn ngồi.",
         "D": "Sai: không đề cập đến thuốc nhỏ mắt."
       },
-      "audited": true
+      "audited": true,
+      "exam_tag": "vstep",
+      "level": "B1-B2"
     },
     {
       "id": "EN_Q_L_026",
@@ -934,7 +1008,9 @@
         "C": "Đúng: thiếu theo dõi và đăng ký khiến phần lớn xe bị trộm hoặc hỏng.",
         "D": "Sai: ứng dụng điện thoại thông minh thuộc về hệ thống hiện đại ngày nay."
       },
-      "audited": true
+      "audited": true,
+      "exam_tag": "vstep",
+      "level": "B1-B2"
     },
     {
       "id": "EN_Q_L_027",
@@ -969,7 +1045,9 @@
         "C": "Sai: không đề cập đến xe đạp leo núi trợ lực điện.",
         "D": "Sai: không nhắc đến ki-ốt thẻ tín dụng trên xe buýt."
       },
-      "audited": true
+      "audited": true,
+      "exam_tag": "vstep",
+      "level": "B1-B2"
     },
     {
       "id": "EN_Q_L_028",
@@ -1004,7 +1082,9 @@
         "C": "Sai: không nói về việc xếp hàng mua vé tàu.",
         "D": "Đúng: di chuyển quãng ngắn từ điểm dừng phương tiện công cộng tới nơi cần đến."
       },
-      "audited": true
+      "audited": true,
+      "exam_tag": "vstep",
+      "level": "B1-B2"
     },
     {
       "id": "EN_Q_L_029",
@@ -1039,7 +1119,9 @@
         "C": "Sai: chi tiết sơn trắng chỉ xuất hiện ở thí nghiệm năm 1965.",
         "D": "Sai: không nhắc đến tốc độ tàu hỏa nội đô."
       },
-      "audited": true
+      "audited": true,
+      "exam_tag": "vstep",
+      "level": "B1-B2"
     },
     {
       "id": "EN_Q_L_030",
@@ -1074,7 +1156,9 @@
         "C": "Sai: không nói tới tiệm sửa xe miễn phí tại ga tàu.",
         "D": "Sai: không liên quan đến làn đường cho xe tải giao hàng."
       },
-      "audited": true
+      "audited": true,
+      "exam_tag": "vstep",
+      "level": "B1-B2"
     },
     {
       "id": "EN_Q_L_031",
@@ -1109,7 +1193,9 @@
         "C": "Sai: 50 thẻ học dồn vào Chủ nhật là ví dụ cho việc học nhồi nhét, không phải mục tiêu quá nhỏ.",
         "D": "Đúng: vấn đề nằm ở phương pháp học kém hiệu quả chứ không phải trí nhớ yếu."
       },
-      "audited": true
+      "audited": true,
+      "exam_tag": "vstep",
+      "level": "B1-B2"
     },
     {
       "id": "EN_Q_L_032",
@@ -1144,7 +1230,9 @@
         "C": "Đúng: quên phần lớn từ mới trong vòng 48 giờ (hai ngày).",
         "D": "Sai: bài nói không nêu kết quả này."
       },
-      "audited": true
+      "audited": true,
+      "exam_tag": "vstep",
+      "level": "B1-B2"
     },
     {
       "id": "EN_Q_L_033",
@@ -1179,7 +1267,9 @@
         "C": "Sai: học 2 tiếng vào cuối tuần là thói quen nhồi nhét không hiệu quả.",
         "D": "Sai: không phải ôn mỗi giờ một lần để thi viết."
       },
-      "audited": true
+      "audited": true,
+      "exam_tag": "vstep",
+      "level": "B1-B2"
     },
     {
       "id": "EN_Q_L_034",
@@ -1214,7 +1304,9 @@
         "C": "Sai: học 2 tiếng liên tục ngày Chủ nhật là thói quen nhồi nhét.",
         "D": "Sai: việc hơi gắng sức nhớ lại trước khi xem đáp án thực ra giúp củng cố đường dẫn thần kinh."
       },
-      "audited": true
+      "audited": true,
+      "exam_tag": "vstep",
+      "level": "B1-B2"
     },
     {
       "id": "EN_Q_L_035",
@@ -1249,7 +1341,9 @@
         "C": "Đúng: 15 phút ôn tập tập trung hằng ngày.",
         "D": "Sai: không đề cập đến một giờ trước khi đi ngủ."
       },
-      "audited": true
+      "audited": true,
+      "exam_tag": "vstep",
+      "level": "B1-B2"
     },
     {
       "id": "EN_Q_R_001",
@@ -1284,7 +1378,9 @@
         "C": "Sai vì bài đọc chỉ nhắc tới việc tránh quá nhiều cuộc gọi video, không so sánh công cụ họp trực tuyến.",
         "D": "Sai vì đoạn [4] nói lịch hybrid (2–3 ngày ở văn phòng) là giải pháp dung hòa phổ biến, không phải quay lại hoàn toàn 5 ngày."
       },
-      "audited": true
+      "audited": true,
+      "exam_tag": "vstep",
+      "level": "B1-B2"
     },
     {
       "id": "EN_Q_R_002",
@@ -1319,7 +1415,9 @@
         "C": "Có nêu ở đoạn [1]: 'unexpected coordination friction'.",
         "D": "Đúng (không được nhắc tới trong đoạn [1])."
       },
-      "audited": true
+      "audited": true,
+      "exam_tag": "vstep",
+      "level": "B1-B2"
     },
     {
       "id": "EN_Q_R_003",
@@ -1354,7 +1452,9 @@
         "C": "Sai: 'isolated' nghĩa là bị cô lập.",
         "D": "Sai: 'replaced' nghĩa là bị thay thế."
       },
-      "audited": true
+      "audited": true,
+      "exam_tag": "vstep",
+      "level": "B1-B2"
     },
     {
       "id": "EN_Q_R_004",
@@ -1389,7 +1489,9 @@
         "C": "Đúng: ghi chú lỗi thời buộc đồng nghiệp phải làm phiền nhau để xác minh lại thông tin cơ bản.",
         "D": "Sai vì lỗi phần mềm không thể tự biến mất."
       },
-      "audited": true
+      "audited": true,
+      "exam_tag": "vstep",
+      "level": "B1-B2"
     },
     {
       "id": "EN_Q_R_005",
@@ -1424,7 +1526,9 @@
         "C": "Sai vì đoạn [2] nhấn mạnh kỹ sư ở các múi giờ khác nhau vẫn làm việc nhờ tài liệu.",
         "D": "Đúng: ít bị gián đoạn kết hợp với đầu tư tài liệu bất đồng bộ."
       },
-      "audited": true
+      "audited": true,
+      "exam_tag": "vstep",
+      "level": "B1-B2"
     },
     {
       "id": "EN_Q_R_006",
@@ -1459,7 +1563,9 @@
         "C": "Sai: câu hỏi nền tảng là đối tượng được hỏi, không phải chủ thể cảm thấy lo lắng.",
         "D": "Sai: 'technology firms' xuất hiện ở câu tiếp theo sau 'they'."
       },
-      "audited": true
+      "audited": true,
+      "exam_tag": "vstep",
+      "level": "B1-B2"
     },
     {
       "id": "EN_Q_R_007",
@@ -1494,7 +1600,9 @@
         "C": "Đúng: 'reluctant' nghĩa là ngần ngại, do dự.",
         "D": "Sai: 'grateful' nghĩa là biết ơn."
       },
-      "audited": true
+      "audited": true,
+      "exam_tag": "vstep",
+      "level": "B1-B2"
     },
     {
       "id": "EN_Q_R_008",
@@ -1529,7 +1637,9 @@
         "C": "Sai vì tác giả không cấm nhân sự trẻ làm việc từ xa mà nêu cách hỗ trợ họ.",
         "D": "Sai vì ngược lại, tác giả nhấn mạnh các buổi xem lại mã nguồn có hướng dẫn."
       },
-      "audited": true
+      "audited": true,
+      "exam_tag": "vstep",
+      "level": "B1-B2"
     },
     {
       "id": "EN_Q_R_009",
@@ -1564,7 +1674,9 @@
         "C": "Sai vì bài đọc nói công ty áp dụng hợp lý thường giữ chân nhân viên lâu hơn.",
         "D": "Sai vì mô hình hybrid chính là sự kết hợp cả hai loại ngày này."
       },
-      "audited": true
+      "audited": true,
+      "exam_tag": "vstep",
+      "level": "B1-B2"
     },
     {
       "id": "EN_Q_R_010",
@@ -1599,7 +1711,9 @@
         "C": "Đúng: khớp chính xác thông tin trong đoạn [4].",
         "D": "Sai: không đề cập việc luân phiên theo năm."
       },
-      "audited": true
+      "audited": true,
+      "exam_tag": "vstep",
+      "level": "B1-B2"
     },
     {
       "id": "EN_Q_R_011",
@@ -1634,7 +1748,9 @@
         "C": "Sai vì sân quần vợt chỉ được dùng để ví von kích thước nhỏ ở đoạn [2].",
         "D": "Sai vì bê tông chỉ là nguyên nhân gây hiệu ứng đảo nhiệt, không phải lịch sử kiến trúc."
       },
-      "audited": true
+      "audited": true,
+      "exam_tag": "vstep",
+      "level": "B1-B2"
     },
     {
       "id": "EN_Q_R_012",
@@ -1669,7 +1785,9 @@
         "C": "Đúng: đất rộng vừa khan hiếm ('scarce') vừa đắt đỏ ('costly').",
         "D": "Sai: ngược lại, vỉa hè rộng được biến thành không gian xanh."
       },
-      "audited": true
+      "audited": true,
+      "exam_tag": "vstep",
+      "level": "B1-B2"
     },
     {
       "id": "EN_Q_R_013",
@@ -1704,7 +1822,9 @@
         "C": "Sai: 'temporary' nghĩa là tạm thời.",
         "D": "Đúng: 'scarce' nghĩa là khan hiếm ('rare')."
       },
-      "audited": true
+      "audited": true,
+      "exam_tag": "vstep",
+      "level": "B1-B2"
     },
     {
       "id": "EN_Q_R_014",
@@ -1739,7 +1859,9 @@
         "C": "Có trong đoạn [2]: 'permeable soil beds and native shrubs absorb heavy downpours, reducing pressure on overwhelmed street drains'.",
         "D": "Đúng: chi tiết pin mặt trời không có trong bài."
       },
-      "audited": true
+      "audited": true,
+      "exam_tag": "vstep",
+      "level": "B1-B2"
     },
     {
       "id": "EN_Q_R_015",
@@ -1774,7 +1896,9 @@
         "C": "Sai: 'industrial' nghĩa là thuộc về công nghiệp.",
         "D": "Sai: 'expensive' nghĩa là đắt đỏ."
       },
-      "audited": true
+      "audited": true,
+      "exam_tag": "vstep",
+      "level": "B1-B2"
     },
     {
       "id": "EN_Q_R_016",
@@ -1809,7 +1933,9 @@
         "C": "Sai: 'ordinary walking routes' là vị trí nơi các không gian xanh tọa lạc.",
         "D": "Sai: 'different generations' là tân ngữ phía sau động từ 'encourage'."
       },
-      "audited": true
+      "audited": true,
+      "exam_tag": "vstep",
+      "level": "B1-B2"
     },
     {
       "id": "EN_Q_R_017",
@@ -1844,7 +1970,9 @@
         "C": "Đúng: khớp thông tin ở câu thứ hai đoạn [3].",
         "D": "Sai: bài đọc không nói chúng thay thế giờ nghỉ trưa."
       },
-      "audited": true
+      "audited": true,
+      "exam_tag": "vstep",
+      "level": "B1-B2"
     },
     {
       "id": "EN_Q_R_018",
@@ -1879,7 +2007,9 @@
         "C": "Sai: chủ cửa hàng không thiết kế cổng công viên mà tham gia chăm sóc bồn hoa/dọn dẹp.",
         "D": "Sai: không hề nói công viên bị đóng cửa sau năm đầu."
       },
-      "audited": true
+      "audited": true,
+      "exam_tag": "vstep",
+      "level": "B1-B2"
     },
     {
       "id": "EN_Q_R_019",
@@ -1914,7 +2044,9 @@
         "C": "Sai: bài không nói cư dân thích tháp bê tông hơn.",
         "D": "Đúng: ngân sách thành phố thường ưu tiên công viên lớn."
       },
-      "audited": true
+      "audited": true,
+      "exam_tag": "vstep",
+      "level": "B1-B2"
     },
     {
       "id": "EN_Q_R_020",
@@ -1949,7 +2081,9 @@
         "C": "Sai: cư dân và chủ cửa hàng cũng báo cáo sửa chữa kịp thời.",
         "D": "Sai: chủ cửa hàng tham gia tích cực vào việc chăm sóc và dọn dẹp."
       },
-      "audited": true
+      "audited": true,
+      "exam_tag": "vstep",
+      "level": "B1-B2"
     },
     {
       "id": "EN_Q_R_021",
@@ -1984,7 +2118,9 @@
         "C": "Sai: đoạn [3] xem giấy và ứng dụng thẻ ghi nhớ đều là công cụ hữu ích.",
         "D": "Sai: đoạn [2] phê phán việc học nhồi nhét ba giờ trong một đêm."
       },
-      "audited": true
+      "audited": true,
+      "exam_tag": "vstep",
+      "level": "B1-B2"
     },
     {
       "id": "EN_Q_R_022",
@@ -2019,7 +2155,9 @@
         "C": "Có trong đoạn [1]: 'reward'.",
         "D": "Đúng: hình phạt không được nhắc tới."
       },
-      "audited": true
+      "audited": true,
+      "exam_tag": "vstep",
+      "level": "B1-B2"
     },
     {
       "id": "EN_Q_R_023",
@@ -2054,7 +2192,9 @@
         "C": "Sai: 'celebrate' nghĩa là ăn mừng.",
         "D": "Sai: 'memorize' nghĩa là ghi nhớ."
       },
-      "audited": true
+      "audited": true,
+      "exam_tag": "vstep",
+      "level": "B1-B2"
     },
     {
       "id": "EN_Q_R_024",
@@ -2089,7 +2229,9 @@
         "C": "Đúng: tạo ảo giác thành thạo nhưng phần lớn kiến thức biến mất sau vài ngày.",
         "D": "Sai: chi tiết không có trong bài."
       },
-      "audited": true
+      "audited": true,
+      "exam_tag": "vstep",
+      "level": "B1-B2"
     },
     {
       "id": "EN_Q_R_025",
@@ -2124,7 +2266,9 @@
         "C": "Đúng: 'vanish' nghĩa là biến mất ('disappear').",
         "D": "Sai: 'connect' nghĩa là kết nối."
       },
-      "audited": true
+      "audited": true,
+      "exam_tag": "vstep",
+      "level": "B1-B2"
     },
     {
       "id": "EN_Q_R_026",
@@ -2159,7 +2303,9 @@
         "C": "Sai: người học vẫn cần chủ động gợi nhớ từ vựng/kiến thức.",
         "D": "Sai: công cụ học không ngăn được lịch đi công tác hay hạn chót công việc."
       },
-      "audited": true
+      "audited": true,
+      "exam_tag": "vstep",
+      "level": "B1-B2"
     },
     {
       "id": "EN_Q_R_027",
@@ -2194,7 +2340,9 @@
         "C": "Sai: không được khuyến nghị.",
         "D": "Sai: không có ý này trong đoạn [3]."
       },
-      "audited": true
+      "audited": true,
+      "exam_tag": "vstep",
+      "level": "B1-B2"
     },
     {
       "id": "EN_Q_R_028",
@@ -2229,7 +2377,9 @@
         "C": "Đúng: chính những buổi học bù quá nặng khiến người học nản lòng.",
         "D": "Sai: câu nói về hậu quả của việc học bù quá nặng sau khi lỡ một ngày."
       },
-      "audited": true
+      "audited": true,
+      "exam_tag": "vstep",
+      "level": "B1-B2"
     },
     {
       "id": "EN_Q_R_029",
@@ -2264,7 +2414,9 @@
         "C": "Sai: bài không bàn về việc học để phòng bệnh.",
         "D": "Sai: Ebbinghaus không được nhắc trong đoạn [4]."
       },
-      "audited": true
+      "audited": true,
+      "exam_tag": "vstep",
+      "level": "B1-B2"
     },
     {
       "id": "EN_Q_R_030",
@@ -2299,7 +2451,9 @@
         "C": "Sai: không khuyên đổi chủ đề hàng tuần.",
         "D": "Đúng: khớp chính xác lời khuyên ở câu cuối đoạn [4]."
       },
-      "audited": true
+      "audited": true,
+      "exam_tag": "vstep",
+      "level": "B1-B2"
     },
     {
       "id": "EN_Q_R_031",
@@ -2334,7 +2488,9 @@
         "C": "Sai: không quảng cáo thương hiệu điện thoại nào.",
         "D": "Sai: đơn vị giao hàng chỉ được nhắc vì kẻ gian hay giả mạo họ trong tin nhắn phishing."
       },
-      "audited": true
+      "audited": true,
+      "exam_tag": "vstep",
+      "level": "B1-B2"
     },
     {
       "id": "EN_Q_R_032",
@@ -2369,7 +2525,9 @@
         "C": "Sai: không đề xuất bỏ chip không chạm.",
         "D": "Đúng: kết hợp các biện pháp kỹ thuật và thói quen hiểu biết của người tiêu dùng."
       },
-      "audited": true
+      "audited": true,
+      "exam_tag": "vstep",
+      "level": "B1-B2"
     },
     {
       "id": "EN_Q_R_033",
@@ -2404,7 +2562,9 @@
         "C": "Sai: tài khoản ngân hàng không bị xóa sau khi thanh toán.",
         "D": "Sai: không nhắc tới biên lai giấy qua bưu điện."
       },
-      "audited": true
+      "audited": true,
+      "exam_tag": "vstep",
+      "level": "B1-B2"
     },
     {
       "id": "EN_Q_R_034",
@@ -2439,7 +2599,9 @@
         "C": "Đúng: 'intercepted' trong bảo mật mạng nghĩa là bị chặn bắt, thu giữ trái phép ('captured').",
         "D": "Sai: 'refunded' nghĩa là được hoàn tiền."
       },
-      "audited": true
+      "audited": true,
+      "exam_tag": "vstep",
+      "level": "B1-B2"
     },
     {
       "id": "EN_Q_R_035",
@@ -2474,7 +2636,9 @@
         "C": "Có trong đoạn [3]: 'tax offices'.",
         "D": "Đúng: không được nhắc tới như đối tượng bị giả mạo trong đoạn [3]."
       },
-      "audited": true
+      "audited": true,
+      "exam_tag": "vstep",
+      "level": "B1-B2"
     },
     {
       "id": "EN_Q_R_036",
@@ -2509,7 +2673,9 @@
         "C": "Sai: 'reliable' (đáng tin cậy) trái nghĩa với ngữ cảnh.",
         "D": "Sai: 'ancient' nghĩa là cổ xưa."
       },
-      "audited": true
+      "audited": true,
+      "exam_tag": "vstep",
+      "level": "B1-B2"
     },
     {
       "id": "EN_Q_R_037",
@@ -2544,7 +2710,9 @@
         "C": "Đúng: tạo áp lực khẩn cấp giả tạo để nạn nhân vội vã bấm vào liên kết lừa đảo.",
         "D": "Sai: không liên quan đến giá vận chuyển."
       },
-      "audited": true
+      "audited": true,
+      "exam_tag": "vstep",
+      "level": "B1-B2"
     },
     {
       "id": "EN_Q_R_038",
@@ -2579,7 +2747,9 @@
         "C": "Sai: nội dung về kẻ gian nằm ở đoạn [3].",
         "D": "Sai: không có ý nhà bán lẻ từ chối thẻ không chạm."
       },
-      "audited": true
+      "audited": true,
+      "exam_tag": "vstep",
+      "level": "B1-B2"
     },
     {
       "id": "EN_Q_R_039",
@@ -2614,7 +2784,9 @@
         "C": "Sai: hạn mức chi tiêu là tính năng tùy chỉnh bảo vệ người dùng.",
         "D": "Sai: không có thông tin ứng dụng khóa quét vân tay vĩnh viễn."
       },
-      "audited": true
+      "audited": true,
+      "exam_tag": "vstep",
+      "level": "B1-B2"
     },
     {
       "id": "EN_Q_R_040",
@@ -2648,6 +2820,1488 @@
         "B": "Sai: không bao giờ được chia sẻ mã xác minh tạm thời.",
         "C": "Sai: không nên tắt giám sát gian lận tự động.",
         "D": "Đúng: kiểm tra thông báo trực tiếp trong ứng dụng ngân hàng chính thức thay vì bấm liên kết trong tin nhắn."
+      },
+      "audited": true,
+      "exam_tag": "vstep",
+      "level": "B1-B2"
+    },
+    {
+      "id": "EN_Q_L_036",
+      "section": "listening",
+      "part": 1,
+      "exam_tag": "toeic",
+      "level": "B2",
+      "skill_tag": "signpost_shift",
+      "question_en": "Where will the quarterly planning meeting actually take place?",
+      "options": [
+        {
+          "id": "A",
+          "en": "In Conference Room 2A"
+        },
+        {
+          "id": "B",
+          "en": "In the main auditorium"
+        },
+        {
+          "id": "C",
+          "en": "On the fourth floor in Room 4B"
+        },
+        {
+          "id": "D",
+          "en": "Online via video call only"
+        }
+      ],
+      "answer": "C",
+      "transcript": "Attention team: our quarterly planning meeting was originally booked for Conference Room 2A. However, because the air conditioning there is under repair, we have relocated the session to Room 4B on the fourth floor. Please bring your laptops.",
+      "explanation_vi": "Từ chuyển ý 'However' bẻ lái từ phòng cũ (2A) sang địa điểm thực tế là Room 4B ở tầng 4.",
+      "option_explanations": {
+        "A": "Bẫy phòng cũ (originally booked).",
+        "B": "Không được nhắc đến.",
+        "C": "Đúng: relocated to Room 4B on the fourth floor.",
+        "D": "Không nhắc họp online."
+      },
+      "audited": true
+    },
+    {
+      "id": "EN_Q_L_037",
+      "section": "listening",
+      "part": 1,
+      "exam_tag": "toeic",
+      "level": "B2",
+      "skill_tag": "indirect_response",
+      "question_en": "Listen to the question and choose the best response.\nQ: 'Have you finalized the client quotation yet?'",
+      "options": [
+        {
+          "id": "A",
+          "en": "Yes, the client lives downtown."
+        },
+        {
+          "id": "B",
+          "en": "I'm still waiting for the finance team to approve the discount."
+        },
+        {
+          "id": "C",
+          "en": "The quotation mark is missing here."
+        },
+        {
+          "id": "D",
+          "en": "It was finalized last year."
+        }
+      ],
+      "answer": "B",
+      "transcript": "Man: Have you finalized the client quotation yet? Woman: I'm still waiting for the finance team to approve the discount.",
+      "explanation_vi": "Dạng câu trả lời gián tiếp kinh điển của TOEIC Part 2: chưa xong vì đang chờ phòng tài chính duyệt chiết khấu.",
+      "option_explanations": {
+        "A": "Bẫy lặp từ 'client', lạc nghĩa.",
+        "B": "Đúng: trả lời gián tiếp hợp ngữ cảnh.",
+        "C": "Bẫy đồng âm/lặp từ 'quotation'.",
+        "D": "Sai mốc thời gian (last year)."
+      },
+      "audited": true
+    },
+    {
+      "id": "EN_Q_L_038",
+      "section": "listening",
+      "part": 1,
+      "exam_tag": "toeic",
+      "level": "B2",
+      "skill_tag": "signpost_shift",
+      "question_en": "Why did the speaker postpone the software release?",
+      "options": [
+        {
+          "id": "A",
+          "en": "The client requested extra features."
+        },
+        {
+          "id": "B",
+          "en": "A key developer took sick leave."
+        },
+        {
+          "id": "C",
+          "en": "Load testing uncovered a payment timeout bug."
+        },
+        {
+          "id": "D",
+          "en": "The cloud budget was exceeded."
+        }
+      ],
+      "answer": "C",
+      "transcript": "Hi everyone. We planned to push the release tonight, and all client features are ready. Unfortunately, our final load test uncovered a timeout bug in the payment module, so we're moving the launch to Thursday morning.",
+      "explanation_vi": "Từ chuyển ý 'Unfortunately' chỉ ra nguyên nhân thật: kiểm thử tải phát hiện lỗi timeout ở module thanh toán.",
+      "option_explanations": {
+        "A": "Bài nói tính năng khách hàng đã sẵn sàng.",
+        "B": "Không nhắc đến.",
+        "C": "Đúng: final load test uncovered a timeout bug in the payment module.",
+        "D": "Không nhắc đến ngân sách."
+      },
+      "audited": true
+    },
+    {
+      "id": "EN_Q_L_039",
+      "section": "listening",
+      "part": 1,
+      "exam_tag": "toeic",
+      "level": "B2",
+      "skill_tag": "paraphrase",
+      "question_en": "What are visitors asked to do upon arriving at the building?",
+      "options": [
+        {
+          "id": "A",
+          "en": "Wait in the parking garage"
+        },
+        {
+          "id": "B",
+          "en": "Register and collect a temporary badge at reception"
+        },
+        {
+          "id": "C",
+          "en": "Call the security director directly"
+        },
+        {
+          "id": "D",
+          "en": "Leave their laptops at the front desk"
+        }
+      ],
+      "answer": "B",
+      "transcript": "Welcome to Horizon Tower. For security compliance, all outside guests must sign in at the ground-floor reception desk and wear a visitor pass at all times while on the premises.",
+      "explanation_vi": "Paraphrase B2: 'sign in at reception and wear a visitor pass' = 'register and collect a temporary badge at reception'.",
+      "option_explanations": {
+        "A": "Không nhắc bãi xe.",
+        "B": "Đúng: diễn đạt lại chính xác yêu cầu đăng ký và đeo thẻ khách.",
+        "C": "Không yêu cầu gọi giám đốc an ninh.",
+        "D": "Không yêu cầu gửi laptop."
+      },
+      "audited": true
+    },
+    {
+      "id": "EN_Q_L_040",
+      "section": "listening",
+      "part": 1,
+      "exam_tag": "toeic",
+      "level": "B2",
+      "skill_tag": "signpost_shift",
+      "question_en": "How will the woman travel to the Tokyo branch?",
+      "options": [
+        {
+          "id": "A",
+          "en": "By rental car"
+        },
+        {
+          "id": "B",
+          "en": "By taxi from the hotel"
+        },
+        {
+          "id": "C",
+          "en": "By express train"
+        },
+        {
+          "id": "D",
+          "en": "By company shuttle bus"
+        }
+      ],
+      "answer": "C",
+      "transcript": "Man: Are you taking a taxi to the Tokyo branch tomorrow? Woman: I thought about it, actually, since I have a heavy suitcase. Instead, I decided to take the express train because morning traffic is unpredictable.",
+      "explanation_vi": "Bẫy: nhắc taxi trước nhưng dùng 'Instead' để chốt phương án thực tế là tàu tốc hành (express train).",
+      "option_explanations": {
+        "A": "Không nhắc.",
+        "B": "Bẫy: chỉ mới nghĩ tới (thought about it).",
+        "C": "Đúng: sau từ chuyển ý 'Instead'.",
+        "D": "Không nhắc."
+      },
+      "audited": true
+    },
+    {
+      "id": "EN_Q_L_041",
+      "section": "listening",
+      "part": 1,
+      "exam_tag": "toeic",
+      "level": "B2",
+      "skill_tag": "detail",
+      "question_en": "By when must staff submit their reimbursement receipts?",
+      "options": [
+        {
+          "id": "A",
+          "en": "Within 7 days of the trip"
+        },
+        {
+          "id": "B",
+          "en": "Before the last business day of the month"
+        },
+        {
+          "id": "C",
+          "en": "Every Monday morning"
+        },
+        {
+          "id": "D",
+          "en": "Within 60 days of purchase"
+        }
+      ],
+      "answer": "B",
+      "transcript": "Reminder from Accounting: to ensure your travel expenses are reimbursed in the current pay cycle, please upload scanned copies of your receipts before the final working day of the month.",
+      "explanation_vi": "Paraphrase: 'the final working day of the month' = 'the last business day of the month'.",
+      "option_explanations": {
+        "A": "Không nhắc 7 ngày.",
+        "B": "Đúng: paraphrase của final working day.",
+        "C": "Không nhắc.",
+        "D": "Không nhắc 60 ngày."
+      },
+      "audited": true
+    },
+    {
+      "id": "EN_Q_L_042",
+      "section": "listening",
+      "part": 1,
+      "exam_tag": "toeic",
+      "level": "B2",
+      "skill_tag": "indirect_response",
+      "question_en": "Listen to the question and choose the best response.\nQ: 'Should we outsource customer support or hire two more local agents?'",
+      "options": [
+        {
+          "id": "A",
+          "en": "Yes, I supported the local team."
+        },
+        {
+          "id": "B",
+          "en": "Let's compare the annual costs first before deciding."
+        },
+        {
+          "id": "C",
+          "en": "Two agents arrived at nine."
+        },
+        {
+          "id": "D",
+          "en": "The customer left a message."
+        }
+      ],
+      "answer": "B",
+      "transcript": "Woman: Should we outsource customer support or hire two more local agents? Man: Let's compare the annual costs first before deciding.",
+      "explanation_vi": "Câu hỏi lựa chọn (A or B) trong TOEIC Part 2 không trả lời Yes/No mà thường đưa ra đề xuất cân nhắc hợp lý.",
+      "option_explanations": {
+        "A": "Sai: câu hỏi lựa chọn không trả lời Yes.",
+        "B": "Đúng: đề xuất so sánh chi phí năm trước khi quyết định.",
+        "C": "Bẫy lặp từ 'two agents'.",
+        "D": "Bẫy lặp từ 'customer'."
+      },
+      "audited": true
+    },
+    {
+      "id": "EN_Q_L_043",
+      "section": "listening",
+      "part": 1,
+      "exam_tag": "toeic",
+      "level": "B2",
+      "skill_tag": "signpost_shift",
+      "question_en": "What does the speaker recommend doing first?",
+      "options": [
+        {
+          "id": "A",
+          "en": "Buying a new router"
+        },
+        {
+          "id": "B",
+          "en": "Reinstalling the operating system"
+        },
+        {
+          "id": "C",
+          "en": "Clearing the browser cache and restarting the VPN"
+        },
+        {
+          "id": "D",
+          "en": "Calling the internet provider"
+        }
+      ],
+      "answer": "C",
+      "transcript": "If the staging dashboard fails to load, don't reinstall your software right away. First, clear your browser cache and restart the VPN client; that resolves almost ninety percent of connection issues.",
+      "explanation_vi": "Người nói phủ định việc cài lại phần mềm ('don't reinstall') và chỉ rõ bước đầu tiên là xóa cache và khởi động lại VPN.",
+      "option_explanations": {
+        "A": "Không nhắc.",
+        "B": "Bẫy phủ định (don't reinstall).",
+        "C": "Đúng: clear browser cache and restart VPN.",
+        "D": "Không nhắc."
+      },
+      "audited": true
+    },
+    {
+      "id": "EN_Q_L_044",
+      "section": "listening",
+      "part": 2,
+      "exam_tag": "toeic",
+      "level": "B2",
+      "skill_tag": "main_idea",
+      "question_en": "Conversation 1 — What problem are the speakers discussing?",
+      "options": [
+        {
+          "id": "A",
+          "en": "A cancelled flight to Osaka"
+        },
+        {
+          "id": "B",
+          "en": "A billing discrepancy on a supplier's invoice"
+        },
+        {
+          "id": "C",
+          "en": "A shortage of office desks"
+        },
+        {
+          "id": "D",
+          "en": "A delay in hiring a project manager"
+        }
+      ],
+      "answer": "B",
+      "transcript": "Woman: Hi Ken, did you have a chance to review the invoice from BrightTech? Man: Yes, I just checked it. They billed us for twenty software licenses, even though we only renewed fifteen last month. Woman: That's what I thought. Could you email their account manager today to request a revised invoice? Man: Sure, I'll attach our original renewal agreement so they can fix it quickly.",
+      "explanation_vi": "Họ đang trao đổi về việc nhà cung cấp xuất hóa đơn 20 giấy phép trong khi công ty chỉ gia hạn 15 (sai lệch hóa đơn).",
+      "option_explanations": {
+        "A": "Không nhắc.",
+        "B": "Đúng: billed for 20 instead of 15 = billing discrepancy.",
+        "C": "Không nhắc.",
+        "D": "Không nhắc."
+      },
+      "audited": true
+    },
+    {
+      "id": "EN_Q_L_045",
+      "section": "listening",
+      "part": 2,
+      "exam_tag": "toeic",
+      "level": "B2",
+      "skill_tag": "detail",
+      "question_en": "Conversation 1 — How many software licenses did the company actually renew?",
+      "options": [
+        {
+          "id": "A",
+          "en": "10"
+        },
+        {
+          "id": "B",
+          "en": "15"
+        },
+        {
+          "id": "C",
+          "en": "20"
+        },
+        {
+          "id": "D",
+          "en": "25"
+        }
+      ],
+      "answer": "B",
+      "transcript": "Woman: Hi Ken, did you have a chance to review the invoice from BrightTech? Man: Yes, I just checked it. They billed us for twenty software licenses, even though we only renewed fifteen last month. Woman: That's what I thought. Could you email their account manager today to request a revised invoice? Man: Sure, I'll attach our original renewal agreement so they can fix it quickly.",
+      "explanation_vi": "Người đàn ông nói rõ: 'even though we only renewed fifteen last month'.",
+      "option_explanations": {
+        "A": "Sai.",
+        "B": "Đúng: 15 licenses.",
+        "C": "Bẫy: số lượng bị tính tiền nhầm (billed for 20).",
+        "D": "Sai."
+      },
+      "audited": true
+    },
+    {
+      "id": "EN_Q_L_046",
+      "section": "listening",
+      "part": 2,
+      "exam_tag": "toeic",
+      "level": "B2",
+      "skill_tag": "next_action",
+      "question_en": "Conversation 1 — What will the man include in his email to BrightTech?",
+      "options": [
+        {
+          "id": "A",
+          "en": "A new purchase order"
+        },
+        {
+          "id": "B",
+          "en": "The original renewal agreement"
+        },
+        {
+          "id": "C",
+          "en": "A list of employee names"
+        },
+        {
+          "id": "D",
+          "en": "The bank transfer receipt"
+        }
+      ],
+      "answer": "B",
+      "transcript": "Woman: Hi Ken, did you have a chance to review the invoice from BrightTech? Man: Yes, I just checked it. They billed us for twenty software licenses, even though we only renewed fifteen last month. Woman: That's what I thought. Could you email their account manager today to request a revised invoice? Man: Sure, I'll attach our original renewal agreement so they can fix it quickly.",
+      "explanation_vi": "Câu cuối người đàn ông nói: 'I'll attach our original renewal agreement'.",
+      "option_explanations": {
+        "A": "Không nhắc.",
+        "B": "Đúng.",
+        "C": "Không nhắc.",
+        "D": "Không nhắc."
+      },
+      "audited": true
+    },
+    {
+      "id": "EN_Q_L_047",
+      "section": "listening",
+      "part": 2,
+      "exam_tag": "toeic",
+      "level": "B2",
+      "skill_tag": "main_idea",
+      "question_en": "Conversation 2 — Why is the woman hesitant about the current workshop schedule?",
+      "options": [
+        {
+          "id": "A",
+          "en": "The instructor is unavailable on Friday."
+        },
+        {
+          "id": "B",
+          "en": "It overlaps with the Tokyo client demo."
+        },
+        {
+          "id": "C",
+          "en": "Too few employees signed up."
+        },
+        {
+          "id": "D",
+          "en": "The training room is too small."
+        }
+      ],
+      "answer": "B",
+      "transcript": "Woman: I saw the B2 English speaking workshop is set for Wednesday at 3:00 PM. The thing is, our engineering team has a live demo with the Tokyo client at that exact time. Man: Good catch—I hadn't noticed that conflict. Would Thursday at 4:30 PM work better for everyone? Woman: Much better. Most of our sprint reviews wrap up by four. Man: Great, I'll update the calendar invite and notify the trainer.",
+      "explanation_vi": "Từ chuyển ý 'The thing is' nêu lý do: lịch workshop trùng giờ buổi demo trực tiếp với khách hàng Tokyo.",
+      "option_explanations": {
+        "A": "Không nhắc thứ Sáu.",
+        "B": "Đúng: live demo at that exact time = overlaps.",
+        "C": "Không nhắc.",
+        "D": "Không nhắc."
+      },
+      "audited": true
+    },
+    {
+      "id": "EN_Q_L_048",
+      "section": "listening",
+      "part": 2,
+      "exam_tag": "toeic",
+      "level": "B2",
+      "skill_tag": "detail",
+      "question_en": "Conversation 2 — When will the workshop be rescheduled to?",
+      "options": [
+        {
+          "id": "A",
+          "en": "Wednesday at 3:00 PM"
+        },
+        {
+          "id": "B",
+          "en": "Wednesday at 4:30 PM"
+        },
+        {
+          "id": "C",
+          "en": "Thursday at 4:00 PM"
+        },
+        {
+          "id": "D",
+          "en": "Thursday at 4:30 PM"
+        }
+      ],
+      "answer": "D",
+      "transcript": "Woman: I saw the B2 English speaking workshop is set for Wednesday at 3:00 PM. The thing is, our engineering team has a live demo with the Tokyo client at that exact time. Man: Good catch—I hadn't noticed that conflict. Would Thursday at 4:30 PM work better for everyone? Woman: Much better. Most of our sprint reviews wrap up by four. Man: Great, I'll update the calendar invite and notify the trainer.",
+      "explanation_vi": "Người đàn ông đề xuất 'Thursday at 4:30 PM' và người phụ nữ đồng ý 'Much better'.",
+      "option_explanations": {
+        "A": "Lịch cũ bị trùng.",
+        "B": "Sai thứ.",
+        "C": "4:00 là giờ kết thúc sprint review.",
+        "D": "Đúng: Thursday at 4:30 PM."
+      },
+      "audited": true
+    },
+    {
+      "id": "EN_Q_L_049",
+      "section": "listening",
+      "part": 2,
+      "exam_tag": "toeic",
+      "level": "B2",
+      "skill_tag": "next_action",
+      "question_en": "Conversation 2 — What does the man offer to do next?",
+      "options": [
+        {
+          "id": "A",
+          "en": "Cancel the Tokyo demo"
+        },
+        {
+          "id": "B",
+          "en": "Update the calendar invite and inform the trainer"
+        },
+        {
+          "id": "C",
+          "en": "Lead the workshop himself"
+        },
+        {
+          "id": "D",
+          "en": "Send the slides in advance"
+        }
+      ],
+      "answer": "B",
+      "transcript": "Woman: I saw the B2 English speaking workshop is set for Wednesday at 3:00 PM. The thing is, our engineering team has a live demo with the Tokyo client at that exact time. Man: Good catch—I hadn't noticed that conflict. Would Thursday at 4:30 PM work better for everyone? Woman: Much better. Most of our sprint reviews wrap up by four. Man: Great, I'll update the calendar invite and notify the trainer.",
+      "explanation_vi": "Câu chốt: 'I'll update the calendar invite and notify the trainer'.",
+      "option_explanations": {
+        "A": "Sai.",
+        "B": "Đúng: paraphrase của notify = inform.",
+        "C": "Không nhắc.",
+        "D": "Không nhắc."
+      },
+      "audited": true
+    },
+    {
+      "id": "EN_Q_L_050",
+      "section": "listening",
+      "part": 3,
+      "exam_tag": "vstep",
+      "level": "B2",
+      "skill_tag": "main_idea",
+      "question_en": "Talk 1 — What is the main purpose of the speaker's talk?",
+      "options": [
+        {
+          "id": "A",
+          "en": "To criticize employees who work overtime"
+        },
+        {
+          "id": "B",
+          "en": "To explain how asynchronous communication boosts team efficiency"
+        },
+        {
+          "id": "C",
+          "en": "To promote a new video-conferencing camera"
+        },
+        {
+          "id": "D",
+          "en": "To announce a salary increase"
+        }
+      ],
+      "answer": "B",
+      "transcript": "Good morning, everyone. Today I want to discuss why high-performing tech teams are shifting toward asynchronous communication. In the past, whenever a question arose, people immediately scheduled a thirty-minute call. While quick calls feel collaborative, they constantly interrupt deep coding work. By writing clear, structured updates in shared documents instead, team members can respond thoughtfully on their own schedule. Of course, urgent outages still require live calls, but cutting unnecessary status meetings by half can recover up to five hours of focused work per engineer each week.",
+      "explanation_vi": "Bài nói tập trung giải thích lợi ích của giao tiếp bất đồng bộ (asynchronous communication) giúp giảm họp thừa và tăng giờ tập trung.",
+      "option_explanations": {
+        "A": "Không chỉ trích tăng ca.",
+        "B": "Đúng: trọng tâm toàn bài.",
+        "C": "Không quảng cáo thiết bị.",
+        "D": "Không nhắc lương."
+      },
+      "audited": true
+    },
+    {
+      "id": "EN_Q_L_051",
+      "section": "listening",
+      "part": 3,
+      "exam_tag": "vstep",
+      "level": "B2",
+      "skill_tag": "detail",
+      "question_en": "Talk 1 — When does the speaker say live calls are still necessary?",
+      "options": [
+        {
+          "id": "A",
+          "en": "For every daily status update"
+        },
+        {
+          "id": "B",
+          "en": "During urgent system outages"
+        },
+        {
+          "id": "C",
+          "en": "Whenever a new tool is installed"
+        },
+        {
+          "id": "D",
+          "en": "Only on Friday afternoons"
+        }
+      ],
+      "answer": "B",
+      "transcript": "Good morning, everyone. Today I want to discuss why high-performing tech teams are shifting toward asynchronous communication. In the past, whenever a question arose, people immediately scheduled a thirty-minute call. While quick calls feel collaborative, they constantly interrupt deep coding work. By writing clear, structured updates in shared documents instead, team members can respond thoughtfully on their own schedule. Of course, urgent outages still require live calls, but cutting unnecessary status meetings by half can recover up to five hours of focused work per engineer each week.",
+      "explanation_vi": "Người nói nêu rõ ngoại lệ: 'Of course, urgent outages still require live calls'.",
+      "option_explanations": {
+        "A": "Ngược nghĩa: bài khuyên giảm họp status.",
+        "B": "Đúng.",
+        "C": "Không nhắc.",
+        "D": "Không nhắc."
+      },
+      "audited": true
+    },
+    {
+      "id": "EN_Q_L_052",
+      "section": "listening",
+      "part": 3,
+      "exam_tag": "vstep",
+      "level": "B2",
+      "skill_tag": "detail",
+      "question_en": "Talk 1 — How much focused work time can each engineer potentially recover per week?",
+      "options": [
+        {
+          "id": "A",
+          "en": "Up to 2 hours"
+        },
+        {
+          "id": "B",
+          "en": "Up to 5 hours"
+        },
+        {
+          "id": "C",
+          "en": "Up to 10 hours"
+        },
+        {
+          "id": "D",
+          "en": "Up to 30 minutes"
+        }
+      ],
+      "answer": "B",
+      "transcript": "Good morning, everyone. Today I want to discuss why high-performing tech teams are shifting toward asynchronous communication. In the past, whenever a question arose, people immediately scheduled a thirty-minute call. While quick calls feel collaborative, they constantly interrupt deep coding work. By writing clear, structured updates in shared documents instead, team members can respond thoughtfully on their own schedule. Of course, urgent outages still require live calls, but cutting unnecessary status meetings by half can recover up to five hours of focused work per engineer each week.",
+      "explanation_vi": "Câu cuối nêu rõ: 'recover up to five hours of focused work per engineer each week'.",
+      "option_explanations": {
+        "A": "Sai.",
+        "B": "Đúng: up to 5 hours.",
+        "C": "Sai.",
+        "D": "Bẫy: 30 phút là độ dài một cuộc họp trước đây."
+      },
+      "audited": true
+    },
+    {
+      "id": "EN_Q_L_053",
+      "section": "listening",
+      "part": 3,
+      "exam_tag": "vstep",
+      "level": "B2",
+      "skill_tag": "main_idea",
+      "question_en": "Talk 2 — What mistake do many intermediate English learners make according to the speaker?",
+      "options": [
+        {
+          "id": "A",
+          "en": "Practicing speaking too early"
+        },
+        {
+          "id": "B",
+          "en": "Memorizing rare words without using them in writing or speech"
+        },
+        {
+          "id": "C",
+          "en": "Listening to native speakers too often"
+        },
+        {
+          "id": "D",
+          "en": "Taking too many mock tests"
+        }
+      ],
+      "answer": "B",
+      "transcript": "Welcome to today's study coaching session. Many intermediate learners wonder why they can read English articles comfortably yet freeze during a speaking or writing exam. The culprit is usually an imbalance between input and output. People spend months memorizing isolated, rare words from long lists, but rarely practice building clear sentences with common B2 connectors and collocations. To break through to B2, focus on mastering a core set of versatile phrases and immediately apply them in short timed emails and two-minute voice recordings.",
+      "explanation_vi": "Người nói chỉ rõ nguyên nhân: học thuộc từ hiếm rời rạc nhưng hiếm khi luyện đặt câu viết/nói với từ nối và collocations B2 thông dụng.",
+      "option_explanations": {
+        "A": "Ngược lại: họ luyện nói quá ít.",
+        "B": "Đúng.",
+        "C": "Không nhắc.",
+        "D": "Không nhắc."
+      },
+      "audited": true
+    },
+    {
+      "id": "EN_Q_L_054",
+      "section": "listening",
+      "part": 3,
+      "exam_tag": "vstep",
+      "level": "B2",
+      "skill_tag": "detail",
+      "question_en": "Talk 2 — What does the speaker advise learners to master to reach B2?",
+      "options": [
+        {
+          "id": "A",
+          "en": "Long lists of rare academic idioms"
+        },
+        {
+          "id": "B",
+          "en": "A core set of versatile phrases, connectors, and collocations"
+        },
+        {
+          "id": "C",
+          "en": "Only grammar textbooks"
+        },
+        {
+          "id": "D",
+          "en": "Speed-reading novels"
+        }
+      ],
+      "answer": "B",
+      "transcript": "Welcome to today's study coaching session. Many intermediate learners wonder why they can read English articles comfortably yet freeze during a speaking or writing exam. The culprit is usually an imbalance between input and output. People spend months memorizing isolated, rare words from long lists, but rarely practice building clear sentences with common B2 connectors and collocations. To break through to B2, focus on mastering a core set of versatile phrases and immediately apply them in short timed emails and two-minute voice recordings.",
+      "explanation_vi": "Lời khuyên trực tiếp: 'focus on mastering a core set of versatile phrases' + 'common B2 connectors and collocations'.",
+      "option_explanations": {
+        "A": "Bẫy: đây là thói quen sai bị phê bình.",
+        "B": "Đúng.",
+        "C": "Không nhắc.",
+        "D": "Không nhắc."
+      },
+      "audited": true
+    },
+    {
+      "id": "EN_Q_L_055",
+      "section": "listening",
+      "part": 3,
+      "exam_tag": "vstep",
+      "level": "B2",
+      "skill_tag": "detail",
+      "question_en": "Talk 2 — Which two output activities does the speaker recommend?",
+      "options": [
+        {
+          "id": "A",
+          "en": "Translating novels and watching movies"
+        },
+        {
+          "id": "B",
+          "en": "Short timed emails and two-minute voice recordings"
+        },
+        {
+          "id": "C",
+          "en": "Copying dictionary definitions and silent reading"
+        },
+        {
+          "id": "D",
+          "en": "Attending lectures and taking multiple-choice quizzes"
+        }
+      ],
+      "answer": "B",
+      "transcript": "Welcome to today's study coaching session. Many intermediate learners wonder why they can read English articles comfortably yet freeze during a speaking or writing exam. The culprit is usually an imbalance between input and output. People spend months memorizing isolated, rare words from long lists, but rarely practice building clear sentences with common B2 connectors and collocations. To break through to B2, focus on mastering a core set of versatile phrases and immediately apply them in short timed emails and two-minute voice recordings.",
+      "explanation_vi": "Câu cuối nêu chính xác hai hoạt động đầu ra: 'short timed emails and two-minute voice recordings'.",
+      "option_explanations": {
+        "A": "Không nhắc.",
+        "B": "Đúng.",
+        "C": "Không nhắc.",
+        "D": "Không nhắc."
+      },
+      "audited": true
+    },
+    {
+      "id": "EN_Q_R_041",
+      "section": "reading",
+      "part": 2,
+      "passage_id": "EN_P_05",
+      "exam_tag": "toeic",
+      "level": "B2",
+      "skill_tag": "detail",
+      "question_en": "Which service will remain unaffected during Saturday's migration window?",
+      "options": [
+        {
+          "id": "A",
+          "en": "The internal HR portal"
+        },
+        {
+          "id": "B",
+          "en": "The time-tracking database"
+        },
+        {
+          "id": "C",
+          "en": "Corporate email and instant messaging"
+        },
+        {
+          "id": "D",
+          "en": "Legacy payroll endpoints"
+        }
+      ],
+      "answer": "C",
+      "explanation_vi": "Đoạn 1 ghi rõ: 'However, corporate email and instant messaging platforms will continue to operate normally without disruption.'",
+      "option_explanations": {
+        "A": "Tạm ngừng 6 giờ.",
+        "B": "Tạm ngừng 6 giờ.",
+        "C": "Đúng: operate normally = remain unaffected.",
+        "D": "Cần phải cập nhật endpoint mới."
+      },
+      "audited": true
+    },
+    {
+      "id": "EN_Q_R_042",
+      "section": "reading",
+      "part": 2,
+      "passage_id": "EN_P_05",
+      "exam_tag": "toeic",
+      "level": "B2",
+      "skill_tag": "detail",
+      "question_en": "What must all employees complete before 5:00 PM on Friday?",
+      "options": [
+        {
+          "id": "A",
+          "en": "Update payroll scripts"
+        },
+        {
+          "id": "B",
+          "en": "Submit their weekly timesheets"
+        },
+        {
+          "id": "C",
+          "en": "Reset their Helpdesk passwords"
+        },
+        {
+          "id": "D",
+          "en": "Back up their personal emails"
+        }
+      ],
+      "answer": "B",
+      "explanation_vi": "Đoạn 2: 'all employees are required to submit their weekly timesheets no later than 5:00 PM on Friday.'",
+      "option_explanations": {
+        "A": "Là việc của department managers.",
+        "B": "Đúng.",
+        "C": "Không nhắc.",
+        "D": "Không nhắc."
+      },
+      "audited": true
+    },
+    {
+      "id": "EN_Q_R_043",
+      "section": "reading",
+      "part": 2,
+      "passage_id": "EN_P_05",
+      "exam_tag": "toeic",
+      "level": "B2",
+      "skill_tag": "detail",
+      "question_en": "How should staff report login problems on Monday morning?",
+      "options": [
+        {
+          "id": "A",
+          "en": "By emailing individual engineers"
+        },
+        {
+          "id": "B",
+          "en": "By visiting the server room"
+        },
+        {
+          "id": "C",
+          "en": "By submitting a priority ticket in the Helpdesk app"
+        },
+        {
+          "id": "D",
+          "en": "By calling Human Resources"
+        }
+      ],
+      "answer": "C",
+      "explanation_vi": "Câu cuối: 'submit a priority ticket through the Helpdesk app rather than emailing individual engineers directly.'",
+      "option_explanations": {
+        "A": "Bẫy phủ định (rather than).",
+        "B": "Không nhắc.",
+        "C": "Đúng.",
+        "D": "Không nhắc."
+      },
+      "audited": true
+    },
+    {
+      "id": "EN_Q_R_044",
+      "section": "reading",
+      "part": 2,
+      "passage_id": "EN_P_05",
+      "exam_tag": "toeic",
+      "level": "B2",
+      "skill_tag": "toeic_grammar",
+      "question_en": "[TOEIC Part 5 Grammar] ______ any login issues occur on Monday morning, please submit a ticket through the Helpdesk app.",
+      "options": [
+        {
+          "id": "A",
+          "en": "Despite"
+        },
+        {
+          "id": "B",
+          "en": "Should"
+        },
+        {
+          "id": "C",
+          "en": "Unless"
+        },
+        {
+          "id": "D",
+          "en": "Whereas"
+        }
+      ],
+      "answer": "B",
+      "explanation_vi": "Đảo ngữ điều kiện loại 1 chuẩn TOEIC Part 5: 'Should + S + V-nguyên mẫu' (= If any login issues occur).",
+      "option_explanations": {
+        "A": "Despite + N/V-ing, không đi với mệnh đề.",
+        "B": "Đúng: đảo ngữ Should.",
+        "C": "Sai nghĩa (trừ khi).",
+        "D": "Sai nghĩa (trong khi đối lập)."
+      },
+      "audited": true
+    },
+    {
+      "id": "EN_Q_R_045",
+      "section": "reading",
+      "part": 2,
+      "passage_id": "EN_P_05",
+      "exam_tag": "toeic",
+      "level": "B2",
+      "skill_tag": "toeic_grammar",
+      "question_en": "[TOEIC Part 5 Word Family] The IT team scheduled the upgrade overnight to ensure minimal ______ to daily operations.",
+      "options": [
+        {
+          "id": "A",
+          "en": "disrupt"
+        },
+        {
+          "id": "B",
+          "en": "disruptive"
+        },
+        {
+          "id": "C",
+          "en": "disruption"
+        },
+        {
+          "id": "D",
+          "en": "disruptively"
+        }
+      ],
+      "answer": "C",
+      "explanation_vi": "Sau tính từ 'minimal' cần một Danh từ (Noun) → 'disruption' (sự gián đoạn).",
+      "option_explanations": {
+        "A": "Động từ.",
+        "B": "Tính từ.",
+        "C": "Đúng: Danh từ sau tính từ minimal.",
+        "D": "Trạng từ."
+      },
+      "audited": true
+    },
+    {
+      "id": "EN_Q_R_046",
+      "section": "reading",
+      "part": 3,
+      "passage_id": "EN_P_06",
+      "exam_tag": "toeic",
+      "level": "B2",
+      "skill_tag": "detail",
+      "question_en": "Under the updated policy, which days are designated for in-office collaboration?",
+      "options": [
+        {
+          "id": "A",
+          "en": "Monday and Friday"
+        },
+        {
+          "id": "B",
+          "en": "Tuesday and Thursday"
+        },
+        {
+          "id": "C",
+          "en": "Monday, Wednesday, and Friday"
+        },
+        {
+          "id": "D",
+          "en": "Any two days chosen at random"
+        }
+      ],
+      "answer": "B",
+      "explanation_vi": "Đoạn 1: 'maintain Tuesday and Thursday as core in-office collaboration days.'",
+      "option_explanations": {
+        "A": "Sai.",
+        "B": "Đúng.",
+        "C": "Sai.",
+        "D": "Sai: phải giữ cố định thứ Ba & thứ Năm."
+      },
+      "audited": true
+    },
+    {
+      "id": "EN_Q_R_047",
+      "section": "reading",
+      "part": 3,
+      "passage_id": "EN_P_06",
+      "exam_tag": "toeic",
+      "level": "B2",
+      "skill_tag": "negative_detail",
+      "question_en": "Which of the following is NOT covered by the $600 learning stipend?",
+      "options": [
+        {
+          "id": "A",
+          "en": "Accredited language courses"
+        },
+        {
+          "id": "B",
+          "en": "AWS certification exam fees"
+        },
+        {
+          "id": "C",
+          "en": "Monitors and keyboards"
+        },
+        {
+          "id": "D",
+          "en": "Verified online study platforms"
+        }
+      ],
+      "answer": "C",
+      "explanation_vi": "Câu hỏi phủ định NOT: câu cuối ghi rõ 'hardware accessories, including monitors and keyboards... cannot be claimed using the learning stipend.'",
+      "option_explanations": {
+        "A": "Được chi trả.",
+        "B": "Được chi trả.",
+        "C": "Đúng: KHÔNG thuộc gói trợ cấp học tập.",
+        "D": "Được chi trả."
+      },
+      "audited": true
+    },
+    {
+      "id": "EN_Q_R_048",
+      "section": "reading",
+      "part": 3,
+      "passage_id": "EN_P_06",
+      "exam_tag": "toeic",
+      "level": "B2",
+      "skill_tag": "detail",
+      "question_en": "What must an employee do BEFORE enrolling in a course to get reimbursed?",
+      "options": [
+        {
+          "id": "A",
+          "en": "Complete the employee engagement survey"
+        },
+        {
+          "id": "B",
+          "en": "Obtain pre-approval from their manager"
+        },
+        {
+          "id": "C",
+          "en": "Submit receipts within 60 days"
+        },
+        {
+          "id": "D",
+          "en": "Pass the final exam first"
+        }
+      ],
+      "answer": "B",
+      "explanation_vi": "Đoạn 2: 'employees must obtain pre-approval from their manager before enrolling'.",
+      "option_explanations": {
+        "A": "Survey là từ quý trước.",
+        "B": "Đúng.",
+        "C": "Hạn nộp hóa đơn là 30 ngày sau khi mua.",
+        "D": "Không yêu cầu thi đỗ trước khi đăng ký."
+      },
+      "audited": true
+    },
+    {
+      "id": "EN_Q_R_049",
+      "section": "reading",
+      "part": 3,
+      "passage_id": "EN_P_06",
+      "exam_tag": "toeic",
+      "level": "B2",
+      "skill_tag": "toeic_grammar",
+      "question_en": "[TOEIC Part 5 Grammar] Eligible staff may work remotely three days a week, ______ they attend core office days on Tuesdays and Thursdays.",
+      "options": [
+        {
+          "id": "A",
+          "en": "provided that"
+        },
+        {
+          "id": "B",
+          "en": "in spite of"
+        },
+        {
+          "id": "C",
+          "en": "owing to"
+        },
+        {
+          "id": "D",
+          "en": "regardless of"
+        }
+      ],
+      "answer": "A",
+      "explanation_vi": "'provided that + S + V' (= miễn là, với điều kiện là) khớp cả ngữ pháp lẫn nghĩa điều kiện.",
+      "option_explanations": {
+        "A": "Đúng: liên từ điều kiện + mệnh đề.",
+        "B": "Cần N/V-ing.",
+        "C": "Cần N/V-ing.",
+        "D": "Cần N/V-ing."
+      },
+      "audited": true
+    },
+    {
+      "id": "EN_Q_R_050",
+      "section": "reading",
+      "part": 3,
+      "passage_id": "EN_P_06",
+      "exam_tag": "toeic",
+      "level": "B2",
+      "skill_tag": "toeic_grammar",
+      "question_en": "[TOEIC Part 5 Subjunctive] HR strongly recommends that every employee ______ official receipts within 30 days of purchase.",
+      "options": [
+        {
+          "id": "A",
+          "en": "submits"
+        },
+        {
+          "id": "B",
+          "en": "submitted"
+        },
+        {
+          "id": "C",
+          "en": "submit"
+        },
+        {
+          "id": "D",
+          "en": "submitting"
+        }
+      ],
+      "answer": "C",
+      "explanation_vi": "Cấu trúc giả định (Subjunctive) sau 'recommend that + S + V-nguyên mẫu không chia' → 'submit'.",
+      "option_explanations": {
+        "A": "Bẫy chia -s theo ngôi thứ 3 số ít.",
+        "B": "Sai thì.",
+        "C": "Đúng: V-inf sau recommend that.",
+        "D": "Sai dạng V-ing."
+      },
+      "audited": true
+    },
+    {
+      "id": "EN_Q_R_051",
+      "section": "reading",
+      "part": 4,
+      "passage_id": "EN_P_07",
+      "exam_tag": "vstep",
+      "level": "B2",
+      "skill_tag": "main_idea",
+      "question_en": "What is the main idea of the passage?",
+      "options": [
+        {
+          "id": "A",
+          "en": "Only children can achieve true bilingualism."
+        },
+        {
+          "id": "B",
+          "en": "Adults can reactivate passive language skills and reach B2 through balanced output practice."
+        },
+        {
+          "id": "C",
+          "en": "Software engineers should stop learning Japanese."
+        },
+        {
+          "id": "D",
+          "en": "Neuroimaging technology is too expensive for schools."
+        }
+      ],
+      "answer": "B",
+      "explanation_vi": "Toàn bài khẳng định người trưởng thành vẫn có lợi ích nhận thức, có thể kích hoạt lại kiến thức thụ động và đạt B2 nhờ cân bằng luyện kỹ năng đầu ra.",
+      "option_explanations": {
+        "A": "Trái ngược đoạn 1.",
+        "B": "Đúng: bao quát cả 3 đoạn.",
+        "C": "Sai.",
+        "D": "Không nhắc."
+      },
+      "audited": true
+    },
+    {
+      "id": "EN_Q_R_052",
+      "section": "reading",
+      "part": 4,
+      "passage_id": "EN_P_07",
+      "exam_tag": "vstep",
+      "level": "B2",
+      "skill_tag": "detail",
+      "question_en": "According to paragraph 1, what is 'executive function' responsible for?",
+      "options": [
+        {
+          "id": "A",
+          "en": "Memorizing long lists of historical dates"
+        },
+        {
+          "id": "B",
+          "en": "Switching tasks, filtering distractions, and solving complex problems"
+        },
+        {
+          "id": "C",
+          "en": "Improving physical speed during sports"
+        },
+        {
+          "id": "D",
+          "en": "Replacing long-term memory"
+        }
+      ],
+      "answer": "B",
+      "explanation_vi": "Đoạn 1 định nghĩa trực tiếp: 'responsible for switching tasks, filtering distractions, and solving complex problems.'",
+      "option_explanations": {
+        "A": "Không nhắc.",
+        "B": "Đúng.",
+        "C": "Không nhắc.",
+        "D": "Sai."
+      },
+      "audited": true
+    },
+    {
+      "id": "EN_Q_R_053",
+      "section": "reading",
+      "part": 4,
+      "passage_id": "EN_P_07",
+      "exam_tag": "vstep",
+      "level": "B2",
+      "skill_tag": "vocab_context",
+      "question_en": "The word 'rusty' in paragraph 2 is closest in meaning to ______.",
+      "options": [
+        {
+          "id": "A",
+          "en": "brand new"
+        },
+        {
+          "id": "B",
+          "en": "out of practice and less sharp"
+        },
+        {
+          "id": "C",
+          "en": "completely useless"
+        },
+        {
+          "id": "D",
+          "en": "extremely formal"
+        }
+      ],
+      "answer": "B",
+      "explanation_vi": "Ngữ cảnh 'vocabulary has become rusty due to years of focusing on another language' → mai một do lâu không dùng.",
+      "option_explanations": {
+        "A": "Trái nghĩa.",
+        "B": "Đúng: out of practice and less sharp.",
+        "C": "Quá cực đoan; bài nói nó vẫn ở trong trí nhớ dài hạn.",
+        "D": "Sai nghĩa."
+      },
+      "audited": true
+    },
+    {
+      "id": "EN_Q_R_054",
+      "section": "reading",
+      "part": 4,
+      "passage_id": "EN_P_07",
+      "exam_tag": "vstep",
+      "level": "B2",
+      "skill_tag": "reference",
+      "question_en": "In paragraph 2, the word 'it' in 'Instead, it remains stored in long-term memory' refers to ______.",
+      "options": [
+        {
+          "id": "A",
+          "en": "passive knowledge"
+        },
+        {
+          "id": "B",
+          "en": "technical documentation"
+        },
+        {
+          "id": "C",
+          "en": "a Japanese subsidiary"
+        },
+        {
+          "id": "D",
+          "en": "retrieval practice"
+        }
+      ],
+      "answer": "A",
+      "explanation_vi": "Câu trước: 'passive knowledge rarely disappears completely. Instead, it remains stored...' → 'it' chỉ 'passive knowledge'.",
+      "option_explanations": {
+        "A": "Đúng: chủ ngữ ngay câu trước.",
+        "B": "Sai.",
+        "C": "Sai.",
+        "D": "Xuất hiện sau từ 'it'."
+      },
+      "audited": true
+    },
+    {
+      "id": "EN_Q_R_055",
+      "section": "reading",
+      "part": 4,
+      "passage_id": "EN_P_07",
+      "exam_tag": "vstep",
+      "level": "B2",
+      "skill_tag": "detail",
+      "question_en": "How can stored passive vocabulary be reactivated efficiently according to paragraph 2?",
+      "options": [
+        {
+          "id": "A",
+          "en": "By taking a year off work"
+        },
+        {
+          "id": "B",
+          "en": "Through structured retrieval practice like SRS flashcards and timed writing"
+        },
+        {
+          "id": "C",
+          "en": "By avoiding technical documentation"
+        },
+        {
+          "id": "D",
+          "en": "By listening to music while sleeping"
+        }
+      ],
+      "answer": "B",
+      "explanation_vi": "Đoạn 2: 'reactivated relatively quickly through structured retrieval practice, such as spaced-repetition flashcards and timed writing exercises.'",
+      "option_explanations": {
+        "A": "Không nhắc.",
+        "B": "Đúng.",
+        "C": "Không nhắc.",
+        "D": "Không nhắc."
+      },
+      "audited": true
+    },
+    {
+      "id": "EN_Q_R_056",
+      "section": "reading",
+      "part": 4,
+      "passage_id": "EN_P_07",
+      "exam_tag": "vstep",
+      "level": "B2",
+      "skill_tag": "vocab_context",
+      "question_en": "The word 'stall' in paragraph 3 is closest in meaning to ______.",
+      "options": [
+        {
+          "id": "A",
+          "en": "accelerate rapidly"
+        },
+        {
+          "id": "B",
+          "en": "stop making progress"
+        },
+        {
+          "id": "C",
+          "en": "register for an exam"
+        },
+        {
+          "id": "D",
+          "en": "memorize effortlessly"
+        }
+      ],
+      "answer": "B",
+      "explanation_vi": "'stall at an intermediate plateau' = bị chững lại, ngừng tiến bộ ở ngưỡng trung cấp.",
+      "option_explanations": {
+        "A": "Trái nghĩa.",
+        "B": "Đúng.",
+        "C": "Sai nghĩa.",
+        "D": "Sai nghĩa."
+      },
+      "audited": true
+    },
+    {
+      "id": "EN_Q_R_057",
+      "section": "reading",
+      "part": 4,
+      "passage_id": "EN_P_07",
+      "exam_tag": "vstep",
+      "level": "B2",
+      "skill_tag": "detail",
+      "question_en": "Why do many learners get stuck at an intermediate level according to paragraph 3?",
+      "options": [
+        {
+          "id": "A",
+          "en": "They rely too much on passive consumption without timed sentence production."
+        },
+        {
+          "id": "B",
+          "en": "They write too many emails at work."
+        },
+        {
+          "id": "C",
+          "en": "They study only in the morning."
+        },
+        {
+          "id": "D",
+          "en": "They receive too much feedback on grammar."
+        }
+      ],
+      "answer": "A",
+      "explanation_vi": "Đoạn 3: 'because they consume articles or videos passively without forcing their brains to construct original sentences under time constraints.'",
+      "option_explanations": {
+        "A": "Đúng: paraphrase sát nghĩa.",
+        "B": "Sai.",
+        "C": "Không nhắc.",
+        "D": "Ngược nghĩa."
+      },
+      "audited": true
+    },
+    {
+      "id": "EN_Q_R_058",
+      "section": "reading",
+      "part": 4,
+      "passage_id": "EN_P_07",
+      "exam_tag": "vstep",
+      "level": "B2",
+      "skill_tag": "detail",
+      "question_en": "What proportion of weekly study time do language coaches recommend dedicating to output tasks?",
+      "options": [
+        {
+          "id": "A",
+          "en": "About 10 percent"
+        },
+        {
+          "id": "B",
+          "en": "At least half"
+        },
+        {
+          "id": "C",
+          "en": "Exactly 90 percent"
+        },
+        {
+          "id": "D",
+          "en": "Only on weekends"
+        }
+      ],
+      "answer": "B",
+      "explanation_vi": "Đoạn 3: 'recommend shifting at least half of weekly study time toward output tasks'.",
+      "option_explanations": {
+        "A": "Sai.",
+        "B": "Đúng: at least half.",
+        "C": "Sai.",
+        "D": "Không nhắc."
+      },
+      "audited": true
+    },
+    {
+      "id": "EN_Q_R_059",
+      "section": "reading",
+      "part": 4,
+      "passage_id": "EN_P_07",
+      "exam_tag": "vstep",
+      "level": "B2",
+      "skill_tag": "inference",
+      "question_en": "What can be inferred about busy full-time professionals who want to reach B2?",
+      "options": [
+        {
+          "id": "A",
+          "en": "They must quit their jobs to study full-time."
+        },
+        {
+          "id": "B",
+          "en": "They can reach B2 within several months if they combine output practice with error feedback."
+        },
+        {
+          "id": "C",
+          "en": "They cannot improve once they pass age thirty."
+        },
+        {
+          "id": "D",
+          "en": "Flashcards alone are sufficient for speaking exams."
+        }
+      ],
+      "answer": "B",
+      "explanation_vi": "Câu cuối đoạn 3 suy luận trực tiếp: kết hợp luyện đầu ra + phản hồi lỗi giúp người đi làm đạt B2 trong vài tháng mà không phải bỏ việc.",
+      "option_explanations": {
+        "A": "Trái nghĩa (without sacrificing full-time work).",
+        "B": "Đúng.",
+        "C": "Trái đoạn 1.",
+        "D": "Trái đoạn 3 (cần cả output tasks)."
+      },
+      "audited": true
+    },
+    {
+      "id": "EN_Q_R_060",
+      "section": "reading",
+      "part": 4,
+      "passage_id": "EN_P_07",
+      "exam_tag": "vstep",
+      "level": "B2",
+      "skill_tag": "tone",
+      "question_en": "What is the author's overall tone in the passage?",
+      "options": [
+        {
+          "id": "A",
+          "en": "Pessimistic and doubtful"
+        },
+        {
+          "id": "B",
+          "en": "Encouraging and practical"
+        },
+        {
+          "id": "C",
+          "en": "Humorous and sarcastic"
+        },
+        {
+          "id": "D",
+          "en": "Indifferent"
+        }
+      ],
+      "answer": "B",
+      "explanation_vi": "Tác giả dùng ngữ điệu khích lệ ('encouraging picture', 'enables busy professionals to reach B2') kết hợp lời khuyên thực tế.",
+      "option_explanations": {
+        "A": "Trái nghĩa.",
+        "B": "Đúng.",
+        "C": "Không có yếu tố châm biếm.",
+        "D": "Sai."
       },
       "audited": true
     }

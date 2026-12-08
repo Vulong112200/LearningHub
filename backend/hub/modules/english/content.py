@@ -1,4 +1,4 @@
-"""English (VSTEP B1) controlled content & pure checks (ADR-040)."""
+"""English (VSTEP B2 · TOEIC 4 skills) controlled content & pure checks (ADR-040)."""
 import json
 import re
 from pathlib import Path
@@ -8,7 +8,7 @@ from ...db import ROOT
 EN_DIR = ROOT / "data" / "normalized" / "english" / "vstep_b1"
 REVIEW_PATH = ROOT / "data" / "normalized" / "ai_review" / "vstep_b1_questions_review.json"
 
-_CARD_ID = re.compile(r"^EN_C_B1_\d{3}$")
+_CARD_ID = re.compile(r"^EN_C_B[12]_\d{3}$")
 _TASK_ID = re.compile(r"^EN_[WS]_[A-Z0-9]+_\d{2}$")
 _Q_ID = re.compile(r"^EN_Q_[LR]_\d{3}$")
 
@@ -19,9 +19,12 @@ def load_json(path: Path):
 
 def load_vstep(data_dir: Path | None = None) -> dict:
     d = data_dir or EN_DIR
+    cards_b1 = [{**c, "level": c.get("level") or "B1"} for c in (load_json(d / "vocabulary_b1.json") or [])]
+    cards_b2 = [{**c, "level": c.get("level") or "B2"} for c in (load_json(d / "vocabulary_b2.json") or [])]
     return {
         "guide": load_json(d / "guide.json"),
-        "cards": load_json(d / "vocabulary_b1.json") or [],
+        "playbook": load_json(d / "b2_playbook.json"),
+        "cards": cards_b1 + cards_b2,
         "tasks": load_json(d / "tasks.json") or [],
         "lr": load_json(d / "listening_reading.json") or {"passages": [], "questions": []},
     }
@@ -30,7 +33,7 @@ def load_vstep(data_dir: Path | None = None) -> dict:
 def check_card(c: dict) -> list:
     issues = []
     if not _CARD_ID.match(c.get("id", "")):
-        issues.append(("bad_id", "error", f"id {c.get('id')} sai mẫu EN_C_B1_001"))
+        issues.append(("bad_id", "error", f"id {c.get('id')} sai mẫu EN_C_B1_001 / EN_C_B2_001"))
     for fld in ("front", "back"):
         v = c.get(fld) or {}
         if not str(v.get("en") or "").strip() or not str(v.get("vi") or "").strip():

@@ -242,9 +242,10 @@ export type Readiness =
   | (ReadinessBase & { kind: 'scaled'; scale: [number, number]; thresholds: { total: number } })
   | (ReadinessBase & { kind: 'band10'; skills: Record<string, number>; band: string | null; thresholds: { target: string } })
 
-export type TrackId = 'JLPT_N5' | 'JLPT_N4' | 'VSTEP_B1' | 'AWS_DVA_C03'
+export type CertTrackId = 'AWS_DVA_C03' | 'AWS_SAA_C03'
+export type TrackId = 'JLPT_N5' | 'JLPT_N4' | 'VSTEP_B1' | CertTrackId
 export interface Track {
-  track: TrackId; subject: 'ja' | 'en' | 'cert'; title_vi: string; level: string; provider?: string | null; position: number; active: number
+  track: TrackId; subject: 'ja' | 'en' | 'cert'; title_vi: string; level: string; provider?: string | null; short_code?: string | null; position: number; active: number
   exam_date: string | null; weekly_target_hours: number | null
   sections: { key: string; name: string; minutes?: number; weight?: number }[]
   single_block: { key: string; name: string; minutes: number; questions: number } | null
@@ -295,35 +296,49 @@ export interface StudySessionRow {
 export interface BiText { en: string; vi: string }
 export interface CertRef { title: string; url: string }
 export interface CertSkill { id: string; en: string; vi: string }
+export interface CertSkillStat { attempts: number; correct: number; accuracy: number | null; status: 'weak' | 'solid' }
+export interface CertMockSet {
+  set_no: number; questions: number
+  latest: { attempt_id: string; submitted_at: string; correct: number | null; total: number | null; scaled: number | null } | null
+}
+export interface CertTrackSummary extends Omit<Track, 'lessons'> {
+  has_content: boolean; lessons: number; lessons_completed: number
+  cards: number; questions: number; verified_questions: number
+}
 export interface CertTask {
   id: string; title: BiText; skills: CertSkill[]
-  lessons: number; cards: number; questions: number; verified_questions: number
+  lessons: number; lessons_completed?: number; cards: number; questions: number; verified_questions: number
 }
 export interface CertDomain {
-  key: string; number: number; weight: number; title: BiText; source_url?: string
-  lessons: number; cards: number; questions: number; verified_questions: number
+  key: string; number: number; weight: number; title: BiText; source_url?: string | null
+  lessons: number; lessons_completed?: number; cards: number; questions: number; verified_questions: number
   performance: Bucket | null; tasks: CertTask[]
 }
 export interface CertOverview {
+  has_content?: boolean
   track: Track
   guide: {
     exam_code: string; source_url: string; retrieved_at: string; note_vi: string
     intro: BiText; validates: BiText[]; target_candidate: BiText; out_of_scope_tasks: BiText[]
     response_types: BiText[]; scoring: BiText[]
     in_scope_services?: { source_url: string; note: BiText; categories: { en: string; vi: string; services: string[] }[] }
-  }
+  } | null
   domains: CertDomain[]
-  totals: { lessons: number; cards: number; questions: number; verified_questions: number; skills: number }
+  totals: { lessons: number; lessons_completed?: number; cards: number; questions: number; verified_questions: number; skills: number }
   srs: { total: number; new: number; learning: number; reviewing: number; mastered: number; due_now: number }
   exam: Dashboard['exam']
   attempts: AttemptSummary[]
   labs: ProgressLab[]
   suggested_labs: { key: string; task_ref: string; title: string; summary_vi: string }[]
+  skill_stats?: Record<string, CertSkillStat>
+  weak_skills_count?: number
+  mock_sets?: CertMockSet[]
 }
 export interface CertLessonSummary {
   id: string; track: TrackId; section: string; unit: string; position: number
   title_en: string; title_vi: string; skill_ids: string[]; points_count: number
   verification_status: Status; verified_by: string | null
+  completed_at?: string | null; learner_note?: string | null
 }
 export interface CertLessonDetail extends CertLessonSummary {
   points: { en: string; vi: string; quote?: { text: string; url: string }; references: CertRef[]; volatile?: boolean }[]
@@ -338,19 +353,24 @@ export interface CertCard {
   skill_id: string | null; references: CertRef[]; verification_status: Status
 }
 export interface CertAttemptStart {
-  mode: 'exam' | 'practice'; weighted_mock?: boolean; section?: string; task_id?: string
-  mistakes_only?: boolean; limit?: number; timing?: 'none' | 'current' | 'custom'; time_limit_min?: number
+  mode: 'exam' | 'practice'; weighted_mock?: boolean; mock_set?: number
+  section?: string; task_id?: string; skill_id?: string; weak_skills_only?: boolean
+  mistakes_only?: boolean; unseen_first?: boolean
+  limit?: number; timing?: 'none' | 'current' | 'custom'; time_limit_min?: number
 }
 
-// ---------- english module (VSTEP B1, ADR-040) ----------
+// ---------- english module (VSTEP B2 · TOEIC 4 skills, ADR-040) ----------
 export interface EnCard extends CertCard {
+  level?: 'B1' | 'B2' | null
   pos?: string | null; ipa?: string | null; example_en?: string | null; example_vi?: string | null; source?: string | null
 }
 export interface EnTask {
   id: string; track: TrackId; skill: 'writing' | 'speaking'; part: string; title: string
   prompt_en: string; prompt_vi: string; min_words?: number | null; target_minutes?: number | null
   prep_seconds?: number | null; speak_seconds?: number | null; weight?: string | null
-  cues?: string[]; outline_tips?: string[]; work_context?: boolean; verification_status: Status
+  exam_tag?: 'vstep' | 'toeic' | 'both' | string; level?: string | null
+  cues?: string[]; outline_tips?: string[]; template_en?: string; b2_checklist?: string[]
+  work_context?: boolean; verification_status: Status
 }
 export interface EnSubmission {
   id: number; track: TrackId; task_id: string | null; task_title?: string | null; task_part?: string | null
@@ -369,15 +389,27 @@ export interface EnGuide {
   skills?: { key: string; name_vi?: string; parts: number; questions?: number; minutes: number; detail_vi?: string }[]
   writing_criteria: string[]; speaking_criteria: string[]
 }
+export interface EnPlaybook {
+  version: string; title: string; subtitle: string
+  score_mapping: { skill: string; vstep_b2: string; toeic_b2: string; focus_vi: string }[]
+  roadmap: { phase: string; daily_vi: string; goal_vi: string }[]
+  writing_templates: { id: string; title: string; exam: string; target_words: string; when_vi: string; template: string; tips_vi: string[] }[]
+  speaking_templates: { id: string; title: string; exam: string; duration: string; structure: string; sample: string; phrases: string[] }[]
+  grammar_b2: { id: string; title: string; formula: string; example: string; trap_vi: string }[]
+  lr_tactics: { listening: { title: string; detail_vi: string }[]; reading: { title: string; detail_vi: string }[] }
+}
 export interface EnOverview {
   track: Track; guide: EnGuide | null
   srs: { total: number; new: number; learning: number; reviewing: number; mastered: number; due_now: number }
+  cards_by_level?: Record<string, number>
   questions: Record<string, { total: number; verified: number }>
+  questions_by_tag?: Record<string, number>
   submissions: Record<string, { count: number; latest_score: number | null }>
   latest_lr: Record<string, Bucket>; attempts: AttemptSummary[]; errors: EnErrorRow[]; exam: Dashboard['exam']
 }
 export interface EnAttemptStart {
   mode: 'exam' | 'practice'; section?: 'listening' | 'reading'; part?: number
+  exam_tag?: 'vstep' | 'toeic'
   mistakes_only?: boolean; limit?: number; timing?: 'none' | 'current' | 'custom'; time_limit_min?: number
 }
 
@@ -603,22 +635,28 @@ export const api = {
   saveProgressReview: (week: string, body: Omit<WeeklyReview, 'week' | 'updated_at'>) =>
     req<WeeklyReview>(`/progress/reviews/${week}`, { method: 'PUT', body: JSON.stringify(body) }),
   progressExportUrl: (format: 'json' | 'csv', entity?: string) => `/api/progress/export?${qs({ format, entity })}`,
-  // certification module (ADR-038)
+  // certification module (ADR-038+)
+  certTracks: () => req<CertTrackSummary[]>('/cert/tracks'),
   certOverview: (track: TrackId = 'AWS_DVA_C03') => req<CertOverview>(`/cert/${track}/overview`),
   certLessons: (track: TrackId, p?: { section?: string; unit?: string; q?: string }) =>
     req<CertLessonSummary[]>(`/cert/${track}/lessons?${qs(p ?? {})}`),
   certLesson: (track: TrackId, id: string) => req<CertLessonDetail>(`/cert/${track}/lessons/${id}`),
+  setCertLessonProgress: (track: TrackId, id: string, body: { completed: boolean; note?: string | null }) =>
+    req<{ lesson_id: string; completed: boolean; completed_at: string | null; note: string | null }>(
+      `/cert/${track}/lessons/${id}/progress`, { method: 'PUT', body: JSON.stringify(body) }),
+  certSkillStats: (track: TrackId) => req<Record<string, CertSkillStat>>(`/cert/${track}/skills/stats`),
   certCardsDue: (track: TrackId, p?: { section?: string; unit?: string; new_limit?: number; shuffle?: string; intensive?: string }) =>
     req<CertCard[]>(`/cert/${track}/cards/due?${qs(p ?? {})}`),
   certCardsCram: (track: TrackId, p?: { source?: string; n?: number; section?: string; unit?: string }) =>
     req<CertCard[]>(`/cert/${track}/cards/cram?${qs(p ?? {})}`),
   startCertAttempt: (track: TrackId, body: CertAttemptStart) =>
     req<Attempt>(`/cert/${track}/attempts`, { method: 'POST', body: JSON.stringify(body) }),
-  // english module (VSTEP B1, ADR-040)
+  // english module (VSTEP B2 · TOEIC 4 skills, ADR-040)
   enOverview: () => req<EnOverview>('/en/overview'),
-  enCardsDue: (p?: { topic?: string; new_limit?: number; shuffle?: string; intensive?: string }) =>
+  enPlaybook: () => req<EnPlaybook>('/en/playbook'),
+  enCardsDue: (p?: { topic?: string; level?: string; new_limit?: number; shuffle?: string; intensive?: string }) =>
     req<EnCard[]>(`/en/cards/due?${qs(p ?? {})}`),
-  enCardsCram: (p?: { source?: string; n?: number; topic?: string }) =>
+  enCardsCram: (p?: { source?: string; n?: number; topic?: string; level?: string }) =>
     req<EnCard[]>(`/en/cards/cram?${qs(p ?? {})}`),
   startEnAttempt: (body: EnAttemptStart) =>
     req<Attempt>('/en/attempts', { method: 'POST', body: JSON.stringify(body) }),

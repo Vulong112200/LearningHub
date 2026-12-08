@@ -1,0 +1,4562 @@
+[
+  {
+    "id": "EN_C_B2_001",
+    "level": "B2",
+    "topic": "business_toeic",
+    "pos": "verb",
+    "ipa": "/ɪmˈplɪ.ment/",
+    "front": {
+      "en": "implement",
+      "vi": "triển khai, áp dụng"
+    },
+    "back": {
+      "en": "To put a plan, system, or policy into action.",
+      "vi": "Đưa một kế hoạch, hệ thống hoặc chính sách vào thực tế."
+    },
+    "example_en": "The company plans to implement a hybrid work policy next quarter.",
+    "example_vi": "Công ty dự định triển khai chính sách làm việc kết hợp vào quý tới.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_002",
+    "level": "B2",
+    "topic": "business_toeic",
+    "pos": "verb",
+    "ipa": "/ˈstriːm.laɪn/",
+    "front": {
+      "en": "streamline",
+      "vi": "tinh gọn, tối ưu hóa quy trình"
+    },
+    "back": {
+      "en": "To make a process or organization more efficient by removing unnecessary steps.",
+      "vi": "Làm cho quy trình gọn gàng và hiệu quả hơn bằng cách bỏ bước thừa."
+    },
+    "example_en": "New automation tools helped streamline our monthly invoicing process.",
+    "example_vi": "Các công cụ tự động hóa mới giúp tinh gọn quy trình xuất hóa đơn hằng tháng.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_003",
+    "level": "B2",
+    "topic": "business_toeic",
+    "pos": "noun",
+    "ipa": "/ˌkwəʊˈteɪ.ʃən/",
+    "front": {
+      "en": "quotation",
+      "vi": "bảng báo giá"
+    },
+    "back": {
+      "en": "A formal statement of the estimated cost for a job or service.",
+      "vi": "Văn bản báo mức giá dự kiến cho một dịch vụ hoặc đơn hàng."
+    },
+    "example_en": "Could you send us a detailed quotation before Friday?",
+    "example_vi": "Bạn có thể gửi cho chúng tôi bảng báo giá chi tiết trước thứ Sáu không?",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_004",
+    "level": "B2",
+    "topic": "business_toeic",
+    "pos": "verb",
+    "ipa": "/ˌriː.ɪmˈbɜːs/",
+    "front": {
+      "en": "reimburse",
+      "vi": "hoàn trả chi phí"
+    },
+    "back": {
+      "en": "To pay back money that someone has spent for business purposes.",
+      "vi": "Trả lại số tiền nhân viên đã ứng trước cho công việc."
+    },
+    "example_en": "All travel expenses will be reimbursed within two weeks.",
+    "example_vi": "Mọi chi phí công tác sẽ được hoàn trả trong vòng hai tuần.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_005",
+    "level": "B2",
+    "topic": "business_toeic",
+    "pos": "noun",
+    "ipa": "/ˈɪn.vɔɪs/",
+    "front": {
+      "en": "invoice",
+      "vi": "hóa đơn thanh toán"
+    },
+    "back": {
+      "en": "A document listing goods or services provided and the amount due.",
+      "vi": "Chứng từ liệt kê hàng hóa/dịch vụ đã cung cấp và số tiền cần thanh toán."
+    },
+    "example_en": "Please attach the original invoice when submitting your expense claim.",
+    "example_vi": "Vui lòng đính kèm hóa đơn gốc khi gửi yêu cầu thanh toán chi phí.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_006",
+    "level": "B2",
+    "topic": "business_toeic",
+    "pos": "verb",
+    "ipa": "/ˈæl.ə.keɪt/",
+    "front": {
+      "en": "allocate",
+      "vi": "phân bổ (ngân sách, nguồn lực)"
+    },
+    "back": {
+      "en": "To distribute resources, time, or money for a particular purpose.",
+      "vi": "Chia và giao nguồn lực, thời gian hoặc ngân sách cho mục đích cụ thể."
+    },
+    "example_en": "Management decided to allocate more funds to staff training.",
+    "example_vi": "Ban lãnh đạo quyết định phân bổ thêm ngân sách cho đào tạo nhân sự.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_007",
+    "level": "B2",
+    "topic": "business_toeic",
+    "pos": "noun",
+    "ipa": "/ˈsteɪk.həʊl.dər/",
+    "front": {
+      "en": "stakeholder",
+      "vi": "bên liên quan"
+    },
+    "back": {
+      "en": "A person or group with an interest or concern in a project or business.",
+      "vi": "Cá nhân hoặc nhóm có quyền lợi hoặc ảnh hưởng trong dự án/doanh nghiệp."
+    },
+    "example_en": "We need to align all key stakeholders before changing the release date.",
+    "example_vi": "Chúng ta cần thống nhất với các bên liên quan chính trước khi đổi ngày phát hành.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_008",
+    "level": "B2",
+    "topic": "business_toeic",
+    "pos": "noun",
+    "ipa": "/kəmˈplaɪ.əns/",
+    "front": {
+      "en": "compliance",
+      "vi": "sự tuân thủ (quy định)"
+    },
+    "back": {
+      "en": "The act of obeying rules, standards, or legal requirements.",
+      "vi": "Việc chấp hành đúng quy định, tiêu chuẩn hoặc luật pháp."
+    },
+    "example_en": "All suppliers must operate in strict compliance with safety regulations.",
+    "example_vi": "Mọi nhà cung cấp phải hoạt động tuân thủ nghiêm ngặt quy định an toàn.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_009",
+    "level": "B2",
+    "topic": "business_toeic",
+    "pos": "verb",
+    "ipa": "/ˈes.kə.leɪt/",
+    "front": {
+      "en": "escalate",
+      "vi": "báo cáo lên cấp cao hơn / leo thang"
+    },
+    "back": {
+      "en": "To raise an urgent issue to a higher level of management.",
+      "vi": "Đưa một sự cố nghiêm trọng lên cấp quản lý cao hơn để xử lý."
+    },
+    "example_en": "If the outage lasts over 30 minutes, escalate the ticket to the lead engineer.",
+    "example_vi": "Nếu sự cố kéo dài quá 30 phút, hãy báo cáo ticket lên kỹ sư trưởng.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_010",
+    "level": "B2",
+    "topic": "business_toeic",
+    "pos": "noun",
+    "ipa": "/ˈmaɪl.stəʊn/",
+    "front": {
+      "en": "milestone",
+      "vi": "cột mốc quan trọng"
+    },
+    "back": {
+      "en": "A significant stage or event in the development of a project.",
+      "vi": "Giai đoạn hoặc sự kiện đánh dấu bước tiến lớn của dự án."
+    },
+    "example_en": "Launching the beta version was a major milestone for our team.",
+    "example_vi": "Ra mắt bản thử nghiệm là một cột mốc lớn đối với nhóm chúng tôi.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_011",
+    "level": "B2",
+    "topic": "business_toeic",
+    "pos": "adj",
+    "ipa": "/ˈfiː.zə.bəl/",
+    "front": {
+      "en": "feasible",
+      "vi": "khả thi"
+    },
+    "back": {
+      "en": "Possible and practical to achieve easily or conveniently.",
+      "vi": "Có thể thực hiện được một cách thực tế."
+    },
+    "example_en": "Completing the migration in two days is not technically feasible.",
+    "example_vi": "Hoàn thành việc chuyển đổi hệ thống trong hai ngày là không khả thi về mặt kỹ thuật.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_012",
+    "level": "B2",
+    "topic": "business_toeic",
+    "pos": "verb",
+    "ipa": "/nɪˈɡəʊ.ʃi.eɪt/",
+    "front": {
+      "en": "negotiate",
+      "vi": "đàm phán, thương lượng"
+    },
+    "back": {
+      "en": "To discuss something formally in order to reach an agreement.",
+      "vi": "Thảo luận chính thức để đi đến thỏa thuận chung."
+    },
+    "example_en": "Our procurement team managed to negotiate a 15% bulk discount.",
+    "example_vi": "Đội mua hàng đã thương lượng thành công mức chiết khấu 15% khi mua số lượng lớn.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_013",
+    "level": "B2",
+    "topic": "business_toeic",
+    "pos": "noun",
+    "ipa": "/ˈɪn.vən.tər.i/",
+    "front": {
+      "en": "inventory",
+      "vi": "hàng tồn kho / kiểm kê"
+    },
+    "back": {
+      "en": "A complete list of goods in stock or supplies held by a business.",
+      "vi": "Danh sách đầy đủ hàng hóa đang có trong kho của doanh nghiệp."
+    },
+    "example_en": "The warehouse conducts a full inventory check at the end of each quarter.",
+    "example_vi": "Kho hàng thực hiện kiểm kê toàn bộ vào cuối mỗi quý.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_014",
+    "level": "B2",
+    "topic": "business_toeic",
+    "pos": "noun",
+    "ipa": "/ˌsʌb.sɪˈdɪə.ri/",
+    "front": {
+      "en": "subsidiary",
+      "vi": "công ty con"
+    },
+    "back": {
+      "en": "A company controlled by a larger parent company.",
+      "vi": "Doanh nghiệp thuộc quyền sở hữu/kiểm soát của công ty mẹ."
+    },
+    "example_en": "The Japanese parent firm opened a new software subsidiary in Ho Chi Minh City.",
+    "example_vi": "Công ty mẹ tại Nhật đã mở thêm một công ty con về phần mềm tại TP.HCM.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_015",
+    "level": "B2",
+    "topic": "business_toeic",
+    "pos": "verb",
+    "ipa": "/ˈde.lɪ.ɡeɪt/",
+    "front": {
+      "en": "delegate",
+      "vi": "ủy quyền, giao việc"
+    },
+    "back": {
+      "en": "To give a particular job or responsibility to someone at a lower level.",
+      "vi": "Giao một phần công việc hoặc trách nhiệm cho cấp dưới thực hiện."
+    },
+    "example_en": "Effective managers know how to delegate routine tasks to their team.",
+    "example_vi": "Nhà quản lý hiệu quả biết cách giao các việc thường nhật cho nhân viên.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_016",
+    "level": "B2",
+    "topic": "business_toeic",
+    "pos": "noun",
+    "ipa": "/ˈkɒn.trækt/",
+    "front": {
+      "en": "renewal",
+      "vi": "gia hạn (hợp đồng, giấy phép)"
+    },
+    "back": {
+      "en": "The act of extending the validity of a contract or subscription.",
+      "vi": "Hành động kéo dài thời hạn hiệu lực của hợp đồng hoặc gói dịch vụ."
+    },
+    "example_en": "Please review the terms before confirming the annual contract renewal.",
+    "example_vi": "Vui lòng xem lại điều khoản trước khi xác nhận gia hạn hợp đồng hằng năm.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_017",
+    "level": "B2",
+    "topic": "business_toeic",
+    "pos": "adj",
+    "ipa": "/ˈmæn.də.tər.i/",
+    "front": {
+      "en": "mandatory",
+      "vi": "bắt buộc"
+    },
+    "back": {
+      "en": "Required by law, rule, or company policy.",
+      "vi": "Phải thực hiện theo quy định hoặc luật lệ."
+    },
+    "example_en": "Attendance at the cybersecurity briefing is mandatory for all staff.",
+    "example_vi": "Tham dự buổi phổ biến an ninh mạng là bắt buộc với toàn bộ nhân viên.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_018",
+    "level": "B2",
+    "topic": "business_toeic",
+    "pos": "verb",
+    "ipa": "/ˈaʊt.sɔːs/",
+    "front": {
+      "en": "outsource",
+      "vi": "thuê ngoài"
+    },
+    "back": {
+      "en": "To obtain goods or services from an external supplier.",
+      "vi": "Thuê đơn vị bên ngoài thực hiện một phần công việc hoặc dịch vụ."
+    },
+    "example_en": "Many startups outsource customer support to reduce operating costs.",
+    "example_vi": "Nhiều công ty khởi nghiệp thuê ngoài bộ phận CSKH để giảm chi phí vận hành.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_019",
+    "level": "B2",
+    "topic": "business_toeic",
+    "pos": "noun",
+    "ipa": "/ˈbɒt.əl.nek/",
+    "front": {
+      "en": "bottleneck",
+      "vi": "nút thắt cổ chai (điểm nghẽn)"
+    },
+    "back": {
+      "en": "A point of congestion that slows down an entire process.",
+      "vi": "Điểm tắc nghẽn làm chậm tiến độ của cả quy trình."
+    },
+    "example_en": "Manual code review became the biggest bottleneck in our release cycle.",
+    "example_vi": "Việc review code thủ công đã trở thành điểm nghẽn lớn nhất trong chu kỳ phát hành.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_020",
+    "level": "B2",
+    "topic": "business_toeic",
+    "pos": "noun",
+    "ipa": "/ɪnˈsen.tɪv/",
+    "front": {
+      "en": "incentive",
+      "vi": "chính sách khuyến khích, đãi ngộ"
+    },
+    "back": {
+      "en": "Something that encourages or motivates a person to do something.",
+      "vi": "Yếu tố (thưởng, quyền lợi) thúc đẩy nhân viên làm việc tốt hơn."
+    },
+    "example_en": "The company offers financial incentives for earning technical certifications.",
+    "example_vi": "Công ty có thưởng khuyến khích cho nhân viên đạt chứng chỉ chuyên môn.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_021",
+    "level": "B2",
+    "topic": "business_toeic",
+    "pos": "verb",
+    "ipa": "/ˈaʊt.laɪn/",
+    "front": {
+      "en": "outline",
+      "vi": "phác thảo, nêu khái quát"
+    },
+    "back": {
+      "en": "To give a summary of the main facts or points of a plan.",
+      "vi": "Trình bày tóm tắt các ý chính của một kế hoạch hoặc báo cáo."
+    },
+    "example_en": "The attached document outlines the key deliverables for phase two.",
+    "example_vi": "Tài liệu đính kèm phác thảo các hạng mục bàn giao chính của giai đoạn hai.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_022",
+    "level": "B2",
+    "topic": "business_toeic",
+    "pos": "noun",
+    "ipa": "/ˈwɒr.ən.ti/",
+    "front": {
+      "en": "warranty",
+      "vi": "giấy bảo hành"
+    },
+    "back": {
+      "en": "A written guarantee promising to repair or replace a faulty product.",
+      "vi": "Cam kết bằng văn bản về việc sửa chữa hoặc đổi sản phẩm lỗi."
+    },
+    "example_en": "The defective monitor is still covered under the two-year warranty.",
+    "example_vi": "Chiếc màn hình bị lỗi vẫn còn trong thời hạn bảo hành hai năm.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_023",
+    "level": "B2",
+    "topic": "business_toeic",
+    "pos": "verb",
+    "ipa": "/rɪˈvaɪz/",
+    "front": {
+      "en": "revise",
+      "vi": "chỉnh sửa, rà soát lại"
+    },
+    "back": {
+      "en": "To reconsider and alter a document, plan, or estimate.",
+      "vi": "Xem xét lại và điều chỉnh tài liệu, kế hoạch hoặc dự toán."
+    },
+    "example_en": "We had to revise the project timeline after the client added new features.",
+    "example_vi": "Chúng tôi phải điều chỉnh lại tiến độ dự án sau khi khách hàng thêm tính năng mới.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_024",
+    "level": "B2",
+    "topic": "business_toeic",
+    "pos": "adj",
+    "ipa": "/ˌkɒn.fɪˈden.ʃəl/",
+    "front": {
+      "en": "confidential",
+      "vi": "bảo mật, tuyệt mật"
+    },
+    "back": {
+      "en": "Intended to be kept secret and shared only with authorized people.",
+      "vi": "Cần được giữ bí mật, chỉ chia sẻ cho người có thẩm quyền."
+    },
+    "example_en": "Please ensure that all confidential client records are encrypted.",
+    "example_vi": "Vui lòng đảm bảo mọi hồ sơ bảo mật của khách hàng đều được mã hóa.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_025",
+    "level": "B2",
+    "topic": "business_toeic",
+    "pos": "noun",
+    "ipa": "/ˈaɪ.tɪn.ər.ər.i/",
+    "front": {
+      "en": "itinerary",
+      "vi": "lịch trình chuyến đi"
+    },
+    "back": {
+      "en": "A planned route or detailed schedule of a journey.",
+      "vi": "Kế hoạch chi tiết về thời gian và địa điểm của chuyến công tác/du lịch."
+    },
+    "example_en": "The assistant emailed the updated flight itinerary to the director.",
+    "example_vi": "Trợ lý đã gửi lịch trình bay cập nhật qua email cho giám đốc.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_026",
+    "level": "B2",
+    "topic": "business_toeic",
+    "pos": "verb",
+    "ipa": "/ˈek.spə.daɪt/",
+    "front": {
+      "en": "expedite",
+      "vi": "đẩy nhanh tiến độ"
+    },
+    "back": {
+      "en": "To make an action or process happen sooner or be accomplished more quickly.",
+      "vi": "Thúc đẩy để công việc hoặc đơn hàng hoàn thành nhanh hơn."
+    },
+    "example_en": "We paid an extra fee to expedite the customs clearance.",
+    "example_vi": "Chúng tôi trả thêm phí để đẩy nhanh thủ tục thông quan.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_027",
+    "level": "B2",
+    "topic": "business_toeic",
+    "pos": "noun",
+    "ipa": "/dɪˈskrep.ən.si/",
+    "front": {
+      "en": "discrepancy",
+      "vi": "sự sai lệch, không khớp"
+    },
+    "back": {
+      "en": "An unexpected difference between two figures, facts, or reports.",
+      "vi": "Sự chênh lệch bất thường giữa hai số liệu hoặc báo cáo."
+    },
+    "example_en": "Accounting noticed a minor discrepancy between the invoice and the receipt.",
+    "example_vi": "Kế toán phát hiện một sai lệch nhỏ giữa hóa đơn và biên lai.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_028",
+    "level": "B2",
+    "topic": "business_toeic",
+    "pos": "adj",
+    "ipa": "/ˈten.tə.tɪv/",
+    "front": {
+      "en": "tentative",
+      "vi": "tạm thời, dự kiến (chưa chốt)"
+    },
+    "back": {
+      "en": "Not certain or fixed; subject to change.",
+      "vi": "Chưa cố định, có thể thay đổi sau khi xác nhận."
+    },
+    "example_en": "Let's set a tentative meeting for Thursday at 2:00 PM.",
+    "example_vi": "Hãy đặt một lịch họp dự kiến vào 2 giờ chiều thứ Năm nhé.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_029",
+    "level": "B2",
+    "topic": "business_toeic",
+    "pos": "noun",
+    "ipa": "/ˈveɪ.kən.si/",
+    "front": {
+      "en": "vacancy",
+      "vi": "vị trí tuyển dụng còn trống"
+    },
+    "back": {
+      "en": "An unoccupied position or job in a company.",
+      "vi": "Chức vụ hoặc phòng còn trống đang cần tuyển/đặt."
+    },
+    "example_en": "HR has posted three new vacancies for senior backend developers.",
+    "example_vi": "Phòng Nhân sự vừa đăng 3 vị trí tuyển dụng mới cho lập trình viên backend cao cấp.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_030",
+    "level": "B2",
+    "topic": "business_toeic",
+    "pos": "verb",
+    "ipa": "/ˈkɒm.pen.seɪt/",
+    "front": {
+      "en": "compensate",
+      "vi": "bồi thường, đền bù"
+    },
+    "back": {
+      "en": "To give someone money or benefits to make up for a loss or inconvenience.",
+      "vi": "Trả tiền hoặc quyền lợi để bù đắp thiệt hại/bất tiện."
+    },
+    "example_en": "The airline offered meal vouchers to compensate passengers for the delay.",
+    "example_vi": "Hãng bay tặng phiếu ăn để đền bù cho hành khách vì chuyến bay bị hoãn.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_031",
+    "level": "B2",
+    "topic": "business_toeic",
+    "pos": "noun",
+    "ipa": "/ˈmɜː.dʒər/",
+    "front": {
+      "en": "merger",
+      "vi": "sự sáp nhập doanh nghiệp"
+    },
+    "back": {
+      "en": "A combination of two companies into one larger organization.",
+      "vi": "Việc gộp hai công ty thành một tổ chức lớn hơn."
+    },
+    "example_en": "The merger between the two logistics firms was finalized last month.",
+    "example_vi": "Thương vụ sáp nhập giữa hai công ty logistics đã hoàn tất vào tháng trước.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_032",
+    "level": "B2",
+    "topic": "business_toeic",
+    "pos": "adj",
+    "ipa": "/ˈluː.krə.tɪv/",
+    "front": {
+      "en": "lucrative",
+      "vi": "sinh lời cao, béo bở"
+    },
+    "back": {
+      "en": "Producing a great deal of profit.",
+      "vi": "Mang lại nhiều lợi nhuận."
+    },
+    "example_en": "Cloud consulting has become a highly lucrative market in Asia.",
+    "example_vi": "Tư vấn điện toán đám mây đã trở thành thị trường sinh lời cao tại châu Á.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_033",
+    "level": "B2",
+    "topic": "business_toeic",
+    "pos": "verb",
+    "ipa": "/ˈfæs.ɪ.lɪ.teɪt/",
+    "front": {
+      "en": "facilitate",
+      "vi": "tạo điều kiện thuận lợi, hỗ trợ"
+    },
+    "back": {
+      "en": "To make a process or action easier or more achievable.",
+      "vi": "Giúp một quy trình hoặc sự hợp tác diễn ra suôn sẻ hơn."
+    },
+    "example_en": "Bilingual engineers help facilitate communication between Hanoi and Tokyo teams.",
+    "example_vi": "Kỹ sư song ngữ giúp việc giao tiếp giữa nhóm Hà Nội và Tokyo thuận lợi hơn.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_034",
+    "level": "B2",
+    "topic": "business_toeic",
+    "pos": "noun",
+    "ipa": "/ˈkɒn.sɪ.kwəns/",
+    "front": {
+      "en": "repercussion",
+      "vi": "hệ quả, tác động tiêu cực về sau"
+    },
+    "back": {
+      "en": "An unintended consequence occurring some time after an event or action.",
+      "vi": "Hậu quả kéo theo sau một quyết định hoặc sự cố."
+    },
+    "example_en": "Skipping automated testing can have serious repercussions in production.",
+    "example_vi": "Bỏ qua kiểm thử tự động có thể gây ra những hệ quả nghiêm trọng trên môi trường thật.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_035",
+    "level": "B2",
+    "topic": "business_toeic",
+    "pos": "verb",
+    "ipa": "/ˈpɪv.ət/",
+    "front": {
+      "en": "prioritize",
+      "vi": "ưu tiên"
+    },
+    "back": {
+      "en": "To arrange or deal with tasks in order of importance.",
+      "vi": "Sắp xếp và xử lý công việc theo mức độ quan trọng."
+    },
+    "example_en": "During busy weeks, we must prioritize high-impact customer issues.",
+    "example_vi": "Trong các tuần cao điểm, ta phải ưu tiên xử lý các lỗi ảnh hưởng lớn đến khách hàng.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_036",
+    "level": "B2",
+    "topic": "business_toeic",
+    "pos": "noun",
+    "ipa": "/ˈrev.ə.njuː/",
+    "front": {
+      "en": "revenue",
+      "vi": "doanh thu"
+    },
+    "back": {
+      "en": "The total income generated by a business from its activities.",
+      "vi": "Tổng thu nhập doanh nghiệp kiếm được từ hoạt động kinh doanh."
+    },
+    "example_en": "Annual revenue grew by 18% thanks to strong enterprise subscriptions.",
+    "example_vi": "Doanh thu hằng năm tăng 18% nhờ lượng gói đăng ký doanh nghiệp tăng mạnh.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_037",
+    "level": "B2",
+    "topic": "business_toeic",
+    "pos": "adj",
+    "ipa": "/ˌkɒst.ɪˈfek.tɪv/",
+    "front": {
+      "en": "cost-effective",
+      "vi": "hiệu quả về chi phí"
+    },
+    "back": {
+      "en": "Producing good results without costing a lot of money.",
+      "vi": "Mang lại hiệu quả cao so với số tiền bỏ ra."
+    },
+    "example_en": "Moving legacy servers to the cloud proved to be more cost-effective.",
+    "example_vi": "Chuyển máy chủ cũ lên đám mây tỏ ra hiệu quả hơn về mặt chi phí.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_038",
+    "level": "B2",
+    "topic": "business_toeic",
+    "pos": "verb",
+    "ipa": "/ˈmɪt.ɪ.ɡeɪt/",
+    "front": {
+      "en": "mitigate",
+      "vi": "giảm thiểu (rủi ro, thiệt hại)"
+    },
+    "back": {
+      "en": "To make something less harmful, unpleasant, or bad.",
+      "vi": "Làm giảm nhẹ mức độ nghiêm trọng của rủi ro hoặc sự cố."
+    },
+    "example_en": "We added rate limiting to mitigate the risk of service overload.",
+    "example_vi": "Chúng tôi thêm giới hạn truy cập để giảm thiểu rủi ro quá tải dịch vụ.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_039",
+    "level": "B2",
+    "topic": "business_toeic",
+    "pos": "noun",
+    "ipa": "/əˈdʒen.də/",
+    "front": {
+      "en": "agenda",
+      "vi": "chương trình nghị sự (nội dung họp)"
+    },
+    "back": {
+      "en": "A list of items to be discussed at a formal meeting.",
+      "vi": "Danh sách các nội dung sẽ thảo luận trong cuộc họp."
+    },
+    "example_en": "Could you share the meeting agenda at least one day in advance?",
+    "example_vi": "Bạn có thể gửi trước nội dung cuộc họp ít nhất một ngày không?",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_040",
+    "level": "B2",
+    "topic": "business_toeic",
+    "pos": "noun",
+    "ipa": "/ˈkɒn.trɪ.bjuː.ʃən/",
+    "front": {
+      "en": "turnover",
+      "vi": "tỉ lệ nghỉ việc / doanh số"
+    },
+    "back": {
+      "en": "The rate at which employees leave a workforce and are replaced.",
+      "vi": "Tốc độ nhân viên nghỉ việc và thay thế mới trong công ty."
+    },
+    "example_en": "Flexible working hours significantly lowered staff turnover.",
+    "example_vi": "Giờ làm việc linh hoạt giúp giảm đáng kể tỉ lệ nghỉ việc của nhân viên.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_041",
+    "level": "B2",
+    "topic": "writing_connectors",
+    "pos": "phrase",
+    "ipa": "/ˌfɜː.ðəˈmɔːr/",
+    "front": {
+      "en": "Furthermore / Moreover",
+      "vi": "Hơn nữa, ngoài ra (thêm ý đồng chiều)"
+    },
+    "back": {
+      "en": "Used to introduce a fresh point that supports the previous argument.",
+      "vi": "Dùng để bổ sung thêm một luận điểm mạnh hỗ trợ ý trước đó."
+    },
+    "example_en": "Remote work reduces commuting stress. Furthermore, it allows deeper focus.",
+    "example_vi": "Làm từ xa giảm căng thẳng đi lại. Hơn nữa, nó giúp tập trung sâu hơn.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_042",
+    "level": "B2",
+    "topic": "writing_connectors",
+    "pos": "phrase",
+    "ipa": "/ˌkɒn.sɪˈkwent.li/",
+    "front": {
+      "en": "Consequently / As a result",
+      "vi": "Do đó, kết quả là"
+    },
+    "back": {
+      "en": "Used to show that something happens as a direct result of a previous statement.",
+      "vi": "Diễn tả kết quả trực tiếp từ nguyên nhân đã nêu ở câu trước."
+    },
+    "example_en": "The system lacked proper monitoring; consequently, the bug went unnoticed for hours.",
+    "example_vi": "Hệ thống thiếu giám sát phù hợp; do đó, lỗi không bị phát hiện suốt nhiều giờ.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_043",
+    "level": "B2",
+    "topic": "writing_connectors",
+    "pos": "phrase",
+    "ipa": "/ˌne.və.ðəˈles/",
+    "front": {
+      "en": "Nevertheless / Nonetheless",
+      "vi": "Tuy nhiên, dù vậy (nhượng bộ mạnh)"
+    },
+    "back": {
+      "en": "In spite of what has just been mentioned; used to contrast ideas.",
+      "vi": "Bất chấp điều vừa nêu; dùng tạo sự tương phản trang trọng trong Essay."
+    },
+    "example_en": "The software is expensive; nevertheless, it saves the team ten hours every week.",
+    "example_vi": "Phần mềm này đắt đỏ; tuy nhiên, nó giúp nhóm tiết kiệm mười giờ mỗi tuần.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_044",
+    "level": "B2",
+    "topic": "writing_connectors",
+    "pos": "phrase",
+    "ipa": "/ɪn ˈkɒn.trɑːst/",
+    "front": {
+      "en": "In contrast / Conversely",
+      "vi": "Ngược lại, trái lại"
+    },
+    "back": {
+      "en": "Used to highlight a clear difference between two subjects or views.",
+      "vi": "Dùng để đối chiếu sự khác biệt rõ rệt giữa hai đối tượng hoặc quan điểm."
+    },
+    "example_en": "Full-time office work fosters spontaneous chats. Conversely, remote work demands structured updates.",
+    "example_vi": "Làm tại văn phòng tạo trò chuyện tự phát. Ngược lại, làm từ xa đòi hỏi cập nhật bài bản.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_045",
+    "level": "B2",
+    "topic": "writing_connectors",
+    "pos": "phrase",
+    "ipa": "/ɒn ðə wʌn hænd/",
+    "front": {
+      "en": "On the one hand ... On the other hand",
+      "vi": "Một mặt ... Mặt khác ..."
+    },
+    "back": {
+      "en": "Used to present two contrasting perspectives in a balanced essay.",
+      "vi": "Cặp từ nối kinh điển để chia hai đoạn thân bài cân bằng trong bài luận."
+    },
+    "example_en": "On the one hand, AI speeds up coding. On the other hand, overreliance can weaken fundamentals.",
+    "example_vi": "Một mặt, AI giúp viết code nhanh hơn. Mặt khác, phụ thuộc quá mức có thể làm yếu kiến thức nền.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_046",
+    "level": "B2",
+    "topic": "writing_connectors",
+    "pos": "phrase",
+    "ipa": "/dɪˈspaɪt ðə fækt ðæt/",
+    "front": {
+      "en": "Despite the fact that",
+      "vi": "Mặc dù thực tế là (+ mệnh đề)"
+    },
+    "back": {
+      "en": "Used to introduce a contrasting clause formally without using 'although'.",
+      "vi": "Dùng để nối mệnh đề tương phản một cách trang trọng."
+    },
+    "example_en": "Despite the fact that he works long hours, he studies English every morning.",
+    "example_vi": "Mặc dù thực tế anh ấy làm việc nhiều giờ, anh vẫn học tiếng Anh mỗi sáng.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_047",
+    "level": "B2",
+    "topic": "writing_connectors",
+    "pos": "phrase",
+    "ipa": "/ɪn əˈdɪʃ.ən tuː/",
+    "front": {
+      "en": "In addition to + V-ing/N",
+      "vi": "Bên cạnh việc..."
+    },
+    "back": {
+      "en": "Used to add an extra point at the start of a complex sentence.",
+      "vi": "Dùng đầu câu để gộp thêm một lợi ích hoặc lý do một cách gọn gàng."
+    },
+    "example_en": "In addition to saving money, cooking at home encourages healthier eating habits.",
+    "example_vi": "Bên cạnh việc tiết kiệm tiền, nấu ăn ở nhà còn tạo thói quen ăn uống lành mạnh hơn.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_048",
+    "level": "B2",
+    "topic": "writing_connectors",
+    "pos": "phrase",
+    "ipa": "/ˈweə.ræz/",
+    "front": {
+      "en": "Whereas / While",
+      "vi": "Trong khi đó (đối chiếu trong 1 câu)"
+    },
+    "back": {
+      "en": "Used to compare two opposite facts within the same sentence.",
+      "vi": "Dùng để so sánh hai sự thật trái ngược ngay trong cùng một câu phức."
+    },
+    "example_en": "Senior staff value stability, whereas younger workers often prioritize rapid growth.",
+    "example_vi": "Nhân sự lâu năm coi trọng sự ổn định, trong khi người trẻ thường ưu tiên phát triển nhanh.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_049",
+    "level": "B2",
+    "topic": "writing_connectors",
+    "pos": "phrase",
+    "ipa": "/ˈəʊ.ɪŋ tuː/",
+    "front": {
+      "en": "Owing to / Due to + N",
+      "vi": "Do, bởi vì (+ danh từ)"
+    },
+    "back": {
+      "en": "Because of a particular reason or cause (formal).",
+      "vi": "Chỉ nguyên nhân theo văn phong trang trọng (đi với danh từ/V-ing)."
+    },
+    "example_en": "Owing to unexpected server maintenance, the portal will be offline tonight.",
+    "example_vi": "Do bảo trì máy chủ đột xuất, cổng thông tin sẽ tạm ngừng tối nay.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_050",
+    "level": "B2",
+    "topic": "writing_connectors",
+    "pos": "phrase",
+    "ipa": "/fɔːr ˈɪn.stəns/",
+    "front": {
+      "en": "For instance / A clear example is",
+      "vi": "Chẳng hạn như / Một ví dụ rõ ràng là"
+    },
+    "back": {
+      "en": "Used to introduce a concrete example supporting a body paragraph point.",
+      "vi": "Dùng để dẫn dắt ví dụ cụ thể trong công thức PEEL của bài Essay."
+    },
+    "example_en": "For instance, many IT firms now require employees to visit the office twice a week.",
+    "example_vi": "Chẳng hạn như nhiều công ty CNTT hiện yêu cầu nhân viên lên văn phòng hai lần mỗi tuần.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_051",
+    "level": "B2",
+    "topic": "writing_connectors",
+    "pos": "phrase",
+    "ipa": "/ɪn ˈɔː.dər tuː/",
+    "front": {
+      "en": "In order to / So as to",
+      "vi": "Để mà (chỉ mục đích trang trọng)"
+    },
+    "back": {
+      "en": "Used to express purpose more formally than a simple 'to'.",
+      "vi": "Diễn đạt mục đích trang trọng hơn so với 'to' đơn thuần."
+    },
+    "example_en": "Companies should invest in mentoring in order to retain talented engineers.",
+    "example_vi": "Doanh nghiệp nên đầu tư vào cố vấn để giữ chân các kỹ sư giỏi.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_052",
+    "level": "B2",
+    "topic": "writing_connectors",
+    "pos": "phrase",
+    "ipa": "/prəˈvaɪ.dɪd ðæt/",
+    "front": {
+      "en": "Provided that / As long as",
+      "vi": "Miễn là, với điều kiện là"
+    },
+    "back": {
+      "en": "Used to state a necessary condition for something to succeed.",
+      "vi": "Nêu điều kiện cần thiết để một giải pháp hoặc kết quả xảy ra."
+    },
+    "example_en": "Remote work is highly effective provided that clear goals are established.",
+    "example_vi": "Làm việc từ xa rất hiệu quả miễn là các mục tiêu rõ ràng được thiết lập.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_053",
+    "level": "B2",
+    "topic": "writing_connectors",
+    "pos": "phrase",
+    "ipa": "/aɪ æm ˈraɪ.tɪŋ tuː/",
+    "front": {
+      "en": "I am writing to inquire about...",
+      "vi": "Tôi viết thư này để hỏi thông tin về..."
+    },
+    "back": {
+      "en": "Standard formal opening for an inquiry email (VSTEP Task 1 & TOEIC).",
+      "vi": "Câu mở đầu chuẩn mực cho email trang trọng hỏi thông tin."
+    },
+    "example_en": "I am writing to inquire about the schedule and tuition fees for your B2 course.",
+    "example_vi": "Tôi viết thư này để hỏi về lịch học và học phí của khóa học B2.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_054",
+    "level": "B2",
+    "topic": "writing_connectors",
+    "pos": "phrase",
+    "ipa": "/aɪ wʊd əˈpriː.ʃi.eɪt ɪt ɪf/",
+    "front": {
+      "en": "I would appreciate it if you could...",
+      "vi": "Tôi sẽ rất cảm kích nếu bạn có thể..."
+    },
+    "back": {
+      "en": "Polite formal structure for making a request in business emails.",
+      "vi": "Cấu trúc lịch sự ăn điểm B2 khi đưa ra yêu cầu trong email công việc."
+    },
+    "example_en": "I would appreciate it if you could send the updated contract by Wednesday.",
+    "example_vi": "Tôi sẽ rất cảm kích nếu bạn có thể gửi bản hợp đồng cập nhật trước thứ Tư.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_055",
+    "level": "B2",
+    "topic": "writing_connectors",
+    "pos": "phrase",
+    "ipa": "/kʊd juː pliːz let miː nəʊ/",
+    "front": {
+      "en": "Could you please let me know whether...?",
+      "vi": "Bạn vui lòng cho tôi biết liệu...?"
+    },
+    "back": {
+      "en": "Indirect polite question for formal emails (B2 grammar boost).",
+      "vi": "Câu hỏi gián tiếp lịch sự giúp tăng điểm ngữ pháp email B2."
+    },
+    "example_en": "Could you please let me know whether weekend classes are available?",
+    "example_vi": "Bạn vui lòng cho tôi biết liệu có lớp học cuối tuần hay không?",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_056",
+    "level": "B2",
+    "topic": "writing_connectors",
+    "pos": "phrase",
+    "ipa": "/aɪ æm ˈraɪ.tɪŋ tuː ɪkˈspres/",
+    "front": {
+      "en": "I am writing to express my concern regarding...",
+      "vi": "Tôi viết thư để bày tỏ sự lo ngại về..."
+    },
+    "back": {
+      "en": "Formal opening for a complaint or issue-escalation email.",
+      "vi": "Câu mở đầu lịch sự nhưng dứt khoát cho thư khiếu nại hoặc báo sự cố."
+    },
+    "example_en": "I am writing to express my concern regarding the faulty keyboard I received yesterday.",
+    "example_vi": "Tôi viết thư để bày tỏ sự lo ngại về chiếc bàn phím lỗi tôi nhận được hôm qua.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_057",
+    "level": "B2",
+    "topic": "writing_connectors",
+    "pos": "phrase",
+    "ipa": "/aɪ lʊk ˈfɔː.wəd tuː/",
+    "front": {
+      "en": "I look forward to hearing from you.",
+      "vi": "Tôi mong sớm nhận được hồi âm của bạn."
+    },
+    "back": {
+      "en": "Classic formal email closing (always followed by V-ing or a noun).",
+      "vi": "Câu kết thư trang trọng kinh điển (luôn dùng V-ing sau 'to')."
+    },
+    "example_en": "Thank you for your assistance. I look forward to hearing from you soon.",
+    "example_vi": "Cảm ơn sự hỗ trợ của bạn. Tôi mong sớm nhận được phản hồi.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_058",
+    "level": "B2",
+    "topic": "writing_connectors",
+    "pos": "phrase",
+    "ipa": "/pliːz duː nɒt ˈhez.ɪ.teɪt/",
+    "front": {
+      "en": "Please do not hesitate to contact me if...",
+      "vi": "Xin đừng ngần ngại liên hệ với tôi nếu..."
+    },
+    "back": {
+      "en": "Polite closing offer of further help in business correspondence.",
+      "vi": "Câu kết lịch sự thể hiện sự sẵn sàng hỗ trợ trong email công sở."
+    },
+    "example_en": "Please do not hesitate to contact me if you require any additional details.",
+    "example_vi": "Xin đừng ngần ngại liên hệ với tôi nếu bạn cần thêm bất kỳ chi tiết nào.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_059",
+    "level": "B2",
+    "topic": "writing_connectors",
+    "pos": "phrase",
+    "ipa": "/ɪt ɪz ˈwaɪd.li əkˈnɒl.ɪdʒd/",
+    "front": {
+      "en": "It is widely acknowledged that...",
+      "vi": "Người ta công nhận rộng rãi rằng..."
+    },
+    "back": {
+      "en": "Impersonal passive structure to open an academic essay objectively.",
+      "vi": "Cấu trúc bị động khách quan giúp mở bài luận trang trọng, tránh lặp 'I think'."
+    },
+    "example_en": "It is widely acknowledged that lifelong learning is crucial in the digital era.",
+    "example_vi": "Người ta công nhận rộng rãi rằng học tập suốt đời rất quan trọng trong kỷ nguyên số.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_060",
+    "level": "B2",
+    "topic": "writing_connectors",
+    "pos": "phrase",
+    "ipa": "/ðɪs ˈes.eɪ wɪl ɪɡˈzæm.ɪn/",
+    "front": {
+      "en": "This essay will examine both sides before...",
+      "vi": "Bài luận này sẽ phân tích cả hai mặt trước khi..."
+    },
+    "back": {
+      "en": "Clear thesis statement template for Discuss Both Views / Adv-Disadv essays.",
+      "vi": "Mẫu câu luận điểm (thesis statement) rõ ràng cho mở bài Essay."
+    },
+    "example_en": "This essay will examine both sides before explaining why a balanced approach works best.",
+    "example_vi": "Bài luận này sẽ xem xét cả hai mặt trước khi giải thích vì sao cách tiếp cận cân bằng hiệu quả nhất.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_061",
+    "level": "B2",
+    "topic": "writing_connectors",
+    "pos": "phrase",
+    "ipa": "/aɪ ˈfɜːm.li bɪˈliːv ðæt/",
+    "front": {
+      "en": "I firmly believe that...",
+      "vi": "Tôi tin tưởng vững chắc rằng..."
+    },
+    "back": {
+      "en": "Strong, formal way to state your thesis or final opinion.",
+      "vi": "Cách nêu quan điểm cá nhân dứt khoát và trang trọng ở Mở/Kết bài."
+    },
+    "example_en": "I firmly believe that practical communication matters more than memorizing rare words.",
+    "example_vi": "Tôi tin chắc rằng giao tiếp thực tế quan trọng hơn việc thuộc những từ hiếm gặp.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_062",
+    "level": "B2",
+    "topic": "writing_connectors",
+    "pos": "phrase",
+    "ipa": "/wʌn ˈmeɪ.dʒər ˈdrɔː.bæk/",
+    "front": {
+      "en": "One major drawback of ... is that...",
+      "vi": "Một nhược điểm lớn của ... là ..."
+    },
+    "back": {
+      "en": "Topic sentence starter for a disadvantages paragraph.",
+      "vi": "Câu mở đoạn thân bài nêu nhược điểm rõ ràng, mạch lạc."
+    },
+    "example_en": "One major drawback of frequent overtime is that it gradually erodes code quality.",
+    "example_vi": "Một nhược điểm lớn của việc tăng ca thường xuyên là làm giảm dần chất lượng code.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_063",
+    "level": "B2",
+    "topic": "writing_connectors",
+    "pos": "phrase",
+    "ipa": "/ə kiː ədˈvɑːn.tɪdʒ/",
+    "front": {
+      "en": "A key advantage of ... lies in...",
+      "vi": "Một lợi thế then chốt của ... nằm ở..."
+    },
+    "back": {
+      "en": "B2 topic sentence starter for an advantages paragraph.",
+      "vi": "Câu mở đoạn thân bài nêu ưu điểm đạt chuẩn B2."
+    },
+    "example_en": "A key advantage of online courses lies in their flexibility for full-time workers.",
+    "example_vi": "Một lợi thế then chốt của khóa học trực tuyến nằm ở sự linh hoạt cho người đi làm.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_064",
+    "level": "B2",
+    "topic": "writing_connectors",
+    "pos": "phrase",
+    "ipa": "/tuː əˈdres ðɪs ˈɪʃ.uː/",
+    "front": {
+      "en": "To address this issue, ... should...",
+      "vi": "Để giải quyết vấn đề này, ... nên..."
+    },
+    "back": {
+      "en": "Topic sentence starter for a solutions paragraph in Cause-Solution essays.",
+      "vi": "Câu mở đoạn giải pháp chuẩn mực trong bài luận Nguyên nhân – Giải pháp."
+    },
+    "example_en": "To address this issue, employers should establish clear no-messaging hours after work.",
+    "example_vi": "Để giải quyết vấn đề này, doanh nghiệp nên quy định rõ giờ không nhắn tin sau giờ làm.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_065",
+    "level": "B2",
+    "topic": "writing_connectors",
+    "pos": "phrase",
+    "ipa": "/ðɪs ɪz ˈmeɪn.li bɪˈkɒz/",
+    "front": {
+      "en": "This is mainly because...",
+      "vi": "Điều này chủ yếu là bởi vì..."
+    },
+    "back": {
+      "en": "Smooth way to transition from Point to Explain in a PEEL paragraph.",
+      "vi": "Cụm nối mượt từ câu chủ đề (Point) sang phần giải thích (Explain)."
+    },
+    "example_en": "This is mainly because short daily sessions reinforce memory better than cramming.",
+    "example_vi": "Điều này chủ yếu vì các buổi học ngắn mỗi ngày củng cố trí nhớ tốt hơn học dồn.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_066",
+    "level": "B2",
+    "topic": "writing_connectors",
+    "pos": "phrase",
+    "ipa": "/ɪn kənˈkluː.ʒən/",
+    "front": {
+      "en": "In conclusion / To summarize",
+      "vi": "Tóm lại, kết luận lại"
+    },
+    "back": {
+      "en": "Clear signal for the concluding paragraph of an essay.",
+      "vi": "Từ nối báo hiệu đoạn kết bài rõ ràng cho giám khảo."
+    },
+    "example_en": "In conclusion, while remote work has minor drawbacks, its benefits far outweigh them.",
+    "example_vi": "Tóm lại, dù làm việc từ xa có vài nhược điểm nhỏ, lợi ích của nó vẫn vượt trội hơn nhiều.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_067",
+    "level": "B2",
+    "topic": "writing_connectors",
+    "pos": "phrase",
+    "ipa": "/ɪn ˈpɑː.tɪk.jʊ.lər/",
+    "front": {
+      "en": "In particular / Specifically",
+      "vi": "Cụ thể là, đặc biệt là"
+    },
+    "back": {
+      "en": "Used to narrow down a general point to a specific focus.",
+      "vi": "Dùng để thu hẹp ý chung chung thành một khía cạnh cụ thể."
+    },
+    "example_en": "Young professionals face intense pressure; in particular, IT workers deal with tight sprints.",
+    "example_vi": "Người đi làm trẻ chịu áp lực lớn; cụ thể là dân CNTT phải đối mặt với các sprint gấp gáp.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_068",
+    "level": "B2",
+    "topic": "writing_connectors",
+    "pos": "phrase",
+    "ipa": "/wɪð rɪˈɡɑːd tuː/",
+    "front": {
+      "en": "With regard to / Regarding",
+      "vi": "Liên quan đến, về vấn đề"
+    },
+    "back": {
+      "en": "Formal preposition phrase to introduce a new paragraph topic in emails.",
+      "vi": "Cụm giới từ trang trọng để chuyển sang ý tiếp theo trong email."
+    },
+    "example_en": "With regard to the payment schedule, we prefer bank transfer in two installments.",
+    "example_vi": "Về lịch thanh toán, chúng tôi muốn chuyển khoản thành hai đợt.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_069",
+    "level": "B2",
+    "topic": "writing_connectors",
+    "pos": "phrase",
+    "ipa": "/ɪn laɪt ɒv/",
+    "front": {
+      "en": "In light of",
+      "vi": "Xét đến, dựa trên (tình hình thực tế)"
+    },
+    "back": {
+      "en": "Because of or considering a recent fact or development.",
+      "vi": "Dựa trên bối cảnh hoặc thông tin vừa xảy ra."
+    },
+    "example_en": "In light of the recent API timeout, we have postponed the release by two days.",
+    "example_vi": "Xét đến lỗi timeout API gần đây, chúng tôi đã lùi ngày phát hành thêm hai ngày.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_070",
+    "level": "B2",
+    "topic": "writing_connectors",
+    "pos": "phrase",
+    "ipa": "/æz ə ˈmæt.ər ɒv fækt/",
+    "front": {
+      "en": "In fact / Indeed",
+      "vi": "Thực tế là, quả thực"
+    },
+    "back": {
+      "en": "Used to emphasize or strengthen a point you just made.",
+      "vi": "Dùng để nhấn mạnh và củng cố lập luận vừa đưa ra."
+    },
+    "example_en": "Daily practice builds confidence; indeed, even twenty minutes a day makes a difference.",
+    "example_vi": "Luyện tập hằng ngày tạo sự tự tin; quả thực chỉ 20 phút mỗi ngày cũng tạo khác biệt.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_071",
+    "level": "B2",
+    "topic": "writing_connectors",
+    "pos": "phrase",
+    "ipa": "/əˈpɑːt frɒm/",
+    "front": {
+      "en": "Apart from / Besides",
+      "vi": "Ngoài ... ra"
+    },
+    "back": {
+      "en": "Used to add another reason or exclude one exception.",
+      "vi": "Dùng để bổ sung thêm lý do hoặc loại trừ một điểm."
+    },
+    "example_en": "Apart from technical skills, strong English communication opens global doors.",
+    "example_vi": "Ngoài kỹ năng kỹ thuật, giao tiếp tiếng Anh tốt còn mở ra cơ hội toàn cầu.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_072",
+    "level": "B2",
+    "topic": "writing_connectors",
+    "pos": "phrase",
+    "ipa": "/nɒt ˈəʊn.li ... bʌt ˈɔːl.səʊ/",
+    "front": {
+      "en": "Not only ... but also ...",
+      "vi": "Không những ... mà còn ..."
+    },
+    "back": {
+      "en": "Correlative conjunction that upgrades sentence variety to B2.",
+      "vi": "Cấu trúc song song giúp tăng điểm đa dạng ngữ pháp lên B2."
+    },
+    "example_en": "Regular exercise not only relieves stress but also improves sleep quality.",
+    "example_vi": "Tập thể dục đều đặn không những giảm căng thẳng mà còn cải thiện chất lượng giấc ngủ.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_073",
+    "level": "B2",
+    "topic": "writing_connectors",
+    "pos": "phrase",
+    "ipa": "/ˈθʌs / ˈðeə.fɔːr/",
+    "front": {
+      "en": "Therefore / Thus",
+      "vi": "Vì vậy, do đó"
+    },
+    "back": {
+      "en": "Formal connector introducing a logical conclusion.",
+      "vi": "Từ nối trang trọng dẫn ra kết luận logic."
+    },
+    "example_en": "The battery drains within two hours; therefore, I would like to request a replacement.",
+    "example_vi": "Pin tụt hết chỉ trong hai giờ; vì vậy, tôi muốn yêu cầu đổi sản phẩm mới.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_074",
+    "level": "B2",
+    "topic": "writing_connectors",
+    "pos": "phrase",
+    "ipa": "/ɪn ˈstɛd ɒv/",
+    "front": {
+      "en": "Instead of / Rather than",
+      "vi": "Thay vì"
+    },
+    "back": {
+      "en": "Used to suggest a better alternative in essays and emails.",
+      "vi": "Dùng để đề xuất phương án thay thế tốt hơn trong luận và email."
+    },
+    "example_en": "Companies should focus on output quality rather than counting hours at a desk.",
+    "example_vi": "Công ty nên tập trung vào chất lượng đầu ra thay vì đếm số giờ ngồi tại bàn.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_075",
+    "level": "B2",
+    "topic": "writing_connectors",
+    "pos": "phrase",
+    "ipa": "/tuː ə ˈlɑːdʒ ɪkˈstent/",
+    "front": {
+      "en": "To a large extent",
+      "vi": "Ở một mức độ lớn, phần lớn"
+    },
+    "back": {
+      "en": "Used to make academic claims balanced instead of overly absolute.",
+      "vi": "Giúp lập luận học thuật có độ thận trọng, không bị cực đoan."
+    },
+    "example_en": "Job satisfaction depends to a large extent on having a supportive manager.",
+    "example_vi": "Sự hài lòng trong công việc phần lớn phụ thuộc vào việc có người quản lý biết hỗ trợ.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_076",
+    "level": "B2",
+    "topic": "writing_connectors",
+    "pos": "phrase",
+    "ipa": "/ɪt ɪz ˈwɜːθ ˈnəʊ.tɪŋ ðæt/",
+    "front": {
+      "en": "It is worth noting that...",
+      "vi": "Đáng lưu ý rằng..."
+    },
+    "back": {
+      "en": "Used to highlight an important nuance or supporting detail.",
+      "vi": "Dùng để nhấn mạnh một chi tiết hoặc lưu ý quan trọng."
+    },
+    "example_en": "It is worth noting that AI tools still require human verification for accuracy.",
+    "example_vi": "Đáng lưu ý rằng công cụ AI vẫn cần con người kiểm chứng độ chính xác.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_077",
+    "level": "B2",
+    "topic": "writing_connectors",
+    "pos": "phrase",
+    "ipa": "/ʃʊd juː hæv ˈen.i/",
+    "front": {
+      "en": "Should you have any questions...",
+      "vi": "Nếu bạn có bất kỳ câu hỏi nào... (đảo ngữ)"
+    },
+    "back": {
+      "en": "Formal inverted conditional closing for business emails (B2+).",
+      "vi": "Đảo ngữ điều kiện loại 1 cực kỳ chuyên nghiệp ở cuối email."
+    },
+    "example_en": "Should you have any questions regarding the report, please let me know.",
+    "example_vi": "Nếu bạn có bất kỳ câu hỏi nào về bản báo cáo, vui lòng cho tôi biết.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_078",
+    "level": "B2",
+    "topic": "writing_connectors",
+    "pos": "phrase",
+    "ipa": "/aɪ sɪnˈsɪə.li əˈpɒl.ə.dʒaɪz/",
+    "front": {
+      "en": "I sincerely apologize for...",
+      "vi": "Tôi chân thành xin lỗi vì..."
+    },
+    "back": {
+      "en": "Formal apology phrase for missing an event or causing a delay.",
+      "vi": "Cụm xin lỗi trang trọng khi vắng mặt hoặc gây chậm trễ."
+    },
+    "example_en": "I sincerely apologize for any inconvenience caused by the unexpected delay.",
+    "example_vi": "Tôi chân thành xin lỗi vì bất kỳ sự bất tiện nào do sự chậm trễ ngoài ý muốn.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_079",
+    "level": "B2",
+    "topic": "writing_connectors",
+    "pos": "phrase",
+    "ipa": "/əˈkɔː.dɪŋ.li/",
+    "front": {
+      "en": "Accordingly",
+      "vi": "Theo đó, tương ứng như vậy"
+    },
+    "back": {
+      "en": "In a way that is appropriate to the particular circumstances.",
+      "vi": "Hành động phù hợp với tình huống hoặc thông tin vừa nêu."
+    },
+    "example_en": "The client changed the scope, and we adjusted the delivery schedule accordingly.",
+    "example_vi": "Khách hàng đã thay đổi phạm vi, và chúng tôi đã điều chỉnh lịch bàn giao tương ứng.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_080",
+    "level": "B2",
+    "topic": "writing_connectors",
+    "pos": "phrase",
+    "ipa": "/ˈəʊ.vər.ɔːl/",
+    "front": {
+      "en": "Overall / All things considered",
+      "vi": "Nhìn chung / Xét mọi khía cạnh"
+    },
+    "back": {
+      "en": "Used to give a balanced summary before concluding.",
+      "vi": "Dùng để đưa ra nhận định tổng quát trước khi kết luận."
+    },
+    "example_en": "All things considered, adopting a hybrid work model benefits both staff and employers.",
+    "example_vi": "Xét mọi khía cạnh, áp dụng mô hình làm việc kết hợp có lợi cho cả nhân viên và công ty.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_081",
+    "level": "B2",
+    "topic": "speaking_phrases",
+    "pos": "phrase",
+    "ipa": "/ðæts ən ˈɪn.trəs.tɪŋ/",
+    "front": {
+      "en": "That's an interesting question. Let me think for a second.",
+      "vi": "Câu hỏi hay đấy. Để tôi nghĩ một chút."
+    },
+    "back": {
+      "en": "Natural filler to buy 2–3 seconds without awkward silence in Speaking.",
+      "vi": "Cụm câu giờ tự nhiên giúp có 2–3 giây nghĩ ý mà không bị im lặng."
+    },
+    "example_en": "That's an interesting question. Let me think for a second... I'd say flexibility matters most.",
+    "example_vi": "Câu hỏi hay đấy. Để tôi nghĩ chút... Tôi cho rằng sự linh hoạt là quan trọng nhất.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_082",
+    "level": "B2",
+    "topic": "speaking_phrases",
+    "pos": "phrase",
+    "ipa": "/ɒf ðə tɒp ɒv maɪ hed/",
+    "front": {
+      "en": "Off the top of my head, I'd say...",
+      "vi": "Nghĩ nhanh thì tôi cho rằng..."
+    },
+    "back": {
+      "en": "Natural spoken phrase when giving an immediate answer.",
+      "vi": "Cụm nói tự nhiên khi cần trả lời ngay một câu hỏi bất ngờ."
+    },
+    "example_en": "Off the top of my head, I'd say the best way to learn vocabulary is daily review.",
+    "example_vi": "Nghĩ nhanh thì tôi thấy cách học từ vựng tốt nhất là ôn tập hằng ngày.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_083",
+    "level": "B2",
+    "topic": "speaking_phrases",
+    "pos": "phrase",
+    "ipa": "/tuː biː ˈɒn.ɪst/",
+    "front": {
+      "en": "To be honest / Honestly speaking",
+      "vi": "Thành thật mà nói"
+    },
+    "back": {
+      "en": "Conversational opener to sound natural and fluent in Part 1.",
+      "vi": "Cụm mở câu giao tiếp giúp phần trả lời Part 1 tự nhiên, trôi chảy."
+    },
+    "example_en": "To be honest, I haven't written many English emails over the past few years.",
+    "example_vi": "Thành thật mà nói, vài năm qua tôi không viết nhiều email tiếng Anh.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_084",
+    "level": "B2",
+    "topic": "speaking_phrases",
+    "pos": "phrase",
+    "ipa": "/ˈpɜː.sən.əl.i aɪ prɪˈfɜːr/",
+    "front": {
+      "en": "Personally, I prefer ... because...",
+      "vi": "Cá nhân tôi thích ... hơn vì..."
+    },
+    "back": {
+      "en": "Direct A-R-E opener for preference questions (VSTEP P1 & TOEIC).",
+      "vi": "Câu mở đầu theo công thức A-R-E cho câu hỏi sở thích/lựa chọn."
+    },
+    "example_en": "Personally, I prefer studying early in the morning because my mind is fresh.",
+    "example_vi": "Cá nhân tôi thích học vào sáng sớm hơn vì đầu óc lúc đó tỉnh táo.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_085",
+    "level": "B2",
+    "topic": "speaking_phrases",
+    "pos": "phrase",
+    "ipa": "/ðə meɪn ˈriː.zən ɪz/",
+    "front": {
+      "en": "The main reason is that...",
+      "vi": "Lý do chính là bởi vì..."
+    },
+    "back": {
+      "en": "Clear bridge from Answer to Reason in Speaking responses.",
+      "vi": "Cầu nối rõ ràng từ câu trả lời sang phần giải thích lý do."
+    },
+    "example_en": "The main reason is that working remotely saves me an hour of traffic every day.",
+    "example_vi": "Lý do chính là làm từ xa giúp tôi tiết kiệm một giờ kẹt xe mỗi ngày.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_086",
+    "level": "B2",
+    "topic": "speaking_phrases",
+    "pos": "phrase",
+    "ipa": "/ɪt ˈrɪə.li dɪˈpendz ɒn/",
+    "front": {
+      "en": "It really depends on...",
+      "vi": "Điều đó thực sự tùy thuộc vào..."
+    },
+    "back": {
+      "en": "Useful nuanced opener when there is no simple yes/no answer.",
+      "vi": "Cụm mở đầu linh hoạt khi câu hỏi không có đáp án trắng/đen rõ ràng."
+    },
+    "example_en": "It really depends on my workload, though I try to exercise three times a week.",
+    "example_vi": "Thực ra tùy khối lượng công việc, nhưng tôi cố gắng tập thể dục ba lần mỗi tuần.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_087",
+    "level": "B2",
+    "topic": "speaking_phrases",
+    "pos": "phrase",
+    "ipa": "/əˈmʌŋ ðə θriː ˈɒp.ʃənz/",
+    "front": {
+      "en": "Among the three options, I believe ... is the best choice.",
+      "vi": "Trong ba lựa chọn, tôi tin ... là phương án tốt nhất."
+    },
+    "back": {
+      "en": "Essential opening sentence for VSTEP Speaking Part 2 (Solution Discussion).",
+      "vi": "Câu mở đầu chuẩn bài cho VSTEP Speaking Part 2 (Thảo luận giải pháp)."
+    },
+    "example_en": "Among the three options, I believe joining an online course is the best choice.",
+    "example_vi": "Trong ba lựa chọn, tôi tin tham gia khóa học trực tuyến là phương án tốt nhất.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_088",
+    "level": "B2",
+    "topic": "speaking_phrases",
+    "pos": "phrase",
+    "ipa": "/aɪ ˈwʊd.ənt ɡəʊ fɔːr/",
+    "front": {
+      "en": "I wouldn't go for ... simply because...",
+      "vi": "Tôi sẽ không chọn ... đơn giản vì..."
+    },
+    "back": {
+      "en": "Natural way to reject the other two options in VSTEP Part 2.",
+      "vi": "Cách bác bỏ 2 phương án còn lại tự nhiên và ăn điểm trong Part 2."
+    },
+    "example_en": "I wouldn't go for private tutoring simply because it is too expensive for my budget.",
+    "example_vi": "Tôi sẽ không chọn học gia sư riêng đơn giản vì nó quá đắt so với ngân sách.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_089",
+    "level": "B2",
+    "topic": "speaking_phrases",
+    "pos": "phrase",
+    "ipa": "/æz fɔːr ðə lɑːst ˈɒp.ʃən/",
+    "front": {
+      "en": "As for the other option, although it sounds appealing, ...",
+      "vi": "Còn về lựa chọn kia, dù nghe hấp dẫn nhưng..."
+    },
+    "back": {
+      "en": "Balanced rejection structure showing B2 grammar (although + clause).",
+      "vi": "Cấu trúc bác bỏ khéo léo kết hợp câu nhượng bộ B2."
+    },
+    "example_en": "As for the last option, although it sounds fun, it doesn't provide structured feedback.",
+    "example_vi": "Còn về lựa chọn cuối, dù nghe vui nhưng nó không có phản hồi bài bản.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_090",
+    "level": "B2",
+    "topic": "speaking_phrases",
+    "pos": "phrase",
+    "ipa": "/fɜːst ænd ˈfɔː.məʊst/",
+    "front": {
+      "en": "First and foremost, ...",
+      "vi": "Trước tiên và quan trọng nhất là..."
+    },
+    "back": {
+      "en": "Strong discourse marker to introduce the first main point in Part 2/3.",
+      "vi": "Từ nối mạch lạc để mở đầu luận điểm đầu tiên trong Part 2/3."
+    },
+    "example_en": "First and foremost, regular communication keeps everyone aligned on project goals.",
+    "example_vi": "Trước tiên và quan trọng nhất, giao tiếp đều đặn giúp mọi người thống nhất mục tiêu dự án.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_091",
+    "level": "B2",
+    "topic": "speaking_phrases",
+    "pos": "phrase",
+    "ipa": "/əˈnʌð.ər kiː ˈfæk.tər/",
+    "front": {
+      "en": "Another key point worth mentioning is...",
+      "vi": "Một điểm quan trọng nữa đáng nhắc đến là..."
+    },
+    "back": {
+      "en": "Smooth transition to the second point in Topic Development (Part 3).",
+      "vi": "Cụm chuyển ý mượt mà sang luận điểm thứ hai trong Part 3."
+    },
+    "example_en": "Another key point worth mentioning is that technology makes learning accessible anywhere.",
+    "example_vi": "Một điểm quan trọng nữa đáng nhắc đến là công nghệ giúp việc học tiếp cận ở mọi nơi.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_092",
+    "level": "B2",
+    "topic": "speaking_phrases",
+    "pos": "phrase",
+    "ipa": "/frɒm maɪ əʊn ɪkˈspɪə.ri.əns/",
+    "front": {
+      "en": "From my own experience, ...",
+      "vi": "Từ trải nghiệm của chính tôi..."
+    },
+    "back": {
+      "en": "Easy way to extend your speaking time with a real personal example.",
+      "vi": "Cách dễ nhất để kéo dài thời gian nói tự nhiên bằng ví dụ cá nhân."
+    },
+    "example_en": "From my own experience, practicing for 20 minutes daily works better than weekend cramming.",
+    "example_vi": "Từ trải nghiệm của bản thân, luyện 20 phút mỗi ngày hiệu quả hơn học dồn cuối tuần.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_093",
+    "level": "B2",
+    "topic": "speaking_phrases",
+    "pos": "phrase",
+    "ipa": "/tuː ræp ʌp/",
+    "front": {
+      "en": "To wrap up / To sum up, ...",
+      "vi": "Tóm lại là..."
+    },
+    "back": {
+      "en": "Clear closing signal for VSTEP Part 2/3 and TOEIC Q11.",
+      "vi": "Tín hiệu kết bài rõ ràng cho phần nói dài (VSTEP Part 2/3 & TOEIC Q11)."
+    },
+    "example_en": "To sum up, building a consistent habit is the key to reaching B2.",
+    "example_vi": "Tóm lại, xây dựng thói quen đều đặn là chìa khóa để đạt trình độ B2.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_094",
+    "level": "B2",
+    "topic": "speaking_phrases",
+    "pos": "phrase",
+    "ipa": "/wɒt aɪ miːn ɪz/",
+    "front": {
+      "en": "What I mean is... / In other words...",
+      "vi": "Ý tôi là... / Nói cách khác..."
+    },
+    "back": {
+      "en": "Repair strategy when you want to clarify or paraphrase a word you forgot.",
+      "vi": "Chiến thuật diễn đạt lại khi lỡ quên từ vựng hoặc muốn làm rõ ý."
+    },
+    "example_en": "I need to improve my... well, what I mean is my ability to structure ideas quickly.",
+    "example_vi": "Tôi cần cải thiện... à, ý tôi là khả năng sắp xếp ý tưởng nhanh chóng.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_095",
+    "level": "B2",
+    "topic": "speaking_phrases",
+    "pos": "phrase",
+    "ipa": "/ðɪs ˈfəʊ.təʊ ʃəʊz/",
+    "front": {
+      "en": "This photo shows / was taken in...",
+      "vi": "Bức ảnh này cho thấy / được chụp tại..."
+    },
+    "back": {
+      "en": "Opening line for TOEIC Speaking Picture Description (Q3–4).",
+      "vi": "Câu mở đầu chuẩn cho phần mô tả tranh TOEIC Speaking."
+    },
+    "example_en": "This photo shows a busy coffee shop where several people are working on laptops.",
+    "example_vi": "Bức ảnh này cho thấy một quán cà phê đông đúc nơi nhiều người đang làm việc trên laptop.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_096",
+    "level": "B2",
+    "topic": "speaking_phrases",
+    "pos": "phrase",
+    "ipa": "/ɪn ðə ˈfɔː.ɡraʊnd/",
+    "front": {
+      "en": "In the foreground / In the background",
+      "vi": "Ở tiền cảnh (phía trước) / Ở hậu cảnh (phía sau)"
+    },
+    "back": {
+      "en": "Spatial phrases to organize a picture description logically.",
+      "vi": "Cụm chỉ vị trí giúp mô tả tranh TOEIC có trình tự rõ ràng."
+    },
+    "example_en": "In the foreground, a technician is inspecting a server rack; in the background, monitors are visible.",
+    "example_vi": "Ở phía trước, một kỹ thuật viên đang kiểm tra tủ máy chủ; ở phía sau có thể thấy các màn hình.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_097",
+    "level": "B2",
+    "topic": "speaking_phrases",
+    "pos": "phrase",
+    "ipa": "/ðeɪ əˈpɪər tuː biː/",
+    "front": {
+      "en": "They appear to be / seem to be + V-ing",
+      "vi": "Họ trông có vẻ đang..."
+    },
+    "back": {
+      "en": "Safe speculation phrase to finish a TOEIC picture description.",
+      "vi": "Cụm suy đoán nhẹ nhàng để kết thúc phần mô tả tranh rất tự nhiên."
+    },
+    "example_en": "They appear to be discussing a new project timeline together.",
+    "example_vi": "Họ trông có vẻ đang cùng nhau thảo luận về tiến độ dự án mới.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_098",
+    "level": "B2",
+    "topic": "speaking_phrases",
+    "pos": "phrase",
+    "ipa": "/əˈkɔː.dɪŋ tuː ðə ˈʃed.juːl/",
+    "front": {
+      "en": "According to the schedule, ...",
+      "vi": "Theo lịch trình thì..."
+    },
+    "back": {
+      "en": "Direct opener for TOEIC Speaking Q8–10 (Information Provided).",
+      "vi": "Câu mở đầu chuẩn cho phần trả lời câu hỏi dựa trên bảng lịch trình TOEIC."
+    },
+    "example_en": "According to the schedule, the keynote speech starts at 9:30 AM in Hall B.",
+    "example_vi": "Theo lịch trình, bài phát biểu chính bắt đầu lúc 9:30 sáng tại Hội trường B.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_099",
+    "level": "B2",
+    "topic": "speaking_phrases",
+    "pos": "phrase",
+    "ipa": "/aɪm əˈfreɪd ðæt/",
+    "front": {
+      "en": "I'm afraid that... / Actually, ...",
+      "vi": "Tôi e rằng... / Thực ra thì..."
+    },
+    "back": {
+      "en": "Polite correction phrase for TOEIC Q9 when the caller has wrong info.",
+      "vi": "Cụm đính chính lịch sự khi người hỏi trong TOEIC Q9 nêu thông tin sai."
+    },
+    "example_en": "Actually, the workshop has been moved to Room 302 rather than Room 105.",
+    "example_vi": "Thực ra thì buổi hội thảo đã được chuyển sang Phòng 302 chứ không phải Phòng 105.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_100",
+    "level": "B2",
+    "topic": "speaking_phrases",
+    "pos": "phrase",
+    "ipa": "/ɪn maɪ vjuː/",
+    "front": {
+      "en": "In my view / From my perspective",
+      "vi": "Theo quan điểm của tôi"
+    },
+    "back": {
+      "en": "Upgraded B2 alternative to overusing 'I think' in Speaking.",
+      "vi": "Cụm B2 thay thế cho việc lặp đi lặp lại 'I think' khi nói."
+    },
+    "example_en": "From my perspective, learning both Japanese and English makes engineers more versatile.",
+    "example_vi": "Theo góc nhìn của tôi, biết cả tiếng Nhật và tiếng Anh giúp kỹ sư linh hoạt hơn.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_101",
+    "level": "B2",
+    "topic": "speaking_phrases",
+    "pos": "phrase",
+    "ipa": "/aɪ ˈtəʊ.təl.i əˈɡriː wɪð/",
+    "front": {
+      "en": "I totally agree / I partly agree with...",
+      "vi": "Tôi hoàn toàn đồng ý / đồng ý một phần với..."
+    },
+    "back": {
+      "en": "Clear stance marker for Opinion questions (TOEIC Q11 & VSTEP P3 follow-up).",
+      "vi": "Cụm chốt lập trường rõ ràng cho câu hỏi quan điểm."
+    },
+    "example_en": "I partly agree with that statement, because self-study needs clear milestones to succeed.",
+    "example_vi": "Tôi đồng ý một phần với nhận định đó, vì tự học cần có các cột mốc rõ ràng để thành công.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_102",
+    "level": "B2",
+    "topic": "speaking_phrases",
+    "pos": "phrase",
+    "ipa": "/ðə bɪɡ.ɪst ˈben.ɪ.fɪt ɪz/",
+    "front": {
+      "en": "The biggest benefit is that...",
+      "vi": "Lợi ích lớn nhất là..."
+    },
+    "back": {
+      "en": "Easy frame to highlight a positive aspect clearly.",
+      "vi": "Khung câu dễ nhớ để nhấn mạnh mặt tích cực."
+    },
+    "example_en": "The biggest benefit is that I can practice speaking anytime without commuting to a center.",
+    "example_vi": "Lợi ích lớn nhất là tôi có thể luyện nói bất cứ lúc nào mà không cần đi đến trung tâm.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_103",
+    "level": "B2",
+    "topic": "speaking_phrases",
+    "pos": "phrase",
+    "ipa": "/ɒn ðə flɪp saɪd/",
+    "front": {
+      "en": "On the flip side / Having said that",
+      "vi": "Mặt trái là / Nói vậy nhưng..."
+    },
+    "back": {
+      "en": "Natural spoken transition to introduce a contrast or limitation.",
+      "vi": "Cụm chuyển ý rất tự nhiên trong văn nói để nêu mặt hạn chế."
+    },
+    "example_en": "Having said that, studying alone requires strong self-discipline.",
+    "example_vi": "Nói vậy nhưng tự học một mình đòi hỏi tính kỷ luật cao.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_104",
+    "level": "B2",
+    "topic": "speaking_phrases",
+    "pos": "phrase",
+    "ipa": "/aɪm ˈkɪn ɒn/",
+    "front": {
+      "en": "I'm really into / I'm keen on + V-ing",
+      "vi": "Tôi rất thích / đam mê..."
+    },
+    "back": {
+      "en": "Natural B2 idiom replacing 'I like' in Speaking Part 1.",
+      "vi": "Cách diễn đạt tự nhiên mức B2 thay cho 'I like' quá cơ bản."
+    },
+    "example_en": "I'm really into listening to tech podcasts while walking in the evening.",
+    "example_vi": "Tôi rất thích nghe podcast công nghệ khi đi bộ vào buổi tối.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_105",
+    "level": "B2",
+    "topic": "speaking_phrases",
+    "pos": "phrase",
+    "ipa": "/wʌn θɪŋ aɪ lʌv əˈbaʊt/",
+    "front": {
+      "en": "One thing I really appreciate about ... is...",
+      "vi": "Một điều tôi rất trân trọng ở ... là..."
+    },
+    "back": {
+      "en": "Expressive phrase for describing people, places, or jobs.",
+      "vi": "Cụm câu giàu sắc thái khi mô tả công việc, địa điểm hoặc thói quen."
+    },
+    "example_en": "One thing I really appreciate about my team is how supportive everyone is.",
+    "example_vi": "Một điều tôi rất trân trọng ở nhóm mình là mọi người hỗ trợ nhau rất tốt.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_106",
+    "level": "B2",
+    "topic": "speaking_phrases",
+    "pos": "phrase",
+    "ipa": "/ɪt helps miː tuː/",
+    "front": {
+      "en": "It allows me to / It enables me to...",
+      "vi": "Nó cho phép tôi / giúp tôi có thể..."
+    },
+    "back": {
+      "en": "Upgraded verb structure replacing repetitive 'It helps me'.",
+      "vi": "Cấu trúc nâng cấp thay cho việc lặp mãi 'It helps me'."
+    },
+    "example_en": "Reading English documentation daily enables me to stay updated with new frameworks.",
+    "example_vi": "Đọc tài liệu tiếng Anh mỗi ngày giúp tôi luôn cập nhật các công nghệ mới.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_107",
+    "level": "B2",
+    "topic": "speaking_phrases",
+    "pos": "phrase",
+    "ipa": "/aɪ tend tuː/",
+    "front": {
+      "en": "I tend to + V",
+      "vi": "Tôi có xu hướng / thường hay..."
+    },
+    "back": {
+      "en": "Natural way to describe habits in Speaking Part 1.",
+      "vi": "Cách mô tả thói quen tự nhiên hơn 'I usually'."
+    },
+    "example_en": "On weekends, I tend to review my error log and do one timed mock test.",
+    "example_vi": "Vào cuối tuần, tôi thường xem lại sổ lỗi và làm một đề thi thử bấm giờ.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_108",
+    "level": "B2",
+    "topic": "speaking_phrases",
+    "pos": "phrase",
+    "ipa": "/ɪf aɪ hæd tuː tʃuːz/",
+    "front": {
+      "en": "If I had to choose, I would go with...",
+      "vi": "Nếu phải chọn, tôi sẽ chọn..."
+    },
+    "back": {
+      "en": "Second conditional frame that boosts Grammar score in Speaking.",
+      "vi": "Khung điều kiện loại 2 giúp ăn điểm ngữ pháp ngay khi nói."
+    },
+    "example_en": "If I had to choose, I would go with a structured self-study hub over crowded classes.",
+    "example_vi": "Nếu phải chọn, tôi sẽ chọn hệ thống tự học bài bản hơn là lớp học đông đúc.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_109",
+    "level": "B2",
+    "topic": "speaking_phrases",
+    "pos": "phrase",
+    "ipa": "/ðə ˈprɒb.ləm wɪð ... ɪz/",
+    "front": {
+      "en": "The problem with ... is that...",
+      "vi": "Vấn đề với ... là ở chỗ..."
+    },
+    "back": {
+      "en": "Direct phrase for explaining drawbacks or rejecting options.",
+      "vi": "Cụm trực tiếp để chỉ ra nhược điểm hoặc lý do không chọn."
+    },
+    "example_en": "The problem with cramming is that you forget most words right after the exam.",
+    "example_vi": "Vấn đề của việc học nhồi nhét là bạn sẽ quên hầu hết từ vựng ngay sau kỳ thi.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_110",
+    "level": "B2",
+    "topic": "speaking_phrases",
+    "pos": "phrase",
+    "ipa": "/nɒt tuː ˈmen.ʃən/",
+    "front": {
+      "en": "Not to mention + N/V-ing",
+      "vi": "Chưa kể đến..."
+    },
+    "back": {
+      "en": "Natural way to tack on a bonus reason at the end of a sentence.",
+      "vi": "Cách thêm một lý do phụ cực tự nhiên vào cuối câu nói."
+    },
+    "example_en": "Cycling to work keeps me fit, not to mention saving money on fuel.",
+    "example_vi": "Đạp xe đi làm giúp tôi khỏe mạnh, chưa kể còn tiết kiệm tiền xăng.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_111",
+    "level": "B2",
+    "topic": "speaking_phrases",
+    "pos": "phrase",
+    "ipa": "/ɪn ðə lɒŋ rʌn/",
+    "front": {
+      "en": "In the long run",
+      "vi": "Về lâu dài"
+    },
+    "back": {
+      "en": "Great concluding phrase for career, health, or education topics.",
+      "vi": "Cụm kết ý rất đắt cho các chủ đề sự nghiệp, sức khỏe, giáo dục."
+    },
+    "example_en": "Investing in B2 English will pay off enormously in the long run.",
+    "example_vi": "Đầu tư đạt tiếng Anh B2 sẽ mang lại lợi ích cực lớn về lâu dài.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_112",
+    "level": "B2",
+    "topic": "speaking_phrases",
+    "pos": "phrase",
+    "ipa": "/weɪ ʌp ðə prəʊz ænd kɒnz/",
+    "front": {
+      "en": "weigh up the pros and cons",
+      "vi": "cân nhắc ưu và nhược điểm"
+    },
+    "back": {
+      "en": "To carefully consider the advantages and disadvantages before deciding.",
+      "vi": "Xem xét kỹ mặt lợi và hại trước khi đưa ra quyết định."
+    },
+    "example_en": "Before switching jobs, it is important to weigh up the pros and cons carefully.",
+    "example_vi": "Trước khi chuyển việc, việc cân nhắc kỹ ưu nhược điểm là rất quan trọng.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_113",
+    "level": "B2",
+    "topic": "speaking_phrases",
+    "pos": "phrase",
+    "ipa": "/pleɪ ə ˈvaɪ.təl rəʊl/",
+    "front": {
+      "en": "play a vital role in + N/V-ing",
+      "vi": "đóng vai trò thiết yếu trong..."
+    },
+    "back": {
+      "en": "High-scoring collocation for VSTEP Part 3 openings.",
+      "vi": "Cụm từ ăn điểm cho câu mở đầu VSTEP Part 3."
+    },
+    "example_en": "Clear communication plays a vital role in keeping international projects on track.",
+    "example_vi": "Giao tiếp rõ ràng đóng vai trò thiết yếu giúp các dự án quốc tế đúng tiến độ.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_114",
+    "level": "B2",
+    "topic": "speaking_phrases",
+    "pos": "phrase",
+    "ipa": "/ðeər ɑː ˈsev.ər.əl ˈriː.zənz/",
+    "front": {
+      "en": "There are two main reasons why I feel this way.",
+      "vi": "Có hai lý do chính khiến tôi nghĩ vậy."
+    },
+    "back": {
+      "en": "Signposting sentence that tells the examiner your talk is well-structured.",
+      "vi": "Câu dẫn báo hiệu cấu trúc rõ ràng cho giám khảo ngay từ đầu."
+    },
+    "example_en": "There are two main reasons why I feel this way. First, ... Second, ...",
+    "example_vi": "Có hai lý do chính khiến tôi nghĩ vậy. Thứ nhất là... Thứ hai là...",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_115",
+    "level": "B2",
+    "topic": "speaking_phrases",
+    "pos": "phrase",
+    "ipa": "/let miː ɡɪv juː ən ɪɡˈzɑːm.pəl/",
+    "front": {
+      "en": "Let me give you a quick example.",
+      "vi": "Để tôi lấy một ví dụ nhanh nhé."
+    },
+    "back": {
+      "en": "Spoken transition to introduce an example smoothly.",
+      "vi": "Câu nối văn nói để dẫn ví dụ một cách tự nhiên."
+    },
+    "example_en": "Let me give you a quick example from my own workplace.",
+    "example_vi": "Để tôi lấy một ví dụ nhanh từ chính nơi làm việc của tôi.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_116",
+    "level": "B2",
+    "topic": "speaking_phrases",
+    "pos": "phrase",
+    "ipa": "/aɪ ˈkʊd.ənt əˈɡriː mɔːr/",
+    "front": {
+      "en": "I couldn't agree more.",
+      "vi": "Tôi hoàn toàn nhất trí."
+    },
+    "back": {
+      "en": "Strong, idiomatic way to agree in follow-up discussions.",
+      "vi": "Cách đồng tình tự nhiên, giàu ngữ điệu trong phần hỏi thêm."
+    },
+    "example_en": "I couldn't agree more—speaking clearly is far more important than speaking fast.",
+    "example_vi": "Tôi hoàn toàn nhất trí—nói rõ ràng quan trọng hơn nhiều so với nói nhanh.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_117",
+    "level": "B2",
+    "topic": "speaking_phrases",
+    "pos": "phrase",
+    "ipa": "/ɪt ˈkʌmz daʊn tuː/",
+    "front": {
+      "en": "It all comes down to...",
+      "vi": "Tất cả quy về / phụ thuộc vào..."
+    },
+    "back": {
+      "en": "Punchy closing phrase to summarize the core point.",
+      "vi": "Cụm chốt ý gọn gàng, ấn tượng ở cuối bài nói."
+    },
+    "example_en": "Ultimately, it all comes down to practicing a little bit every single day.",
+    "example_vi": "Cuối cùng thì tất cả đều quy về việc luyện tập một chút mỗi ngày.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_118",
+    "level": "B2",
+    "topic": "speaking_phrases",
+    "pos": "phrase",
+    "ipa": "/səʊ tuː spiːk/",
+    "front": {
+      "en": "More or less / To some extent",
+      "vi": "Ít nhiều / Ở một mức độ nào đó"
+    },
+    "back": {
+      "en": "Softening phrase that makes spoken answers sound balanced.",
+      "vi": "Cụm làm mềm ý giúp câu trả lời nghe khách quan, tự nhiên."
+    },
+    "example_en": "To some extent, working in a Japanese company made me forget some English words.",
+    "example_vi": "Ở một mức độ nào đó, làm ở công ty Nhật khiến tôi quên bớt một số từ tiếng Anh.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_119",
+    "level": "B2",
+    "topic": "speaking_phrases",
+    "pos": "phrase",
+    "ipa": "/aɪm nɒt ə ˈhʌn.drəd pəˈsent ʃʊər/",
+    "front": {
+      "en": "I'm not 100% sure, but I guess...",
+      "vi": "Tôi không chắc 100%, nhưng tôi đoán là..."
+    },
+    "back": {
+      "en": "Safe way to answer a tricky follow-up question without freezing.",
+      "vi": "Cách xử lý khéo câu hỏi khó trong phần follow-up mà không bị khựng."
+    },
+    "example_en": "I'm not 100% sure, but I guess most companies will adopt hybrid work within five years.",
+    "example_vi": "Tôi không chắc 100%, nhưng tôi đoán hầu hết công ty sẽ áp dụng làm việc kết hợp trong 5 năm tới.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_120",
+    "level": "B2",
+    "topic": "speaking_phrases",
+    "pos": "phrase",
+    "ipa": "/ðæt brɪŋz miː tuː/",
+    "front": {
+      "en": "That brings me to my final point.",
+      "vi": "Điều đó dẫn tôi đến luận điểm cuối cùng."
+    },
+    "back": {
+      "en": "Clean spoken signpost for the final idea in Part 3.",
+      "vi": "Câu chuyển ý cực kỳ chuyên nghiệp cho ý cuối trong VSTEP Part 3."
+    },
+    "example_en": "That brings me to my final point: regular feedback accelerates improvement.",
+    "example_vi": "Điều đó dẫn tôi đến ý cuối cùng: phản hồi thường xuyên giúp tiến bộ nhanh hơn.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_121",
+    "level": "B2",
+    "topic": "academic_b2",
+    "pos": "adj",
+    "ipa": "/səˈsteɪ.nə.bəl/",
+    "front": {
+      "en": "sustainable",
+      "vi": "bền vững, duy trì lâu dài"
+    },
+    "back": {
+      "en": "Able to be maintained at a certain rate or level without harm.",
+      "vi": "Có thể duy trì ổn định trong thời gian dài mà không gây hại."
+    },
+    "example_en": "A 60-minute daily study routine is far more sustainable than studying all night.",
+    "example_vi": "Lịch học 60 phút mỗi ngày bền vững hơn nhiều so với thức trắng đêm học.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_122",
+    "level": "B2",
+    "topic": "academic_b2",
+    "pos": "verb",
+    "ipa": "/ɪnˈhɑːns/",
+    "front": {
+      "en": "enhance",
+      "vi": "nâng cao, tăng cường chất lượng"
+    },
+    "back": {
+      "en": "To intensify, increase, or further improve the quality or value of something.",
+      "vi": "Cải thiện hoặc làm tăng giá trị, hiệu quả của điều gì đó."
+    },
+    "example_en": "Interactive flashcards enhance long-term vocabulary retention.",
+    "example_vi": "Thẻ ghi nhớ tương tác giúp nâng cao khả năng nhớ từ vựng lâu dài.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_123",
+    "level": "B2",
+    "topic": "academic_b2",
+    "pos": "adj",
+    "ipa": "/ˈkruː.ʃəl/",
+    "front": {
+      "en": "crucial",
+      "vi": "cốt yếu, cực kỳ quan trọng"
+    },
+    "back": {
+      "en": "Of great importance; decisive or critical.",
+      "vi": "Đóng vai trò quyết định, tối quan trọng."
+    },
+    "example_en": "Time management is crucial when writing two essays in sixty minutes.",
+    "example_vi": "Quản lý thời gian là yếu tố cốt yếu khi viết hai bài trong 60 phút.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_124",
+    "level": "B2",
+    "topic": "academic_b2",
+    "pos": "verb",
+    "ipa": "/dɪˈmɪn.ɪʃ/",
+    "front": {
+      "en": "diminish",
+      "vi": "làm giảm bớt, suy giảm"
+    },
+    "back": {
+      "en": "To make or become less in size, importance, or strength.",
+      "vi": "Giảm xuống về quy mô, mức độ hoặc tầm quan trọng."
+    },
+    "example_en": "Lack of regular practice can gradually diminish your speaking confidence.",
+    "example_vi": "Thiếu luyện tập đều đặn có thể làm giảm dần sự tự tin khi nói.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_125",
+    "level": "B2",
+    "topic": "academic_b2",
+    "pos": "noun",
+    "ipa": "/pəˈspek.tɪv/",
+    "front": {
+      "en": "perspective",
+      "vi": "góc nhìn, quan điểm"
+    },
+    "back": {
+      "en": "A particular attitude toward or way of regarding something.",
+      "vi": "Cách nhìn nhận hoặc đánh giá một vấn đề."
+    },
+    "example_en": "Working with international clients broadens your professional perspective.",
+    "example_vi": "Làm việc với khách hàng quốc tế giúp mở rộng góc nhìn nghề nghiệp.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_126",
+    "level": "B2",
+    "topic": "academic_b2",
+    "pos": "adj",
+    "ipa": "/ˈprev.ə.lənt/",
+    "front": {
+      "en": "prevalent",
+      "vi": "phổ biến, thịnh hành"
+    },
+    "back": {
+      "en": "Widespread in a particular area or at a particular time.",
+      "vi": "Xuất hiện rộng rãi trong một khu vực hoặc giai đoạn."
+    },
+    "example_en": "Burnout has become increasingly prevalent among urban office workers.",
+    "example_vi": "Tình trạng kiệt sức ngày càng trở nên phổ biến ở nhân viên văn phòng đô thị.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_127",
+    "level": "B2",
+    "topic": "academic_b2",
+    "pos": "verb",
+    "ipa": "/ˈfɒs.tər/",
+    "front": {
+      "en": "foster",
+      "vi": "thúc đẩy, nuôi dưỡng"
+    },
+    "back": {
+      "en": "To encourage the development or growth of ideas, skills, or relationships.",
+      "vi": "Khuyến khích sự phát triển của kỹ năng, tinh thần hoặc mối quan hệ."
+    },
+    "example_en": "Open feedback sessions foster trust across engineering teams.",
+    "example_vi": "Các buổi góp ý cởi mở thúc đẩy sự tin tưởng giữa các nhóm kỹ sư.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_128",
+    "level": "B2",
+    "topic": "academic_b2",
+    "pos": "noun",
+    "ipa": "/ˈɪm.pækt/",
+    "front": {
+      "en": "implication",
+      "vi": "hàm ý, tác động sâu xa"
+    },
+    "back": {
+      "en": "A likely consequence or conclusion that can be drawn from something.",
+      "vi": "Hệ quả hoặc ý nghĩa sâu xa rút ra từ một sự việc."
+    },
+    "example_en": "AI automation has major implications for entry-level software roles.",
+    "example_vi": "Tự động hóa AI có những tác động sâu xa đến các vị trí phần mềm mới vào nghề.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_129",
+    "level": "B2",
+    "topic": "academic_b2",
+    "pos": "adj",
+    "ipa": "/ˌkɒm.prɪˈhen.sɪv/",
+    "front": {
+      "en": "comprehensive",
+      "vi": "toàn diện, bao quát"
+    },
+    "back": {
+      "en": "Complete and including everything that is necessary.",
+      "vi": "Đầy đủ, bao quát mọi khía cạnh cần thiết."
+    },
+    "example_en": "The hub provides a comprehensive guide to both VSTEP and TOEIC formats.",
+    "example_vi": "Hệ thống cung cấp hướng dẫn toàn diện cho cả định dạng VSTEP và TOEIC.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_130",
+    "level": "B2",
+    "topic": "academic_b2",
+    "pos": "verb",
+    "ipa": "/əˈdɒpt/",
+    "front": {
+      "en": "adopt",
+      "vi": "áp dụng, tiếp nhận"
+    },
+    "back": {
+      "en": "To choose to take up, follow, or use a new method or policy.",
+      "vi": "Lựa chọn và đưa một phương pháp hoặc chính sách mới vào sử dụng."
+    },
+    "example_en": "Many organizations have adopted cloud-native architectures to scale faster.",
+    "example_vi": "Nhiều tổ chức đã áp dụng kiến trúc cloud-native để mở rộng nhanh hơn.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_131",
+    "level": "B2",
+    "topic": "academic_b2",
+    "pos": "noun",
+    "ipa": "/kənˈstreɪnt/",
+    "front": {
+      "en": "constraint",
+      "vi": "sự hạn chế, ràng buộc"
+    },
+    "back": {
+      "en": "A limitation or restriction (e.g., time, budget, resources).",
+      "vi": "Giới hạn về thời gian, ngân sách hoặc nguồn lực."
+    },
+    "example_en": "Due to time constraints, we focused on the highest-scoring writing patterns first.",
+    "example_vi": "Do hạn chế thời gian, chúng tôi tập trung vào các mẫu viết dễ kiếm điểm trước.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_132",
+    "level": "B2",
+    "topic": "academic_b2",
+    "pos": "adj",
+    "ipa": "/ˈvɜː.sə.taɪl/",
+    "front": {
+      "en": "versatile",
+      "vi": "đa năng, linh hoạt"
+    },
+    "back": {
+      "en": "Able to adapt or be adapted to many different functions or activities.",
+      "vi": "Có khả năng thích nghi và ứng dụng trong nhiều tình huống khác nhau."
+    },
+    "example_en": "Knowing how to paraphrase is a versatile skill across all four exam sections.",
+    "example_vi": "Biết cách diễn đạt lại là kỹ năng đa năng dùng cho cả 4 phần thi.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_133",
+    "level": "B2",
+    "topic": "academic_b2",
+    "pos": "verb",
+    "ipa": "/ɪˈvæl.ju.eɪt/",
+    "front": {
+      "en": "evaluate",
+      "vi": "đánh giá, thẩm định"
+    },
+    "back": {
+      "en": "To form an idea of the amount, number, or value of something.",
+      "vi": "Xem xét và đánh giá giá trị, chất lượng hoặc hiệu quả."
+    },
+    "example_en": "Examiners evaluate writing based on task fulfillment, organization, vocabulary, and grammar.",
+    "example_vi": "Giám khảo đánh giá bài viết dựa trên độ hoàn thành, bố cục, từ vựng và ngữ pháp.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_134",
+    "level": "B2",
+    "topic": "academic_b2",
+    "pos": "noun",
+    "ipa": "/ˌɪn.əˈveɪ.ʃən/",
+    "front": {
+      "en": "innovation",
+      "vi": "sự đổi mới, sáng tạo"
+    },
+    "back": {
+      "en": "A new method, idea, or product that creates value.",
+      "vi": "Phương pháp, ý tưởng hoặc sản phẩm mới tạo ra giá trị."
+    },
+    "example_en": "Continuous innovation helps technology companies stay competitive.",
+    "example_vi": "Đổi mới liên tục giúp các công ty công nghệ duy trì sức cạnh tranh.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_135",
+    "level": "B2",
+    "topic": "academic_b2",
+    "pos": "adj",
+    "ipa": "/ɪnˈev.ɪ.tə.bəl/",
+    "front": {
+      "en": "inevitable",
+      "vi": "không thể tránh khỏi"
+    },
+    "back": {
+      "en": "Certain to happen; unavoidable.",
+      "vi": "Chắc chắn sẽ xảy ra, không thể né tránh."
+    },
+    "example_en": "Making grammar mistakes at first is inevitable when restarting writing practice.",
+    "example_vi": "Mắc lỗi ngữ pháp lúc mới bắt đầu là điều khó tránh khỏi khi tập viết lại.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_136",
+    "level": "B2",
+    "topic": "academic_b2",
+    "pos": "verb",
+    "ipa": "/ˈkɒn.trɪ.bjuːt/",
+    "front": {
+      "en": "contribute",
+      "vi": "đóng góp, góp phần gây ra"
+    },
+    "back": {
+      "en": "To help to cause or bring about a result.",
+      "vi": "Góp phần tạo nên một kết quả tích cực hoặc tiêu cực."
+    },
+    "example_en": "Poor sleep and excessive screen time contribute to daytime fatigue.",
+    "example_vi": "Ngủ kém và nhìn màn hình quá lâu góp phần gây mệt mỏi ban ngày.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_137",
+    "level": "B2",
+    "topic": "academic_b2",
+    "pos": "noun",
+    "ipa": "/ˈfɪn.ɒm.ɪ.nən/",
+    "front": {
+      "en": "phenomenon",
+      "vi": "hiện tượng"
+    },
+    "back": {
+      "en": "A fact or situation that is observed to exist or happen.",
+      "vi": "Một sự việc hoặc xu hướng được quan sát thấy trong xã hội."
+    },
+    "example_en": "Job hopping among young graduates has become a global phenomenon.",
+    "example_vi": "Nhảy việc ở sinh viên mới ra trường đã trở thành một hiện tượng toàn cầu.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_138",
+    "level": "B2",
+    "topic": "academic_b2",
+    "pos": "adj",
+    "ipa": "/ˈvaɪ.ə.bəl/",
+    "front": {
+      "en": "viable",
+      "vi": "khả dĩ, có thể tồn tại/thành công"
+    },
+    "back": {
+      "en": "Capable of working successfully; feasible.",
+      "vi": "Có khả năng hoạt động hiệu quả và thành công."
+    },
+    "example_en": "Hybrid scheduling is a viable compromise between remote and office work.",
+    "example_vi": "Lịch làm việc kết hợp là giải pháp dung hòa khả dĩ giữa làm từ xa và tại văn phòng.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_139",
+    "level": "B2",
+    "topic": "academic_b2",
+    "pos": "verb",
+    "ipa": "/ˈpɜː.sɪ.vɪər/",
+    "front": {
+      "en": "retain",
+      "vi": "giữ lại, duy trì (kiến thức, nhân sự)"
+    },
+    "back": {
+      "en": "To continue to have or keep possession of something.",
+      "vi": "Duy trì và không để mất kiến thức, khách hàng hoặc nhân tài."
+    },
+    "example_en": "Spaced repetition helps learners retain new words far longer.",
+    "example_vi": "Lặp lại ngắt quãng giúp người học giữ từ mới lâu hơn nhiều.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_140",
+    "level": "B2",
+    "topic": "academic_b2",
+    "pos": "noun",
+    "ipa": "/ˈem.fə.sɪs/",
+    "front": {
+      "en": "emphasis",
+      "vi": "sự nhấn mạnh, chú trọng"
+    },
+    "back": {
+      "en": "Special importance, value, or prominence given to something.",
+      "vi": "Mức độ ưu tiên hoặc sự chú trọng đặc biệt vào một yếu tố."
+    },
+    "example_en": "Modern language exams place strong emphasis on practical communication.",
+    "example_vi": "Các kỳ thi ngoại ngữ hiện đại đặt trọng tâm lớn vào giao tiếp thực tế.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_141",
+    "level": "B2",
+    "topic": "academic_b2",
+    "pos": "adj",
+    "ipa": "/dɪˈstɪŋkt/",
+    "front": {
+      "en": "distinct",
+      "vi": "rõ rệt, khác biệt"
+    },
+    "back": {
+      "en": "Recognizably different in nature from something else.",
+      "vi": "Khác biệt rõ ràng, dễ phân biệt."
+    },
+    "example_en": "Formal and informal emails follow distinct rules regarding tone and contractions.",
+    "example_vi": "Email trang trọng và thân mật tuân theo các quy tắc khác biệt rõ rệt về văn phong và viết tắt.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_142",
+    "level": "B2",
+    "topic": "academic_b2",
+    "pos": "verb",
+    "ipa": "/ˈstɪm.jʊ.leɪt/",
+    "front": {
+      "en": "stimulate",
+      "vi": "kích thích, thúc đẩy"
+    },
+    "back": {
+      "en": "To encourage interest, activity, or growth.",
+      "vi": "Khơi gợi hứng thú hoặc thúc đẩy sự phát triển."
+    },
+    "example_en": "Group discussions stimulate critical thinking and expose learners to new viewpoints.",
+    "example_vi": "Thảo luận nhóm kích thích tư duy phản biện và giúp người học tiếp cận góc nhìn mới.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_143",
+    "level": "B2",
+    "topic": "academic_b2",
+    "pos": "noun",
+    "ipa": "/ˈbær.i.ər/",
+    "front": {
+      "en": "barrier",
+      "vi": "rào cản"
+    },
+    "back": {
+      "en": "A circumstance or obstacle that keeps people or things apart or prevents progress.",
+      "vi": "Trở ngại ngăn cản sự giao tiếp hoặc tiến bộ."
+    },
+    "example_en": "Overcoming the language barrier opens up higher-paying international roles.",
+    "example_vi": "Vượt qua rào cản ngôn ngữ mở ra những vị trí quốc tế thu nhập cao hơn.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_144",
+    "level": "B2",
+    "topic": "academic_b2",
+    "pos": "adj",
+    "ipa": "/ˌɪn.dɪˈspen.sə.bəl/",
+    "front": {
+      "en": "indispensable",
+      "vi": "không thể thiếu"
+    },
+    "back": {
+      "en": "Absolutely necessary; impossible to do without.",
+      "vi": "Cực kỳ cần thiết, không thể thiếu được."
+    },
+    "example_en": "Clear documentation is indispensable for maintaining large software systems.",
+    "example_vi": "Tài liệu rõ ràng là thứ không thể thiếu để bảo trì các hệ thống phần mềm lớn.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_145",
+    "level": "B2",
+    "topic": "academic_b2",
+    "pos": "verb",
+    "ipa": "/ɪɡˈzæs.ə.beɪt/",
+    "front": {
+      "en": "exacerbate",
+      "vi": "làm trầm trọng thêm"
+    },
+    "back": {
+      "en": "To make a problem, bad situation, or negative feeling worse.",
+      "vi": "Khiến một vấn đề hoặc tình huống xấu trở nên tệ hơn."
+    },
+    "example_en": "Constant after-hours notifications exacerbate workplace stress.",
+    "example_vi": "Thông báo liên tục ngoài giờ làm khiến căng thẳng công sở trầm trọng thêm.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_146",
+    "level": "B2",
+    "topic": "academic_b2",
+    "pos": "noun",
+    "ipa": "/ˌɪn.ɪˈʃə.tɪv/",
+    "front": {
+      "en": "initiative",
+      "vi": "sáng kiến, tính chủ động"
+    },
+    "back": {
+      "en": "A new plan or action to solve a problem; the ability to act independently.",
+      "vi": "Kế hoạch mới để giải quyết vấn đề hoặc tinh thần chủ động."
+    },
+    "example_en": "The company launched a green initiative to cut paper usage by half.",
+    "example_vi": "Công ty phát động sáng kiến xanh nhằm giảm một nửa lượng giấy sử dụng.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_147",
+    "level": "B2",
+    "topic": "academic_b2",
+    "pos": "adj",
+    "ipa": "/ˈpræɡ.mæt.ɪk/",
+    "front": {
+      "en": "pragmatic",
+      "vi": "thực tế, thực dụng"
+    },
+    "back": {
+      "en": "Dealing with things sensibly and realistically rather than theoretically.",
+      "vi": "Giải quyết vấn đề dựa trên tính thực tế thay vì lý thuyết suông."
+    },
+    "example_en": "Focusing on high-frequency patterns is a pragmatic way to prepare for B2.",
+    "example_vi": "Tập trung vào các mẫu xuất hiện nhiều là cách ôn thi B2 rất thực tế.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_148",
+    "level": "B2",
+    "topic": "academic_b2",
+    "pos": "verb",
+    "ipa": "/ˌaʊtˈweɪ/",
+    "front": {
+      "en": "outweigh",
+      "vi": "vượt trội hơn, nặng ký hơn"
+    },
+    "back": {
+      "en": "To be heavier, greater, or more significant than something else.",
+      "vi": "Có giá trị hoặc lợi ích lớn hơn so với mặt đối lập."
+    },
+    "example_en": "For most commuters, the benefits of remote work outweigh the drawbacks.",
+    "example_vi": "Với hầu hết người đi làm xa, lợi ích của làm việc tại nhà vượt trội hơn nhược điểm.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_149",
+    "level": "B2",
+    "topic": "academic_b2",
+    "pos": "noun",
+    "ipa": "/kənˈsen.səs/",
+    "front": {
+      "en": "consensus",
+      "vi": "sự đồng thuận chung"
+    },
+    "back": {
+      "en": "A general agreement among a group of people.",
+      "vi": "Sự nhất trí chung của tập thể."
+    },
+    "example_en": "After an hour of debate, the team reached a consensus on the database design.",
+    "example_vi": "Sau một giờ thảo luận, cả nhóm đã đạt được đồng thuận về thiết kế cơ sở dữ liệu.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_150",
+    "level": "B2",
+    "topic": "academic_b2",
+    "pos": "adj",
+    "ipa": "/ˈkɒn.trə.vɜː.ʃəl/",
+    "front": {
+      "en": "controversial",
+      "vi": "gây tranh cãi"
+    },
+    "back": {
+      "en": "Giving rise or likely to give rise to public disagreement.",
+      "vi": "Tạo ra nhiều ý kiến trái chiều trong dư luận."
+    },
+    "example_en": "Replacing human teachers with AI remains a controversial topic.",
+    "example_vi": "Thay thế giáo viên bằng AI vẫn là một chủ đề gây nhiều tranh cãi.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_151",
+    "level": "B2",
+    "topic": "academic_b2",
+    "pos": "verb",
+    "ipa": "/ˈpær.ə.freɪz/",
+    "front": {
+      "en": "paraphrase",
+      "vi": "diễn đạt lại bằng từ khác"
+    },
+    "back": {
+      "en": "To express the meaning of something written or spoken using different words.",
+      "vi": "Viết hoặc nói lại cùng một ý bằng từ vựng/cấu trúc khác."
+    },
+    "example_en": "Always paraphrase the essay prompt in your introduction instead of copying it.",
+    "example_vi": "Luôn diễn đạt lại đề bài ở phần mở bài thay vì chép nguyên văn.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_152",
+    "level": "B2",
+    "topic": "academic_b2",
+    "pos": "noun",
+    "ipa": "/ˌɪn.frəˈstrʌk.tʃər/",
+    "front": {
+      "en": "infrastructure",
+      "vi": "cơ sở hạ tầng"
+    },
+    "back": {
+      "en": "The basic physical and organizational structures needed for operation.",
+      "vi": "Hệ thống hạ tầng vật lý hoặc công nghệ nền tảng."
+    },
+    "example_en": "Reliable internet infrastructure is essential for nationwide online education.",
+    "example_vi": "Hạ tầng internet ổn định là điều thiết yếu cho giáo dục trực tuyến toàn quốc.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_153",
+    "level": "B2",
+    "topic": "academic_b2",
+    "pos": "adj",
+    "ipa": "/ˈkɒɡ.nɪ.tɪv/",
+    "front": {
+      "en": "proactive",
+      "vi": "chủ động đi trước"
+    },
+    "back": {
+      "en": "Creating or controlling a situation rather than just responding to it.",
+      "vi": "Chủ động phòng ngừa và hành động trước khi vấn đề xảy ra."
+    },
+    "example_en": "Proactive engineers monitor logs before users report an outage.",
+    "example_vi": "Kỹ sư chủ động theo dõi log trước khi người dùng báo lỗi.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_154",
+    "level": "B2",
+    "topic": "academic_b2",
+    "pos": "verb",
+    "ipa": "/ˈjuː.tɪ.laɪz/",
+    "front": {
+      "en": "utilize",
+      "vi": "tận dụng, sử dụng hiệu quả"
+    },
+    "back": {
+      "en": "To make practical and effective use of something.",
+      "vi": "Khai thác và sử dụng hiệu quả một nguồn lực hoặc công cụ."
+    },
+    "example_en": "Learners should utilize the 15-second audio pause to preview upcoming questions.",
+    "example_vi": "Người học nên tận dụng 15 giây nghỉ băng để đọc trước các câu hỏi sắp tới.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_155",
+    "level": "B2",
+    "topic": "academic_b2",
+    "pos": "noun",
+    "ipa": "/ˈkrɪt.ɪ.kəl/",
+    "front": {
+      "en": "criterion",
+      "vi": "tiêu chí đánh giá (số nhiều: criteria)"
+    },
+    "back": {
+      "en": "A principle or standard by which something may be judged or decided.",
+      "vi": "Chuẩn mực dùng để chấm điểm hoặc đánh giá."
+    },
+    "example_en": "Coherence is a key criterion in both VSTEP and TOEIC writing rubrics.",
+    "example_vi": "Tính mạch lạc là tiêu chí then chốt trong cả thang chấm VSTEP và TOEIC.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_156",
+    "level": "B2",
+    "topic": "academic_b2",
+    "pos": "adj",
+    "ipa": "/ˈmɑː.dʒɪ.nəl/",
+    "front": {
+      "en": "substantial",
+      "vi": "đáng kể, lớn"
+    },
+    "back": {
+      "en": "Of considerable importance, size, or worth.",
+      "vi": "Có quy mô, mức độ hoặc giá trị lớn."
+    },
+    "example_en": "Regular shadowing produced a substantial improvement in her listening score.",
+    "example_vi": "Luyện nhại giọng đều đặn tạo ra sự cải thiện đáng kể trong điểm Nghe của cô ấy.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_157",
+    "level": "B2",
+    "topic": "academic_b2",
+    "pos": "verb",
+    "ipa": "/ɪnˈkʌr.ɪdʒ/",
+    "front": {
+      "en": "undermine",
+      "vi": "làm suy yếu, hủy hoại dần"
+    },
+    "back": {
+      "en": "To lessen the effectiveness, power, or ability of something gradually.",
+      "vi": "Làm giảm sút dần hiệu quả hoặc độ tin cậy."
+    },
+    "example_en": "Frequent interruptions undermine deep concentration during complex coding tasks.",
+    "example_vi": "Sự gián đoạn thường xuyên làm suy yếu khả năng tập trung sâu khi lập trình phức tạp.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_158",
+    "level": "B2",
+    "topic": "academic_b2",
+    "pos": "noun",
+    "ipa": "/ˌtrænˈzɪʃ.ən/",
+    "front": {
+      "en": "transition",
+      "vi": "sự chuyển đổi, giai đoạn chuyển tiếp"
+    },
+    "back": {
+      "en": "The process or period of changing from one state or condition to another.",
+      "vi": "Quá trình chuyển từ trạng thái hoặc phương pháp này sang cái khác."
+    },
+    "example_en": "The transition from B1 to B2 requires shifting from simple to structured ideas.",
+    "example_vi": "Bước chuyển từ B1 lên B2 đòi hỏi chuyển từ câu đơn lẻ sang lập luận có cấu trúc.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_159",
+    "level": "B2",
+    "topic": "academic_b2",
+    "pos": "adj",
+    "ipa": "/ˈsɪm.jʊ.leɪt/",
+    "front": {
+      "en": "compatible",
+      "vi": "tương thích, phù hợp"
+    },
+    "back": {
+      "en": "Able to exist or occur together without conflict.",
+      "vi": "Có thể hoạt động chung hài hòa, không xung đột."
+    },
+    "example_en": "The new API version remains backward compatible with older mobile apps.",
+    "example_vi": "Phiên bản API mới vẫn tương thích ngược với các ứng dụng di động cũ.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_160",
+    "level": "B2",
+    "topic": "academic_b2",
+    "pos": "verb",
+    "ipa": "/ˈvɒl.ən.tɪər/",
+    "front": {
+      "en": "verify",
+      "vi": "xác minh, kiểm chứng"
+    },
+    "back": {
+      "en": "To make sure or demonstrate that something is true, accurate, or justified.",
+      "vi": "Kiểm tra chắc chắn thông tin hoặc kết quả là chính xác."
+    },
+    "example_en": "Always verify AI-generated facts against official documentation.",
+    "example_vi": "Luôn kiểm chứng thông tin do AI tạo ra với tài liệu chính thức.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_161",
+    "level": "B2",
+    "topic": "phrasal_verbs",
+    "pos": "phrasal verb",
+    "ipa": "/ˈkær.i aʊt/",
+    "front": {
+      "en": "carry out",
+      "vi": "tiến hành, thực hiện (khảo sát, thử nghiệm)"
+    },
+    "back": {
+      "en": "To conduct or perform a task, study, or plan.",
+      "vi": "Thực hiện một nhiệm vụ, nghiên cứu hoặc kế hoạch."
+    },
+    "example_en": "The QA team will carry out load testing before Friday's launch.",
+    "example_vi": "Nhóm QA sẽ tiến hành kiểm thử tải trước buổi ra mắt ngày thứ Sáu.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_162",
+    "level": "B2",
+    "topic": "phrasal_verbs",
+    "pos": "phrasal verb",
+    "ipa": "/kʌm ʌp wɪð/",
+    "front": {
+      "en": "come up with",
+      "vi": "nghĩ ra, đề xuất (ý tưởng, giải pháp)"
+    },
+    "back": {
+      "en": "To think of or produce an idea, plan, or solution.",
+      "vi": "Nảy ra hoặc đề xuất được một ý tưởng/giải pháp."
+    },
+    "example_en": "We need to come up with a practical solution to reduce API latency.",
+    "example_vi": "Chúng ta cần nghĩ ra giải pháp thực tế để giảm độ trễ API.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_163",
+    "level": "B2",
+    "topic": "phrasal_verbs",
+    "pos": "phrasal verb",
+    "ipa": "/pʊt ɒf/",
+    "front": {
+      "en": "put off",
+      "vi": "trì hoãn (= postpone)"
+    },
+    "back": {
+      "en": "To delay or arrange to do something at a later time.",
+      "vi": "Hoãn một công việc hoặc cuộc họp sang thời điểm khác."
+    },
+    "example_en": "Never put off reviewing your mistakes until the week before the exam.",
+    "example_vi": "Đừng bao giờ trì hoãn việc xem lại lỗi sai đến sát tuần thi.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_164",
+    "level": "B2",
+    "topic": "phrasal_verbs",
+    "pos": "phrasal verb",
+    "ipa": "/kɔːl ɒf/",
+    "front": {
+      "en": "call off",
+      "vi": "hủy bỏ (= cancel)"
+    },
+    "back": {
+      "en": "To cancel an event or agreement.",
+      "vi": "Hủy bỏ hoàn toàn một sự kiện hoặc kế hoạch."
+    },
+    "example_en": "The outdoor team-building event was called off due to heavy rain.",
+    "example_vi": "Buổi team-building ngoài trời đã bị hủy do mưa lớn.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_165",
+    "level": "B2",
+    "topic": "phrasal_verbs",
+    "pos": "phrasal verb",
+    "ipa": "/kʌt daʊn ɒn/",
+    "front": {
+      "en": "cut down on",
+      "vi": "cắt giảm (= reduce)"
+    },
+    "back": {
+      "en": "To reduce the amount or number of something.",
+      "vi": "Giảm bớt số lượng hoặc mức độ tiêu thụ."
+    },
+    "example_en": "Remote work allows staff to cut down on daily commuting expenses.",
+    "example_vi": "Làm việc từ xa giúp nhân viên cắt giảm chi phí đi lại hằng ngày.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_166",
+    "level": "B2",
+    "topic": "phrasal_verbs",
+    "pos": "phrasal verb",
+    "ipa": "/kiːp ʌp wɪð/",
+    "front": {
+      "en": "keep up with",
+      "vi": "theo kịp, bắt kịp"
+    },
+    "back": {
+      "en": "To stay informed about or move at the same speed as something.",
+      "vi": "Cập nhật kịp hoặc theo kịp tốc độ phát triển."
+    },
+    "example_en": "Developers must read regularly to keep up with rapid cloud updates.",
+    "example_vi": "Lập trình viên phải đọc thường xuyên để theo kịp các cập nhật đám mây nhanh chóng.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_167",
+    "level": "B2",
+    "topic": "phrasal_verbs",
+    "pos": "phrasal verb",
+    "ipa": "/ˈfɪɡ.ər aʊt/",
+    "front": {
+      "en": "figure out",
+      "vi": "tìm ra cách giải quyết, hiểu ra"
+    },
+    "back": {
+      "en": "To solve a problem or understand something after thinking.",
+      "vi": "Tìm ra nguyên nhân hoặc giải pháp cho một vấn đề."
+    },
+    "example_en": "It took two hours to figure out why the authentication token expired early.",
+    "example_vi": "Mất hai giờ để tìm ra lý do token xác thực hết hạn sớm.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_168",
+    "level": "B2",
+    "topic": "phrasal_verbs",
+    "pos": "phrasal verb",
+    "ipa": "/ˈfɒl.əʊ ʌp/",
+    "front": {
+      "en": "follow up (on)",
+      "vi": "theo sát, nhắc lại / xử lý tiếp"
+    },
+    "back": {
+      "en": "To check on the progress of a previous action or email.",
+      "vi": "Kiểm tra tiến độ hoặc gửi email nhắc lại một việc đã trao đổi."
+    },
+    "example_en": "I am writing to follow up on the quotation I requested last Tuesday.",
+    "example_vi": "Tôi viết thư để hỏi lại về bảng báo giá tôi đã yêu cầu thứ Ba tuần trước.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_169",
+    "level": "B2",
+    "topic": "phrasal_verbs",
+    "pos": "phrasal verb",
+    "ipa": "/lʊk ˈɪn.tuː/",
+    "front": {
+      "en": "look into",
+      "vi": "xem xét, điều tra (= investigate)"
+    },
+    "back": {
+      "en": "To examine the facts about a problem or situation.",
+      "vi": "Kiểm tra và điều tra nguyên nhân một sự cố."
+    },
+    "example_en": "Our support team is looking into the billing discrepancy right now.",
+    "example_vi": "Đội hỗ trợ của chúng tôi đang kiểm tra sự sai lệch hóa đơn ngay lúc này.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_170",
+    "level": "B2",
+    "topic": "phrasal_verbs",
+    "pos": "phrasal verb",
+    "ipa": "/teɪk ˈəʊ.vər/",
+    "front": {
+      "en": "take over",
+      "vi": "tiếp quản, đảm nhận thay"
+    },
+    "back": {
+      "en": "To assume control or responsibility for something.",
+      "vi": "Nhận lại quyền quản lý hoặc công việc từ người khác."
+    },
+    "example_en": "Ms. Sato will take over the project while the manager is on leave.",
+    "example_vi": "Chị Sato sẽ tiếp quản dự án trong lúc quản lý nghỉ phép.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_171",
+    "level": "B2",
+    "topic": "phrasal_verbs",
+    "pos": "phrasal verb",
+    "ipa": "/tɜːn daʊn/",
+    "front": {
+      "en": "turn down",
+      "vi": "từ chối (= reject)"
+    },
+    "back": {
+      "en": "To refuse an offer, invitation, or request.",
+      "vi": "Từ chối một lời mời, đề nghị hoặc yêu cầu."
+    },
+    "example_en": "He turned down the job offer because it required relocating abroad.",
+    "example_vi": "Anh ấy đã từ chối lời mời làm việc vì phải chuyển ra nước ngoài.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_172",
+    "level": "B2",
+    "topic": "phrasal_verbs",
+    "pos": "phrasal verb",
+    "ipa": "/set ʌp/",
+    "front": {
+      "en": "set up",
+      "vi": "thiết lập, sắp xếp (cuộc họp, hệ thống)"
+    },
+    "back": {
+      "en": "To arrange a meeting or establish a system/business.",
+      "vi": "Tổ chức cuộc họp hoặc cài đặt hệ thống/công ty."
+    },
+    "example_en": "Could you set up a brief call with the client tomorrow morning?",
+    "example_vi": "Bạn có thể sắp xếp một cuộc gọi ngắn với khách hàng sáng mai không?",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_173",
+    "level": "B2",
+    "topic": "phrasal_verbs",
+    "pos": "phrasal verb",
+    "ipa": "/rʌn aʊt ɒv/",
+    "front": {
+      "en": "run out of",
+      "vi": "cạn kiệt, hết (thời gian, hàng)"
+    },
+    "back": {
+      "en": "To use up all of a supply so that none is left.",
+      "vi": "Dùng hết sạch thời gian, nguyên liệu hoặc hàng hóa."
+    },
+    "example_en": "Many candidates run out of time on Reading Part 4 because they read too slowly.",
+    "example_vi": "Nhiều thí sinh bị hết giờ ở Reading Part 4 vì đọc quá chậm.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_174",
+    "level": "B2",
+    "topic": "phrasal_verbs",
+    "pos": "phrasal verb",
+    "ipa": "/pɔɪnt aʊt/",
+    "front": {
+      "en": "point out",
+      "vi": "chỉ ra, nêu rõ"
+    },
+    "back": {
+      "en": "To direct attention to a specific fact or error.",
+      "vi": "Nhấn mạnh hoặc chỉ rõ một chi tiết/lỗi sai."
+    },
+    "example_en": "The reviewer pointed out two minor grammar errors in my conclusion.",
+    "example_vi": "Người chấm đã chỉ ra hai lỗi ngữ pháp nhỏ trong phần kết bài của tôi.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_175",
+    "level": "B2",
+    "topic": "phrasal_verbs",
+    "pos": "phrasal verb",
+    "ipa": "/brɪŋ əˈbaʊt/",
+    "front": {
+      "en": "bring about",
+      "vi": "mang lại, gây ra (sự thay đổi)"
+    },
+    "back": {
+      "en": "To cause something to happen.",
+      "vi": "Tạo ra một sự thay đổi hoặc kết quả lớn."
+    },
+    "example_en": "Digital tools have brought about a major shift in how teams collaborate.",
+    "example_vi": "Công cụ số đã mang lại sự thay đổi lớn trong cách các nhóm phối hợp.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_176",
+    "level": "B2",
+    "topic": "phrasal_verbs",
+    "pos": "phrasal verb",
+    "ipa": "/meɪk ʌp fɔːr/",
+    "front": {
+      "en": "make up for",
+      "vi": "bù đắp cho"
+    },
+    "back": {
+      "en": "To compensate for something lost, missed, or deficient.",
+      "vi": "Bù lại cho thời gian đã mất hoặc thiếu sót."
+    },
+    "example_en": "We added extra weekend reviews to make up for the busy OT week.",
+    "example_vi": "Chúng tôi thêm buổi ôn cuối tuần để bù lại tuần tăng ca bận rộn.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_177",
+    "level": "B2",
+    "topic": "phrasal_verbs",
+    "pos": "phrasal verb",
+    "ipa": "/diːl wɪð/",
+    "front": {
+      "en": "deal with",
+      "vi": "xử lý, giải quyết"
+    },
+    "back": {
+      "en": "To take action to handle a problem, task, or customer.",
+      "vi": "Giải quyết một vấn đề, công việc hoặc tình huống."
+    },
+    "example_en": "Customer service representatives must deal with complaints calmly.",
+    "example_vi": "Nhân viên CSKH phải xử lý khiếu nại một cách bình tĩnh.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_178",
+    "level": "B2",
+    "topic": "phrasal_verbs",
+    "pos": "phrasal verb",
+    "ipa": "/ɡəʊ θruː/",
+    "front": {
+      "en": "go through",
+      "vi": "xem xét kỹ / trải qua"
+    },
+    "back": {
+      "en": "To examine carefully or experience a difficult period.",
+      "vi": "Đọc rà soát kỹ tài liệu hoặc trải qua một giai đoạn."
+    },
+    "example_en": "Let's go through the presentation slides one more time before the demo.",
+    "example_vi": "Hãy rà soát lại các slide thuyết trình thêm một lần nữa trước buổi demo.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_179",
+    "level": "B2",
+    "topic": "phrasal_verbs",
+    "pos": "phrasal verb",
+    "ipa": "/kætʃ ʌp ɒn/",
+    "front": {
+      "en": "catch up on",
+      "vi": "làm bù, cập nhật lại việc bị tồn"
+    },
+    "back": {
+      "en": "To do tasks you missed or get up to date with recent news.",
+      "vi": "Giải quyết phần việc bị trễ hoặc cập nhật tin tức mới."
+    },
+    "example_en": "I spent Saturday morning catching up on overdue flashcards.",
+    "example_vi": "Tôi dành sáng thứ Bảy để ôn bù các thẻ flashcard quá hạn.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_180",
+    "level": "B2",
+    "topic": "phrasal_verbs",
+    "pos": "phrasal verb",
+    "ipa": "/fɪl ɪn fɔːr/",
+    "front": {
+      "en": "fill in for",
+      "vi": "làm thay tạm thời cho ai"
+    },
+    "back": {
+      "en": "To temporarily do someone else's job while they are away.",
+      "vi": "Đảm nhận tạm thời công việc của đồng nghiệp đang vắng mặt."
+    },
+    "example_en": "Could you fill in for me at the stand-up meeting tomorrow?",
+    "example_vi": "Bạn có thể họp stand-up thay tôi vào ngày mai được không?",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_181",
+    "level": "B2",
+    "topic": "phrasal_verbs",
+    "pos": "phrasal verb",
+    "ipa": "/hænd ɪn/",
+    "front": {
+      "en": "hand in",
+      "vi": "nộp (bài tập, báo cáo, đơn)"
+    },
+    "back": {
+      "en": "To submit a document, assignment, or resignation.",
+      "vi": "Nộp tài liệu, báo cáo hoặc đơn cho cấp trên/giáo viên."
+    },
+    "example_en": "All applicants must hand in their forms before 5:00 PM.",
+    "example_vi": "Mọi ứng viên phải nộp mẫu đơn trước 5 giờ chiều.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_182",
+    "level": "B2",
+    "topic": "phrasal_verbs",
+    "pos": "phrasal verb",
+    "ipa": "/breɪk daʊn/",
+    "front": {
+      "en": "break down",
+      "vi": "chia nhỏ (vấn đề) / bị hỏng (máy móc)"
+    },
+    "back": {
+      "en": "To divide a complex task into smaller parts, or for a machine to stop working.",
+      "vi": "Tách việc phức tạp thành các bước nhỏ, hoặc máy móc ngừng hoạt động."
+    },
+    "example_en": "Break down your essay into four clear paragraphs before you start typing.",
+    "example_vi": "Hãy chia nhỏ bài luận thành 4 đoạn rõ ràng trước khi bắt đầu gõ.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_183",
+    "level": "B2",
+    "topic": "phrasal_verbs",
+    "pos": "phrasal verb",
+    "ipa": "/wɜːk aʊt/",
+    "front": {
+      "en": "work out",
+      "vi": "tập thể dục / tìm ra giải pháp / diễn ra tốt đẹp"
+    },
+    "back": {
+      "en": "To exercise, solve a problem, or turn out successfully.",
+      "vi": "Tập luyện sức khỏe, tính toán giải pháp hoặc đạt kết quả tốt."
+    },
+    "example_en": "Don't worry—if we adjust the timeline, everything will work out.",
+    "example_vi": "Đừng lo—nếu ta điều chỉnh tiến độ, mọi thứ sẽ ổn thỏa thôi.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_184",
+    "level": "B2",
+    "topic": "phrasal_verbs",
+    "pos": "phrasal verb",
+    "ipa": "/rɪˈlaɪ ɒn/",
+    "front": {
+      "en": "rely on",
+      "vi": "phụ thuộc vào, tin cậy vào"
+    },
+    "back": {
+      "en": "To depend on someone or something with full trust.",
+      "vi": "Dựa vào hoặc tin tưởng vào ai/cái gì."
+    },
+    "example_en": "Students should not rely solely on translation tools when writing essays.",
+    "example_vi": "Người học không nên chỉ phụ thuộc vào công cụ dịch khi viết luận.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_185",
+    "level": "B2",
+    "topic": "phrasal_verbs",
+    "pos": "phrasal verb",
+    "ipa": "/ɡet əˈkrɒs/",
+    "front": {
+      "en": "get across",
+      "vi": "truyền đạt rõ ràng (ý tưởng)"
+    },
+    "back": {
+      "en": "To communicate an idea successfully so others understand it.",
+      "vi": "Diễn đạt thông điệp sao cho người nghe/đọc hiểu rõ."
+    },
+    "example_en": "Short, structured sentences help you get your point across effectively.",
+    "example_vi": "Các câu ngắn và có cấu trúc giúp bạn truyền đạt ý hiệu quả.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_186",
+    "level": "B2",
+    "topic": "phrasal_verbs",
+    "pos": "phrasal verb",
+    "ipa": "/teɪk ʌp/",
+    "front": {
+      "en": "take up",
+      "vi": "bắt đầu (một thói quen, sở thích) / chiếm (thời gian)"
+    },
+    "back": {
+      "en": "To start a new hobby or occupy time/space.",
+      "vi": "Bắt đầu theo đuổi sở thích mới hoặc tiêu tốn thời gian."
+    },
+    "example_en": "Commuting used to take up nearly two hours of my day.",
+    "example_vi": "Việc đi lại trước đây từng chiếm gần hai giờ mỗi ngày của tôi.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_187",
+    "level": "B2",
+    "topic": "phrasal_verbs",
+    "pos": "phrasal verb",
+    "ipa": "/stænd aʊt/",
+    "front": {
+      "en": "stand out",
+      "vi": "nổi bật hơn hẳn"
+    },
+    "back": {
+      "en": "To be much better or more noticeable than others.",
+      "vi": "Khác biệt và gây ấn tượng mạnh hơn số đông."
+    },
+    "example_en": "Using natural collocations makes your speaking answer stand out to examiners.",
+    "example_vi": "Dùng cụm từ tự nhiên giúp câu trả lời Nói của bạn nổi bật với giám khảo.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_188",
+    "level": "B2",
+    "topic": "phrasal_verbs",
+    "pos": "phrasal verb",
+    "ipa": "/bæk ʌp/",
+    "front": {
+      "en": "back up",
+      "vi": "sao lưu dữ liệu / ủng hộ lập luận"
+    },
+    "back": {
+      "en": "To make a copy of files, or to support an argument with evidence.",
+      "vi": "Sao lưu file hoặc đưa dẫn chứng củng cố quan điểm."
+    },
+    "example_en": "Always back up your main opinion with a concrete example.",
+    "example_vi": "Luôn củng cố quan điểm chính của bạn bằng một ví dụ cụ thể.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_189",
+    "level": "B2",
+    "topic": "phrasal_verbs",
+    "pos": "phrasal verb",
+    "ipa": "/sɔːt aʊt/",
+    "front": {
+      "en": "sort out",
+      "vi": "giải quyết gọn gàng, sắp xếp ổn thỏa"
+    },
+    "back": {
+      "en": "To resolve a problem or organize things effectively.",
+      "vi": "Xử lý xong một rắc rối hoặc phân loại gọn gàng."
+    },
+    "example_en": "IT support sorted out the VPN login issue within ten minutes.",
+    "example_vi": "Đội IT đã giải quyết gọn lỗi đăng nhập VPN trong vòng mười phút.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_190",
+    "level": "B2",
+    "topic": "phrasal_verbs",
+    "pos": "phrasal verb",
+    "ipa": "/rʊl aʊt/",
+    "front": {
+      "en": "rule out",
+      "vi": "loại trừ (khả năng, phương án)"
+    },
+    "back": {
+      "en": "To exclude something as a possibility.",
+      "vi": "Loại bỏ một phương án hoặc nguyên nhân không hợp lý."
+    },
+    "example_en": "We cannot rule out network latency as the cause of the timeout.",
+    "example_vi": "Chúng ta không thể loại trừ độ trễ mạng là nguyên nhân gây timeout.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_191",
+    "level": "B2",
+    "topic": "phrasal_verbs",
+    "pos": "phrasal verb",
+    "ipa": "/feɪz aʊt/",
+    "front": {
+      "en": "phase out",
+      "vi": "ngừng sử dụng dần dần"
+    },
+    "back": {
+      "en": "To gradually stop using or providing something.",
+      "vi": "Loại bỏ dần theo lộ trình một hệ thống/sản phẩm cũ."
+    },
+    "example_en": "The company will phase out legacy passwords in favor of single sign-on.",
+    "example_vi": "Công ty sẽ bỏ dần mật khẩu cũ để chuyển sang đăng nhập một lần (SSO).",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_192",
+    "level": "B2",
+    "topic": "phrasal_verbs",
+    "pos": "phrasal verb",
+    "ipa": "/rəʊl aʊt/",
+    "front": {
+      "en": "roll out",
+      "vi": "ra mắt, triển khai rộng rãi"
+    },
+    "back": {
+      "en": "To officially launch or introduce a new product or feature.",
+      "vi": "Phát hành chính thức một tính năng hoặc chính sách mới."
+    },
+    "example_en": "We plan to roll out the updated B2 module across all users next week.",
+    "example_vi": "Chúng tôi dự định triển khai module B2 nâng cấp cho mọi người dùng vào tuần tới.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_193",
+    "level": "B2",
+    "topic": "phrasal_verbs",
+    "pos": "phrasal verb",
+    "ipa": "/tɜːn aʊt/",
+    "front": {
+      "en": "turn out",
+      "vi": "hóa ra là, kết quả là"
+    },
+    "back": {
+      "en": "To prove to be the case in the end.",
+      "vi": "Cuối cùng cho thấy kết quả hoặc sự thật là."
+    },
+    "example_en": "The workshop turned out to be much more practical than I expected.",
+    "example_vi": "Buổi hội thảo hóa ra thực tế hơn nhiều so với tôi mong đợi.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_194",
+    "level": "B2",
+    "topic": "phrasal_verbs",
+    "pos": "phrasal verb",
+    "ipa": "/kʌm əˈkrɒs/",
+    "front": {
+      "en": "come across",
+      "vi": "tình cờ bắt gặp / tạo ấn tượng là"
+    },
+    "back": {
+      "en": "To find something by chance, or to give a particular impression.",
+      "vi": "Vô tình gặp từ mới/tài liệu, hoặc gây ấn tượng với người đối diện."
+    },
+    "example_en": "Whenever you come across a useful phrase in an article, add it to your notes.",
+    "example_vi": "Mỗi khi bắt gặp cụm từ hay trong bài đọc, hãy thêm vào ghi chú của bạn.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_195",
+    "level": "B2",
+    "topic": "phrasal_verbs",
+    "pos": "phrasal verb",
+    "ipa": "/stɪk tuː/",
+    "front": {
+      "en": "stick to",
+      "vi": "kiên trì bám sát (kế hoạch, chủ đề)"
+    },
+    "back": {
+      "en": "To continue doing or following something without changing.",
+      "vi": "Giữ vững thói quen hoặc bám đúng trọng tâm đề bài."
+    },
+    "example_en": "Stick to the prompt cues so you don't go off-topic in Writing Task 2.",
+    "example_vi": "Hãy bám sát gợi ý của đề để không bị lạc đề ở Writing Task 2.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_196",
+    "level": "B2",
+    "topic": "phrasal_verbs",
+    "pos": "phrasal verb",
+    "ipa": "/brʌʃ ʌp ɒn/",
+    "front": {
+      "en": "brush up on",
+      "vi": "ôn lại, đánh bóng lại kỹ năng cũ"
+    },
+    "back": {
+      "en": "To quickly improve your knowledge of something you learned before.",
+      "vi": "Ôn luyện lại kiến thức hoặc ngoại ngữ đã lâu không dùng."
+    },
+    "example_en": "I need to brush up on my business writing before taking TOEIC.",
+    "example_vi": "Tôi cần ôn lại kỹ năng viết tiếng Anh công sở trước khi thi TOEIC.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_197",
+    "level": "B2",
+    "topic": "phrasal_verbs",
+    "pos": "phrasal verb",
+    "ipa": "/lɪv ʌp tuː/",
+    "front": {
+      "en": "live up to",
+      "vi": "đáp ứng được (kỳ vọng, tiêu chuẩn)"
+    },
+    "back": {
+      "en": "To be as good as expected or promised.",
+      "vi": "Đạt đúng chất lượng như mong đợi hoặc quảng cáo."
+    },
+    "example_en": "Unfortunately, the wireless keyboard did not live up to its advertised battery life.",
+    "example_vi": "Đáng tiếc là chiếc bàn phím không dây không đạt thời lượng pin như quảng cáo.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_198",
+    "level": "B2",
+    "topic": "phrasal_verbs",
+    "pos": "phrasal verb",
+    "ipa": "/ɡet θruː/",
+    "front": {
+      "en": "get through",
+      "vi": "vượt qua / hoàn thành / nối máy được"
+    },
+    "back": {
+      "en": "To finish a large amount of work, pass a test, or reach someone by phone.",
+      "vi": "Hoàn tất khối lượng bài lớn, thi đỗ hoặc gọi điện kết nối được."
+    },
+    "example_en": "Steady daily pacing helped me get through all 40 Reading questions on time.",
+    "example_vi": "Nhịp độ đều đặn giúp tôi hoàn thành kịp toàn bộ 40 câu Đọc hiểu.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_199",
+    "level": "B2",
+    "topic": "phrasal_verbs",
+    "pos": "phrasal verb",
+    "ipa": "/kəʊp wɪð/",
+    "front": {
+      "en": "cope with",
+      "vi": "đối phó, xoay xở với (áp lực)"
+    },
+    "back": {
+      "en": "To deal effectively with something difficult or stressful.",
+      "vi": "Xử lý và vượt qua áp lực hoặc tình huống khó khăn."
+    },
+    "example_en": "Regular exercise helps office workers cope with tight project deadlines.",
+    "example_vi": "Tập thể dục đều đặn giúp dân văn phòng đối phó với hạn chót gấp gáp.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_200",
+    "level": "B2",
+    "topic": "phrasal_verbs",
+    "pos": "phrasal verb",
+    "ipa": "/pʊt ˈfɔː.wəd/",
+    "front": {
+      "en": "put forward",
+      "vi": "đề xuất, trình bày (kiến nghị)"
+    },
+    "back": {
+      "en": "To suggest an idea, plan, or proposal for consideration.",
+      "vi": "Đưa ra một ý tưởng hoặc kiến nghị để mọi người xem xét."
+    },
+    "example_en": "She put forward a realistic plan to automate weekly status reports.",
+    "example_vi": "Cô ấy đề xuất một kế hoạch thực tế để tự động hóa báo cáo tiến độ tuần.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_201",
+    "level": "B2",
+    "topic": "collocations_b2",
+    "pos": "collocation",
+    "ipa": "/miːt ə ˈded.laɪn/",
+    "front": {
+      "en": "meet a deadline",
+      "vi": "kịp hạn chót"
+    },
+    "back": {
+      "en": "To finish a task by the required time (never say 'catch a deadline').",
+      "vi": "Hoàn thành công việc đúng thời hạn (không dùng 'catch a deadline')."
+    },
+    "example_en": "Clear task breakdown helped the team meet the tight deadline.",
+    "example_vi": "Chia nhỏ công việc rõ ràng giúp cả nhóm kịp hạn chót gấp.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_202",
+    "level": "B2",
+    "topic": "collocations_b2",
+    "pos": "collocation",
+    "ipa": "/ˈbrɪdʒ ðə ɡæp/",
+    "front": {
+      "en": "bridge the gap",
+      "vi": "thu hẹp khoảng cách"
+    },
+    "back": {
+      "en": "To reduce a difference or disconnect between two groups or levels.",
+      "vi": "Rút ngắn sự chênh lệch giữa lý thuyết và thực tế, hoặc giữa hai cấp độ."
+    },
+    "example_en": "Daily writing practice bridges the gap between passive reading and active use.",
+    "example_vi": "Luyện viết mỗi ngày giúp thu hẹp khoảng cách giữa đọc hiểu và sử dụng chủ động.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_203",
+    "level": "B2",
+    "topic": "collocations_b2",
+    "pos": "collocation",
+    "ipa": "/straɪk ə ˈbæl.əns/",
+    "front": {
+      "en": "strike a balance",
+      "vi": "đạt được sự cân bằng"
+    },
+    "back": {
+      "en": "To find a fair and sensible middle ground between two opposite demands.",
+      "vi": "Tìm điểm cân bằng hợp lý giữa hai yếu tố đối lập."
+    },
+    "example_en": "Hybrid policies help employees strike a balance between work and personal life.",
+    "example_vi": "Chính sách làm việc kết hợp giúp nhân viên cân bằng giữa công việc và cuộc sống.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_204",
+    "level": "B2",
+    "topic": "collocations_b2",
+    "pos": "collocation",
+    "ipa": "/teɪk ˈprəʊ.æk.tɪv steps/",
+    "front": {
+      "en": "take proactive steps",
+      "vi": "chủ động thực hiện các bước đi"
+    },
+    "back": {
+      "en": "To act in advance to deal with an expected difficulty.",
+      "vi": "Hành động sớm để ngăn chặn hoặc giải quyết vấn đề."
+    },
+    "example_en": "Employers should take proactive steps to prevent staff burnout.",
+    "example_vi": "Doanh nghiệp nên chủ động thực hiện các bước ngăn ngừa kiệt sức cho nhân viên.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_205",
+    "level": "B2",
+    "topic": "collocations_b2",
+    "pos": "collocation",
+    "ipa": "/pəʊz ə θret/",
+    "front": {
+      "en": "pose a threat / challenge to",
+      "vi": "gây ra mối đe dọa / thách thức đối với"
+    },
+    "back": {
+      "en": "To create a danger or significant difficulty for something.",
+      "vi": "Tạo ra nguy cơ hoặc thách thức lớn."
+    },
+    "example_en": "Weak passwords pose a serious threat to corporate data security.",
+    "example_vi": "Mật khẩu yếu gây ra mối đe dọa nghiêm trọng cho bảo mật dữ liệu doanh nghiệp.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_206",
+    "level": "B2",
+    "topic": "collocations_b2",
+    "pos": "collocation",
+    "ipa": "/hæv ə prəˈfaʊnd ˈɪm.pækt/",
+    "front": {
+      "en": "have a profound impact on",
+      "vi": "có tác động sâu sắc đến"
+    },
+    "back": {
+      "en": "To strongly influence or change something (upgrades 'affect a lot').",
+      "vi": "Ảnh hưởng mạnh mẽ và sâu rộng (thay cho 'affect a lot')."
+    },
+    "example_en": "Generative AI has had a profound impact on software engineering workflows.",
+    "example_vi": "AI tạo sinh đã tạo ra tác động sâu sắc đến quy trình kỹ thuật phần mềm.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_207",
+    "level": "B2",
+    "topic": "collocations_b2",
+    "pos": "collocation",
+    "ipa": "/reɪz əˈweə.nəs/",
+    "front": {
+      "en": "raise awareness of",
+      "vi": "nâng cao nhận thức về"
+    },
+    "back": {
+      "en": "To increase people's knowledge and understanding of an issue.",
+      "vi": "Giúp mọi người hiểu rõ và quan tâm hơn đến một vấn đề."
+    },
+    "example_en": "Workshops help raise awareness of phishing attacks among employees.",
+    "example_vi": "Các buổi hội thảo giúp nâng cao nhận thức về tấn công lừa đảo cho nhân viên.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_208",
+    "level": "B2",
+    "topic": "collocations_b2",
+    "pos": "collocation",
+    "ipa": "/ˈtæk.əl ə ˈprɒb.ləm/",
+    "front": {
+      "en": "tackle a problem / address an issue",
+      "vi": "giải quyết một vấn đề"
+    },
+    "back": {
+      "en": "To make a determined effort to deal with a difficult problem.",
+      "vi": "Bắt tay xử lý triệt để một vấn đề (nâng cấp cho 'solve a problem')."
+    },
+    "example_en": "Both individuals and companies must collaborate to tackle workplace stress.",
+    "example_vi": "Cả cá nhân và công ty phải phối hợp để giải quyết căng thẳng công sở.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_209",
+    "level": "B2",
+    "topic": "collocations_b2",
+    "pos": "collocation",
+    "ipa": "/ɡeɪn ˈpræk.tɪ.kəl ɪkˈspɪə.ri.əns/",
+    "front": {
+      "en": "gain practical experience",
+      "vi": "tích lũy kinh nghiệm thực tiễn"
+    },
+    "back": {
+      "en": "To acquire hands-on knowledge through real work or practice.",
+      "vi": "Có được kinh nghiệm thực tế thông qua làm việc thật."
+    },
+    "example_en": "Building real cloud labs helps developers gain practical experience.",
+    "example_vi": "Thực hành lab đám mây thực tế giúp lập trình viên tích lũy kinh nghiệm thực tiễn.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_210",
+    "level": "B2",
+    "topic": "collocations_b2",
+    "pos": "collocation",
+    "ipa": "/meɪk ən ɪnˈfɔːmd dɪˈsɪʒ.ən/",
+    "front": {
+      "en": "make an informed decision",
+      "vi": "đưa ra quyết định sáng suốt (dựa trên thông tin)"
+    },
+    "back": {
+      "en": "To decide based on clear facts and thorough understanding.",
+      "vi": "Quyết định sau khi đã tìm hiểu đầy đủ thông tin."
+    },
+    "example_en": "Comparing VSTEP and TOEIC formats helps learners make an informed decision.",
+    "example_vi": "So sánh định dạng VSTEP và TOEIC giúp người học đưa ra quyết định sáng suốt.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_211",
+    "level": "B2",
+    "topic": "collocations_b2",
+    "pos": "collocation",
+    "ipa": "/ɪnˈkɜːr ʌnˈnes.ə.ser.i kɒsts/",
+    "front": {
+      "en": "incur unnecessary costs",
+      "vi": "phát sinh chi phí không cần thiết"
+    },
+    "back": {
+      "en": "To end up paying extra money due to mistakes or poor planning.",
+      "vi": "Bị tốn thêm chi phí do sai sót hoặc thiếu kế hoạch."
+    },
+    "example_en": "Leaving unused cloud instances running can incur unnecessary costs.",
+    "example_vi": "Để các máy chủ đám mây không dùng chạy liên tục có thể làm phát sinh chi phí thừa.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_212",
+    "level": "B2",
+    "topic": "collocations_b2",
+    "pos": "collocation",
+    "ipa": "/buːst ˌprɒd.ʌkˈtɪv.ɪ.ti/",
+    "front": {
+      "en": "boost productivity",
+      "vi": "thúc đẩy năng suất làm việc"
+    },
+    "back": {
+      "en": "To significantly increase efficiency and output.",
+      "vi": "Tăng mạnh hiệu suất và chất lượng đầu ra."
+    },
+    "example_en": "Eliminating unnecessary meetings can immediately boost team productivity.",
+    "example_vi": "Loại bỏ các cuộc họp không cần thiết có thể lập tức tăng năng suất nhóm.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_213",
+    "level": "B2",
+    "topic": "collocations_b2",
+    "pos": "collocation",
+    "ipa": "/fʊlˈfɪl rɪˈkwaɪə.mənts/",
+    "front": {
+      "en": "fulfill requirements",
+      "vi": "đáp ứng đầy đủ các yêu cầu"
+    },
+    "back": {
+      "en": "To satisfy all stated conditions or criteria.",
+      "vi": "Đạt trọn vẹn mọi điều kiện đề ra."
+    },
+    "example_en": "Make sure your email fulfills all three requirements listed in the prompt.",
+    "example_vi": "Đảm bảo email của bạn đáp ứng đủ cả ba yêu cầu nêu trong đề.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_214",
+    "level": "B2",
+    "topic": "collocations_b2",
+    "pos": "collocation",
+    "ipa": "/ˈbɛə ɪn maɪnd/",
+    "front": {
+      "en": "bear in mind (that)",
+      "vi": "lưu ý, ghi nhớ rằng"
+    },
+    "back": {
+      "en": "To remember and consider an important fact while acting.",
+      "vi": "Ghi nhớ một yếu tố quan trọng khi làm việc hoặc lập luận."
+    },
+    "example_en": "Bear in mind that VSTEP Writing Task 2 carries twice the weight of Task 1.",
+    "example_vi": "Hãy nhớ rằng VSTEP Writing Task 2 có trọng số gấp đôi Task 1.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_215",
+    "level": "B2",
+    "topic": "collocations_b2",
+    "pos": "collocation",
+    "ipa": "/əˈtʃiːv ə kɒmˈprə.maɪz/",
+    "front": {
+      "en": "reach a compromise",
+      "vi": "đạt được thỏa hiệp"
+    },
+    "back": {
+      "en": "To find a mutually acceptable agreement where each side gives a little.",
+      "vi": "Tìm được phương án dung hòa cả hai phía đều chấp nhận."
+    },
+    "example_en": "Management and staff reached a compromise with three office days per week.",
+    "example_vi": "Ban lãnh đạo và nhân viên đã đạt thỏa hiệp với ba ngày lên văn phòng mỗi tuần.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_216",
+    "level": "B2",
+    "topic": "collocations_b2",
+    "pos": "collocation",
+    "ipa": "/ˈhɪn.dər ˈprəʊ.ɡres/",
+    "front": {
+      "en": "hinder progress",
+      "vi": "cản trở sự tiến bộ"
+    },
+    "back": {
+      "en": "To slow down or obstruct development or improvement.",
+      "vi": "Làm chậm lại quá trình phát triển hoặc hoàn thành công việc."
+    },
+    "example_en": "Fear of making small mistakes often hinders speaking progress.",
+    "example_vi": "Nỗi sợ mắc lỗi nhỏ thường cản trở sự tiến bộ trong kỹ năng Nói.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_217",
+    "level": "B2",
+    "topic": "collocations_b2",
+    "pos": "collocation",
+    "ipa": "/spɑːk dɪˈbeɪt/",
+    "front": {
+      "en": "spark widespread debate",
+      "vi": "khơi mào tranh luận rộng rãi"
+    },
+    "back": {
+      "en": "To trigger a lot of public discussion and differing opinions.",
+      "vi": "Gây ra nhiều cuộc tranh luận sôi nổi (rất hay dùng mở bài Essay)."
+    },
+    "example_en": "The rapid rise of AI tools in schools has sparked widespread debate.",
+    "example_vi": "Sự phát triển nhanh của công cụ AI trong trường học đã khơi mào tranh luận rộng rãi.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_218",
+    "level": "B2",
+    "topic": "collocations_b2",
+    "pos": "collocation",
+    "ipa": "/ˈkæ.ri aʊt ə ˈθʌr.ə rɪˈvjuː/",
+    "front": {
+      "en": "conduct a thorough review",
+      "vi": "tiến hành rà soát kỹ lưỡng"
+    },
+    "back": {
+      "en": "To examine something carefully and completely.",
+      "vi": "Kiểm tra chi tiết và toàn diện."
+    },
+    "example_en": "Always conduct a thorough review of your essay in the final three minutes.",
+    "example_vi": "Luôn rà soát kỹ bài luận của bạn trong ba phút cuối cùng.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_219",
+    "level": "B2",
+    "topic": "collocations_b2",
+    "pos": "collocation",
+    "ipa": "/ˈdʒen.ə.reɪt ˈrev.ə.njuː/",
+    "front": {
+      "en": "generate revenue",
+      "vi": "tạo ra doanh thu"
+    },
+    "back": {
+      "en": "To produce income through business operations.",
+      "vi": "Mang lại nguồn thu cho doanh nghiệp."
+    },
+    "example_en": "Subscription services generate steady recurring revenue for software firms.",
+    "example_vi": "Dịch vụ đăng ký định kỳ tạo ra doanh thu ổn định cho các công ty phần mềm.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_220",
+    "level": "B2",
+    "topic": "collocations_b2",
+    "pos": "collocation",
+    "ipa": "/ɪkˈsiːd ˌek.spekˈteɪ.ʃənz/",
+    "front": {
+      "en": "exceed expectations",
+      "vi": "vượt quá mong đợi"
+    },
+    "back": {
+      "en": "To perform better than what was anticipated.",
+      "vi": "Đạt kết quả tốt hơn mức dự kiến."
+    },
+    "example_en": "Her speaking score exceeded expectations after just two months of structured drills.",
+    "example_vi": "Điểm Nói của cô ấy vượt mong đợi chỉ sau hai tháng luyện theo khung.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_221",
+    "level": "B2",
+    "topic": "collocations_b2",
+    "pos": "collocation",
+    "ipa": "/əˈlɒt sʌˈfɪʃ.ənt taɪm/",
+    "front": {
+      "en": "allocate sufficient time",
+      "vi": "dành đủ thời gian"
+    },
+    "back": {
+      "en": "To set aside enough time for a task.",
+      "vi": "Phân bổ quỹ thời gian hợp lý cho một nhiệm vụ."
+    },
+    "example_en": "Allocate sufficient time to plan your body paragraphs before writing.",
+    "example_vi": "Hãy dành đủ thời gian lập dàn ý thân bài trước khi bắt đầu viết.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_222",
+    "level": "B2",
+    "topic": "collocations_b2",
+    "pos": "collocation",
+    "ipa": "/ˈkʌl.tɪ.veɪt ə ˈhæb.ɪt/",
+    "front": {
+      "en": "cultivate a habit",
+      "vi": "rèn luyện, xây dựng thói quen"
+    },
+    "back": {
+      "en": "To gradually develop and maintain a positive routine.",
+      "vi": "Nuôi dưỡng và duy trì một thói quen tốt lâu dài."
+    },
+    "example_en": "Cultivating a daily 20-minute listening habit makes B2 feel effortless.",
+    "example_vi": "Xây dựng thói quen nghe 20 phút mỗi ngày giúp mức B2 trở nên nhẹ nhàng.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_223",
+    "level": "B2",
+    "topic": "collocations_b2",
+    "pos": "collocation",
+    "ipa": "/ˈɔː.fər ə ˈpræk.tɪ.kəl səˈluː.ʃən/",
+    "front": {
+      "en": "offer a viable solution",
+      "vi": "đưa ra giải pháp khả thi"
+    },
+    "back": {
+      "en": "To propose an answer that can realistically work.",
+      "vi": "Đề xuất hướng giải quyết có tính thực tế cao."
+    },
+    "example_en": "Short daily micro-lessons offer a viable solution for busy engineers.",
+    "example_vi": "Các bài học ngắn hằng ngày mang lại giải pháp khả thi cho kỹ sư bận rộn.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_224",
+    "level": "B2",
+    "topic": "collocations_b2",
+    "pos": "collocation",
+    "ipa": "/meɪnˈteɪn kənˈsɪs.tən.si/",
+    "front": {
+      "en": "maintain consistency",
+      "vi": "duy trì sự đều đặn"
+    },
+    "back": {
+      "en": "To keep performing steadily over a long period.",
+      "vi": "Giữ nhịp độ ổn định, không bỏ dở giữa chừng."
+    },
+    "example_en": "Maintaining consistency matters more than studying five hours once a month.",
+    "example_vi": "Duy trì sự đều đặn quan trọng hơn học năm tiếng mỗi tháng một lần.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_225",
+    "level": "B2",
+    "topic": "collocations_b2",
+    "pos": "collocation",
+    "ipa": "/ˈfɔː.stər ˌkɒ.læb.əˈreɪ.ʃən/",
+    "front": {
+      "en": "foster collaboration",
+      "vi": "thúc đẩy sự hợp tác"
+    },
+    "back": {
+      "en": "To encourage teamwork and cooperative problem solving.",
+      "vi": "Tạo môi trường làm việc nhóm gắn kết."
+    },
+    "example_en": "In-person workshops help foster collaboration across distributed teams.",
+    "example_vi": "Các buổi hội thảo trực tiếp giúp thúc đẩy sự hợp tác giữa các nhóm làm việc phân tán.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_226",
+    "level": "B2",
+    "topic": "collocations_b2",
+    "pos": "collocation",
+    "ipa": "/ˈkɒn.trɪ.bjuːt tuː səkˈses/",
+    "front": {
+      "en": "contribute significantly to",
+      "vi": "đóng góp đáng kể vào"
+    },
+    "back": {
+      "en": "To play an important part in achieving an outcome.",
+      "vi": "Góp phần quan trọng tạo nên kết quả."
+    },
+    "example_en": "Strong vocabulary and clear signposting contribute significantly to a B2 score.",
+    "example_vi": "Từ vựng vững và từ nối rõ ràng đóng góp đáng kể vào điểm số B2.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_227",
+    "level": "B2",
+    "topic": "collocations_b2",
+    "pos": "collocation",
+    "ipa": "/ˈlɪm.ɪt ɪkˈspəʊ.ʒər/",
+    "front": {
+      "en": "broaden one's horizons",
+      "vi": "mở mang tầm mắt, kiến thức"
+    },
+    "back": {
+      "en": "To expand one's range of interests, experience, and knowledge.",
+      "vi": "Mở rộng hiểu biết và trải nghiệm cá nhân."
+    },
+    "example_en": "Reading international articles broadens your horizons while building B2 vocabulary.",
+    "example_vi": "Đọc báo quốc tế giúp mở mang tầm mắt đồng thời xây dựng từ vựng B2.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_228",
+    "level": "B2",
+    "topic": "collocations_b2",
+    "pos": "collocation",
+    "ipa": "/əˈdʒʌst tuː ə njuː/",
+    "front": {
+      "en": "adapt to a changing environment",
+      "vi": "thích nghi với môi trường thay đổi"
+    },
+    "back": {
+      "en": "To adjust smoothly to new conditions or technologies.",
+      "vi": "Điều chỉnh linh hoạt theo hoàn cảnh hoặc công nghệ mới."
+    },
+    "example_en": "Professionals who keep learning adapt quickly to a changing environment.",
+    "example_vi": "Những người đi làm luôn học hỏi sẽ thích nghi nhanh với môi trường thay đổi.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_229",
+    "level": "B2",
+    "topic": "collocations_b2",
+    "pos": "collocation",
+    "ipa": "/ˈmɪn.ɪ.maɪz dɪsˈrʌp.ʃən/",
+    "front": {
+      "en": "minimize disruption",
+      "vi": "giảm thiểu sự gián đoạn"
+    },
+    "back": {
+      "en": "To keep interruptions or operational trouble as small as possible.",
+      "vi": "Hạn chế tối đa ảnh hưởng đến công việc hoặc dịch vụ."
+    },
+    "example_en": "The server upgrade was scheduled at midnight to minimize disruption to customers.",
+    "example_vi": "Việc nâng cấp máy chủ được xếp lúc nửa đêm để giảm thiểu gián đoạn cho khách hàng.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_230",
+    "level": "B2",
+    "topic": "collocations_b2",
+    "pos": "collocation",
+    "ipa": "/ɪnˈʃʊər ˈæ.kjʊ.rə.si/",
+    "front": {
+      "en": "ensure accuracy",
+      "vi": "đảm bảo tính chính xác"
+    },
+    "back": {
+      "en": "To verify that information, data, or language is free of errors.",
+      "vi": "Kiểm tra chắc chắn số liệu hoặc diễn đạt không có sai sót."
+    },
+    "example_en": "Double-checking verb tenses helps ensure grammatical accuracy.",
+    "example_vi": "Kiểm tra lại thì của động từ giúp đảm bảo độ chính xác ngữ pháp.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_231",
+    "level": "B2",
+    "topic": "collocations_b2",
+    "pos": "collocation",
+    "ipa": "/rɪˈliːv stres/",
+    "front": {
+      "en": "alleviate stress",
+      "vi": "giảm bớt căng thẳng"
+    },
+    "back": {
+      "en": "To make stress or pressure less severe (upgrades 'reduce stress').",
+      "vi": "Làm dịu bớt áp lực, căng thẳng (cụm B2 thay cho 'reduce stress')."
+    },
+    "example_en": "Setting clear boundaries after work helps alleviate chronic stress.",
+    "example_vi": "Đặt ranh giới rõ ràng sau giờ làm giúp giảm bớt căng thẳng kéo dài.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_232",
+    "level": "B2",
+    "topic": "collocations_b2",
+    "pos": "collocation",
+    "ipa": "/ˈdʒʌm.p tuː kənˈkluː.ʒənz/",
+    "front": {
+      "en": "jump to conclusions",
+      "vi": "vội vàng kết luận"
+    },
+    "back": {
+      "en": "To make a hasty judgment without hearing all the facts.",
+      "vi": "Kết luận quá sớm khi chưa có đủ thông tin."
+    },
+    "example_en": "In Listening Part 2, avoid jumping to conclusions before the speaker finishes.",
+    "example_vi": "Trong Listening Part 2, tránh vội chọn đáp án trước khi người nói kết thúc câu.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_233",
+    "level": "B2",
+    "topic": "collocations_b2",
+    "pos": "collocation",
+    "ipa": "/ˈsʌf.ər frɒm ˈbɜːn.aʊt/",
+    "front": {
+      "en": "suffer from burnout",
+      "vi": "bị kiệt sức (do công việc)"
+    },
+    "back": {
+      "en": "To experience physical and mental exhaustion from prolonged overwork.",
+      "vi": "Rơi vào trạng thái kiệt quệ vì làm việc quá sức kéo dài."
+    },
+    "example_en": "Many IT workers suffer from burnout when overtime becomes a routine.",
+    "example_vi": "Nhiều nhân viên CNTT bị kiệt sức khi tăng ca trở thành chuyện thường ngày.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_234",
+    "level": "B2",
+    "topic": "collocations_b2",
+    "pos": "collocation",
+    "ipa": "/ˈhəʊld ˈsʌm.wʌn əˈkaʊn.tə.bəl/",
+    "front": {
+      "en": "take full responsibility for",
+      "vi": "chịu hoàn toàn trách nhiệm về"
+    },
+    "back": {
+      "en": "To accept ownership of a mistake or deliverable.",
+      "vi": "Nhận trách nhiệm rõ ràng cho sai sót hoặc kết quả công việc."
+    },
+    "example_en": "We take full responsibility for the shipping error and will replace the item free of charge.",
+    "example_vi": "Chúng tôi chịu hoàn toàn trách nhiệm về lỗi giao hàng và sẽ đổi mới miễn phí.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_235",
+    "level": "B2",
+    "topic": "collocations_b2",
+    "pos": "collocation",
+    "ipa": "/pʊt ˈθɪə.ri ˈɪn.tuː ˈpræk.tɪs/",
+    "front": {
+      "en": "put theory into practice",
+      "vi": "áp dụng lý thuyết vào thực tế"
+    },
+    "back": {
+      "en": "To apply learned concepts in real-world situations.",
+      "vi": "Đưa kiến thức đã học vào sử dụng thực tế."
+    },
+    "example_en": "Writing two short emails a week helps you put grammar theory into practice.",
+    "example_vi": "Viết hai email ngắn mỗi tuần giúp bạn áp dụng lý thuyết ngữ pháp vào thực tế.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_236",
+    "level": "B2",
+    "topic": "collocations_b2",
+    "pos": "collocation",
+    "ipa": "/ˈkɒn.sɪ.də.rə.bəl ˈef.ət/",
+    "front": {
+      "en": "make steady progress",
+      "vi": "tiến bộ đều đặn"
+    },
+    "back": {
+      "en": "To improve continuously step by step.",
+      "vi": "Cải thiện vững chắc từng bước một."
+    },
+    "example_en": "Tracking weekly mock scores shows whether you are making steady progress.",
+    "example_vi": "Theo dõi điểm thi thử hằng tuần cho thấy bạn có đang tiến bộ đều đặn hay không.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_237",
+    "level": "B2",
+    "topic": "collocations_b2",
+    "pos": "collocation",
+    "ipa": "/ˈɪʃ.uː ə rɪˈfʌnd/",
+    "front": {
+      "en": "issue a full refund",
+      "vi": "hoàn tiền đầy đủ"
+    },
+    "back": {
+      "en": "To return the entire purchase amount to a customer.",
+      "vi": "Trả lại 100% số tiền khách hàng đã thanh toán."
+    },
+    "example_en": "The store agreed to issue a full refund within five business days.",
+    "example_vi": "Cửa hàng đồng ý hoàn tiền đầy đủ trong vòng năm ngày làm việc.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_238",
+    "level": "B2",
+    "topic": "collocations_b2",
+    "pos": "collocation",
+    "ipa": "/ɪn əˈkɔː.dəns wɪð/",
+    "front": {
+      "en": "in accordance with",
+      "vi": "phù hợp với, theo đúng (quy định)"
+    },
+    "back": {
+      "en": "In a manner conforming to a rule, request, or standard.",
+      "vi": "Thực hiện đúng theo quy chế hoặc yêu cầu."
+    },
+    "example_en": "All exams are graded in accordance with official CEFR B2 descriptors.",
+    "example_vi": "Mọi bài thi được chấm theo đúng khung mô tả chuẩn CEFR B2.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_239",
+    "level": "B2",
+    "topic": "collocations_b2",
+    "pos": "collocation",
+    "ipa": "/əˈveɪ.lə.bəl ɒn rɪˈkwest/",
+    "front": {
+      "en": "available upon request",
+      "vi": "có sẵn khi được yêu cầu"
+    },
+    "back": {
+      "en": "Provided whenever someone asks for it (common in TOEIC notices).",
+      "vi": "Sẽ được cung cấp nếu khách hàng/đối tác yêu cầu."
+    },
+    "example_en": "Detailed technical specifications are available upon request.",
+    "example_vi": "Thông số kỹ thuật chi tiết sẽ được cung cấp khi có yêu cầu.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  },
+  {
+    "id": "EN_C_B2_240",
+    "level": "B2",
+    "topic": "collocations_b2",
+    "pos": "collocation",
+    "ipa": "/wɪðˈaʊt ˈfɜː.ðər dɪˈleɪ/",
+    "front": {
+      "en": "without further delay",
+      "vi": "không chậm trễ thêm nữa"
+    },
+    "back": {
+      "en": "Immediately, right away (formal business tone).",
+      "vi": "Ngay lập tức, không trì hoãn thêm."
+    },
+    "example_en": "Please submit the signed agreement without further delay.",
+    "example_vi": "Vui lòng gửi lại bản thỏa thuận đã ký mà không chậm trễ thêm.",
+    "source": "CEFR-B2 (Oxford 5000 / VSTEP & TOEIC B2)",
+    "audited": true
+  }
+]

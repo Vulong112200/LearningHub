@@ -1,0 +1,295 @@
+{
+  "version": "B2-dual-2026.12",
+  "title": "Cẩm nang Chiến thuật B2 · VSTEP & TOEIC 4 kỹ năng",
+  "subtitle": "Tổng hợp cô đọng các khung bài mẫu, cấu trúc ngữ pháp ăn điểm và mẹo né bẫy dùng chung cho cả VSTEP B2 và TOEIC 4 kỹ năng.",
+  "score_mapping": [
+    {
+      "skill": "Listening (Nghe)",
+      "vstep_b2": "≥ 6.0 – 7.0 / 10",
+      "toeic_b2": "≥ 400 / 495",
+      "focus_vi": "Khôi phục tốc độ bắt ý chính, né bẫy chuyển ý (however, actually, instead) và từ đồng nghĩa (paraphrase)."
+    },
+    {
+      "skill": "Reading (Đọc)",
+      "vstep_b2": "≥ 6.5 – 7.5 / 10",
+      "toeic_b2": "≥ 385 / 495",
+      "focus_vi": "Đọc câu hỏi trước, săn từ khóa & paraphrase; riêng TOEIC Part 5–6 xử lý ngữ pháp/từ loại trong 10–15 giây/câu."
+    },
+    {
+      "skill": "Writing (Viết)",
+      "vstep_b2": "≥ 6.0 – 6.5 / 10",
+      "toeic_b2": "≥ 150 / 200",
+      "focus_vi": "Ưu tiên số 1: nắm chặt khung 4 đoạn (PEEL) cho Essay và quy tắc 1-1-1 cho Email; cài 2–3 cấu trúc ngữ pháp B2/bài."
+    },
+    {
+      "skill": "Speaking (Nói)",
+      "vstep_b2": "≥ 6.0 – 6.5 / 10",
+      "toeic_b2": "≥ 160 / 200",
+      "focus_vi": "Ưu tiên số 2: nói theo khung (A-R-E, chọn giải pháp + bác bỏ), dùng fillers tránh im lặng và bật rõ âm cuối."
+    }
+  ],
+  "roadmap": [
+    {
+      "phase": "Tuần 1–4 · Khôi phục nền & Khung viết/nói",
+      "daily_vi": "20p SRS từ vựng B1–B2 · 20p đọc/nghe 1 phần ngắn · 25p viết 1 email hoặc tập nói theo khung A-R-E.",
+      "goal_vi": "Lấy lại phản xạ từ vựng công sở/học thuật, thuộc lòng 2 khung Email (Formal/Informal) và khung Essay 4 đoạn."
+    },
+    {
+      "phase": "Tuần 5–10 · Bứt phá B2 (Paraphrase + Essay + Speaking Part 2–3)",
+      "daily_vi": "15p SRS Collocations/Connectors · 30p luyện bài đọc/nghe B2 (Shadowing 5p câu sai) · 30p viết Essay 250–300 từ hoặc ghi âm Speaking 3 phút.",
+      "goal_vi": "Viết đủ 250+ từ trong 35–40 phút không bí ý; nói liên tục 2–3 phút có mở-thân-kết."
+    },
+    {
+      "phase": "Tuần 11–16 · Thực chiến phòng thi (VSTEP / TOEIC)",
+      "daily_vi": "Luân phiên làm đề bấm giờ thật + soát sổ lỗi Error Log + nâng cấp các câu viết đơn giản thành câu phức B2.",
+      "goal_vi": "Ổn định ≥ 6.5–7.0 VSTEP (hoặc TOEIC L&R ≥ 800, S ≥ 160, W ≥ 150) trong áp lực thời gian thật."
+    }
+  ],
+  "writing_templates": [
+    {
+      "id": "WT_FORMAL_EMAIL",
+      "title": "Formal Email / Letter (VSTEP Task 1 · TOEIC Request/Complaint)",
+      "exam": "VSTEP + TOEIC",
+      "target_words": "120–160 từ (10–20 phút)",
+      "when_vi": "Dùng khi gửi quản lý, khách hàng, trung tâm đào tạo, bộ phận CSKH (hỏi thông tin, khiếu nại, xin phép, báo cáo).",
+      "template": "Dear Sir or Madam, / Dear Mr./Ms. [Last Name],\n\nI am writing to [inquire about / express my concern regarding / provide an update on] [chủ đề chính].\n\nFirst of all, [giải quyết gạch đầu dòng 1 của đề trong 2–3 câu].\n\nIn addition, I would appreciate it if you could clarify [gạch đầu dòng 2 — câu hỏi gián tiếp lịch sự: whether / when / how much...].\n\nFinally, [gạch đầu dòng 3 — yêu cầu hành động cụ thể / đề xuất hướng xử lý].\n\nThank you for your time and assistance. I look forward to hearing from you soon.\n\nYours faithfully, (nếu không biết tên) / Yours sincerely, (nếu biết tên)\n[Không ghi tên thật trong bài thi VSTEP]",
+      "tips_vi": [
+        "Tuyệt đối KHÔNG viết tắt (dùng I am, do not, cannot thay vì I'm, don't, can't).",
+        "Quy tắc 1-1-1: mỗi yêu cầu trong đề viết thành 1 đoạn ngắn 2–3 câu để giám khảo nhìn thấy ngay bạn đủ ý.",
+        "Dùng câu hỏi gián tiếp lịch sự để ăn điểm B2: 'Could you please let me know whether...?' thay cho câu hỏi trực tiếp."
+      ]
+    },
+    {
+      "id": "WT_INFORMAL_EMAIL",
+      "title": "Informal Email (VSTEP Task 1 — Viết cho bạn bè / người thân)",
+      "exam": "VSTEP",
+      "target_words": "120–160 từ (20 phút)",
+      "when_vi": "Dùng khi đề yêu cầu viết cho bạn (Alex, Minh, Sarah...) để khuyên nhủ, mời tham gia, chia sẻ trải nghiệm.",
+      "template": "Hi [Name],\n\nIt's great to hear from you! I'm really glad to know that [nhắc lại ngữ cảnh email của bạn].\n\nRegarding [yêu cầu 1], I'd recommend [gợi ý 1 + lý do ngắn]. For example, [ví dụ thực tế từ trải nghiệm của bạn].\n\nAlso, don't forget to [yêu cầu 2]. One mistake many people make is [yêu cầu 3 / lời khuyên tránh sai lầm], so try to [giải pháp].\n\nAnyway, let me know how it goes! Hope to catch up with you soon.\n\nBest wishes, / Take care,",
+      "tips_vi": [
+        "Được phép viết tắt (I'm, don't, it's) và dùng phrasal verbs tự nhiên (catch up, figure out, keep up with).",
+        "Giữ giọng thân thiện, ấm áp nhưng vẫn phải chia đoạn rõ ràng theo từng ý của đề."
+      ]
+    },
+    {
+      "id": "WT_ESSAY_PEEL",
+      "title": "Essay 4 đoạn chuẩn PEEL (VSTEP Task 2 · TOEIC Opinion Essay)",
+      "exam": "VSTEP + TOEIC",
+      "target_words": "260–310 từ (30–40 phút)",
+      "when_vi": "Áp dụng được cho cả 4 dạng: Opinion, Advantages–Disadvantages, Discuss Both Views, Causes–Solutions.",
+      "template": "[Đoạn 1 — Mở bài: 2–3 câu]\nIn recent years, [paraphrase chủ đề của đề bài] has become a topic of growing interest. While some people argue that [quan điểm 1 / mặt trái], I firmly believe that [quan điểm của bạn / lợi ích vượt trội hơn] for the following reasons.\n\n[Đoạn 2 — Thân bài 1 (PEEL): 4–5 câu]\nOn the one hand, [Luận điểm chính 1]. This is mainly because [Giải thích nguyên nhân/cơ chế]. For instance, [Ví dụ cụ thể trong công việc/đời sống], which significantly [kết quả/tác động]. Therefore, [Chốt lại ý đoạn 1].\n\n[Đoạn 3 — Thân bài 2 (PEEL): 4–5 câu]\nOn the other hand, [Luận điểm chính 2 / hoặc mặt đối lập/giải pháp]. Furthermore, [Ý mở rộng]. A clear example of this is [Ví dụ cụ thể]. Consequently, [Chốt lại ý đoạn 2].\n\n[Đoạn 4 — Kết bài: 2 câu]\nIn conclusion, although [tóm tắt ngắn mặt kia], [khẳng định lại quan điểm chính của bạn]. If [cá nhân/doanh nghiệp] took proactive steps to [hành động], [kết quả tích cực].",
+      "tips_vi": [
+        "Viết dư khoảng 260–300 từ (VSTEP yêu cầu ≥250, TOEIC khuyến nghị ~300) để không bao giờ bị trừ điểm độ dài.",
+        "Luôn dành 3 phút lập dàn ý (mỗi đoạn thân bài chọn 1–2 ý + 1 ví dụ cụ thể) và 3 phút cuối soát lỗi chia động từ, mạo từ a/an/the, số ít/số nhiều."
+      ]
+    },
+    {
+      "id": "WT_TOEIC_EMAIL",
+      "title": "TOEIC Respond to a Written Request (Email 10 phút)",
+      "exam": "TOEIC Writing Q6–7",
+      "target_words": "80–130 từ (10 phút)",
+      "when_vi": "TOEIC Writing yêu cầu trả lời email công sở trong 10 phút kèm 3 mệnh lệnh bắt buộc (vd: ask 2 questions + give 1 suggestion).",
+      "template": "Dear [Name],\n\nThank you for your email regarding [chủ đề]. I am happy to provide the information you requested.\n\n[Đáp ứng yêu cầu 1 trực tiếp, rõ ràng].\n\nIn addition, could you please let me know [câu hỏi 1]? Also, I would like to ask whether [câu hỏi 2].\n\nAs a suggestion, we could [đề xuất cụ thể] so that [lợi ích].\n\nPlease feel free to contact me if you need any further details.\n\nBest regards,\n[Your Name]",
+      "tips_vi": [
+        "Đọc kỹ hộp Directions (vd: 'Ask TWO questions and make ONE request') — thiếu 1 yêu cầu là rớt ngay band điểm.",
+        "Chỉ có 10 phút: viết ngắn gọn, súc tích, đúng trọng tâm công sở, không lan man."
+      ]
+    }
+  ],
+  "speaking_templates": [
+    {
+      "id": "SP_ARE",
+      "title": "Hỏi đáp ngắn — Công thức A-R-E (VSTEP Part 1 · TOEIC Q5–7)",
+      "exam": "VSTEP + TOEIC",
+      "duration": "15–30 giây / câu",
+      "structure": "Answer (Trả lời thẳng) → Reason (1 lý do) → Example (1 ví dụ / cảm nhận ngắn)",
+      "sample": "Q: Do you prefer working from home or in the office?\nA: Personally, I prefer a hybrid schedule. The main reason is that working from home saves me nearly an hour of commuting every day, which gives me more time to exercise. However, going to the office twice a week makes it much easier to brainstorm with my colleagues.",
+      "phrases": [
+        "Personally, I'd say that...",
+        "The main reason is that...",
+        "For example, in my daily routine...",
+        "It really depends on..., but generally..."
+      ]
+    },
+    {
+      "id": "SP_SOLUTION",
+      "title": "Thảo luận giải pháp (VSTEP Part 2 · TOEIC Q10)",
+      "exam": "VSTEP + TOEIC",
+      "duration": "1p chuẩn bị + 2–3p nói",
+      "structure": "1. Nêu lựa chọn → 2. Hai lý do chọn A (+ ví dụ) → 3. Bác bỏ B & C (mỗi cái 1 lý do) → 4. Chốt lại",
+      "sample": "In this situation, among the three options—[A], [B], and [C]—I firmly believe that [A] is the best choice for two main reasons.\nFirst of all, [lý do 1 + ví dụ ngắn]. Secondly, [lý do 2].\nOn the other hand, I wouldn't choose [B] because [nhược điểm]. As for [C], although it sounds attractive, [nhược điểm].\nTo sum up, [A] is clearly the most practical and effective option.",
+      "phrases": [
+        "Among the three options, I believe ... is by far the best choice.",
+        "I wouldn't go for ... simply because...",
+        "As for the last option, although it has some benefits, ...",
+        "All things considered, ... is the most suitable solution."
+      ]
+    },
+    {
+      "id": "SP_TOPIC",
+      "title": "Phát triển chủ đề & Quan điểm (VSTEP Part 3 · TOEIC Q11)",
+      "exam": "VSTEP + TOEIC",
+      "duration": "30–60s chuẩn bị + 1–4p nói",
+      "structure": "Mở chủ đề → Ý 1 (+ ví dụ) → Ý 2 (+ ví dụ) → Ý 3 / Ý cá nhân → Kết bài",
+      "sample": "Today I'd like to talk about [chủ đề]. In my view, this plays a crucial role in modern life for several reasons.\nFirstly, [paraphrase ý 1 trong sơ đồ]. For instance, [ví dụ thực tế].\nAnother key factor is [paraphrase ý 2]. This helps people [kết quả].\nFinally, [ý 3 hoặc ý của riêng bạn].\nIn conclusion, [tóm tắt 1 câu khẳng định lại chủ đề].",
+      "phrases": [
+        "First and foremost, ...",
+        "Another point worth mentioning is that...",
+        "From my own experience, ...",
+        "To wrap up, I strongly believe that..."
+      ]
+    },
+    {
+      "id": "SP_TOEIC_PIC",
+      "title": "Mô tả tranh & Lịch trình (TOEIC Speaking Q3–4 & Q8–10)",
+      "exam": "TOEIC Speaking",
+      "duration": "30–45 giây / câu",
+      "structure": "Mô tả tranh: Tổng quan → Chủ thể chính (V-ing) → Bối cảnh/Vị trí → Suy đoán nhẹ | Lịch trình: Trả lời trực tiếp thông tin trên bảng, đọc rõ giờ/ngày/giá.",
+      "sample": "This photo shows a modern office meeting room. In the center, a woman wearing a dark blazer is presenting a chart on a screen while three colleagues are listening attentively and taking notes. In the background, there is a large glass window with plenty of natural light. Overall, it looks like a productive team discussion.",
+      "phrases": [
+        "This picture was taken in / shows...",
+        "In the foreground / background / on the left...",
+        "They appear to be / seem to be...",
+        "According to the schedule, there are two sessions..."
+      ]
+    },
+    {
+      "id": "SP_FILLERS",
+      "title": "Bộ cụm 'câu giờ tự nhiên' (Tránh im lặng > 3 giây)",
+      "exam": "VSTEP + TOEIC",
+      "duration": "Dùng mọi lúc cần 2–3 giây nghĩ ý",
+      "structure": "Dùng 1 cụm filler tự nhiên khi nhận câu hỏi khó thay vì im lặng hoặc 'ờ... à...'.",
+      "sample": "That's a really interesting question. Let me think for a second... Off the top of my head, I'd say that continuous learning is essential because technology evolves so rapidly.",
+      "phrases": [
+        "That's an interesting question. Let me think for a moment...",
+        "Off the top of my head, I'd say that...",
+        "To be honest, I haven't thought much about this, but...",
+        "What I mean is... / In other words..."
+      ]
+    }
+  ],
+  "grammar_b2": [
+    {
+      "id": "G01",
+      "title": "Câu nhượng bộ: Although / Even though vs. Despite / In spite of",
+      "formula": "Although / Even though + S + V, S + V  |  Despite / In spite of + Noun / V-ing, S + V",
+      "example": "Despite having a tight deadline, the team delivered the release without critical bugs.",
+      "trap_vi": "KHÔNG dùng 'Although ... but ...' trong cùng một câu, và KHÔNG dùng 'Despite + S + V' (muốn dùng mệnh đề phải viết 'Despite the fact that + S + V')."
+    },
+    {
+      "id": "G02",
+      "title": "Mệnh đề quan hệ không xác định nối cả câu (, which...)",
+      "formula": "S + V ..., which + V (chia số ít) ...",
+      "example": "Working remotely eliminates daily commuting, which significantly improves work-life balance.",
+      "trap_vi": "Phải có dấu phẩy trước 'which', KHÔNG dùng 'that' sau dấu phẩy, và động từ sau 'which' luôn chia số ít."
+    },
+    {
+      "id": "G03",
+      "title": "Câu bị động khách quan (Impersonal Passive — ăn điểm Essay)",
+      "formula": "It is widely believed / acknowledged / argued that + S + V",
+      "example": "It is widely acknowledged that bilingual employees have broader career opportunities.",
+      "trap_vi": "Rất hữu ích để mở bài Writing Task 2 thay cho 'Many people think...' đơn điệu."
+    },
+    {
+      "id": "G04",
+      "title": "Câu điều kiện loại 2, loại 3 & Đảo ngữ (Had / Should / Were)",
+      "formula": "Loại 2: If S + V2/ed, S + would + V  |  Đảo ngữ loại 3: Had + S + V3/ed, S + would have + V3/ed",
+      "example": "Had the team tested the payment API earlier, they would have avoided the outage.",
+      "trap_vi": "TOEIC Part 5 cực hay kiểm tra đảo ngữ 'Should you need...' (= If you need) và 'Had we known...' (= If we had known)."
+    },
+    {
+      "id": "G05",
+      "title": "Từ loại (Word Family) — Mỏ điểm TOEIC Part 5 & Writing",
+      "formula": "Adj + Noun · Adv + Adj / Verb · Preposition + V-ing / Noun · Determiner (the/a/their) + (Adv) + Adj + Noun",
+      "example": "The company has achieved a remarkably consistent growth rate over the past three years.",
+      "trap_vi": "Nhìn 4 đáp án cùng gốc từ (vd: innovate / innovation / innovative / innovatively) → chỉ cần xét vị trí từ đứng trước & sau chỗ trống."
+    },
+    {
+      "id": "G06",
+      "title": "Liên từ tương quan & Đảo ngữ nhấn mạnh (Not only... but also)",
+      "formula": "Not only + trợ động từ + S + V, but S + also + V  |  S + V + not only A but also B",
+      "example": "Not only does regular exercise reduce stress, but it also boosts concentration at work.",
+      "trap_vi": "Khi đặt 'Not only' ở đầu câu phải đảo trợ động từ (does/did/can/has) lên trước chủ ngữ."
+    },
+    {
+      "id": "G07",
+      "title": "Phân từ rút gọn (Participle Clauses — V-ing / V3-ed đầu câu)",
+      "formula": "Chủ động: V-ing / Having + V3, S + V  |  Bị động: V3/ed, S + V",
+      "example": "Designed for busy professionals, the course offers flexible evening classes.",
+      "trap_vi": "Chủ ngữ của mệnh đề chính BẮT BUỘC phải khớp với hành động ở cụm phân từ đầu câu."
+    },
+    {
+      "id": "G08",
+      "title": "Động từ khuyết thiếu trong quá khứ (Modal + have + V3)",
+      "formula": "must have V3 (chắc hẳn đã) · should have V3 (lẽ ra nên) · might have V3 (có thể đã) · cannot have V3 (chắc chắn không thể đã)",
+      "example": "We should have backed up the database before running the migration script.",
+      "trap_vi": "Rất hay xuất hiện trong Listening hội thoại (bày tỏ tiếc nuối / suy đoán nguyên nhân sự cố)."
+    },
+    {
+      "id": "G09",
+      "title": "So sánh kép & Bổ ngữ nhấn mạnh mức độ",
+      "formula": "The + so sánh hơn + S + V, the + so sánh hơn + S + V  |  much / far / significantly + so sánh hơn",
+      "example": "The more consistently you review flashcards, the faster you retain B2 vocabulary.",
+      "trap_vi": "KHÔNG dùng 'very' trước so sánh hơn (sai: very better → đúng: much / far better)."
+    },
+    {
+      "id": "G10",
+      "title": "Cấu trúc giả định sau động từ đề nghị (Subjunctive — TOEIC Part 5)",
+      "formula": "suggest / recommend / insist / require / essential + that + S + (should) + V-nguyên mẫu",
+      "example": "The manager recommended that every engineer review the security checklist before deployment.",
+      "trap_vi": "Động từ sau 'that' giữ nguyên mẫu KHÔNG chia -s/-ed dù chủ ngữ là ngôi thứ 3 số ít (every engineer review, không phải reviews)."
+    },
+    {
+      "id": "G11",
+      "title": "Giới từ & Động từ hay nhầm nhất của người Việt",
+      "formula": "inform/contact/discuss/mention/attend + O (KHÔNG giới từ)  |  look forward to + V-ing  |  be committed to + V-ing",
+      "example": "I look forward to discussing the proposal with you next Monday.",
+      "trap_vi": "Tránh lỗi kinh điển: 'discuss about', 'inform to you', 'contact with you', 'look forward to meet' → bỏ giới từ thừa và dùng V-ing sau 'to' là giới từ."
+    },
+    {
+      "id": "G12",
+      "title": "Cấu trúc Cause & Effect (Nguyên nhân – Kết quả cho Essay)",
+      "formula": "lead to / result in + N/V-ing  |  stem from / result from + nguyên nhân  |  due to / owing to + N",
+      "example": "Chronic overtime often results in burnout, whereas clear boundaries lead to sustained productivity.",
+      "trap_vi": "Phân biệt: 'result IN + kết quả' ngược nghĩa hoàn toàn với 'result FROM + nguyên nhân'."
+    }
+  ],
+  "lr_tactics": {
+    "listening": [
+      {
+        "title": "Bẫy chuyển ý (Signpost Shift)",
+        "detail_vi": "Ở mức B2, người nói thường nhắc phương án A trước rồi bẻ lái ngay sau 'however, actually, unfortunately, instead, the thing is, on second thought'. Đáp án đúng hầu như luôn nằm SAU từ chuyển ý."
+      },
+      {
+        "title": "Đọc trước câu hỏi trong 15–30 giây đọc hướng dẫn",
+        "detail_vi": "Tận dụng thời gian băng đọc Directions để gạch chân từ khóa phân biệt giữa A/B/C/D (thời gian, địa điểm, hành động tiếp theo, lý do)."
+      },
+      {
+        "title": "Né bẫy lặp âm (Sound-alike / Word-match)",
+        "detail_vi": "Nếu một đáp án lặp nguyên từ vừa nghe nhưng sai ngữ cảnh (vd: nghe 'copy the file' → bẫy 'drink coffee' hoặc 'buy a copy machine'), hãy loại ngay."
+      },
+      {
+        "title": "Luyện Shadowing 5 phút cho các câu làm sai",
+        "detail_vi": "Câu nào nghe sai, mở transcript đọc nhẩm đuổi theo giọng nói 2–3 lần để tai quen nối âm (linking) và trọng âm — tăng đồng thời cả Listening lẫn Speaking."
+      }
+    ],
+    "reading": [
+      {
+        "title": "Nguyên tắc vàng B2: Đáp án đúng = Paraphrase",
+        "detail_vi": "Cả VSTEP Reading và TOEIC Part 7 đều viết lại ý trong bài bằng từ đồng nghĩa (vd: 'cut down on commuting' ↔ 'reduce travel time'). Đáp án chép y nguyên cụm từ trong bài thường chứa bẫy đổi nghĩa."
+      },
+      {
+        "title": "Thứ tự làm câu hỏi tối ưu tốc độ",
+        "detail_vi": "Đọc câu hỏi trước → làm trước câu Chi tiết (Detail), Từ vựng ngữ cảnh (Vocab), Quy chiếu (it/they/which) → làm cuối cùng câu Ý chính (Main idea) và Suy luận (Inference)."
+      },
+      {
+        "title": "Chiến thuật 10 giây cho TOEIC Part 5–6",
+        "detail_vi": "Luôn nhìn 4 đáp án TRƯỚC khi đọc câu. Nếu 4 đáp án cùng gốc từ (Word family) hoặc chia thì/dạng động từ, chỉ cần xem cấu trúc quanh chỗ trống mà không cần dịch hết câu."
+      },
+      {
+        "title": "Cẩn thận câu hỏi phủ định (NOT / EXCEPT)",
+        "detail_vi": "Khoanh tròn chữ NOT/EXCEPT ngay khi đọc đề; gạch bỏ từng phương án ĐÃ xuất hiện trong bài để tránh chọn nhầm phương án đúng thành đáp án."
+      }
+    ]
+  }
+}

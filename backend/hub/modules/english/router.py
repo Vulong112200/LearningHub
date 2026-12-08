@@ -50,11 +50,21 @@ def overview(conn=Depends(get_conn)):
         "SELECT id, skill, category, pattern, correction, note_vi, count, created_at "
         "FROM en_error_log WHERE track=? ORDER BY count DESC, id DESC LIMIT 20", (TRACK,)))
     latest = _latest_score(conn, TRACK)
+    lvl_rows = conn.execute(
+        "SELECT COALESCE(json_extract(data_json, '$.level'), 'B1'), COUNT(*) FROM cards "
+        "WHERE track=? AND verification_status!='rejected' GROUP BY 1", (TRACK,)).fetchall()
+    cards_by_level = {r[0]: r[1] for r in lvl_rows}
+    tag_rows = conn.execute(
+        "SELECT COALESCE(json_extract(q.extra_json, '$.exam_tag'), 'vstep'), COUNT(*) FROM questions q "
+        "JOIN exams e ON e.exam_id=q.exam_id WHERE e.track=? AND q.verification_status!='rejected' GROUP BY 1", (TRACK,)).fetchall()
+    questions_by_tag = {r[0]: r[1] for r in tag_rows}
     return {
         "track": track_info,
         "guide": content.load_json(content.EN_DIR / "guide.json"),
         "srs": _srs_summary(conn, TRACK),
+        "cards_by_level": cards_by_level,
         "questions": q_counts,
+        "questions_by_tag": questions_by_tag,
         "submissions": sub_stats,
         "latest_lr": latest["by_section"],
         "attempts": repo.list_attempts(conn, limit=10, track=TRACK),
@@ -63,8 +73,17 @@ def overview(conn=Depends(get_conn)):
     }
 
 
+@router.get("/playbook")
+def playbook():
+    data = content.load_json(content.EN_DIR / "b2_playbook.json")
+    if not data:
+        raise HTTPException(404, "Chưa có dữ liệu Cẩm nang B2")
+    return data
+
+
 @router.get("/cards/due")
-def cards_due(topic: str | None = None, new_limit: int = Query(20, ge=0, le=500), shuffle: bool = False,
+def cards_due(topic: str | None = None, level: Literal["B1", "B2"] | None = None,
+              new_limit: int = Query(20, ge=0, le=500), shuffle: bool = False,
               intensive: bool = False, limit: int = Query(500, ge=1, le=1000), conn=Depends(get_conn)):
     from datetime import timedelta
     base = ("SELECT c.*, x.section, x.unit, x.front_en, x.front_vi, x.back_en, x.back_vi, x.data_json, "
@@ -74,6 +93,9 @@ def cards_due(topic: str | None = None, new_limit: int = Query(20, ge=0, le=500)
     if topic:
         base += "AND x.unit=? "
         args.append(topic)
+    if level:
+        base += "AND COALESCE(json_extract(x.data_json, '$.level'), 'B1')=? "
+        args.append(level)
     t = repo.now()
     ladder = ("OR c.last_studied<=CASE " + " ".join(
         f"WHEN c.reps<={r} THEN '{repo.iso(t - timedelta(days=srs.intensive_gap(r)))}'"
@@ -93,14 +115,14 @@ def cards_due(topic: str | None = None, new_limit: int = Query(20, ge=0, le=500)
     for r in due + new:
         data = json.loads(r.get("data_json") or "{}")
         row = _card_row(r)
-        row.update({k: data.get(k) for k in ("pos", "ipa", "example_en", "example_vi", "source")})
+        row.update({k: data.get(k) for k in ("level", "pos", "ipa", "example_en", "example_vi", "source")})
         out.append(row)
     return out
 
 
 @router.get("/cards/cram")
 def cards_cram(source: Literal["studied", "weak", "all"] = "all", n: int = Query(50, ge=1, le=500),
-               topic: str | None = None, conn=Depends(get_conn)):
+               topic: str | None = None, level: Literal["B1", "B2"] | None = None, conn=Depends(get_conn)):
     base = ("SELECT c.*, x.section, x.unit, x.front_en, x.front_vi, x.back_en, x.back_vi, x.data_json, "
             "x.verification_status FROM srs_cards c JOIN cards x ON x.id=c.entity_id AND c.entity_type='card' "
             "WHERE c.track=? AND c.direction='front_back' AND x.verification_status!='rejected' ")
@@ -108,12 +130,15 @@ def cards_cram(source: Literal["studied", "weak", "all"] = "all", n: int = Query
     if topic:
         base += "AND x.unit=? "
         args.append(topic)
+    if level:
+        base += "AND COALESCE(json_extract(x.data_json, '$.level'), 'B1')=? "
+        args.append(level)
     where, order = repo.CRAM_SOURCES[source]
     out = []
     for r in repo.rows(conn.execute(base + where + f"ORDER BY {order} LIMIT ?", [*args, n])):
         data = json.loads(r.get("data_json") or "{}")
         row = _card_row(r)
-        row.update({k: data.get(k) for k in ("pos", "ipa", "example_en", "example_vi", "source")})
+        row.update({k: data.get(k) for k in ("level", "pos", "ipa", "example_en", "example_vi", "source")})
         out.append(row)
     return out
 
@@ -122,6 +147,7 @@ class EnAttemptStart(BaseModel):
     mode: Literal["exam", "practice"] = "practice"
     section: Literal["listening", "reading"] | None = None
     part: int | None = Field(None, ge=1, le=4)
+    exam_tag: Literal["vstep", "toeic"] | None = None
     mistakes_only: bool = False
     limit: int = Field(75, ge=1, le=200)
     timing: Literal["none", "current", "custom"] = "none"
@@ -136,6 +162,13 @@ def start_attempt(body: EnAttemptStart, conn=Depends(get_conn)):
     qs = repo.questions_where(conn, track=TRACK, section=body.section, ids=ids)
     if body.part is not None:
         qs = [q for q in qs if q["mondai_no"] == body.part]
+    if body.exam_tag is not None:
+        def _q_tag(q: dict) -> str:
+            ex = q.get("extra")
+            if ex is None and q.get("extra_json"):
+                ex = json.loads(q["extra_json"])
+            return (ex or {}).get("exam_tag", "vstep")
+        qs = [q for q in qs if _q_tag(q) == body.exam_tag]
     if not qs:
         raise HTTPException(404, "Chưa có câu hỏi phù hợp")
     groups: dict[str, list[dict]] = {}
@@ -152,8 +185,9 @@ def start_attempt(body: EnAttemptStart, conn=Depends(get_conn)):
         picked = sorted(picked, key=lambda q: (0 if q["section"] == "listening" else 1, q["mondai_no"] or 0, q["number"] or 0))
     order = profiles.section_order(TRACK)
     picked = sorted(picked, key=lambda q: (order.index(q["section"]) if q["section"] in order else 9, q["mondai_no"] or 0, q["number"] or 0))
+    tag_label = "TOEIC B2" if body.exam_tag == "toeic" else ("VSTEP B2" if body.exam_tag == "vstep" else "Tiếng Anh B2")
     parts = ["Ôn câu sai" if body.mistakes_only else ("Thi thử" if body.mode == "exam" else "Luyện tập"),
-             "VSTEP B1",
+             tag_label,
              profiles.section_name(TRACK, body.section) if body.section else "Listening + Reading",
              f"Part {body.part}" if body.part else ""]
     title = " · ".join(p for p in parts if p) + f" ({len(picked)} câu)"

@@ -43,18 +43,21 @@ export default function EnOverviewPage() {
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <div className="flex flex-wrap items-center gap-2">
-            <h1 className="text-xl font-semibold">Tiếng Anh · VSTEP bậc 3 (B1)</h1>
-            <Tag tone="indigo">VSTEP.3-5 · Mục tiêu B1 (4.0–5.5)</Tag>
+            <h1 className="text-xl font-semibold">Tiếng Anh B2 · VSTEP & TOEIC 4 kỹ năng</h1>
+            <Tag tone="teal">Mục tiêu B2 · VSTEP 6.0–8.0 · TOEIC L≥400 / R≥385 / S≥160 / W≥150</Tag>
             {ov.track.exam_date && <Tag tone="amber">Ngày thi: {ov.track.exam_date}</Tag>}
           </div>
           <p className="mt-1 text-sm text-slate-500">
-            Theo định dạng Quyết định 729/QĐ-BGDĐT (4 kỹ năng 0–10 làm tròn 0.5: 4.0–5.5 = B1, 6.0–8.0 = B2, 8.5–10 = C1).
+            Học 1 nền tảng B2 dùng chung cho cả VSTEP.3-5 (Bậc 4/6) và TOEIC 4 kỹ năng.
             {ov.guide?.note_vi ? ` ${ov.guide.note_vi}` : ''}
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
+          <a href="#/en/playbook" className="rounded-lg bg-teal-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-teal-500">
+            Cẩm nang & Khung B2 →
+          </a>
           <a href="#/en/flashcards" className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800">
-            Ôn từ vựng B1 ({ov.srs.due_now} đến hạn)
+            Ôn từ vựng B1–B2 ({ov.srs.due_now} đến hạn)
           </a>
           <a href="#/en/lr" className="rounded-lg bg-indigo-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-indigo-500">
             Luyện Nghe · Đọc →
@@ -96,28 +99,33 @@ export default function EnOverviewPage() {
 
       {/* Format & criteria */}
       <div className="grid gap-4 md:grid-cols-2">
-        <Panel title="Cấu trúc bài thi VSTEP.3-5 & Thang điểm">
+        <Panel title="Chuẩn đầu ra B2: VSTEP.3-5 ↔ TOEIC 4 kỹ năng">
           <ul className="space-y-2 text-xs">
-            <li><b>Listening (~40 phút, 35 câu)</b>: Part 1 (8 thông báo/hướng dẫn ngắn) · Part 2 (12 câu hội thoại) · Part 3 (15 câu bài nói/thảo luận dài).</li>
-            <li><b>Reading (60 phút, 40 câu)</b>: 4 bài đọc (~400–500 từ/bài), mỗi bài 10 câu trắc nghiệm A/B/C/D.</li>
-            <li><b>Writing (60 phút, 2 bài)</b>: Task 1 viết thư/email ≥120 từ (~20 phút, trọng số 1/3) · Task 2 viết luận ≥250 từ (~40 phút, trọng số 2/3).</li>
-            <li><b>Speaking (12 phút, 3 phần)</b>: Part 1 tương tác xã hội (3 phút) · Part 2 thảo luận giải pháp (4 phút) · Part 3 phát triển chủ đề (5 phút).</li>
+            <li><b>Listening</b>: VSTEP 35 câu (~40p, ≥6.0–7.0) · TOEIC 100 câu (45p, <b>≥400/495</b>).</li>
+            <li><b>Reading</b>: VSTEP 40 câu / 4 bài (60p, ≥6.5–7.5) · TOEIC 100 câu (75p, <b>≥385/495</b>).</li>
+            <li><b>Writing</b>: VSTEP Thư ≥120 từ + Luận ≥250 từ (60p, ≥6.0) · TOEIC Email 10p + Luận ~300 từ (<b>≥150/200</b>).</li>
+            <li><b>Speaking</b>: VSTEP 3 phần (12p, ≥6.0) · TOEIC Mô tả tranh, Lịch trình, Quan điểm (<b>≥160/200</b>).</li>
             <li className="pt-1 text-slate-500">
-              Điểm tổng = trung bình cộng 4 kỹ năng làm tròn đến 0.5: <b>4.0–5.5 → B1</b> · 6.0–8.0 → B2 · 8.5–10.0 → C1 (dưới 4.0 không xét bậc).
+              Ngân hàng L/R hiện có: <b>{ov.questions_by_tag?.vstep ?? 0} câu VSTEP</b> · <b>{ov.questions_by_tag?.toeic ?? 0} câu TOEIC B2</b>.
             </li>
           </ul>
           {ov.track.notes.map(n => <p key={n} className="mt-2 text-xs text-amber-700 dark:text-amber-300">• {n}</p>)}
         </Panel>
 
-        <Panel title="Từ vựng CEFR-B1 (SRS) & Tiêu chí chấm Viết / Nói">
+        <Panel title="Kho từ vựng B1–B2 (SRS) & Tiêu chí chấm Viết / Nói">
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-lg bg-slate-50 p-3 text-sm dark:bg-slate-800/60">
             <div>
-              <div className="font-medium">Kho thẻ từ vựng B1: {ov.srs.total} thẻ</div>
+              <div className="font-medium">
+                Kho thẻ từ vựng: {ov.srs.total} thẻ{' '}
+                <span className="text-xs font-normal text-slate-500">
+                  (B1: {ov.cards_by_level?.B1 ?? 0} · B2: {ov.cards_by_level?.B2 ?? 0})
+                </span>
+              </div>
               <div className="text-xs text-slate-500">
                 Đến hạn: <b>{ov.srs.due_now}</b> · Mới: {ov.srs.new} · Đang ôn: {ov.srs.learning + ov.srs.reviewing} · Thuộc: {ov.srs.mastered}
               </div>
             </div>
-            <a href="#/en/flashcards" className="rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-indigo-500">
+            <a href="#/en/flashcards" className="rounded-lg bg-teal-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-teal-500">
               Ôn SRS →
             </a>
           </div>

@@ -3,7 +3,9 @@
   "lessons": [
     {
       "id": "AWS_L_1_2_01",
-      "skill_ids": ["1.2.1"],
+      "skill_ids": [
+        "1.2.1"
+      ],
       "title": {
         "en": "Accessing private VPC resources from AWS Lambda",
         "vi": "Truy cập tài nguyên riêng trong VPC từ AWS Lambda"
@@ -128,7 +130,9 @@
     },
     {
       "id": "AWS_L_1_2_02",
-      "skill_ids": ["1.2.2"],
+      "skill_ids": [
+        "1.2.2"
+      ],
       "title": {
         "en": "Configuring Lambda parameters, environments, layers, and extensions",
         "vi": "Cấu hình tham số, biến môi trường, layer và extension cho hàm Lambda"
@@ -288,7 +292,9 @@
     },
     {
       "id": "AWS_L_1_2_03",
-      "skill_ids": ["1.2.3"],
+      "skill_ids": [
+        "1.2.3"
+      ],
       "title": {
         "en": "Handling Lambda event lifecycles, retries, DLQs, and destinations",
         "vi": "Xử lý vòng đời sự kiện, thử lại, DLQ và Lambda destinations"
@@ -426,7 +432,9 @@
     },
     {
       "id": "AWS_L_1_2_04",
-      "skill_ids": ["1.2.4"],
+      "skill_ids": [
+        "1.2.4"
+      ],
       "title": {
         "en": "Integrating Lambda with AWS services, event source mappings, and destinations",
         "vi": "Tích hợp Lambda với dịch vụ AWS bằng code, event source mapping và destination"
@@ -568,6 +576,100 @@
           "date": "2026-12-07",
           "by": "author",
           "note": "authored from official AWS docs"
+        }
+      ]
+    },
+    {
+      "id": "AWS_L_1_2_05",
+      "skill_ids": [
+        "1.2.1",
+        "1.2.2"
+      ],
+      "title": {
+        "en": "Mounting Amazon EFS with AWS Lambda and Amazon ECS",
+        "vi": "Gắn Amazon EFS với AWS Lambda và Amazon ECS"
+      },
+      "points": [
+        {
+          "en": "Amazon Elastic File System (Amazon EFS) provides serverless, elastically scaling POSIX shared file storage that can be mounted directly onto AWS Lambda functions and Amazon ECS/Fargate tasks. Use EFS when a Lambda function needs persistent shared storage across concurrent invocations, needs to share large reference datasets or ML models, or exceeds the 10 GB `/tmp` ephemeral storage limit.",
+          "vi": "Amazon Elastic File System (Amazon EFS) cung cấp hệ thống tệp chia sẻ POSIX serverless tự động co giãn, có thể gắn trực tiếp vào hàm AWS Lambda và Amazon ECS/Fargate task. Dùng EFS khi hàm Lambda cần lưu trữ bền vững dùng chung giữa nhiều thực thi đồng thời, chia sẻ tập dữ liệu tham chiếu/mô hình ML lớn, hoặc vượt quá giới hạn 10 GB của bộ nhớ tạm `/tmp`.",
+          "quote": {
+            "text": "You can configure a function to mount an Amazon Elastic File System (Amazon EFS) file system to a local directory.",
+            "url": "https://docs.aws.amazon.com/lambda/latest/dg/services-efs.html"
+          },
+          "references": [
+            {
+              "title": "Using Amazon EFS with AWS Lambda",
+              "url": "https://docs.aws.amazon.com/lambda/latest/dg/services-efs.html"
+            }
+          ],
+          "volatile": true
+        },
+        {
+          "en": "To mount an Amazon EFS file system in Lambda, the function must be connected to the same VPC as the EFS mount targets (in subnets with mount targets), the security groups must allow NFS traffic (TCP port 2049) between Lambda and the EFS mount target, and you must configure an EFS Access Point that enforces a POSIX user/group identity and root directory.",
+          "vi": "Để gắn hệ thống tệp Amazon EFS vào Lambda, hàm phải kết nối vào cùng VPC với các EFS mount target, security group phải mở lưu lượng NFS (TCP cổng 2049) giữa Lambda và EFS mount target, và bạn phải cấu hình một EFS Access Point để áp định danh POSIX user/group cùng thư mục gốc.",
+          "references": [
+            {
+              "title": "Using Amazon EFS with AWS Lambda",
+              "url": "https://docs.aws.amazon.com/lambda/latest/dg/services-efs.html"
+            },
+            {
+              "title": "Working with Amazon EFS access points",
+              "url": "https://docs.aws.amazon.com/efs/latest/ug/efs-access-points.html"
+            }
+          ]
+        },
+        {
+          "en": "Mount the EFS access point on Lambda at a local mount path starting with `/mnt/` (for example `/mnt/data`). The Lambda execution role needs `elasticfilesystem:ClientMount` and `elasticfilesystem:ClientWrite` (or `ClientRead` for read-only) permissions—or an EFS file system policy granting the role access—plus `AWSLambdaVPCAccessExecutionRole` for VPC networking.",
+          "vi": "Gắn EFS access point lên Lambda tại đường dẫn cục bộ bắt đầu bằng `/mnt/` (ví dụ `/mnt/data`). Execution role của Lambda cần quyền `elasticfilesystem:ClientMount` và `elasticfilesystem:ClientWrite` (nếu ghi) hoặc EFS file system policy cấp quyền tương ứng, cùng `AWSLambdaVPCAccessExecutionRole` cho kết nối VPC.",
+          "references": [
+            {
+              "title": "Using Amazon EFS with AWS Lambda",
+              "url": "https://docs.aws.amazon.com/lambda/latest/dg/services-efs.html"
+            }
+          ]
+        },
+        {
+          "en": "For containerized applications on Amazon ECS (including AWS Fargate), define an `efsVolumeConfiguration` in the ECS task definition (referencing the EFS file system ID, optional access point ID, and `transitEncryption: ENABLED` for TLS in transit) so multiple containers or tasks can share persistent files across Availability Zones.",
+          "vi": "Với ứng dụng container trên Amazon ECS (bao gồm AWS Fargate), khai báo `efsVolumeConfiguration` trong ECS task definition (trỏ tới EFS file system ID, access point ID tùy chọn, và `transitEncryption: ENABLED` để mã hóa TLS khi truyền) giúp nhiều container hoặc task dùng chung tệp bền vững xuyên các Availability Zone.",
+          "references": [
+            {
+              "title": "Amazon EFS volumes for Amazon ECS",
+              "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/efs-volumes.html"
+            }
+          ]
+        }
+      ],
+      "exam_tips": [
+        {
+          "en": "Lambda needs >10 GB of local file storage, shared state across concurrent executions, or large libraries/models beyond deployment package limits -> attach Amazon EFS (requires VPC + EFS Access Point + TCP 2049 + `/mnt/...` path).",
+          "vi": "Lambda cần lưu trữ tệp cục bộ >10 GB, chia sẻ trạng thái giữa các lần chạy đồng thời, hoặc nạp thư viện/model lớn vượt giới hạn gói triển khai -> gắn Amazon EFS (bắt buộc VPC + EFS Access Point + cổng TCP 2049 + đường dẫn `/mnt/...`)."
+        },
+        {
+          "en": "Do not confuse `/tmp` (ephemeral, per-execution-environment, max 10 GB, not shared across concurrent instances) with Amazon EFS (persistent, shared across concurrent Lambda instances and ECS tasks, scales automatically).",
+          "vi": "Không nhầm `/tmp` (tạm thời, riêng từng môi trường thực thi, tối đa 10 GB, không chia sẻ giữa các instance đồng thời) với Amazon EFS (bền vững, chia sẻ giữa nhiều instance Lambda và ECS task, tự động mở rộng)."
+        }
+      ],
+      "glossary": [
+        {
+          "term": "Amazon EFS Access Point",
+          "vi": "điểm truy cập ứng dụng của EFS giúp áp POSIX UID/GID và thư mục gốc riêng cho Lambda/ECS"
+        },
+        {
+          "term": "NFS (TCP 2049)",
+          "vi": "giao thức mạng dùng để gắn EFS giữa Lambda/ECS và EFS mount target trong VPC"
+        },
+        {
+          "term": "efsVolumeConfiguration",
+          "vi": "khối cấu hình trong ECS task definition để gắn ổ đĩa Amazon EFS (hỗ trợ cả Fargate)"
+        }
+      ],
+      "audited": true,
+      "review_log": [
+        {
+          "date": "2026-12-08",
+          "by": "author",
+          "note": "added Amazon EFS coverage for Lambda and ECS"
         }
       ]
     }

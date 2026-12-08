@@ -2,7 +2,9 @@
   {
     "id": "AWS_Q_2_1_001",
     "task_id": "2.1",
-    "skill_ids": ["2.1.1"],
+    "skill_ids": [
+      "2.1.1"
+    ],
     "difficulty": 1,
     "question": {
       "en": "A developer is building a mobile application for 500,000 external users. Users need to register with an email and password or sign in with Google, verify MFA, call an Amazon API Gateway REST API using JWTs, and upload profile photos directly from the mobile app to an Amazon S3 bucket without managing custom user tables or credential-brokering servers. Which solution meets these requirements with the LEAST operational overhead?",
@@ -31,7 +33,9 @@
         "vi": "Cấu hình AWS IAM Identity Center với liên kết SAML 2.0 cho toàn bộ 500.000 người dùng di động và gán permission set cho từng người."
       }
     ],
-    "answer": ["B"],
+    "answer": [
+      "B"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. Creating IAM users for external application consumers violates AWS best practices, hits IAM user limits at scale, and distributes long-term credentials to client devices.",
@@ -61,12 +65,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_2_1_002",
     "task_id": "2.1",
-    "skill_ids": ["2.1.1"],
+    "skill_ids": [
+      "2.1.1"
+    ],
     "difficulty": 2,
     "question": {
       "en": "A developer is building a web portal backed by Amazon Cognito User Pools and a Cognito Identity Pool. Unauthenticated visitors should have read-only access to a public Amazon S3 prefix, while signed-in users belonging to the \"premium\" User Pool group should receive read/write access to a separate user-scoped S3 prefix where each user can access only their own folder. Which configuration meets these requirements with the FEWEST code changes?",
@@ -95,7 +107,9 @@
         "vi": "Gắn trực tiếp một IAM permissions policy lên nhóm của Cognito User Pool có tham chiếu ${aws:username} để cô lập prefix trong S3 bucket."
       }
     ],
-    "answer": ["C"],
+    "answer": [
+      "C"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. Routing S3 traffic through a custom Lambda proxy adds unnecessary code, latency, and operational overhead when Cognito Identity Pool RBAC handles role mapping natively.",
@@ -129,12 +143,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_2_1_003",
     "task_id": "2.1",
-    "skill_ids": ["2.1.1"],
+    "skill_ids": [
+      "2.1.1"
+    ],
     "difficulty": 2,
     "question": {
       "en": "A containerized workload running in an external Kubernetes cluster already authenticates with an external OpenID Connect (OIDC) provider and receives a signed OIDC ID token. The application must write records to Amazon DynamoDB without deploying Amazon Cognito or storing static AWS access keys in Kubernetes secrets. Which solution meets these requirements?",
@@ -163,7 +185,9 @@
         "vi": "Gửi OIDC ID token tới sts:GetSessionToken trong tham số TokenCode để lấy thông tin xác thực tạm thời."
       }
     ],
-    "answer": ["A"],
+    "answer": [
+      "A"
+    ],
     "option_explanations": {
       "A": {
         "en": "Correct. IAM OIDC identity providers allow external OIDC workloads to exchange an OIDC ID token for temporary IAM role credentials by calling sts:AssumeRoleWithWebIdentity.",
@@ -197,12 +221,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_2_1_004",
     "task_id": "2.1",
-    "skill_ids": ["2.1.1"],
+    "skill_ids": [
+      "2.1.1"
+    ],
     "difficulty": 2,
     "question": {
       "en": "An enterprise uses an on-premises Active Directory Federation Services (ADFS) server that issues signed SAML 2.0 assertions. A developer is building an internal CLI tool that runs on employee workstations, authenticates against ADFS, and programmatically requests temporary AWS credentials scoped to an IAM role in a single AWS account without using Amazon Cognito or IAM Identity Center. Which IAM and STS setup should the developer use?",
@@ -231,7 +263,9 @@
         "vi": "Tạo IAM SAML 2.0 identity provider bằng file metadata XML của ADFS, tin cậy nó trong trust policy của IAM role đích và để CLI đổi SAML assertion đã ký qua sts:AssumeRoleWithSAML."
       }
     ],
-    "answer": ["D"],
+    "answer": [
+      "D"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. OIDC identity providers and sts:AssumeRoleWithWebIdentity handle OIDC/OAuth 2.0 JWT tokens, not SAML 2.0 assertions.",
@@ -265,12 +299,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_2_1_005",
     "task_id": "2.1",
-    "skill_ids": ["2.1.1"],
+    "skill_ids": [
+      "2.1.1"
+    ],
     "difficulty": 3,
     "question": {
       "en": "A developer is implementing federation for a B2B web application whose enterprise customers sign in using their corporate SAML 2.0 identity providers (such as Okta or Microsoft Entra ID). Authenticated browser clients must invoke backend APIs through Amazon API Gateway and upload large reports directly to an Amazon S3 bucket under per-user prefixes without managing custom token-exchange code. Which TWO configurations correctly implement this pattern with Amazon Cognito? (Choose TWO.)",
@@ -304,7 +346,10 @@
         "vi": "Cấp phát một IAM user cho mỗi nhân viên doanh nghiệp liên kết và tham chiếu địa chỉ email của họ trong S3 bucket policy."
       }
     ],
-    "answer": ["A", "D"],
+    "answer": [
+      "A",
+      "D"
+    ],
     "option_explanations": {
       "A": {
         "en": "Correct. Cognito User Pools natively federate with SAML 2.0 IdPs and issue JWTs that API Gateway validates natively via a Cognito User Pool authorizer.",
@@ -342,12 +387,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_2_1_006",
     "task_id": "2.1",
-    "skill_ids": ["2.1.2"],
+    "skill_ids": [
+      "2.1.2"
+    ],
     "difficulty": 2,
     "question": {
       "en": "A mobile application stores all user notes in a single Amazon DynamoDB table with a partition key of user_id and a sort key of note_id. Authenticated users obtain temporary AWS credentials from a Cognito Identity Pool and access DynamoDB directly from the client SDK. How should the developer restrict each user so they can read and modify ONLY items matching their own Cognito identity ID with the LEAST operational overhead?",
@@ -376,7 +429,9 @@
         "vi": "Dùng condition key dynamodb:Attributes đặt bằng ${cognito-identity.amazonaws.com:sub} trong IAM role đã xác thực của Cognito."
       }
     ],
-    "answer": ["C"],
+    "answer": [
+      "C"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. Provisioning a separate DynamoDB table per user incurs high management overhead and quickly hits account table quotas.",
@@ -406,12 +461,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_2_1_007",
     "task_id": "2.1",
-    "skill_ids": ["2.1.2"],
+    "skill_ids": [
+      "2.1.2"
+    ],
     "difficulty": 3,
     "question": {
       "en": "A developer attached an IAM policy allowing dynamodb:GetItem, dynamodb:Query, dynamodb:PutItem, and dynamodb:Scan with a condition \"ForAllValues:StringEquals\": {\"dynamodb:LeadingKeys\": [\"${aws:userid}\"]} to isolate tenant data in a shared DynamoDB table. During penetration testing, a tenant is able to retrieve items belonging to other tenants. What is the root cause and proper remediation?",
@@ -440,7 +503,9 @@
         "vi": "Cô lập tenant bằng dynamodb:LeadingKeys bị bỏ qua trừ khi bảng sử dụng Amazon DynamoDB Accelerator (DAX)."
       }
     ],
-    "answer": ["B"],
+    "answer": [
+      "B"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. dynamodb:LeadingKeys applies to GetItem, Query, PutItem, UpdateItem, and DeleteItem; there is no dynamodb:EnforceReadKeys condition key.",
@@ -470,12 +535,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_2_1_008",
     "task_id": "2.1",
-    "skill_ids": ["2.1.2"],
+    "skill_ids": [
+      "2.1.2"
+    ],
     "difficulty": 2,
     "question": {
       "en": "An organization has 35 engineering teams sharing a single AWS account, and teams frequently provision new Amazon DynamoDB tables and secondary indexes. Security administrators want developers to automatically have read and write access only to the DynamoDB tables owned by their own team without editing IAM policies every time a new table is created or a developer joins a team. Which strategy meets these requirements with the LEAST administrative effort?",
@@ -504,7 +577,9 @@
         "vi": "Triển khai kiểm soát truy cập dựa trên thuộc tính (ABAC) bằng cách gắn tag Team cho IAM principal và các bảng DynamoDB, rồi đối chiếu aws:ResourceTag/Team với ${aws:PrincipalTag/Team} trong IAM policy."
       }
     ],
-    "answer": ["D"],
+    "answer": [
+      "D"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. Maintaining explicit ARN lists in IAM policies for 35 teams does not scale and requires constant policy edits as tables are created.",
@@ -538,12 +613,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_2_1_009",
     "task_id": "2.1",
-    "skill_ids": ["2.1.2"],
+    "skill_ids": [
+      "2.1.2"
+    ],
     "difficulty": 3,
     "question": {
       "en": "A developer wants to prevent any IAM principal from calling ec2:TerminateInstances unless the session was authenticated with Multi-Factor Authentication (MFA). The developer adds an explicit Deny statement for ec2:TerminateInstances with the condition \"Bool\": {\"aws:MultiFactorAuthPresent\": \"false\"}. During testing, an IAM user calling the API with long-term access keys and NO MFA is still able to terminate instances. Why did the condition fail, and how should it be fixed?",
@@ -572,7 +655,9 @@
         "vi": "Áp đặt MFA trong tuỳ chọn metadata của EC2 instance thay vì IAM policy vì EC2 bỏ qua điều kiện Deny của IAM."
       }
     ],
-    "answer": ["A"],
+    "answer": [
+      "A"
+    ],
     "option_explanations": {
       "A": {
         "en": "Correct. Long-term credentials do not include the aws:MultiFactorAuthPresent key in the request context at all, so a plain Bool check fails to match. BoolIfExists evaluates to true when the key is missing or false, triggering the Deny.",
@@ -606,12 +691,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_2_1_010",
     "task_id": "2.1",
-    "skill_ids": ["2.1.2"],
+    "skill_ids": [
+      "2.1.2"
+    ],
     "difficulty": 2,
     "question": {
       "en": "An IAM user needs to run an automated maintenance script using the AWS SDK that calls protected APIs enforced by an explicit Deny policy with \"BoolIfExists\": {\"aws:MultiFactorAuthPresent\": \"false\"}. Running the script directly with the IAM user's long-term access keys fails with AccessDenied. Which TWO steps allow the script to authenticate with MFA and call the protected APIs? (Choose TWO.)",
@@ -645,7 +738,10 @@
         "vi": "Sử dụng AccessKeyId, SecretAccessKey và SessionToken tạm thời do STS trả về (hiệu lực tối đa 36 giờ cho IAM user) để gọi các API được bảo vệ."
       }
     ],
-    "answer": ["B", "E"],
+    "answer": [
+      "B",
+      "E"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. General AWS APIs do not populate aws:MultiFactorAuthPresent from an HTTP header on long-term access keys; an STS temporary session is required.",
@@ -683,12 +779,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_2_1_011",
     "task_id": "2.1",
-    "skill_ids": ["2.1.3"],
+    "skill_ids": [
+      "2.1.3"
+    ],
     "difficulty": 1,
     "question": {
       "en": "A developer is deploying a Java Spring Boot application onto Amazon EC2 instances that must read objects from an Amazon S3 bucket. Security policy forbids storing static IAM access keys on instances and requires protection against Server-Side Request Forgery (SSRF) attacks targeting the EC2 metadata endpoint. Which configuration meets these requirements with the LEAST operational overhead?",
@@ -717,7 +821,9 @@
         "vi": "Chạy aws configure sso trên từng EC2 instance và tự động hoá cửa sổ đăng nhập trình duyệt để làm mới cache của IAM Identity Center."
       }
     ],
-    "answer": ["C"],
+    "answer": [
+      "C"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. Storing static IAM user keys on EC2 instances violates the security policy and introduces key rotation overhead.",
@@ -751,12 +857,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_2_1_012",
     "task_id": "2.1",
-    "skill_ids": ["2.1.3"],
+    "skill_ids": [
+      "2.1.3"
+    ],
     "difficulty": 3,
     "question": {
       "en": "A developer attaches an IAM role with full Amazon SQS permissions to an Amazon EC2 instance and launches an application using the default AWS SDK client constructor. However, calls to sqs:SendMessage fail with AccessDenied citing an old IAM user ARN from a different test environment. Upon checking the instance, the developer finds AWS_ACCESS_KEY_ID and AWS_SECRET_ACCESS_KEY set in the process environment. Why is the SDK ignoring the EC2 instance profile?",
@@ -785,7 +899,9 @@
         "vi": "Biến môi trường chỉ được đọc khi chạy ứng dụng Java nếu Java system properties cũng được cấu hình."
       }
     ],
-    "answer": ["B"],
+    "answer": [
+      "B"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. The AWS SDK default provider chain automatically resolves EC2 instance profile credentials from IMDS without manual sts:AssumeRole calls.",
@@ -815,12 +931,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_2_1_013",
     "task_id": "2.1",
-    "skill_ids": ["2.1.3"],
+    "skill_ids": [
+      "2.1.3"
+    ],
     "difficulty": 2,
     "question": {
       "en": "A team runs two containerized microservices as separate Amazon ECS tasks on shared Amazon EC2 container instances. Service A must only read from an Amazon DynamoDB table, while Service B must only write to an Amazon S3 bucket. Following the principle of least privilege, how should the developer configure IAM permissions for these tasks?",
@@ -849,7 +973,9 @@
         "vi": "Gán một IAM task role (taskRoleArn) riêng cho từng ECS task definition chỉ chứa quyền mà dịch vụ đó cần, để SDK đọc credentials từ AWS_CONTAINER_CREDENTIALS_RELATIVE_URI."
       }
     ],
-    "answer": ["D"],
+    "answer": [
+      "D"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. The ECS task execution role is used by the ECS container agent (for pulling ECR images and sending logs to CloudWatch), not by application code inside the container, and sharing both permissions breaks least privilege.",
@@ -879,12 +1005,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_2_1_014",
     "task_id": "2.1",
-    "skill_ids": ["2.1.3"],
+    "skill_ids": [
+      "2.1.3"
+    ],
     "difficulty": 2,
     "question": {
       "en": "A company uses AWS IAM Identity Center for workforce access and prohibits creating long-term IAM user access keys. A developer needs to configure their local laptop so both the AWS CLI and local AWS SDK integration tests authenticate using short-term credentials. Which TWO steps should the developer take? (Choose TWO.)",
@@ -918,7 +1052,10 @@
         "vi": "Chạy aws sso login --profile <tên> để lưu cache SSO bearer token tại ~/.aws/sso/cache/ và đặt AWS_PROFILE để CLI lẫn SDK tự động lấy và làm mới credentials ngắn hạn."
       }
     ],
-    "answer": ["C", "E"],
+    "answer": [
+      "C",
+      "E"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. Static IAM user keys in ~/.aws/credentials violate the company policy prohibiting long-term access keys.",
@@ -956,12 +1093,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_2_1_015",
     "task_id": "2.1",
-    "skill_ids": ["2.1.4"],
+    "skill_ids": [
+      "2.1.4"
+    ],
     "difficulty": 1,
     "question": {
       "en": "A web application must allow authenticated end users to upload raw video files up to 4 GB directly from their browsers into a private Amazon S3 bucket. The upload authorization must expire after 10 minutes, end users must not receive AWS IAM credentials, and binary file payloads must not pass through backend compute servers. Which solution meets these requirements with the LEAST backend overhead?",
@@ -990,7 +1135,9 @@
         "vi": "Tạo một IAM user tạm thời cho mỗi lượt tải lên, gửi access key xuống trình duyệt và xoá IAM user sau 10 phút."
       }
     ],
-    "answer": ["A"],
+    "answer": [
+      "A"
+    ],
     "option_explanations": {
       "A": {
         "en": "Correct. An S3 presigned PutObject URL grants temporary, time-limited upload access to a single object key without exposing the bucket publicly, proxying binary payloads, or distributing AWS credentials.",
@@ -1020,12 +1167,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_2_1_016",
     "task_id": "2.1",
-    "skill_ids": ["2.1.4"],
+    "skill_ids": [
+      "2.1.4"
+    ],
     "difficulty": 3,
     "question": {
       "en": "An AWS Lambda function generates Amazon S3 presigned GetObject URLs using the AWS SDK with ExpiresIn set to 604800 seconds (7 days) so customers can download purchased reports all week. However, customers report that every generated link fails with an ExpiredToken or AccessDenied error just a few hours after generation. What is causing these presigned URLs to expire early?",
@@ -1054,7 +1209,9 @@
         "vi": "Signature Version 4 chỉ hỗ trợ thời hạn 7 ngày cho PutObject; presigned URL cho GetObject luôn hết hạn sau 1 giờ."
       }
     ],
-    "answer": ["C"],
+    "answer": [
+      "C"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. Presigned URL validity depends on the expiration of the signing credentials and ExpiresIn, not the 15-minute Lambda invocation timeout.",
@@ -1084,12 +1241,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_2_1_017",
     "task_id": "2.1",
-    "skill_ids": ["2.1.4"],
+    "skill_ids": [
+      "2.1.4"
+    ],
     "difficulty": 2,
     "question": {
       "en": "An online video platform streams paid HLS courses (each containing an .m3u8 manifest and hundreds of .ts media segment files) stored in a private Amazon S3 bucket behind Amazon CloudFront. Subscribers must be authorized to stream all segments of a course after signing in without the backend generating a separate signed URL for every .ts file, and users must be blocked from reading S3 directly. Which solution meets these requirements?",
@@ -1118,7 +1283,9 @@
         "vi": "Khoá chặt S3 bucket bằng CloudFront Origin Access Control (OAC) và cấp CloudFront signed cookie (CloudFront-Policy, CloudFront-Signature, CloudFront-Key-Pair-Id) dùng custom policy với đường dẫn wildcard cho thư mục khoá học."
       }
     ],
-    "answer": ["D"],
+    "answer": [
+      "D"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. Making the .ts video segments publicly readable exposes paid content directly through S3 without authentication.",
@@ -1152,12 +1319,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_2_1_018",
     "task_id": "2.1",
-    "skill_ids": ["2.1.4"],
+    "skill_ids": [
+      "2.1.4"
+    ],
     "difficulty": 2,
     "question": {
       "en": "A developer must distribute confidential PDF reports via Amazon CloudFront from a private S3 origin. Access links must become valid only after a future embargo timestamp, remain valid for 14 days, and only work from the client's corporate IP CIDR range. Additionally, the team wants to manage and rotate CloudFront public signing keys via IAM and the AWS CLI without using the AWS account root user. Which TWO configurations meet these requirements? (Choose TWO.)",
@@ -1191,7 +1366,10 @@
         "vi": "Tạo CloudFront key pair kiểu cũ bằng một IAM administrator user trong AWS Management Console."
       }
     ],
-    "answer": ["B", "D"],
+    "answer": [
+      "B",
+      "D"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. A CloudFront canned policy only supports an expiration time (Expires) and exact single URL; it does not support DateGreaterThan or IpAddress.",
@@ -1229,12 +1407,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_2_1_019",
     "task_id": "2.1",
-    "skill_ids": ["2.1.4"],
+    "skill_ids": [
+      "2.1.4"
+    ],
     "difficulty": 3,
     "question": {
       "en": "A developer must provide external partners with time-limited download links to individual private archive files stored in Amazon S3. Partners need each link to remain valid for 10 days after issuance without modifying the S3 bucket to allow public reads. Which TWO statements accurately guide the architectural choice between S3 presigned URLs and CloudFront signed URLs? (Choose TWO.)",
@@ -1268,7 +1454,10 @@
         "vi": "CloudFront signed URL yêu cầu mỗi đối tác bên ngoài phải được cấp một AWS IAM user trong tài khoản lưu trữ."
       }
     ],
-    "answer": ["A", "C"],
+    "answer": [
+      "A",
+      "C"
+    ],
     "option_explanations": {
       "A": {
         "en": "Correct. Even with long-term IAM user credentials and SigV4, S3 presigned URLs cannot exceed 7 days (604,800 seconds).",
@@ -1306,12 +1495,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_2_1_020",
     "task_id": "2.1",
-    "skill_ids": ["2.1.5"],
+    "skill_ids": [
+      "2.1.5"
+    ],
     "difficulty": 2,
     "question": {
       "en": "A developer implements a custom HTTP client (without an AWS SDK) to invoke an AWS service API using temporary credentials returned by sts:AssumeRole. The client computes the AWS Signature Version 4 (SigV4) HMAC-SHA256 signature over the host and x-amz-date headers and attaches X-Amz-Security-Token to the outgoing HTTP request headers, yet AWS rejects every request with 403 Forbidden / SignatureDoesNotMatch. What is the MOST likely cause?",
@@ -1340,7 +1537,9 @@
         "vi": "SigV4 yêu cầu đưa ARN của IAM role được assume vào CanonicalHeaders thay cho X-Amz-Security-Token."
       }
     ],
-    "answer": ["B"],
+    "answer": [
+      "B"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. AWS APIs use Signature Version 4 (SigV4) for both long-term and temporary STS credentials.",
@@ -1374,12 +1573,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_2_1_021",
     "task_id": "2.1",
-    "skill_ids": ["2.1.5"],
+    "skill_ids": [
+      "2.1.5"
+    ],
     "difficulty": 1,
     "question": {
       "en": "An internal microservice running on AWS Lambda must invoke an Amazon API Gateway REST API owned by another team within the organization. Only approved IAM roles should be permitted to call specific API methods, and the team wants to enforce authorization without writing or maintaining custom authorizer code. Which API Gateway authorization option should the team configure?",
@@ -1408,7 +1615,9 @@
         "vi": "Triển khai một Lambda authorizer tuỳ chỉnh để kiểm tra header chứa chuỗi bí mật dùng chung giữa các microservice nội bộ."
       }
     ],
-    "answer": ["A"],
+    "answer": [
+      "A"
+    ],
     "option_explanations": {
       "A": {
         "en": "Correct. AWS_IAM authorization on API Gateway verifies SigV4-signed requests against IAM policies granting execute-api:Invoke, making it ideal for AWS service-to-service calls with zero custom authorizer code.",
@@ -1438,12 +1647,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_2_1_022",
     "task_id": "2.1",
-    "skill_ids": ["2.1.5"],
+    "skill_ids": [
+      "2.1.5"
+    ],
     "difficulty": 1,
     "question": {
       "en": "A developer adds a startup check in a deployment script to print the active AWS account ID and IAM ARN by calling sts:GetCallerIdentity before modifying any resources. To test restrictive guardrails, an administrator attaches an explicit Deny policy for the sts:GetCallerIdentity action to the developer's IAM role. What is the result when the script executes sts:GetCallerIdentity?",
@@ -1472,7 +1689,9 @@
         "vi": "sts:GetCallerIdentity thất bại với các IAM role được assume và chỉ thành công khi gọi bằng access key dài hạn của IAM user."
       }
     ],
-    "answer": ["A"],
+    "answer": [
+      "A"
+    ],
     "option_explanations": {
       "A": {
         "en": "Correct. AWS STS documentation explicitly states that no permissions are required to call sts:GetCallerIdentity, and it succeeds even if an administrator attaches a policy explicitly denying sts:GetCallerIdentity.",
@@ -1502,12 +1721,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_2_1_023",
     "task_id": "2.1",
-    "skill_ids": ["2.1.5"],
+    "skill_ids": [
+      "2.1.5"
+    ],
     "difficulty": 2,
     "question": {
       "en": "A developer is securing an Amazon API Gateway REST API with two distinct route groups: (1) customer-facing web endpoints where users sign in via Amazon Cognito and send JWTs with minimal custom authorizer maintenance, and (2) partner callback endpoints where external systems send custom opaque OAuth 2.0 bearer tokens issued by a third-party identity provider that must be validated against the partner's introspection endpoint. Which TWO API Gateway authorizer mechanisms should the developer select? (Choose TWO.)",
@@ -1541,7 +1768,10 @@
         "vi": "Cấu hình trực tiếp sts:GetCallerIdentity làm authorizer của API Gateway để xác minh opaque OAuth 2.0 bearer token của đối tác."
       }
     ],
-    "answer": ["C", "D"],
+    "answer": [
+      "C",
+      "D"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. AWS_IAM requires SigV4-signed AWS credentials rather than Cognito User Pool JWTs directly on the REST API method.",
@@ -1579,12 +1809,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_2_1_024",
     "task_id": "2.1",
-    "skill_ids": ["2.1.6"],
+    "skill_ids": [
+      "2.1.6"
+    ],
     "difficulty": 2,
     "question": {
       "en": "Inside a single AWS account, an EC2 instance role has an identity-based policy allowing s3:GetObject on bucket app-data. The app-data bucket has a resource-based bucket policy granting s3:PutObject to that same EC2 role, plus a second statement explicitly denying s3:* on app-data/* whenever aws:SecureTransport is false. What are the effective S3 permissions for the EC2 role over HTTPS and over plain HTTP?",
@@ -1613,7 +1851,9 @@
         "vi": "Qua HTTPS, cả s3:GetObject và s3:PutObject đều được phép; qua HTTP, s3:GetObject vẫn thành công vì identity-based policy không kiểm tra aws:SecureTransport."
       }
     ],
-    "answer": ["C"],
+    "answer": [
+      "C"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. Within a single account, identity-based and resource-based policies evaluate as a union (an Allow in either grants access unless explicitly denied).",
@@ -1647,12 +1887,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_2_1_025",
     "task_id": "2.1",
-    "skill_ids": ["2.1.6"],
+    "skill_ids": [
+      "2.1.6"
+    ],
     "difficulty": 3,
     "question": {
       "en": "An application running with an IAM role (AppRole) in Account A must read objects from an Amazon S3 bucket in Account B. Objects in Account B's bucket are encrypted with a customer managed AWS KMS key (SSE-KMS) in Account B. The developer updated Account B's S3 bucket policy to allow AppRole to call s3:GetObject, and verified that AppRole's identity policy in Account A allows both s3:GetObject and kms:Decrypt. However, reading the encrypted objects still fails with AccessDenied. What is missing?",
@@ -1681,7 +1929,9 @@
         "vi": "Cấp s3:GetObject trong S3 bucket policy của Account B tự động uỷ quyền kms:Decrypt trên mọi SSE-KMS key; AppRole chỉ thiếu s3:ListBucket."
       }
     ],
-    "answer": ["B"],
+    "answer": [
+      "B"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. Customer managed KMS keys fully support cross-account decryption when both the KMS key policy and the external principal's identity policy grant permission.",
@@ -1715,12 +1965,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_2_1_026",
     "task_id": "2.1",
-    "skill_ids": ["2.1.6"],
+    "skill_ids": [
+      "2.1.6"
+    ],
     "difficulty": 2,
     "question": {
       "en": "A platform security team wants to let application developers create their own AWS Lambda execution roles in a shared development account without filing security tickets for every new function. However, developers must never be able to create a role whose effective permissions can modify IAM users/policies or access production billing, even if a developer attaches AdministratorAccess to the new role. Which IAM mechanism enforces this constraint?",
@@ -1749,7 +2007,9 @@
         "vi": "Bắt buộc lập trình viên qua điều kiện iam:PermissionsBoundary trên iam:CreateRole phải gắn một IAM permissions boundary định sẵn vào mọi Lambda role họ tạo, giới hạn quyền hiệu lực theo phép giao."
       }
     ],
-    "answer": ["D"],
+    "answer": [
+      "D"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. AWS service principals do not accept customer resource-based policies to cap roles created in an account.",
@@ -1779,12 +2039,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_2_1_027",
     "task_id": "2.1",
-    "skill_ids": ["2.1.6"],
+    "skill_ids": [
+      "2.1.6"
+    ],
     "difficulty": 2,
     "question": {
       "en": "A developer configures an IAM service role trust policy allowing an AWS service (such as Amazon EventBridge) to assume the role and invoke resources in the developer's account, or configures an S3 bucket policy allowing an AWS service principal to deliver logs. To prevent the cross-service confused deputy problem—where a resource in another AWS account tricks the AWS service into acting on this account's resources—which global condition keys should the developer add?",
@@ -1813,7 +2081,9 @@
         "vi": "Chuyển IAM service role thành service-linked role và gắn thêm điều kiện aws:PrincipalTag."
       }
     ],
-    "answer": ["A"],
+    "answer": [
+      "A"
+    ],
     "option_explanations": {
       "A": {
         "en": "Correct. AWS recommends using aws:SourceArn and aws:SourceAccount global condition keys in resource-based and service role trust policies to prevent the cross-service confused deputy problem.",
@@ -1843,12 +2113,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_2_1_028",
     "task_id": "2.1",
-    "skill_ids": ["2.1.6"],
+    "skill_ids": [
+      "2.1.6"
+    ],
     "difficulty": 3,
     "question": {
       "en": "A developer is debugging why an IAM role (DevRole) in Account A receives AccessDenied when calling dynamodb:DeleteItem on a DynamoDB table in Account A, even though DevRole's attached identity-based policy explicitly allows dynamodb:* on *. Which TWO factors could explain why the action is denied? (Choose TWO.)",
@@ -1882,7 +2160,10 @@
         "vi": "Một AWS Organizations Service Control Policy (SCP) áp dụng cho Account A từ chối tường minh hoặc bỏ sót quyền dynamodb:DeleteItem."
       }
     ],
-    "answer": ["B", "E"],
+    "answer": [
+      "B",
+      "E"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. Within the same account, an identity-based policy alone is sufficient unless blocked by a Deny or guardrail policy.",
@@ -1920,12 +2201,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_2_1_029",
     "task_id": "2.1",
-    "skill_ids": ["2.1.7"],
+    "skill_ids": [
+      "2.1.7"
+    ],
     "difficulty": 1,
     "question": {
       "en": "An AWS Lambda function in Account A must assume an IAM role (ReadOrdersRole) in Account B to query an Amazon RDS/DynamoDB resource in Account B. The developer updated the Lambda execution role's identity policy in Account A to allow sts:AssumeRole on ReadOrdersRole's ARN, and granted ReadOrdersRole the needed read permissions in Account B. When the Lambda function invokes sts:AssumeRole, the call fails with AccessDenied. What is missing?",
@@ -1954,7 +2243,9 @@
         "vi": "Thay sts:AssumeRole bằng sts:GetSessionToken trong mã nguồn hàm Lambda."
       }
     ],
-    "answer": ["C"],
+    "answer": [
+      "C"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. The target role's permissions policy defines what the role can do after being assumed; it does not control who is allowed to assume the role.",
@@ -1988,12 +2279,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_2_1_030",
     "task_id": "2.1",
-    "skill_ids": ["2.1.7"],
+    "skill_ids": [
+      "2.1.7"
+    ],
     "difficulty": 2,
     "question": {
       "en": "A company integrates a third-party SaaS analytics vendor whose platform runs in the vendor's own AWS account. The vendor needs read-only access to specific CloudWatch metrics and S3 billing exports in the company's AWS account by assuming a cross-account IAM role. How should the developer configure the IAM role to protect against the confused deputy problem if another customer of the SaaS vendor guesses or obtains the role ARN?",
@@ -2022,7 +2321,9 @@
         "vi": "Đặt Principal trong trust policy là \"*\" và chỉ giới hạn truy cập bằng aws:SourceIp khớp với NAT gateway của nhà cung cấp."
       }
     ],
-    "answer": ["B"],
+    "answer": [
+      "B"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. Automated SaaS backend processes cannot interactively supply human MFA codes on every sts:AssumeRole call, and sharing MFA devices is insecure.",
@@ -2052,12 +2353,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_2_1_031",
     "task_id": "2.1",
-    "skill_ids": ["2.1.7"],
+    "skill_ids": [
+      "2.1.7"
+    ],
     "difficulty": 3,
     "question": {
       "en": "A deployment runner on an Amazon EC2 instance authenticates with an EC2 instance profile (RoleA), which has a Maximum session duration of 12 hours. The runner calls sts:AssumeRole to assume RoleB (also configured with a Maximum session duration of 12 hours) and passes DurationSeconds=7200 (2 hours) because its build job takes 90 minutes. The sts:AssumeRole API call immediately fails with a validation error. Why did the request fail, and how should the developer resolve it?",
@@ -2086,7 +2395,9 @@
         "vi": "Dùng temporary credentials của RoleA để assume RoleB là role chaining, bị giới hạn cứng DurationSeconds tối đa 1 giờ (3.600 giây) bất kể cấu hình tối đa của từng role; hãy truyền DurationSeconds<=3600 và làm mới credentials khi cần (hoặc assume trực tiếp RoleB không qua chaining)."
       }
     ],
-    "answer": ["D"],
+    "answer": [
+      "D"
+    ],
     "option_explanations": {
       "A": {
         "en": "Incorrect. 900 seconds is the minimum DurationSeconds value for sts:AssumeRole, not the maximum.",
@@ -2120,12 +2431,20 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
   },
   {
     "id": "AWS_Q_2_1_032",
     "task_id": "2.1",
-    "skill_ids": ["2.1.7"],
+    "skill_ids": [
+      "2.1.7"
+    ],
     "difficulty": 2,
     "question": {
       "en": "A microservice assumes a shared IAM role (SharedOpsRole, which has broad S3 and DynamoDB permissions) via sts:AssumeRole to execute a specific read-only reporting job. The developer passes an inline session policy in the sts:AssumeRole request allowing only s3:GetObject on a single reporting bucket. Which TWO statements accurately describe the resulting temporary session? (Choose TWO.)",
@@ -2159,7 +2478,10 @@
         "vi": "Phản hồi của sts:AssumeRole trả về AccessKeyId, SecretAccessKey, SessionToken và Expiration tạm thời, tạm thời thay thế quyền của caller trong suốt phiên đó."
       }
     ],
-    "answer": ["A", "E"],
+    "answer": [
+      "A",
+      "E"
+    ],
     "option_explanations": {
       "A": {
         "en": "Correct. Session policies (Policy or PolicyArns) passed to sts:AssumeRole intersect with the assumed role's identity policies to narrow effective permissions for that session.",
@@ -2197,6 +2519,331 @@
       }
     ],
     "audited": true,
-    "review_log": [{"date": "2026-12-07", "by": "author", "note": "authored scenario bank"}]
+    "review_log": [
+      {
+        "date": "2026-12-07",
+        "by": "author",
+        "note": "authored scenario bank"
+      }
+    ]
+  },
+  {
+    "id": "AWS_Q_2_1_033",
+    "task_id": "2.1",
+    "skill_ids": [
+      "2.1.6"
+    ],
+    "difficulty": 2,
+    "question": {
+      "en": "A developer attaches the following IAM identity-based policy to an AWS Lambda execution role so the function can list and read objects in `my-app-reports`:\n```json\n{\n  \"Version\": \"2012-10-17\",\n  \"Statement\": [\n    {\n      \"Effect\": \"Allow\",\n      \"Action\": [\"s3:ListBucket\", \"s3:GetObject\"],\n      \"Resource\": \"arn:aws:s3:::my-app-reports\"\n    }\n  ]\n}\n```\nListing objects succeeds, but `GetObject` fails with `AccessDenied`. What is the cause and least-privilege fix?",
+      "vi": "Một lập trình viên gắn IAM identity-based policy sau vào execution role của AWS Lambda để hàm có thể liệt kê và đọc object trong `my-app-reports`:\n```json\n{\n  \"Version\": \"2012-10-17\",\n  \"Statement\": [\n    {\n      \"Effect\": \"Allow\",\n      \"Action\": [\"s3:ListBucket\", \"s3:GetObject\"],\n      \"Resource\": \"arn:aws:s3:::my-app-reports\"\n    }\n  ]\n}\n```\nThao tác liệt kê thành công nhưng `GetObject` thất bại với lỗi `AccessDenied`. Nguyên nhân và cách sửa ít đặc quyền nhất là gì?"
+    },
+    "select_count": 1,
+    "options": [
+      {
+        "id": "A",
+        "en": "Replace `s3:ListBucket` with `s3:ListAllMyBuckets` on `arn:aws:s3:::my-app-reports`.",
+        "vi": "Thay `s3:ListBucket` bằng `s3:ListAllMyBuckets` trên `arn:aws:s3:::my-app-reports`."
+      },
+      {
+        "id": "B",
+        "en": "Change `Resource` to `\"*\"` and add `s3:*` to `Action`.",
+        "vi": "Đổi `Resource` thành `\"*\"` và thêm `s3:*` vào `Action`."
+      },
+      {
+        "id": "C",
+        "en": "`s3:GetObject` operates on object ARNs (`arn:aws:s3:::my-app-reports/*`), not the bucket ARN; split into two statements (or include both the bucket ARN for `s3:ListBucket` and `arn:aws:s3:::my-app-reports/*` for `s3:GetObject`).",
+        "vi": "`s3:GetObject` áp dụng trên ARN của object (`arn:aws:s3:::my-app-reports/*`) chứ không phải ARN của bucket; hãy tách thành hai statement (ARN bucket cho `s3:ListBucket` và `arn:aws:s3:::my-app-reports/*` cho `s3:GetObject`)."
+      },
+      {
+        "id": "D",
+        "en": "Add `\"Principal\": {\"Service\": \"lambda.amazonaws.com\"}` inside the identity-based policy statement.",
+        "vi": "Thêm `\"Principal\": {\"Service\": \"lambda.amazonaws.com\"}` vào bên trong statement của identity-based policy."
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "option_explanations": {
+      "A": {
+        "en": "Incorrect. `s3:ListAllMyBuckets` lists buckets in the account and does not fix object-level `s3:GetObject`.",
+        "vi": "Sai. `s3:ListAllMyBuckets` chỉ liệt kê danh sách bucket, không sửa được lỗi `s3:GetObject`."
+      },
+      "B": {
+        "en": "Incorrect. Granting `s3:*` on `\"*\"` violates the principle of least privilege.",
+        "vi": "Sai. Cấp `s3:*` trên `\"*\"` vi phạm nguyên tắc ít đặc quyền nhất."
+      },
+      "C": {
+        "en": "Correct. In Amazon S3, bucket-level actions (`s3:ListBucket`) require the bucket ARN, while object-level actions (`s3:GetObject`) require the object ARN ending in `/*`.",
+        "vi": "Đúng. Trong Amazon S3, hành động cấp bucket (`s3:ListBucket`) cần ARN bucket, còn hành động cấp object (`s3:GetObject`) cần ARN object kết thúc bằng `/*`."
+      },
+      "D": {
+        "en": "Incorrect. Identity-based IAM policies do not allow a `Principal` element; `Principal` is only used in resource-based and trust policies.",
+        "vi": "Sai. Identity-based IAM policy không dùng trường `Principal`; `Principal` chỉ có trong resource-based policy và trust policy."
+      }
+    },
+    "explanation": {
+      "en": "S3 IAM policies distinguish bucket ARNs (`arn:aws:s3:::bucket`) for `s3:ListBucket` from object ARNs (`arn:aws:s3:::bucket/*`) for `s3:GetObject` and `s3:PutObject`.",
+      "vi": "IAM policy của S3 phân biệt rõ ARN bucket (`arn:aws:s3:::bucket`) cho `s3:ListBucket` và ARN object (`arn:aws:s3:::bucket/*`) cho `s3:GetObject`/`s3:PutObject`."
+    },
+    "references": [
+      {
+        "title": "Identity-based policy examples for Amazon S3",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-policies-s3.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [
+      {
+        "date": "2026-12-08",
+        "by": "author",
+        "note": "Phase 3 IAM JSON S3 ARN debugging"
+      }
+    ]
+  },
+  {
+    "id": "AWS_Q_2_1_034",
+    "task_id": "2.1",
+    "skill_ids": [
+      "2.1.2",
+      "2.1.6"
+    ],
+    "difficulty": 3,
+    "question": {
+      "en": "An IAM role has two policies attached. Policy 1 allows `dynamodb:*` on table `AppData`. Policy 2 contains:\n```json\n{\n  \"Version\": \"2012-10-17\",\n  \"Statement\": [\n    {\n      \"Effect\": \"Deny\",\n      \"Action\": \"dynamodb:DeleteItem\",\n      \"Resource\": \"*\",\n      \"Condition\": {\n        \"StringNotEquals\": {\n          \"aws:PrincipalTag/env\": \"prod-admin\"\n        }\n      }\n    }\n  ]\n}\n```\nA developer's role has tag `env=dev` and calls `dynamodb:DeleteItem` on `AppData`. What is the result?",
+      "vi": "Một IAM role được gắn hai policy. Policy 1 cho phép `dynamodb:*` trên bảng `AppData`. Policy 2 có nội dung:\n```json\n{\n  \"Version\": \"2012-10-17\",\n  \"Statement\": [\n    {\n      \"Effect\": \"Deny\",\n      \"Action\": \"dynamodb:DeleteItem\",\n      \"Resource\": \"*\",\n      \"Condition\": {\n        \"StringNotEquals\": {\n          \"aws:PrincipalTag/env\": \"prod-admin\"\n        }\n      }\n    }\n  ]\n}\n```\nRole của lập trình viên có tag `env=dev` và gọi `dynamodb:DeleteItem` trên `AppData`. Kết quả là gì?"
+    },
+    "select_count": 1,
+    "options": [
+      {
+        "id": "A",
+        "en": "Denied, because the `StringNotEquals` condition matches (`dev != prod-admin`) and an explicit `Deny` always overrides any `Allow`.",
+        "vi": "Bị từ chối, vì điều kiện `StringNotEquals` khớp (`dev != prod-admin`) và `Deny` tường minh luôn ghi đè mọi `Allow`."
+      },
+      {
+        "id": "B",
+        "en": "Denied only if an AWS Organizations SCP also denies `dynamodb:DeleteItem`.",
+        "vi": "Chỉ bị từ chối nếu có thêm SCP của AWS Organizations cũng chặn `dynamodb:DeleteItem`."
+      },
+      {
+        "id": "C",
+        "en": "Allowed, because Policy 1 is evaluated first alphabetically and stops evaluation upon matching `Allow`.",
+        "vi": "Được phép, vì Policy 1 được đánh giá trước và dừng ngay khi gặp `Allow`."
+      },
+      {
+        "id": "D",
+        "en": "Allowed, because Policy 1 grants `dynamodb:*` directly on `AppData`.",
+        "vi": "Được phép, vì Policy 1 cấp trực tiếp `dynamodb:*` trên `AppData`."
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "option_explanations": {
+      "A": {
+        "en": "Correct. Because `aws:PrincipalTag/env` is `dev` (not `prod-admin`), the `StringNotEquals` condition evaluates to true, triggering the explicit `Deny` which overrides Policy 1's `Allow`.",
+        "vi": "Đúng. Vì `aws:PrincipalTag/env` là `dev` (khác `prod-admin`), điều kiện `StringNotEquals` đúng và kích hoạt `Deny` tường minh, ghi đè `Allow` ở Policy 1."
+      },
+      "B": {
+        "en": "Incorrect. An explicit `Deny` in an identity-based policy is sufficient by itself to deny the request.",
+        "vi": "Sai. Bản thân `Deny` tường minh trong identity-based policy đã đủ để từ chối yêu cầu."
+      },
+      "C": {
+        "en": "Incorrect. IAM evaluates all applicable policies regardless of order; explicit `Deny` always wins.",
+        "vi": "Sai. IAM đánh giá toàn bộ policy liên quan không phụ thuộc thứ tự; `Deny` tường minh luôn thắng."
+      },
+      "D": {
+        "en": "Incorrect. An explicit `Deny` in any applicable policy always overrides an `Allow`.",
+        "vi": "Sai. Một lệnh `Deny` tường minh ở bất kỳ policy áp dụng nào luôn ghi đè mọi lệnh `Allow`."
+      }
+    },
+    "explanation": {
+      "en": "In AWS IAM policy evaluation logic, all applicable policies are evaluated and any matching explicit `Deny` overrides every `Allow` regardless of policy order.",
+      "vi": "Trong logic đánh giá IAM của AWS, mọi policy áp dụng đều được xét và bất kỳ `Deny` tường minh nào khớp điều kiện đều ghi đè mọi `Allow`."
+    },
+    "references": [
+      {
+        "title": "Policy evaluation logic in IAM",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [
+      {
+        "date": "2026-12-08",
+        "by": "author",
+        "note": "Phase 3 IAM explicit Deny JSON"
+      }
+    ]
+  },
+  {
+    "id": "AWS_Q_2_1_035",
+    "task_id": "2.1",
+    "skill_ids": [
+      "2.1.2",
+      "2.1.6"
+    ],
+    "difficulty": 3,
+    "question": {
+      "en": "A mobile app uses Amazon Cognito Identity Pools so authenticated users can read and write only their own items in a shared Amazon DynamoDB table (`UserProfiles`, partition key `UserId`). Which IAM policy `Condition` block enforces item-level access control with the LEAST operational overhead?",
+      "vi": "Một ứng dụng di động dùng Amazon Cognito Identity Pool để người dùng đã xác thực chỉ đọc và ghi được các item của chính mình trong bảng Amazon DynamoDB dùng chung (`UserProfiles`, partition key `UserId`). Khối `Condition` nào trong IAM policy áp đặt kiểm soát truy cập cấp item với ÍT CÔNG VẬN HÀNH NHẤT?"
+    },
+    "select_count": 1,
+    "options": [
+      {
+        "id": "A",
+        "en": "Create a separate DynamoDB table and separate IAM role for each registered user.",
+        "vi": "Tạo một bảng DynamoDB riêng và một IAM role riêng cho từng người dùng đăng ký."
+      },
+      {
+        "id": "B",
+        "en": "```json\n\"Condition\": {\n  \"ForAllValues:StringEquals\": {\n    \"dynamodb:LeadingKeys\": [\"${cognito-identity.amazonaws.com:sub}\"]\n  }\n}\n```",
+        "vi": "```json\n\"Condition\": {\n  \"ForAllValues:StringEquals\": {\n    \"dynamodb:LeadingKeys\": [\"${cognito-identity.amazonaws.com:sub}\"]\n  }\n}\n```"
+      },
+      {
+        "id": "C",
+        "en": "```json\n\"Condition\": {\n  \"StringEquals\": {\n    \"aws:SourceIp\": \"${cognito-identity.amazonaws.com:sub}\"\n  }\n}\n```",
+        "vi": "```json\n\"Condition\": {\n  \"StringEquals\": {\n    \"aws:SourceIp\": \"${cognito-identity.amazonaws.com:sub}\"\n  }\n}\n```"
+      },
+      {
+        "id": "D",
+        "en": "```json\n\"Condition\": {\n  \"StringEquals\": {\n    \"dynamodb:Attributes\": [\"UserId\"]\n  }\n}\n```",
+        "vi": "```json\n\"Condition\": {\n  \"StringEquals\": {\n    \"dynamodb:Attributes\": [\"UserId\"]\n  }\n}\n```"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "option_explanations": {
+      "A": {
+        "en": "Incorrect. Provisioning a table and role per user does not scale and creates massive operational overhead.",
+        "vi": "Sai. Tạo bảng và role riêng cho từng người dùng không thể mở rộng và tốn rất nhiều công vận hành."
+      },
+      "B": {
+        "en": "Correct. `dynamodb:LeadingKeys` restricts access to items whose partition key matches the caller's Cognito identity ID (`${cognito-identity.amazonaws.com:sub}`).",
+        "vi": "Đúng. `dynamodb:LeadingKeys` giới hạn quyền truy cập vào các item có partition key khớp với Cognito identity ID của người gọi (`${cognito-identity.amazonaws.com:sub}`)."
+      },
+      "C": {
+        "en": "Incorrect. `aws:SourceIp` compares client IP addresses, not Cognito user IDs.",
+        "vi": "Sai. `aws:SourceIp` so sánh địa chỉ IP của client, không phải ID người dùng Cognito."
+      },
+      "D": {
+        "en": "Incorrect. `dynamodb:Attributes` controls which attributes (columns) can be accessed, not which partition key rows belong to the user.",
+        "vi": "Sai. `dynamodb:Attributes` kiểm soát các thuộc tính (cột) được truy cập, không lọc theo partition key của từng người dùng."
+      }
+    },
+    "explanation": {
+      "en": "DynamoDB fine-grained item-level access control uses the `dynamodb:LeadingKeys` IAM condition key with `ForAllValues:StringEquals` and the Cognito policy variable `${cognito-identity.amazonaws.com:sub}`.",
+      "vi": "Kiểm soát truy cập chi tiết cấp item trong DynamoDB dùng khóa điều kiện IAM `dynamodb:LeadingKeys` với `ForAllValues:StringEquals` và biến policy Cognito `${cognito-identity.amazonaws.com:sub}`."
+    },
+    "references": [
+      {
+        "title": "Using IAM policy conditions for fine-grained access control in DynamoDB",
+        "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/specifying-conditions.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [
+      {
+        "date": "2026-12-08",
+        "by": "author",
+        "note": "Phase 3 DynamoDB LeadingKeys IAM JSON"
+      }
+    ]
+  },
+  {
+    "id": "AWS_Q_2_1_036",
+    "task_id": "2.1",
+    "skill_ids": [
+      "2.1.3",
+      "2.1.7"
+    ],
+    "difficulty": 2,
+    "question": {
+      "en": "A development team is migrating several backend services to AWS and wants to eliminate long-term IAM access keys across local development, EC2/ECS workloads, and cross-account deployments. Which THREE practices follow AWS security best practices? (Choose THREE.)",
+      "vi": "Một nhóm phát triển đang di chuyển nhiều dịch vụ backend lên AWS và muốn loại bỏ hoàn toàn IAM access key dài hạn ở cả máy lập trình viên, workload EC2/ECS và triển khai liên tài khoản. BA thực hành nào tuân thủ chuẩn bảo mật AWS? (Chọn BA.)"
+    },
+    "select_count": 3,
+    "options": [
+      {
+        "id": "A",
+        "en": "Use `sts:AssumeRole` to assume an IAM role in the target account for cross-account access.",
+        "vi": "Dùng `sts:AssumeRole` để đảm nhận một IAM role ở tài khoản đích cho truy cập liên tài khoản."
+      },
+      {
+        "id": "B",
+        "en": "Share a single root user access key across all CI/CD runners to simplify key rotation.",
+        "vi": "Dùng chung một access key của root user cho tất cả CI/CD runner để đơn giản hóa xoay khóa."
+      },
+      {
+        "id": "C",
+        "en": "Store IAM user access keys in an encrypted `.env` file committed to a private Git repository.",
+        "vi": "Lưu access key của IAM user trong tệp `.env` đã mã hóa và commit lên kho Git riêng tư."
+      },
+      {
+        "id": "D",
+        "en": "Pass long-term IAM access keys as plain Lambda environment variables on every deployment.",
+        "vi": "Truyền IAM access key dài hạn dưới dạng biến môi trường thông thường của Lambda ở mỗi lần triển khai."
+      },
+      {
+        "id": "E",
+        "en": "Use AWS IAM Identity Center (`aws sso login`) to provide developers with short-lived AWS CLI/SDK credentials on their workstations.",
+        "vi": "Dùng AWS IAM Identity Center (`aws sso login`) để cấp credential tạm thời cho AWS CLI/SDK trên máy lập trình viên."
+      },
+      {
+        "id": "F",
+        "en": "Attach an IAM task role to Amazon ECS tasks and an IAM instance profile to Amazon EC2 instances so the AWS SDK automatically retrieves temporary credentials.",
+        "vi": "Gắn IAM task role cho ECS task và IAM instance profile cho EC2 instance để AWS SDK tự động lấy credential tạm thời."
+      }
+    ],
+    "answer": [
+      "A",
+      "E",
+      "F"
+    ],
+    "option_explanations": {
+      "A": {
+        "en": "Correct. `sts:AssumeRole` issues temporary credentials for cross-account operations without sharing static keys.",
+        "vi": "Đúng. `sts:AssumeRole` cấp credential tạm thời cho thao tác liên tài khoản mà không cần khóa tĩnh."
+      },
+      "B": {
+        "en": "Incorrect. Root user access keys should never be created or used for workloads/CI/CD.",
+        "vi": "Sai. Không bao giờ tạo hoặc dùng access key của root user cho workload hay CI/CD."
+      },
+      "C": {
+        "en": "Incorrect. Never commit static IAM credentials to source control, even in private repositories.",
+        "vi": "Sai. Không bao giờ commit credential IAM tĩnh vào mã nguồn, kể cả repo riêng tư."
+      },
+      "D": {
+        "en": "Incorrect. Lambda functions should use their IAM execution role rather than static access keys in environment variables.",
+        "vi": "Sai. Hàm Lambda phải dùng IAM execution role thay vì đặt access key tĩnh trong biến môi trường."
+      },
+      "E": {
+        "en": "Correct. IAM Identity Center issues short-lived credentials for human developers via `aws sso login` instead of static IAM user keys.",
+        "vi": "Đúng. IAM Identity Center cấp credential ngắn hạn cho lập trình viên qua `aws sso login` thay vì khóa tĩnh của IAM user."
+      },
+      "F": {
+        "en": "Correct. IAM roles for ECS tasks and EC2 instance profiles provide automatically rotated temporary STS credentials via the SDK default credential provider chain.",
+        "vi": "Đúng. IAM role cho ECS task và EC2 instance profile cấp credential STS tạm thời tự xoay vòng qua chuỗi cung cấp mặc định của AWS SDK."
+      }
+    },
+    "explanation": {
+      "en": "Replace static IAM access keys with temporary STS credentials everywhere: IAM roles for compute (Lambda/ECS/EC2), IAM Identity Center (`aws sso login`) for developers, and `sts:AssumeRole` for cross-account access.",
+      "vi": "Thay thế khóa IAM tĩnh bằng credential STS tạm thời ở mọi nơi: IAM role cho compute (Lambda/ECS/EC2), IAM Identity Center (`aws sso login`) cho lập trình viên, và `sts:AssumeRole` cho truy cập liên tài khoản."
+    },
+    "references": [
+      {
+        "title": "Security best practices in IAM",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [
+      {
+        "date": "2026-12-08",
+        "by": "author",
+        "note": "Phase 3 Choose THREE IAM temporary credentials"
+      }
+    ]
   }
 ]

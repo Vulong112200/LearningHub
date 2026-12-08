@@ -2626,6 +2626,218 @@
         "C",
         "E"
       ]
+    },
+    "AWS_Q_1_2_027": {
+      "solver_a": [
+        "B",
+        "D"
+      ],
+      "solver_b": [
+        "B",
+        "D"
+      ]
+    },
+    "AWS_Q_1_2_028": {
+      "solver_a": [
+        "B",
+        "C",
+        "E"
+      ],
+      "solver_b": [
+        "B",
+        "C",
+        "E"
+      ]
+    },
+    "AWS_Q_1_3_027": {
+      "solver_a": [
+        "A"
+      ],
+      "solver_b": [
+        "A"
+      ]
+    },
+    "AWS_Q_1_3_028": {
+      "solver_a": [
+        "B"
+      ],
+      "solver_b": [
+        "B"
+      ]
+    },
+    "AWS_Q_1_3_029": {
+      "solver_a": [
+        "A",
+        "E",
+        "F"
+      ],
+      "solver_b": [
+        "A",
+        "E",
+        "F"
+      ]
+    },
+    "AWS_Q_2_1_033": {
+      "solver_a": [
+        "C"
+      ],
+      "solver_b": [
+        "C"
+      ]
+    },
+    "AWS_Q_2_1_034": {
+      "solver_a": [
+        "A"
+      ],
+      "solver_b": [
+        "A"
+      ]
+    },
+    "AWS_Q_2_1_035": {
+      "solver_a": [
+        "B"
+      ],
+      "solver_b": [
+        "B"
+      ]
+    },
+    "AWS_Q_2_1_036": {
+      "solver_a": [
+        "A",
+        "E",
+        "F"
+      ],
+      "solver_b": [
+        "A",
+        "E",
+        "F"
+      ]
+    },
+    "AWS_Q_2_2_029": {
+      "solver_a": [
+        "B"
+      ],
+      "solver_b": [
+        "B"
+      ]
+    },
+    "AWS_Q_2_2_030": {
+      "solver_a": [
+        "C"
+      ],
+      "solver_b": [
+        "C"
+      ]
+    },
+    "AWS_Q_2_2_031": {
+      "solver_a": [
+        "A",
+        "D",
+        "F"
+      ],
+      "solver_b": [
+        "A",
+        "D",
+        "F"
+      ]
+    },
+    "AWS_Q_2_3_021": {
+      "solver_a": [
+        "A"
+      ],
+      "solver_b": [
+        "A"
+      ]
+    },
+    "AWS_Q_2_3_022": {
+      "solver_a": [
+        "A",
+        "C"
+      ],
+      "solver_b": [
+        "A",
+        "C"
+      ]
+    },
+    "AWS_Q_3_1_021": {
+      "solver_a": [
+        "A"
+      ],
+      "solver_b": [
+        "A"
+      ]
+    },
+    "AWS_Q_3_1_022": {
+      "solver_a": [
+        "D"
+      ],
+      "solver_b": [
+        "D"
+      ]
+    },
+    "AWS_Q_3_2_021": {
+      "solver_a": [
+        "A",
+        "C",
+        "E"
+      ],
+      "solver_b": [
+        "A",
+        "C",
+        "E"
+      ]
+    },
+    "AWS_Q_3_3_029": {
+      "solver_a": [
+        "A"
+      ],
+      "solver_b": [
+        "A"
+      ]
+    },
+    "AWS_Q_3_3_030": {
+      "solver_a": [
+        "B"
+      ],
+      "solver_b": [
+        "B"
+      ]
+    },
+    "AWS_Q_3_3_031": {
+      "solver_a": [
+        "A",
+        "B",
+        "F"
+      ],
+      "solver_b": [
+        "A",
+        "B",
+        "F"
+      ]
+    },
+    "AWS_Q_4_1_023": {
+      "solver_a": [
+        "A"
+      ],
+      "solver_b": [
+        "A"
+      ]
+    },
+    "AWS_Q_4_2_023": {
+      "solver_a": [
+        "A"
+      ],
+      "solver_b": [
+        "A"
+      ]
+    },
+    "AWS_Q_4_2_024": {
+      "solver_a": [
+        "C"
+      ],
+      "solver_b": [
+        "C"
+      ]
     }
   }
 }

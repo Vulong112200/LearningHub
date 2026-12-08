@@ -386,5 +386,86 @@
         "note": "authored from topics/1_2.json"
       }
     ]
+  },
+  {
+    "id": "AWS_C_1_2_013",
+    "task_id": "1.2",
+    "skill_id": "1.2.1",
+    "front": {
+      "en": "What networking and EFS components are required to mount Amazon EFS on an AWS Lambda function?",
+      "vi": "Cần những thành phần mạng và EFS nào để gắn Amazon EFS vào một hàm AWS Lambda?"
+    },
+    "back": {
+      "en": "The Lambda function must run in the same VPC as the EFS mount targets, security groups must allow NFS (TCP port 2049), an EFS Access Point (defining POSIX UID/GID and root path) must be configured, and the local mount path must start with `/mnt/`.",
+      "vi": "Hàm Lambda phải chạy trong cùng VPC với EFS mount target, security group mở NFS (TCP cổng 2049), cấu hình EFS Access Point (định nghĩa POSIX UID/GID và thư mục gốc), và đường dẫn gắn cục bộ phải bắt đầu bằng `/mnt/`."
+    },
+    "references": [
+      {
+        "title": "Using Amazon EFS with AWS Lambda",
+        "url": "https://docs.aws.amazon.com/lambda/latest/dg/services-efs.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [
+      {
+        "date": "2026-12-08",
+        "by": "author",
+        "note": "added EFS flashcard"
+      }
+    ]
+  },
+  {
+    "id": "AWS_C_1_2_014",
+    "task_id": "1.2",
+    "skill_id": "1.2.2",
+    "front": {
+      "en": "When should a Lambda function use Amazon EFS instead of `/tmp` ephemeral storage?",
+      "vi": "Khi nào hàm Lambda nên dùng Amazon EFS thay vì bộ nhớ tạm `/tmp`?"
+    },
+    "back": {
+      "en": "Use Amazon EFS when you need more than 10 GB of file storage, persistent files across cold starts, or a shared POSIX file system accessed simultaneously by multiple concurrent Lambda executions or ECS tasks. `/tmp` is capped at 10 GB and isolated to a single execution environment.",
+      "vi": "Dùng Amazon EFS khi cần hơn 10 GB lưu trữ tệp, tệp bền vững qua cold start, hoặc hệ thống tệp POSIX dùng chung đồng thời bởi nhiều thực thi Lambda hay ECS task. `/tmp` giới hạn tối đa 10 GB và chỉ tồn tại riêng trong một môi trường thực thi."
+    },
+    "references": [
+      {
+        "title": "Using Amazon EFS with AWS Lambda",
+        "url": "https://docs.aws.amazon.com/lambda/latest/dg/services-efs.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [
+      {
+        "date": "2026-12-08",
+        "by": "author",
+        "note": "added EFS flashcard"
+      }
+    ]
+  },
+  {
+    "id": "AWS_C_1_2_015",
+    "task_id": "1.2",
+    "skill_id": "1.2.1",
+    "front": {
+      "en": "How do you enable persistent shared file storage across multiple AWS Fargate tasks in Amazon ECS?",
+      "vi": "Làm thế nào để bật lưu trữ tệp chia sẻ bền vững giữa nhiều AWS Fargate task trong Amazon ECS?"
+    },
+    "back": {
+      "en": "Configure an Amazon EFS volume using `efsVolumeConfiguration` in the ECS task definition (specifying `fileSystemId`, optional `authorizationConfig.accessPointId`, and `transitEncryption: ENABLED`) and allow TCP port 2049 between the ECS task security group and EFS mount target security group.",
+      "vi": "Cấu hình ổ đĩa Amazon EFS bằng `efsVolumeConfiguration` trong ECS task definition (chỉ định `fileSystemId`, `authorizationConfig.accessPointId` tùy chọn và `transitEncryption: ENABLED`) đồng thời mở cổng TCP 2049 giữa security group của ECS task và EFS mount target."
+    },
+    "references": [
+      {
+        "title": "Amazon EFS volumes for Amazon ECS",
+        "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/efs-volumes.html"
+      }
+    ],
+    "audited": true,
+    "review_log": [
+      {
+        "date": "2026-12-08",
+        "by": "author",
+        "note": "added EFS flashcard"
+      }
+    ]
   }
 ]

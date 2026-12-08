@@ -10,8 +10,26 @@
     "target_minutes": 20,
     "weight": "1/3",
     "work_context": false,
-    "cues": ["Friendly greeting & encouragement", "2 concrete daily habits (20–30 mins/day)", "1 pitfall to avoid (cramming / skipping review)"],
-    "outline_tips": ["Mở thư thân mật: Hi Alex, / It's great to hear from you!", "Mỗi yêu cầu trong đề viết thành 1 đoạn ngắn 2–3 câu.", "Kết thư thân mật: Best wishes, / Take care, (không ghi tên thật của bạn trong bài thi VSTEP)."]
+    "cues": [
+      "Friendly greeting & encouragement",
+      "2 concrete daily habits (20–30 mins/day)",
+      "1 pitfall to avoid (cramming / skipping review)"
+    ],
+    "outline_tips": [
+      "Mở thư thân mật: Hi Alex, / It's great to hear from you!",
+      "Mỗi yêu cầu trong đề viết thành 1 đoạn ngắn 2–3 câu.",
+      "Kết thư thân mật: Best wishes, / Take care, (không ghi tên thật của bạn trong bài thi VSTEP)."
+    ],
+    "exam_tag": "vstep",
+    "level": "B1-B2",
+    "template_en": "Dear [Name / Sir or Madam],\n\nI am writing to [mục đích chính của thư].\n\nFirst of all, [ý 1 của đề — 2–3 câu].\n\nIn addition, [ý 2 của đề — dùng câu hỏi gián tiếp nếu cần: Could you please let me know whether...?].\n\nFinally, [ý 3 / hành động mong muốn].\n\nThank you for your time. I look forward to hearing from you soon.\n\nBest regards, / Yours faithfully,",
+    "b2_checklist": [
+      "Đủ độ dài tối thiểu (Task 1 ≥120 từ · Task 2 ≥250 từ · TOEIC Essay ~300 từ)",
+      "Trả lời đủ 100% gạch đầu dòng / yêu cầu trong đề",
+      "Đúng văn phong (Formal không viết tắt; Informal tự nhiên)",
+      "Có ít nhất 2–3 cấu trúc B2 (Although/Despite, ', which...', It is widely believed...)",
+      "Đã soát lỗi chia động từ, số ít/nhiều và mạo từ a/an/the"
+    ]
   },
   {
     "id": "EN_W_T1_02",
@@ -24,8 +42,26 @@
     "target_minutes": 20,
     "weight": "1/3",
     "work_context": false,
-    "cues": ["Background & purpose of writing", "Questions on schedule & hands-on labs", "Questions on tuition fee & certificate"],
-    "outline_tips": ["Mở thư trang trọng: Dear Course Coordinator, / Dear Sir or Madam,", "Dùng câu hỏi gián tiếp lịch sự: Could you please let me know whether… / I would also appreciate information regarding…", "Kết thư: I look forward to hearing from you. Yours faithfully,"]
+    "cues": [
+      "Background & purpose of writing",
+      "Questions on schedule & hands-on labs",
+      "Questions on tuition fee & certificate"
+    ],
+    "outline_tips": [
+      "Mở thư trang trọng: Dear Course Coordinator, / Dear Sir or Madam,",
+      "Dùng câu hỏi gián tiếp lịch sự: Could you please let me know whether… / I would also appreciate information regarding…",
+      "Kết thư: I look forward to hearing from you. Yours faithfully,"
+    ],
+    "exam_tag": "vstep",
+    "level": "B1-B2",
+    "template_en": "Dear [Name / Sir or Madam],\n\nI am writing to [mục đích chính của thư].\n\nFirst of all, [ý 1 của đề — 2–3 câu].\n\nIn addition, [ý 2 của đề — dùng câu hỏi gián tiếp nếu cần: Could you please let me know whether...?].\n\nFinally, [ý 3 / hành động mong muốn].\n\nThank you for your time. I look forward to hearing from you soon.\n\nBest regards, / Yours faithfully,",
+    "b2_checklist": [
+      "Đủ độ dài tối thiểu (Task 1 ≥120 từ · Task 2 ≥250 từ · TOEIC Essay ~300 từ)",
+      "Trả lời đủ 100% gạch đầu dòng / yêu cầu trong đề",
+      "Đúng văn phong (Formal không viết tắt; Informal tự nhiên)",
+      "Có ít nhất 2–3 cấu trúc B2 (Although/Despite, ', which...', It is widely believed...)",
+      "Đã soát lỗi chia động từ, số ít/nhiều và mạo từ a/an/the"
+    ]
   },
   {
     "id": "EN_W_T1_03",
@@ -38,8 +74,25 @@
     "target_minutes": 20,
     "weight": "1/3",
     "work_context": false,
-    "cues": ["Order details & purchase date", "Unresponsive keys + rapid battery drain", "Request replacement or full refund within 7 days"],
-    "outline_tips": ["Giữ giọng điệu lịch sự nhưng dứt khoát (firm and polite), tránh ngôn từ cảm tính.", "Nêu rõ hướng giải quyết mong muốn ở đoạn cuối."]
+    "cues": [
+      "Order details & purchase date",
+      "Unresponsive keys + rapid battery drain",
+      "Request replacement or full refund within 7 days"
+    ],
+    "outline_tips": [
+      "Giữ giọng điệu lịch sự nhưng dứt khoát (firm and polite), tránh ngôn từ cảm tính.",
+      "Nêu rõ hướng giải quyết mong muốn ở đoạn cuối."
+    ],
+    "exam_tag": "vstep",
+    "level": "B1-B2",
+    "template_en": "Dear [Name / Sir or Madam],\n\nI am writing to [mục đích chính của thư].\n\nFirst of all, [ý 1 của đề — 2–3 câu].\n\nIn addition, [ý 2 của đề — dùng câu hỏi gián tiếp nếu cần: Could you please let me know whether...?].\n\nFinally, [ý 3 / hành động mong muốn].\n\nThank you for your time. I look forward to hearing from you soon.\n\nBest regards, / Yours faithfully,",
+    "b2_checklist": [
+      "Đủ độ dài tối thiểu (Task 1 ≥120 từ · Task 2 ≥250 từ · TOEIC Essay ~300 từ)",
+      "Trả lời đủ 100% gạch đầu dòng / yêu cầu trong đề",
+      "Đúng văn phong (Formal không viết tắt; Informal tự nhiên)",
+      "Có ít nhất 2–3 cấu trúc B2 (Although/Despite, ', which...', It is widely believed...)",
+      "Đã soát lỗi chia động từ, số ít/nhiều và mạo từ a/an/the"
+    ]
   },
   {
     "id": "EN_W_T1_04",
@@ -52,8 +105,25 @@
     "target_minutes": 20,
     "weight": "1/3",
     "work_context": false,
-    "cues": ["Sincere apology for missing the workshop", "Brief explanation of urgent family matter", "Request slides & registration for next session"],
-    "outline_tips": ["Mở đầu: Dear Ms. Lan, I am writing to sincerely apologize for…", "Kết thư lịch sự: Best regards,"]
+    "cues": [
+      "Sincere apology for missing the workshop",
+      "Brief explanation of urgent family matter",
+      "Request slides & registration for next session"
+    ],
+    "outline_tips": [
+      "Mở đầu: Dear Ms. Lan, I am writing to sincerely apologize for…",
+      "Kết thư lịch sự: Best regards,"
+    ],
+    "exam_tag": "vstep",
+    "level": "B1-B2",
+    "template_en": "Dear [Name / Sir or Madam],\n\nI am writing to [mục đích chính của thư].\n\nFirst of all, [ý 1 của đề — 2–3 câu].\n\nIn addition, [ý 2 của đề — dùng câu hỏi gián tiếp nếu cần: Could you please let me know whether...?].\n\nFinally, [ý 3 / hành động mong muốn].\n\nThank you for your time. I look forward to hearing from you soon.\n\nBest regards, / Yours faithfully,",
+    "b2_checklist": [
+      "Đủ độ dài tối thiểu (Task 1 ≥120 từ · Task 2 ≥250 từ · TOEIC Essay ~300 từ)",
+      "Trả lời đủ 100% gạch đầu dòng / yêu cầu trong đề",
+      "Đúng văn phong (Formal không viết tắt; Informal tự nhiên)",
+      "Có ít nhất 2–3 cấu trúc B2 (Although/Despite, ', which...', It is widely believed...)",
+      "Đã soát lỗi chia động từ, số ít/nhiều và mạo từ a/an/the"
+    ]
   },
   {
     "id": "EN_W_T2_01",
@@ -66,8 +136,25 @@
     "target_minutes": 40,
     "weight": "2/3",
     "work_context": false,
-    "cues": ["Benefits: save commuting time, flexible focus, lower office cost", "Drawbacks: isolation, blurred work-life boundary, slower mentoring", "Balanced conclusion: hybrid model works best"],
-    "outline_tips": ["4 đoạn chuẩn: Mở bài (paraphrase đề + thesis) · Thân bài 1 (2 ưu điểm + ví dụ) · Thân bài 2 (2 nhược điểm + ví dụ) · Kết bài (tóm tắt + quan điểm cân bằng).", "Dùng từ nối rõ ràng: On the one hand, Furthermore, For instance, On the other hand, In conclusion."]
+    "cues": [
+      "Benefits: save commuting time, flexible focus, lower office cost",
+      "Drawbacks: isolation, blurred work-life boundary, slower mentoring",
+      "Balanced conclusion: hybrid model works best"
+    ],
+    "outline_tips": [
+      "4 đoạn chuẩn: Mở bài (paraphrase đề + thesis) · Thân bài 1 (2 ưu điểm + ví dụ) · Thân bài 2 (2 nhược điểm + ví dụ) · Kết bài (tóm tắt + quan điểm cân bằng).",
+      "Dùng từ nối rõ ràng: On the one hand, Furthermore, For instance, On the other hand, In conclusion."
+    ],
+    "exam_tag": "vstep",
+    "level": "B2",
+    "template_en": "In recent years, [paraphrase chủ đề] has become a topic of growing discussion. While some people argue that [mặt 1], I firmly believe that [quan điểm của bạn].\n\nOn the one hand, [Luận điểm 1]. This is mainly because [Giải thích]. For instance, [Ví dụ cụ thể], which significantly [kết quả].\n\nOn the other hand, [Luận điểm 2 / mặt đối lập hoặc giải pháp]. Furthermore, [Ý mở rộng]. A clear example of this is [Ví dụ].\n\nIn conclusion, although [tóm tắt ngắn mặt kia], [khẳng định lại quan điểm chính].",
+    "b2_checklist": [
+      "Đủ độ dài tối thiểu (Task 1 ≥120 từ · Task 2 ≥250 từ · TOEIC Essay ~300 từ)",
+      "Trả lời đủ 100% gạch đầu dòng / yêu cầu trong đề",
+      "Đúng văn phong (Formal không viết tắt; Informal tự nhiên)",
+      "Có ít nhất 2–3 cấu trúc B2 (Although/Despite, ', which...', It is widely believed...)",
+      "Đã soát lỗi chia động từ, số ít/nhiều và mạo từ a/an/the"
+    ]
   },
   {
     "id": "EN_W_T2_02",
@@ -80,8 +167,24 @@
     "target_minutes": 40,
     "weight": "2/3",
     "work_context": false,
-    "cues": ["View 1: instant feedback, 24/7 personalized explanations", "View 2: passive copying, hallucinated facts, weaker critical thinking", "Your opinion: use AI as a tutor/reviewer, verify with official sources"],
-    "outline_tips": ["Nêu rõ quan điểm cá nhân ngay ở câu cuối Mở bài và khẳng định lại ở Kết bài."]
+    "cues": [
+      "View 1: instant feedback, 24/7 personalized explanations",
+      "View 2: passive copying, hallucinated facts, weaker critical thinking",
+      "Your opinion: use AI as a tutor/reviewer, verify with official sources"
+    ],
+    "outline_tips": [
+      "Nêu rõ quan điểm cá nhân ngay ở câu cuối Mở bài và khẳng định lại ở Kết bài."
+    ],
+    "exam_tag": "vstep",
+    "level": "B2",
+    "template_en": "In recent years, [paraphrase chủ đề] has become a topic of growing discussion. While some people argue that [mặt 1], I firmly believe that [quan điểm của bạn].\n\nOn the one hand, [Luận điểm 1]. This is mainly because [Giải thích]. For instance, [Ví dụ cụ thể], which significantly [kết quả].\n\nOn the other hand, [Luận điểm 2 / mặt đối lập hoặc giải pháp]. Furthermore, [Ý mở rộng]. A clear example of this is [Ví dụ].\n\nIn conclusion, although [tóm tắt ngắn mặt kia], [khẳng định lại quan điểm chính].",
+    "b2_checklist": [
+      "Đủ độ dài tối thiểu (Task 1 ≥120 từ · Task 2 ≥250 từ · TOEIC Essay ~300 từ)",
+      "Trả lời đủ 100% gạch đầu dòng / yêu cầu trong đề",
+      "Đúng văn phong (Formal không viết tắt; Informal tự nhiên)",
+      "Có ít nhất 2–3 cấu trúc B2 (Although/Despite, ', which...', It is widely believed...)",
+      "Đã soát lỗi chia động từ, số ít/nhiều và mạo từ a/an/the"
+    ]
   },
   {
     "id": "EN_W_T2_03",
@@ -94,8 +197,24 @@
     "target_minutes": 40,
     "weight": "2/3",
     "work_context": false,
-    "cues": ["Causes: frequent overtime, after-hours chat notifications, lack of exercise", "Solutions (individual): time blocking, physical exercise, digital boundary", "Solutions (company): realistic sprint planning, respect off-hours"],
-    "outline_tips": ["Thân bài 1 nêu 2 nguyên nhân chính; Thân bài 2 nêu 2 giải pháp khớp trực tiếp với 2 nguyên nhân đó."]
+    "cues": [
+      "Causes: frequent overtime, after-hours chat notifications, lack of exercise",
+      "Solutions (individual): time blocking, physical exercise, digital boundary",
+      "Solutions (company): realistic sprint planning, respect off-hours"
+    ],
+    "outline_tips": [
+      "Thân bài 1 nêu 2 nguyên nhân chính; Thân bài 2 nêu 2 giải pháp khớp trực tiếp với 2 nguyên nhân đó."
+    ],
+    "exam_tag": "vstep",
+    "level": "B2",
+    "template_en": "In recent years, [paraphrase chủ đề] has become a topic of growing discussion. While some people argue that [mặt 1], I firmly believe that [quan điểm của bạn].\n\nOn the one hand, [Luận điểm 1]. This is mainly because [Giải thích]. For instance, [Ví dụ cụ thể], which significantly [kết quả].\n\nOn the other hand, [Luận điểm 2 / mặt đối lập hoặc giải pháp]. Furthermore, [Ý mở rộng]. A clear example of this is [Ví dụ].\n\nIn conclusion, although [tóm tắt ngắn mặt kia], [khẳng định lại quan điểm chính].",
+    "b2_checklist": [
+      "Đủ độ dài tối thiểu (Task 1 ≥120 từ · Task 2 ≥250 từ · TOEIC Essay ~300 từ)",
+      "Trả lời đủ 100% gạch đầu dòng / yêu cầu trong đề",
+      "Đúng văn phong (Formal không viết tắt; Informal tự nhiên)",
+      "Có ít nhất 2–3 cấu trúc B2 (Although/Despite, ', which...', It is widely believed...)",
+      "Đã soát lỗi chia động từ, số ít/nhiều và mạo từ a/an/the"
+    ]
   },
   {
     "id": "EN_W_T2_04",
@@ -108,8 +227,24 @@
     "target_minutes": 40,
     "weight": "2/3",
     "work_context": false,
-    "cues": ["Positive: broader technical exposure, faster salary growth, adaptability", "Negative: shallow domain knowledge, less job stability if too frequent", "Opinion: strategic moves every 3–4 years after delivering real results"],
-    "outline_tips": ["Đảm bảo độ dài ≥ 260–290 từ để an toàn trên mốc 250 từ."]
+    "cues": [
+      "Positive: broader technical exposure, faster salary growth, adaptability",
+      "Negative: shallow domain knowledge, less job stability if too frequent",
+      "Opinion: strategic moves every 3–4 years after delivering real results"
+    ],
+    "outline_tips": [
+      "Đảm bảo độ dài ≥ 260–290 từ để an toàn trên mốc 250 từ."
+    ],
+    "exam_tag": "vstep",
+    "level": "B2",
+    "template_en": "In recent years, [paraphrase chủ đề] has become a topic of growing discussion. While some people argue that [mặt 1], I firmly believe that [quan điểm của bạn].\n\nOn the one hand, [Luận điểm 1]. This is mainly because [Giải thích]. For instance, [Ví dụ cụ thể], which significantly [kết quả].\n\nOn the other hand, [Luận điểm 2 / mặt đối lập hoặc giải pháp]. Furthermore, [Ý mở rộng]. A clear example of this is [Ví dụ].\n\nIn conclusion, although [tóm tắt ngắn mặt kia], [khẳng định lại quan điểm chính].",
+    "b2_checklist": [
+      "Đủ độ dài tối thiểu (Task 1 ≥120 từ · Task 2 ≥250 từ · TOEIC Essay ~300 từ)",
+      "Trả lời đủ 100% gạch đầu dòng / yêu cầu trong đề",
+      "Đúng văn phong (Formal không viết tắt; Informal tự nhiên)",
+      "Có ít nhất 2–3 cấu trúc B2 (Although/Despite, ', which...', It is widely believed...)",
+      "Đã soát lỗi chia động từ, số ít/nhiều và mạo từ a/an/the"
+    ]
   },
   {
     "id": "EN_W_WORK_01",
@@ -122,8 +257,24 @@
     "target_minutes": 20,
     "weight": "work",
     "work_context": true,
-    "cues": ["Completed items on staging", "Blocker: sandbox API timeout + impact", "Next week plan & action needed"],
-    "outline_tips": ["Dùng tiêu đề rõ ràng và chia 3 mục ngắn gọn (Completed / Blockers / Next Steps) nhưng vẫn viết câu hoàn chỉnh, rõ chủ-vị."]
+    "cues": [
+      "Completed items on staging",
+      "Blocker: sandbox API timeout + impact",
+      "Next week plan & action needed"
+    ],
+    "outline_tips": [
+      "Dùng tiêu đề rõ ràng và chia 3 mục ngắn gọn (Completed / Blockers / Next Steps) nhưng vẫn viết câu hoàn chỉnh, rõ chủ-vị."
+    ],
+    "exam_tag": "both",
+    "level": "B2",
+    "template_en": "Subject: [Project/Module] — [Status Update / Issue Summary]\n\nHi [Name/Team],\n\nHere is a brief update on [hạng mục]:\n- Completed: [việc đã xong + kết quả].\n- Blocker / Risk: [vấn đề + ảnh hưởng cụ thể].\n- Next steps & Support needed: [kế hoạch + đề xuất hỗ trợ].\n\nPlease let me know if you have any questions.\n\nBest regards,",
+    "b2_checklist": [
+      "Đủ độ dài tối thiểu (Task 1 ≥120 từ · Task 2 ≥250 từ · TOEIC Essay ~300 từ)",
+      "Trả lời đủ 100% gạch đầu dòng / yêu cầu trong đề",
+      "Đúng văn phong (Formal không viết tắt; Informal tự nhiên)",
+      "Có ít nhất 2–3 cấu trúc B2 (Although/Despite, ', which...', It is widely believed...)",
+      "Đã soát lỗi chia động từ, số ít/nhiều và mạo từ a/an/the"
+    ]
   },
   {
     "id": "EN_W_WORK_02",
@@ -136,8 +287,24 @@
     "target_minutes": 25,
     "weight": "work",
     "work_context": true,
-    "cues": ["Impact window & user symptom", "Root cause: missing DB index on new query", "Immediate rollback/index fix + 2 preventive checks"],
-    "outline_tips": ["Giữ giọng văn khách quan, không đổ lỗi cá nhân (blameless postmortem), nêu số liệu thời gian cụ thể."]
+    "cues": [
+      "Impact window & user symptom",
+      "Root cause: missing DB index on new query",
+      "Immediate rollback/index fix + 2 preventive checks"
+    ],
+    "outline_tips": [
+      "Giữ giọng văn khách quan, không đổ lỗi cá nhân (blameless postmortem), nêu số liệu thời gian cụ thể."
+    ],
+    "exam_tag": "both",
+    "level": "B2",
+    "template_en": "Subject: [Project/Module] — [Status Update / Issue Summary]\n\nHi [Name/Team],\n\nHere is a brief update on [hạng mục]:\n- Completed: [việc đã xong + kết quả].\n- Blocker / Risk: [vấn đề + ảnh hưởng cụ thể].\n- Next steps & Support needed: [kế hoạch + đề xuất hỗ trợ].\n\nPlease let me know if you have any questions.\n\nBest regards,",
+    "b2_checklist": [
+      "Đủ độ dài tối thiểu (Task 1 ≥120 từ · Task 2 ≥250 từ · TOEIC Essay ~300 từ)",
+      "Trả lời đủ 100% gạch đầu dòng / yêu cầu trong đề",
+      "Đúng văn phong (Formal không viết tắt; Informal tự nhiên)",
+      "Có ít nhất 2–3 cấu trúc B2 (Although/Despite, ', which...', It is widely believed...)",
+      "Đã soát lỗi chia động từ, số ít/nhiều và mạo từ a/an/the"
+    ]
   },
   {
     "id": "EN_W_WORK_03",
@@ -150,8 +317,24 @@
     "target_minutes": 20,
     "weight": "work",
     "work_context": true,
-    "cues": ["Issue & data-corruption risk", "Breakdown of the 2-day effort", "New release date + temporary demo workaround"],
-    "outline_tips": ["Luôn đưa phương án giảm thiểu rủi ro (mitigation) ngay khi báo trễ tiến độ."]
+    "cues": [
+      "Issue & data-corruption risk",
+      "Breakdown of the 2-day effort",
+      "New release date + temporary demo workaround"
+    ],
+    "outline_tips": [
+      "Luôn đưa phương án giảm thiểu rủi ro (mitigation) ngay khi báo trễ tiến độ."
+    ],
+    "exam_tag": "both",
+    "level": "B2",
+    "template_en": "Subject: [Project/Module] — [Status Update / Issue Summary]\n\nHi [Name/Team],\n\nHere is a brief update on [hạng mục]:\n- Completed: [việc đã xong + kết quả].\n- Blocker / Risk: [vấn đề + ảnh hưởng cụ thể].\n- Next steps & Support needed: [kế hoạch + đề xuất hỗ trợ].\n\nPlease let me know if you have any questions.\n\nBest regards,",
+    "b2_checklist": [
+      "Đủ độ dài tối thiểu (Task 1 ≥120 từ · Task 2 ≥250 từ · TOEIC Essay ~300 từ)",
+      "Trả lời đủ 100% gạch đầu dòng / yêu cầu trong đề",
+      "Đúng văn phong (Formal không viết tắt; Informal tự nhiên)",
+      "Có ít nhất 2–3 cấu trúc B2 (Although/Despite, ', which...', It is widely believed...)",
+      "Đã soát lỗi chia động từ, số ít/nhiều và mạo từ a/an/the"
+    ]
   },
   {
     "id": "EN_W_WORK_04",
@@ -164,8 +347,24 @@
     "target_minutes": 25,
     "weight": "work",
     "work_context": true,
-    "cues": ["Current bottleneck (40s wait & 504 timeouts)", "Pros/cons of async queue + S3 pre-signed URL", "Clear recommendation & estimated effort"],
-    "outline_tips": ["Kết nối kiến thức AWS DVA-C03 (API Gateway 29s/30s timeout, SQS decoupling, S3 pre-signed URL) bằng tiếng Anh mạch lạc."]
+    "cues": [
+      "Current bottleneck (40s wait & 504 timeouts)",
+      "Pros/cons of async queue + S3 pre-signed URL",
+      "Clear recommendation & estimated effort"
+    ],
+    "outline_tips": [
+      "Kết nối kiến thức AWS DVA-C03 (API Gateway 29s/30s timeout, SQS decoupling, S3 pre-signed URL) bằng tiếng Anh mạch lạc."
+    ],
+    "exam_tag": "both",
+    "level": "B2",
+    "template_en": "Subject: [Project/Module] — [Status Update / Issue Summary]\n\nHi [Name/Team],\n\nHere is a brief update on [hạng mục]:\n- Completed: [việc đã xong + kết quả].\n- Blocker / Risk: [vấn đề + ảnh hưởng cụ thể].\n- Next steps & Support needed: [kế hoạch + đề xuất hỗ trợ].\n\nPlease let me know if you have any questions.\n\nBest regards,",
+    "b2_checklist": [
+      "Đủ độ dài tối thiểu (Task 1 ≥120 từ · Task 2 ≥250 từ · TOEIC Essay ~300 từ)",
+      "Trả lời đủ 100% gạch đầu dòng / yêu cầu trong đề",
+      "Đúng văn phong (Formal không viết tắt; Informal tự nhiên)",
+      "Có ít nhất 2–3 cấu trúc B2 (Although/Despite, ', which...', It is widely believed...)",
+      "Đã soát lỗi chia động từ, số ít/nhiều và mạo từ a/an/the"
+    ]
   },
   {
     "id": "EN_S_P1_01",
@@ -176,7 +375,20 @@
     "prompt_vi": "Phần 1 (Tương tác xã hội — 3 phút): Nói về một ngày làm việc điển hình, cách cân bằng đi làm và tự học buổi tối, thời điểm học hiệu quả nhất, cùng các công cụ phần mềm/giao tiếp bạn dùng hằng ngày.",
     "prep_seconds": 0,
     "speak_seconds": 180,
-    "cues": ["Answer each question in 2–3 sentences (avoid one-word answers)", "Give a short reason + real example from your developer job", "Use natural connectors: Actually, Usually, The main reason is that…"]
+    "cues": [
+      "Answer each question in 2–3 sentences (avoid one-word answers)",
+      "Give a short reason + real example from your developer job",
+      "Use natural connectors: Actually, Usually, The main reason is that…"
+    ],
+    "exam_tag": "vstep",
+    "level": "B1-B2",
+    "template_en": "[A - Answer]: Personally, I'd say that...\n[R - Reason]: The main reason is that...\n[E - Example]: For example, in my daily routine... (Nói 2–3 câu, 20–30 giây/câu hỏi)",
+    "b2_checklist": [
+      "Không im lặng quá 3 giây (dùng filler tự nhiên nếu cần nghĩ ý)",
+      "Có mở – thân – kết rõ ràng và dùng từ nối (First of all, Furthermore, To sum up)",
+      "Bật rõ âm cuối (-s, -ed, -t, -d) và nhấn trọng âm từ chính",
+      "Có ít nhất 1 ví dụ cụ thể từ công việc hoặc đời sống"
+    ]
   },
   {
     "id": "EN_S_P1_02",
@@ -187,7 +399,20 @@
     "prompt_vi": "Phần 1 (Tương tác xã hội — 3 phút): Giữ sức khoẻ khi làm việc máy tính cả ngày, nơi tập thể dục gần nhà, thói quen tốt muốn rèn luyện và cách nghỉ ngơi cuối tuần.",
     "prep_seconds": 0,
     "speak_seconds": 180,
-    "cues": ["Direct answer + supporting detail", "Contrast weekday busyness vs weekend rest", "Use frequency adverbs & present/future structures naturally"]
+    "cues": [
+      "Direct answer + supporting detail",
+      "Contrast weekday busyness vs weekend rest",
+      "Use frequency adverbs & present/future structures naturally"
+    ],
+    "exam_tag": "vstep",
+    "level": "B1-B2",
+    "template_en": "[A - Answer]: Personally, I'd say that...\n[R - Reason]: The main reason is that...\n[E - Example]: For example, in my daily routine... (Nói 2–3 câu, 20–30 giây/câu hỏi)",
+    "b2_checklist": [
+      "Không im lặng quá 3 giây (dùng filler tự nhiên nếu cần nghĩ ý)",
+      "Có mở – thân – kết rõ ràng và dùng từ nối (First of all, Furthermore, To sum up)",
+      "Bật rõ âm cuối (-s, -ed, -t, -d) và nhấn trọng âm từ chính",
+      "Có ít nhất 1 ví dụ cụ thể từ công việc hoặc đời sống"
+    ]
   },
   {
     "id": "EN_S_P1_03",
@@ -198,7 +423,19 @@
     "prompt_vi": "Phần 1 (Tương tác xã hội — 3 phút): Phương tiện đi làm hằng ngày, vấn đề giao thông đô thị, tàu điện công cộng và một chuyến đi đáng nhớ gần đây.",
     "prep_seconds": 0,
     "speak_seconds": 180,
-    "cues": ["Use past tense accurately for question 4", "Use conditional Type 2 for question 3 (If a metro line opened…, I would definitely…)"]
+    "cues": [
+      "Use past tense accurately for question 4",
+      "Use conditional Type 2 for question 3 (If a metro line opened…, I would definitely…)"
+    ],
+    "exam_tag": "vstep",
+    "level": "B1-B2",
+    "template_en": "[A - Answer]: Personally, I'd say that...\n[R - Reason]: The main reason is that...\n[E - Example]: For example, in my daily routine... (Nói 2–3 câu, 20–30 giây/câu hỏi)",
+    "b2_checklist": [
+      "Không im lặng quá 3 giây (dùng filler tự nhiên nếu cần nghĩ ý)",
+      "Có mở – thân – kết rõ ràng và dùng từ nối (First of all, Furthermore, To sum up)",
+      "Bật rõ âm cuối (-s, -ed, -t, -d) và nhấn trọng âm từ chính",
+      "Có ít nhất 1 ví dụ cụ thể từ công việc hoặc đời sống"
+    ]
   },
   {
     "id": "EN_S_P2_01",
@@ -209,7 +446,20 @@
     "prompt_vi": "Phần 2 (Thảo luận giải pháp — 1p chuẩn bị, 3p nói): Đồng nghiệp kỹ sư phần mềm chỉ có 30 phút/ngày muốn cải thiện kỹ năng nói tiếng Anh để họp dự án. Chọn 1 trong 3 phương án (lớp cuối tuần tại trung tâm / luyện nói 1-1 online hoặc ghi âm hằng ngày / xem phim phụ đề mỗi tối) và giải thích vì sao không chọn 2 phương án kia.",
     "prep_seconds": 60,
     "speak_seconds": 180,
-    "cues": ["State chosen option clearly (Option B fits 30 mins/day & active speaking)", "Give 2 solid advantages of Option B", "Explain briefly why Option A (commute/time conflict) and Option C (passive listening, not speaking) are less effective"]
+    "cues": [
+      "State chosen option clearly (Option B fits 30 mins/day & active speaking)",
+      "Give 2 solid advantages of Option B",
+      "Explain briefly why Option A (commute/time conflict) and Option C (passive listening, not speaking) are less effective"
+    ],
+    "exam_tag": "vstep",
+    "level": "B2",
+    "template_en": "Among the three options—[A], [B], and [C]—I firmly believe that [A] is the best choice for two main reasons.\nFirst and foremost, [lý do 1 + ví dụ]. Secondly, [lý do 2].\nOn the other hand, I wouldn't go for [B] because [nhược điểm]. As for [C], although it sounds appealing, [nhược điểm].\nTo sum up, [A] is clearly the most practical option.",
+    "b2_checklist": [
+      "Không im lặng quá 3 giây (dùng filler tự nhiên nếu cần nghĩ ý)",
+      "Có mở – thân – kết rõ ràng và dùng từ nối (First of all, Furthermore, To sum up)",
+      "Bật rõ âm cuối (-s, -ed, -t, -d) và nhấn trọng âm từ chính",
+      "Có ít nhất 1 ví dụ cụ thể từ công việc hoặc đời sống"
+    ]
   },
   {
     "id": "EN_S_P2_02",
@@ -220,7 +470,20 @@
     "prompt_vi": "Phần 2 (Thảo luận giải pháp — 1p chuẩn bị, 3p nói): Nhóm dự án 12 người vừa hoàn thành đợt phát hành lớn và muốn liên hoan thứ Bảy này với ngân sách vừa phải. Chọn giữa: dã ngoại nửa ngày ở công viên / buffet khách sạn sang trọng / đi biển 2 ngày ở xa.",
     "prep_seconds": 60,
     "speak_seconds": 180,
-    "cues": ["Restate the situation briefly", "Defend your choice with 2 reasons (budget-friendly + everyone can join without exhausting travel)", "Compare and rule out the other 2 options"]
+    "cues": [
+      "Restate the situation briefly",
+      "Defend your choice with 2 reasons (budget-friendly + everyone can join without exhausting travel)",
+      "Compare and rule out the other 2 options"
+    ],
+    "exam_tag": "vstep",
+    "level": "B2",
+    "template_en": "Among the three options—[A], [B], and [C]—I firmly believe that [A] is the best choice for two main reasons.\nFirst and foremost, [lý do 1 + ví dụ]. Secondly, [lý do 2].\nOn the other hand, I wouldn't go for [B] because [nhược điểm]. As for [C], although it sounds appealing, [nhược điểm].\nTo sum up, [A] is clearly the most practical option.",
+    "b2_checklist": [
+      "Không im lặng quá 3 giây (dùng filler tự nhiên nếu cần nghĩ ý)",
+      "Có mở – thân – kết rõ ràng và dùng từ nối (First of all, Furthermore, To sum up)",
+      "Bật rõ âm cuối (-s, -ed, -t, -d) và nhấn trọng âm từ chính",
+      "Có ít nhất 1 ví dụ cụ thể từ công việc hoặc đời sống"
+    ]
   },
   {
     "id": "EN_S_P2_03",
@@ -231,7 +494,20 @@
     "prompt_vi": "Phần 2 (Thảo luận giải pháp — 1p chuẩn bị, 3p nói): Trưởng nhóm sắp chuyển ra nước ngoài làm việc tháng tới. Chọn quà chia tay phù hợp nhất trong 3 gợi ý: balo/túi du lịch chất lượng cao, chậu cây cảnh lớn, hoặc phong bì tiền mặt.",
     "prep_seconds": 60,
     "speak_seconds": 180,
-    "cues": ["Choose Option A (practical for flights & daily commuting abroad, memorable)", "Reject Option B (cannot carry a large plant on an international flight)", "Reject Option C (feels impersonal for a close mentor)"]
+    "cues": [
+      "Choose Option A (practical for flights & daily commuting abroad, memorable)",
+      "Reject Option B (cannot carry a large plant on an international flight)",
+      "Reject Option C (feels impersonal for a close mentor)"
+    ],
+    "exam_tag": "vstep",
+    "level": "B2",
+    "template_en": "Among the three options—[A], [B], and [C]—I firmly believe that [A] is the best choice for two main reasons.\nFirst and foremost, [lý do 1 + ví dụ]. Secondly, [lý do 2].\nOn the other hand, I wouldn't go for [B] because [nhược điểm]. As for [C], although it sounds appealing, [nhược điểm].\nTo sum up, [A] is clearly the most practical option.",
+    "b2_checklist": [
+      "Không im lặng quá 3 giây (dùng filler tự nhiên nếu cần nghĩ ý)",
+      "Có mở – thân – kết rõ ràng và dùng từ nối (First of all, Furthermore, To sum up)",
+      "Bật rõ âm cuối (-s, -ed, -t, -d) và nhấn trọng âm từ chính",
+      "Có ít nhất 1 ví dụ cụ thể từ công việc hoặc đời sống"
+    ]
   },
   {
     "id": "EN_S_P3_01",
@@ -242,7 +518,20 @@
     "prompt_vi": "Phần 3 (Phát triển chủ đề — 1p chuẩn bị, 4p nói): Học tập suốt đời là yếu tố thiết yếu để thành công trong công việc hiện đại. Trình bày theo 3 gợi ý + ý riêng của bạn, sau đó trả lời 2 câu hỏi mở rộng.",
     "prep_seconds": 60,
     "speak_seconds": 240,
-    "cues": ["Introduction: agree with the statement", "Develop 3 mind-map points (technology shifts, AWS/language certs, confidence)", "Answer the 2 follow-up questions briefly at the end"]
+    "cues": [
+      "Introduction: agree with the statement",
+      "Develop 3 mind-map points (technology shifts, AWS/language certs, confidence)",
+      "Answer the 2 follow-up questions briefly at the end"
+    ],
+    "exam_tag": "vstep",
+    "level": "B2",
+    "template_en": "Today I'd like to discuss [chủ đề]. In my view, this plays a vital role for several reasons.\nFirstly, [paraphrase ý 1 trong sơ đồ + ví dụ].\nAnother key point is [paraphrase ý 2 + kết quả].\nFinally, [ý 3 hoặc ý cá nhân].\nTo wrap up, [chốt lại 1 câu].",
+    "b2_checklist": [
+      "Không im lặng quá 3 giây (dùng filler tự nhiên nếu cần nghĩ ý)",
+      "Có mở – thân – kết rõ ràng và dùng từ nối (First of all, Furthermore, To sum up)",
+      "Bật rõ âm cuối (-s, -ed, -t, -d) và nhấn trọng âm từ chính",
+      "Có ít nhất 1 ví dụ cụ thể từ công việc hoặc đời sống"
+    ]
   },
   {
     "id": "EN_S_P3_02",
@@ -253,7 +542,19 @@
     "prompt_vi": "Phần 3 (Phát triển chủ đề — 1p chuẩn bị, 4p nói): Tập thể dục đều đặn mang lại nhiều lợi ích cho nhân viên văn phòng (ngừa đau lưng/mỏi mắt, giảm stress & ngủ ngon, tăng sự tập trung + ý riêng), kèm 2 câu hỏi mở rộng.",
     "prep_seconds": 60,
     "speak_seconds": 240,
-    "cues": ["Clear signposting: First of all, Secondly, Another important benefit is…, To sum up", "Give concrete examples (30-minute evening walk or swimming)"]
+    "cues": [
+      "Clear signposting: First of all, Secondly, Another important benefit is…, To sum up",
+      "Give concrete examples (30-minute evening walk or swimming)"
+    ],
+    "exam_tag": "vstep",
+    "level": "B2",
+    "template_en": "Today I'd like to discuss [chủ đề]. In my view, this plays a vital role for several reasons.\nFirstly, [paraphrase ý 1 trong sơ đồ + ví dụ].\nAnother key point is [paraphrase ý 2 + kết quả].\nFinally, [ý 3 hoặc ý cá nhân].\nTo wrap up, [chốt lại 1 câu].",
+    "b2_checklist": [
+      "Không im lặng quá 3 giây (dùng filler tự nhiên nếu cần nghĩ ý)",
+      "Có mở – thân – kết rõ ràng và dùng từ nối (First of all, Furthermore, To sum up)",
+      "Bật rõ âm cuối (-s, -ed, -t, -d) và nhấn trọng âm từ chính",
+      "Có ít nhất 1 ví dụ cụ thể từ công việc hoặc đời sống"
+    ]
   },
   {
     "id": "EN_S_P3_03",
@@ -264,6 +565,369 @@
     "prompt_vi": "Phần 3 (Phát triển chủ đề — 1p chuẩn bị, 4p nói): Mua sắm trực tuyến mang lại nhiều tiện ích nhưng người mua vẫn cần cẩn trọng (tiết kiệm thời gian & so giá, đa dạng hàng giao tận nơi, rủi ro đánh giá ảo/giao trễ + ý riêng), kèm 2 câu hỏi mở rộng.",
     "prep_seconds": 60,
     "speak_seconds": 240,
-    "cues": ["Structured 2-minute talk + 2 follow-up answers", "Mention practical payment security habits (2FA, reputable platforms)"]
+    "cues": [
+      "Structured 2-minute talk + 2 follow-up answers",
+      "Mention practical payment security habits (2FA, reputable platforms)"
+    ],
+    "exam_tag": "vstep",
+    "level": "B2",
+    "template_en": "Today I'd like to discuss [chủ đề]. In my view, this plays a vital role for several reasons.\nFirstly, [paraphrase ý 1 trong sơ đồ + ví dụ].\nAnother key point is [paraphrase ý 2 + kết quả].\nFinally, [ý 3 hoặc ý cá nhân].\nTo wrap up, [chốt lại 1 câu].",
+    "b2_checklist": [
+      "Không im lặng quá 3 giây (dùng filler tự nhiên nếu cần nghĩ ý)",
+      "Có mở – thân – kết rõ ràng và dùng từ nối (First of all, Furthermore, To sum up)",
+      "Bật rõ âm cuối (-s, -ed, -t, -d) và nhấn trọng âm từ chính",
+      "Có ít nhất 1 ví dụ cụ thể từ công việc hoặc đời sống"
+    ]
+  },
+  {
+    "id": "EN_W_TOEIC_01",
+    "skill": "writing",
+    "part": "toeic_email",
+    "exam_tag": "toeic",
+    "level": "B2",
+    "title": "TOEIC Email (10p): Responding to a client's maintenance & pricing inquiry",
+    "prompt_en": "From: Kenji Takahashi, Operations Manager\nSubject: Cloud Migration Support\n\nWe are planning to migrate our inventory database next month and would like to hire your team for weekend support.\n\nDirections: Respond to the email as a Project Coordinator. In your email:\n- confirm your team's availability for next month;\n- ask TWO specific questions about the database size and preferred weekend dates;\n- provide ONE clear detail about how your quotation will be sent.",
+    "prompt_vi": "TOEIC Writing Q6–7 (10 phút): Trả lời email khách hàng hỏi thuê hỗ trợ chuyển đổi dữ liệu cuối tuần: (1) xác nhận lịch sẵn sàng tháng tới, (2) hỏi 2 câu cụ thể về dung lượng DB & ngày cuối tuần dự kiến, (3) nêu rõ thời điểm gửi báo giá.",
+    "min_words": 90,
+    "target_minutes": 10,
+    "weight": "TOEIC Q6–7",
+    "work_context": true,
+    "cues": [
+      "Confirm availability",
+      "Ask 2 specific questions (size + dates)",
+      "State when quotation will arrive"
+    ],
+    "outline_tips": [
+      "Chỉ có 10 phút: đi thẳng vào từng yêu cầu, không viết mở bài quá dài.",
+      "Kiểm tra đủ 2 câu hỏi (dùng câu hỏi gián tiếp lịch sự để đạt mức B2)."
+    ],
+    "template_en": "Dear Mr. Takahashi,\n\nThank you for reaching out regarding your upcoming database migration. I am pleased to confirm that our engineering team is available to provide weekend support next month.\n\nTo prepare an accurate plan, could you please let me know the approximate size of your current database? In addition, I would appreciate it if you could share which weekend dates work best for your team.\n\nOnce we receive these details, we will send you a detailed quotation within two business days.\n\nBest regards,",
+    "b2_checklist": [
+      "Đủ độ dài tối thiểu (Task 1 ≥120 từ · Task 2 ≥250 từ · TOEIC Essay ~300 từ)",
+      "Trả lời đủ 100% gạch đầu dòng / yêu cầu trong đề",
+      "Đúng văn phong (Formal không viết tắt; Informal tự nhiên)",
+      "Có ít nhất 2–3 cấu trúc B2 (Although/Despite, ', which...', It is widely believed...)",
+      "Đã soát lỗi chia động từ, số ít/nhiều và mạo từ a/an/the"
+    ]
+  },
+  {
+    "id": "EN_W_TOEIC_02",
+    "skill": "writing",
+    "part": "toeic_email",
+    "exam_tag": "toeic",
+    "level": "B2",
+    "title": "TOEIC Email (10p): Replying to a tech conference invitation",
+    "prompt_en": "From: Elena Park, Event Organizer\nSubject: Annual Software Architecture Summit\n\nWe are pleased to invite your department to attend our two-day summit in June. Group discounts are available for teams of five or more.\n\nDirections: Respond to the email. In your email:\n- express interest in attending with your team;\n- ask TWO questions about the group discount rate and workshop recordings;\n- make ONE suggestion for a topic you would like covered.",
+    "prompt_vi": "TOEIC Writing Q6–7 (10 phút): Trả lời thư mời dự hội thảo Kiến trúc Phần mềm: bày tỏ quan tâm tham dự cùng nhóm, hỏi 2 câu về mức giảm giá nhóm & bản ghi hình, đề xuất 1 chủ đề muốn nghe.",
+    "min_words": 90,
+    "target_minutes": 10,
+    "weight": "TOEIC Q6–7",
+    "work_context": true,
+    "cues": [
+      "Express team interest (5+ people)",
+      "Ask 2 questions (discount + recordings)",
+      "Suggest 1 practical topic"
+    ],
+    "outline_tips": [
+      "Dùng 'Could you please clarify...' và 'As a suggestion, it would be very helpful if...'."
+    ],
+    "template_en": "Dear Ms. Park,\n\nThank you for the invitation to the Annual Software Architecture Summit. Six engineers from our department are very interested in attending.\n\nBefore we register, could you please let me know the exact group discount rate for six attendees? Also, I would like to ask whether recordings of the hands-on workshops will be available after the event.\n\nAs a suggestion, a session on cost-effective cloud security would be highly valuable for many participants.\n\nI look forward to your reply.\n\nBest regards,",
+    "b2_checklist": [
+      "Đủ độ dài tối thiểu (Task 1 ≥120 từ · Task 2 ≥250 từ · TOEIC Essay ~300 từ)",
+      "Trả lời đủ 100% gạch đầu dòng / yêu cầu trong đề",
+      "Đúng văn phong (Formal không viết tắt; Informal tự nhiên)",
+      "Có ít nhất 2–3 cấu trúc B2 (Although/Despite, ', which...', It is widely believed...)",
+      "Đã soát lỗi chia động từ, số ít/nhiều và mạo từ a/an/the"
+    ]
+  },
+  {
+    "id": "EN_W_TOEIC_03",
+    "skill": "writing",
+    "part": "toeic_email",
+    "exam_tag": "toeic",
+    "level": "B2",
+    "title": "TOEIC Email (10p): Resolving a wrong office equipment delivery",
+    "prompt_en": "From: David Tran, Procurement Officer\nSubject: Incorrect Monitor Order #4821\n\nWe ordered ten 27-inch monitors last week, but your warehouse delivered ten 24-inch models instead. We need the correct items before Monday's onboarding.\n\nDirections: Respond as Customer Support. In your email:\n- apologize sincerely for the shipping discrepancy;\n- explain ONE action you are taking immediately to fix it;\n- offer ONE form of compensation for the inconvenience.",
+    "prompt_vi": "TOEIC Writing Q6–7 (10 phút): Xử lý khiếu nại giao nhầm kích thước màn hình: xin lỗi chân thành, nêu 1 hành động khắc phục ngay để kịp thứ Hai, và đề nghị 1 hình thức bồi thường.",
+    "min_words": 90,
+    "target_minutes": 10,
+    "weight": "TOEIC Q6–7",
+    "work_context": true,
+    "cues": [
+      "Sincere apology for discrepancy",
+      "Express shipment + pickup of wrong units",
+      "10% discount or waived shipping fee"
+    ],
+    "outline_tips": [
+      "Giữ giọng chuyên nghiệp, nhận trách nhiệm rõ ràng ('We take full responsibility for...')."
+    ],
+    "template_en": "Dear Mr. Tran,\n\nI sincerely apologize for the shipping discrepancy with Order #4821. We take full responsibility for sending the wrong monitor size.\n\nTo resolve this immediately, we have arranged an expedited delivery of ten 27-inch monitors scheduled to arrive this Friday morning, and our courier will collect the 24-inch units at the same time.\n\nTo compensate for the inconvenience, we will waive all shipping charges and apply a 10% discount to your invoice.\n\nPlease do not hesitate to contact me if you need further assistance.\n\nYours sincerely,",
+    "b2_checklist": [
+      "Đủ độ dài tối thiểu (Task 1 ≥120 từ · Task 2 ≥250 từ · TOEIC Essay ~300 từ)",
+      "Trả lời đủ 100% gạch đầu dòng / yêu cầu trong đề",
+      "Đúng văn phong (Formal không viết tắt; Informal tự nhiên)",
+      "Có ít nhất 2–3 cấu trúc B2 (Although/Despite, ', which...', It is widely believed...)",
+      "Đã soát lỗi chia động từ, số ít/nhiều và mạo từ a/an/the"
+    ]
+  },
+  {
+    "id": "EN_W_TOEIC_04",
+    "skill": "writing",
+    "part": "toeic_essay",
+    "exam_tag": "toeic",
+    "level": "B2",
+    "title": "TOEIC Opinion Essay (30p): Hiring experienced staff vs. fast-learning juniors",
+    "prompt_en": "Some employers prefer hiring candidates with many years of work experience, while others prefer hiring less experienced candidates who learn quickly and adapt easily. Which approach do you think is better for a company? Support your opinion with specific reasons and examples. (Aim for ~300 words in 30 minutes.)",
+    "prompt_vi": "TOEIC Writing Q8 (30 phút, ~300 từ): Doanh nghiệp nên ưu tiên tuyển ứng viên giàu kinh nghiệm hay ứng viên ít kinh nghiệm nhưng học nhanh, thích nghi tốt? Nêu quan điểm kèm lý do và ví dụ.",
+    "min_words": 280,
+    "target_minutes": 30,
+    "weight": "TOEIC Q8",
+    "work_context": true,
+    "cues": [
+      "Clear stance in intro",
+      "Body 1: Main reason + workplace example",
+      "Body 2: Second reason OR balanced concession",
+      "Concise conclusion"
+    ],
+    "outline_tips": [
+      "TOEIC Essay chỉ có 30 phút: lập dàn ý 3 phút, viết 24 phút theo khung 4 đoạn PEEL, soát lỗi 3 phút.",
+      "Đạt ~290–320 từ là vùng điểm B2–C1 an toàn."
+    ],
+    "template_en": "In recent years, [paraphrase chủ đề] has become a topic of growing discussion. While some people argue that [mặt 1], I firmly believe that [quan điểm của bạn].\n\nOn the one hand, [Luận điểm 1]. This is mainly because [Giải thích]. For instance, [Ví dụ cụ thể], which significantly [kết quả].\n\nOn the other hand, [Luận điểm 2 / mặt đối lập hoặc giải pháp]. Furthermore, [Ý mở rộng]. A clear example of this is [Ví dụ].\n\nIn conclusion, although [tóm tắt ngắn mặt kia], [khẳng định lại quan điểm chính].",
+    "b2_checklist": [
+      "Đủ độ dài tối thiểu (Task 1 ≥120 từ · Task 2 ≥250 từ · TOEIC Essay ~300 từ)",
+      "Trả lời đủ 100% gạch đầu dòng / yêu cầu trong đề",
+      "Đúng văn phong (Formal không viết tắt; Informal tự nhiên)",
+      "Có ít nhất 2–3 cấu trúc B2 (Although/Despite, ', which...', It is widely believed...)",
+      "Đã soát lỗi chia động từ, số ít/nhiều và mạo từ a/an/the"
+    ]
+  },
+  {
+    "id": "EN_W_TOEIC_05",
+    "skill": "writing",
+    "part": "toeic_essay",
+    "exam_tag": "toeic",
+    "level": "B2",
+    "title": "TOEIC Opinion Essay (30p): Should companies sponsor language & cert training?",
+    "prompt_en": "Do you agree or disagree with the following statement? Companies should pay for their employees to take language courses and professional certification exams. Use specific reasons and examples to support your opinion. (Aim for ~300 words in 30 minutes.)",
+    "prompt_vi": "TOEIC Writing Q8 (30 phút, ~300 từ): Bạn đồng ý hay không đồng ý rằng công ty nên tài trợ học phí ngoại ngữ và lệ phí thi chứng chỉ cho nhân viên?",
+    "min_words": 280,
+    "target_minutes": 30,
+    "weight": "TOEIC Q8",
+    "work_context": true,
+    "cues": [
+      "Higher productivity & global client communication",
+      "Lower staff turnover & stronger loyalty",
+      "Address concern about cost via commitment policy"
+    ],
+    "outline_tips": [
+      "Chèn 1 câu điều kiện loại 2 ('If companies invested in..., they would...') và 1 mệnh đề ', which...' để tăng điểm Grammar."
+    ],
+    "template_en": "In recent years, [paraphrase chủ đề] has become a topic of growing discussion. While some people argue that [mặt 1], I firmly believe that [quan điểm của bạn].\n\nOn the one hand, [Luận điểm 1]. This is mainly because [Giải thích]. For instance, [Ví dụ cụ thể], which significantly [kết quả].\n\nOn the other hand, [Luận điểm 2 / mặt đối lập hoặc giải pháp]. Furthermore, [Ý mở rộng]. A clear example of this is [Ví dụ].\n\nIn conclusion, although [tóm tắt ngắn mặt kia], [khẳng định lại quan điểm chính].",
+    "b2_checklist": [
+      "Đủ độ dài tối thiểu (Task 1 ≥120 từ · Task 2 ≥250 từ · TOEIC Essay ~300 từ)",
+      "Trả lời đủ 100% gạch đầu dòng / yêu cầu trong đề",
+      "Đúng văn phong (Formal không viết tắt; Informal tự nhiên)",
+      "Có ít nhất 2–3 cấu trúc B2 (Although/Despite, ', which...', It is widely believed...)",
+      "Đã soát lỗi chia động từ, số ít/nhiều và mạo từ a/an/the"
+    ]
+  },
+  {
+    "id": "EN_W_T2_05",
+    "skill": "writing",
+    "part": "task2",
+    "exam_tag": "vstep",
+    "level": "B2",
+    "title": "VSTEP Essay (B2): Why working adults struggle to keep up foreign language study",
+    "prompt_en": "Although many working adults recognize the importance of English for career advancement, a large number give up after only a few weeks of study.\nWrite an essay of at least 250 words explaining the main reasons for this problem and suggesting practical solutions.",
+    "prompt_vi": "VSTEP Task 2 (40 phút, ≥250 từ): Phân tích nguyên nhân khiến nhiều người đi làm bỏ cuộc sau vài tuần tự học tiếng Anh và đề xuất giải pháp thực tế.",
+    "min_words": 250,
+    "target_minutes": 40,
+    "weight": "2/3",
+    "work_context": false,
+    "cues": [
+      "Causes: overtime fatigue, unrealistic study goals, lack of measurable progress",
+      "Solutions: micro-habits (20–30m/day), SRS & mock tracking, workplace application"
+    ],
+    "outline_tips": [
+      "Dùng cấu trúc Cause & Effect B2: 'stem from', 'result in', 'To address this issue...'."
+    ],
+    "template_en": "In recent years, [paraphrase chủ đề] has become a topic of growing discussion. While some people argue that [mặt 1], I firmly believe that [quan điểm của bạn].\n\nOn the one hand, [Luận điểm 1]. This is mainly because [Giải thích]. For instance, [Ví dụ cụ thể], which significantly [kết quả].\n\nOn the other hand, [Luận điểm 2 / mặt đối lập hoặc giải pháp]. Furthermore, [Ý mở rộng]. A clear example of this is [Ví dụ].\n\nIn conclusion, although [tóm tắt ngắn mặt kia], [khẳng định lại quan điểm chính].",
+    "b2_checklist": [
+      "Đủ độ dài tối thiểu (Task 1 ≥120 từ · Task 2 ≥250 từ · TOEIC Essay ~300 từ)",
+      "Trả lời đủ 100% gạch đầu dòng / yêu cầu trong đề",
+      "Đúng văn phong (Formal không viết tắt; Informal tự nhiên)",
+      "Có ít nhất 2–3 cấu trúc B2 (Although/Despite, ', which...', It is widely believed...)",
+      "Đã soát lỗi chia động từ, số ít/nhiều và mạo từ a/an/the"
+    ]
+  },
+  {
+    "id": "EN_W_T2_06",
+    "skill": "writing",
+    "part": "task2",
+    "exam_tag": "vstep",
+    "level": "B2",
+    "title": "VSTEP Essay (B2): Instant messaging vs. face-to-face meetings at work",
+    "prompt_en": "In modern workplaces, instant messaging apps have largely replaced face-to-face meetings for daily team communication.\nWrite an essay of at least 250 words discussing whether the advantages of this trend outweigh its disadvantages.",
+    "prompt_vi": "VSTEP Task 2 (40 phút, ≥250 từ): Thảo luận xem ưu điểm của việc dùng ứng dụng nhắn tin thay cho họp trực tiếp tại công sở có vượt trội hơn nhược điểm không.",
+    "min_words": 250,
+    "target_minutes": 40,
+    "weight": "2/3",
+    "work_context": true,
+    "cues": [
+      "Advantages: asynchronous focus, searchable records, cross-timezone speed",
+      "Disadvantages: misread tone, endless threads for complex issues",
+      "Balanced stance: chat for quick updates, calls for complex decisions"
+    ],
+    "outline_tips": [
+      "Dùng cặp 'On the one hand... On the other hand...' và khẳng định rõ 'outweigh' ở Mở bài & Kết bài."
+    ],
+    "template_en": "In recent years, [paraphrase chủ đề] has become a topic of growing discussion. While some people argue that [mặt 1], I firmly believe that [quan điểm của bạn].\n\nOn the one hand, [Luận điểm 1]. This is mainly because [Giải thích]. For instance, [Ví dụ cụ thể], which significantly [kết quả].\n\nOn the other hand, [Luận điểm 2 / mặt đối lập hoặc giải pháp]. Furthermore, [Ý mở rộng]. A clear example of this is [Ví dụ].\n\nIn conclusion, although [tóm tắt ngắn mặt kia], [khẳng định lại quan điểm chính].",
+    "b2_checklist": [
+      "Đủ độ dài tối thiểu (Task 1 ≥120 từ · Task 2 ≥250 từ · TOEIC Essay ~300 từ)",
+      "Trả lời đủ 100% gạch đầu dòng / yêu cầu trong đề",
+      "Đúng văn phong (Formal không viết tắt; Informal tự nhiên)",
+      "Có ít nhất 2–3 cấu trúc B2 (Although/Despite, ', which...', It is widely believed...)",
+      "Đã soát lỗi chia động từ, số ít/nhiều và mạo từ a/an/the"
+    ]
+  },
+  {
+    "id": "EN_S_TOEIC_01",
+    "skill": "speaking",
+    "part": "toeic_pic",
+    "exam_tag": "toeic",
+    "level": "B2",
+    "title": "TOEIC Q3–4 Describe a Picture: Modern office presentation",
+    "prompt_en": "Imagine you are looking at a photo of a bright conference room: a woman in a navy blazer stands beside a large monitor showing sales charts, pointing at a graph while four colleagues seated around a wooden table take notes on laptops. Glass walls and green plants are visible in the background.\n\nPreparation: 45 seconds · Speaking: 30–45 seconds.\nDescribe the scene in as much detail as you can.",
+    "prompt_vi": "TOEIC Speaking Q3–4 (45s chuẩn bị + 30–45s nói): Mô tả bối cảnh phòng họp hiện đại (người thuyết trình cạnh màn hình biểu đồ, 4 đồng nghiệp ghi chép trên laptop, vách kính & cây xanh phía sau).",
+    "prep_seconds": 45,
+    "speak_seconds": 45,
+    "cues": [
+      "Overview: modern conference room",
+      "Main action (Present Continuous): pointing / taking notes",
+      "Background: glass walls, indoor plants",
+      "Speculation: productive quarterly review"
+    ],
+    "outline_tips": [
+      "Luôn dùng thì Hiện tại tiếp diễn (is presenting, are taking notes) cho hành động đang diễn ra trong tranh."
+    ],
+    "template_en": "This photo shows a modern office meeting room. In the center, a woman wearing a navy blazer is pointing at a chart on a large monitor. Around the wooden table, four colleagues are listening attentively and taking notes on their laptops. In the background, there are glass walls and several green plants. Overall, they appear to be having a productive business discussion.",
+    "b2_checklist": [
+      "Không im lặng quá 3 giây (dùng filler tự nhiên nếu cần nghĩ ý)",
+      "Có mở – thân – kết rõ ràng và dùng từ nối (First of all, Furthermore, To sum up)",
+      "Bật rõ âm cuối (-s, -ed, -t, -d) và nhấn trọng âm từ chính",
+      "Có ít nhất 1 ví dụ cụ thể từ công việc hoặc đời sống"
+    ]
+  },
+  {
+    "id": "EN_S_TOEIC_02",
+    "skill": "speaking",
+    "part": "toeic_pic",
+    "exam_tag": "toeic",
+    "level": "B2",
+    "title": "TOEIC Q3–4 Describe a Picture: Co-working cafe collaboration",
+    "prompt_en": "Imagine you are looking at a photo of a cozy co-working cafe: in the foreground, two young professionals sit across from each other with laptops and coffee cups, smiling while reviewing printed documents. In the background, a barista is preparing drinks behind a wooden counter and sunlight shines through wide windows.\n\nPreparation: 45 seconds · Speaking: 30–45 seconds.\nDescribe the scene clearly and fluently.",
+    "prompt_vi": "TOEIC Speaking Q3–4 (45s chuẩn bị + 30–45s nói): Mô tả cảnh 2 người trẻ làm việc nhóm tại quán cà phê (laptop, tài liệu in, barista pha chế phía sau, ánh nắng qua cửa sổ).",
+    "prep_seconds": 45,
+    "speak_seconds": 45,
+    "cues": [
+      "Overview: cozy co-working cafe",
+      "Foreground: two professionals reviewing documents",
+      "Background: barista behind counter, sunlight",
+      "Atmosphere: relaxed yet focused"
+    ],
+    "outline_tips": [
+      "Sắp xếp theo không gian: Overview → Foreground → Background → Overall impression."
+    ],
+    "template_en": "This picture was taken in a bright, cozy cafe. In the foreground, two young professionals are sitting across from each other with laptops and coffee cups, smiling as they review some printed documents. In the background, a barista is making drinks behind a wooden counter while sunlight pours through the large windows. It looks like a relaxed yet productive brainstorming session.",
+    "b2_checklist": [
+      "Không im lặng quá 3 giây (dùng filler tự nhiên nếu cần nghĩ ý)",
+      "Có mở – thân – kết rõ ràng và dùng từ nối (First of all, Furthermore, To sum up)",
+      "Bật rõ âm cuối (-s, -ed, -t, -d) và nhấn trọng âm từ chính",
+      "Có ít nhất 1 ví dụ cụ thể từ công việc hoặc đời sống"
+    ]
+  },
+  {
+    "id": "EN_S_TOEIC_03",
+    "skill": "speaking",
+    "part": "toeic_info",
+    "exam_tag": "toeic",
+    "level": "B2",
+    "title": "TOEIC Q8–10 Information Provided: Cloud & AI Tech Summit Schedule",
+    "prompt_en": "Read the schedule below (45s prep), then answer the 3 questions aloud:\n\n[CLOUD & AI TECH SUMMIT — Friday, May 15 · Grand Hall]\n• 09:00–10:00  Opening Keynote: Future of Cloud Apps (Dr. Lin) — Main Stage\n• 10:15–11:45  Hands-on Lab: Serverless APIs (M. Tanaka) — Room 204 (Laptop required)\n• 12:00–13:00  Networking Lunch (Complimentary) — Garden Terrace\n• 13:30–15:00  Panel: AI Security & Compliance (S. Patel) — Main Stage\n• 15:15–16:30  Workshop: AWS Exam Prep (H. Nguyen) — Room 301\n\nQ8 (15s): What time does the summit begin, and who is giving the keynote?\nQ9 (15s): I heard lunch costs $25 and is held in Room 204. Is that right?\nQ10 (30s): Could you tell me all the sessions taking place in the afternoon?",
+    "prompt_vi": "TOEIC Speaking Q8–10 (45s đọc bảng + trả lời 3 câu): Đọc lịch Hội thảo Cloud & AI để trả lời giờ bắt đầu, đính chính thông tin sai về bữa trưa (miễn phí ở Garden Terrace), và liệt kê đủ 2 phiên buổi chiều.",
+    "prep_seconds": 45,
+    "speak_seconds": 60,
+    "cues": [
+      "Q8: 9:00 AM, Dr. Lin",
+      "Q9: Polite correction (Actually, lunch is complimentary at Garden Terrace)",
+      "Q10: List BOTH afternoon sessions with times, speakers, rooms"
+    ],
+    "outline_tips": [
+      "Q9 luôn là câu bẫy thông tin sai: bắt đầu bằng 'Actually, I'm afraid that's not quite right...' rồi sửa lại đủ 2 chi tiết sai.",
+      "Q10 luôn yêu cầu liệt kê 2–3 mục khớp điều kiện (buổi chiều = từ 13:30 trở đi)."
+    ],
+    "template_en": "Q8: According to the schedule, the summit begins at 9:00 AM, and the opening keynote will be given by Dr. Lin.\nQ9: Actually, I'm afraid that's not right. The networking lunch is complimentary, and it will be held on the Garden Terrace, not in Room 204.\nQ10: Sure, there are two sessions in the afternoon. First, from 1:30 to 3:00 PM, S. Patel will lead a panel on AI Security and Compliance on the Main Stage. After that, from 3:15 to 4:30 PM, H. Nguyen will host an AWS Exam Prep workshop in Room 301.",
+    "b2_checklist": [
+      "Không im lặng quá 3 giây (dùng filler tự nhiên nếu cần nghĩ ý)",
+      "Có mở – thân – kết rõ ràng và dùng từ nối (First of all, Furthermore, To sum up)",
+      "Bật rõ âm cuối (-s, -ed, -t, -d) và nhấn trọng âm từ chính",
+      "Có ít nhất 1 ví dụ cụ thể từ công việc hoặc đời sống"
+    ]
+  },
+  {
+    "id": "EN_S_TOEIC_04",
+    "skill": "speaking",
+    "part": "toeic_info",
+    "exam_tag": "toeic",
+    "level": "B2",
+    "title": "TOEIC Q8–10 Information Provided: Company English Training Schedule",
+    "prompt_en": "Read the internal training schedule (45s prep), then answer the 3 questions aloud:\n\n[INTERNAL ENGLISH B2 TRAINING — October]\n• Tue 18:30–19:45  Business Email Writing (Ms. Claire) — Online (Zoom)\n• Thu 18:30–19:45  Speaking & Presentation Clinic (Mr. David) — Meeting Room B\n• Sat 09:00–11:00  Full Mock Test VSTEP/TOEIC (Ms. Claire) — Training Center\nNote: Registration closes Friday, Sept 25. Free for all full-time staff.\n\nQ8 (15s): When is the registration deadline, and how much does it cost for staff?\nQ9 (15s): Is the Business Email Writing class held in Meeting Room B?\nQ10 (30s): Could you give me details of all classes taught by Ms. Claire?",
+    "prompt_vi": "TOEIC Speaking Q8–10: Đọc lịch đào tạo Tiếng Anh nội bộ để trả lời hạn đăng ký/học phí, đính chính địa điểm lớp Writing (Online Zoom), và liệt kê toàn bộ lớp do Ms. Claire dạy.",
+    "prep_seconds": 45,
+    "speak_seconds": 60,
+    "cues": [
+      "Q8: Friday, Sept 25; free for full-time staff",
+      "Q9: Correction → Online via Zoom",
+      "Q10: Both Tuesday Writing & Saturday Mock Test"
+    ],
+    "outline_tips": [
+      "Đọc rõ ngày, giờ, địa điểm và phát âm rõ âm cuối (classes, closes, sessions)."
+    ],
+    "template_en": "Q8: Registration closes on Friday, September 25, and the program is completely free for all full-time staff.\nQ9: Actually, the Business Email Writing class is held online via Zoom, not in Meeting Room B.\nQ10: Ms. Claire teaches two sessions. First, Business Email Writing on Tuesdays from 6:30 to 7:45 PM online via Zoom. Second, the Full Mock Test on Saturdays from 9:00 to 11:00 AM at the Training Center.",
+    "b2_checklist": [
+      "Không im lặng quá 3 giây (dùng filler tự nhiên nếu cần nghĩ ý)",
+      "Có mở – thân – kết rõ ràng và dùng từ nối (First of all, Furthermore, To sum up)",
+      "Bật rõ âm cuối (-s, -ed, -t, -d) và nhấn trọng âm từ chính",
+      "Có ít nhất 1 ví dụ cụ thể từ công việc hoặc đời sống"
+    ]
+  },
+  {
+    "id": "EN_S_TOEIC_05",
+    "skill": "speaking",
+    "part": "toeic_opinion",
+    "exam_tag": "toeic",
+    "level": "B2",
+    "title": "TOEIC Q11 Express an Opinion: Multinational vs. local company for career growth",
+    "prompt_en": "Some people believe working for a large multinational corporation is the best way to build a strong career, while others prefer smaller local companies. Which do you prefer? Give specific reasons and examples to support your opinion.\n\nPreparation: 30 seconds · Speaking: 60 seconds.",
+    "prompt_vi": "TOEIC Speaking Q11 (30s chuẩn bị + 60s nói): Bạn thích làm ở tập đoàn đa quốc gia hay công ty nội địa quy mô nhỏ hơn để phát triển sự nghiệp? Nêu 2 lý do + 1 ví dụ cụ thể.",
+    "prep_seconds": 30,
+    "speak_seconds": 60,
+    "cues": [
+      "Clear opinion in first 5 seconds",
+      "Reason 1 + concrete example",
+      "Reason 2",
+      "1-sentence wrap-up"
+    ],
+    "outline_tips": [
+      "TOEIC Q11 chỉ có 60 giây: nói gọn 2 lý do rõ ràng + 1 ví dụ cá nhân là đủ kín giờ, không lan man."
+    ],
+    "template_en": "Personally, I prefer working for a multinational corporation for two main reasons.\nFirst and foremost, it offers structured training and exposure to global standards. For example, collaborating with overseas clients helps engineers sharpen both technical and English communication skills.\nSecondly, large companies usually provide clearer career ladders and stronger benefits.\nTo sum up, although smaller firms can be more flexible, a multinational environment offers better long-term growth.",
+    "b2_checklist": [
+      "Không im lặng quá 3 giây (dùng filler tự nhiên nếu cần nghĩ ý)",
+      "Có mở – thân – kết rõ ràng và dùng từ nối (First of all, Furthermore, To sum up)",
+      "Bật rõ âm cuối (-s, -ed, -t, -d) và nhấn trọng âm từ chính",
+      "Có ít nhất 1 ví dụ cụ thể từ công việc hoặc đời sống"
+    ]
   }
 ]
