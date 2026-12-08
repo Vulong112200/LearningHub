@@ -1,0 +1,4242 @@
+{
+ "Q_N4_GQ_001_1": {
+  "solver_a": 3,
+  "solver_b": 3,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_001_2": {
+  "solver_a": 4,
+  "solver_b": 4,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_001_3": {
+  "solver_a": 4,
+  "solver_b": 4,
+  "seq_a": [
+   3,
+   4,
+   1,
+   2
+  ],
+  "seq_b": [
+   3,
+   4,
+   1,
+   2
+  ],
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_002_1": {
+  "solver_a": 1,
+  "solver_b": 1,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_002_2": {
+  "solver_a": 2,
+  "solver_b": 2,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_002_3": {
+  "solver_a": 1,
+  "solver_b": 1,
+  "seq_a": [
+   3,
+   4,
+   1,
+   2
+  ],
+  "seq_b": [
+   3,
+   4,
+   1,
+   2
+  ],
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_003_1": {
+  "solver_a": 3,
+  "solver_b": 3,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_003_2": {
+  "solver_a": 1,
+  "solver_b": 1,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_003_3": {
+  "solver_a": 1,
+  "solver_b": 1,
+  "seq_a": [
+   4,
+   1,
+   3,
+   2
+  ],
+  "seq_b": [
+   4,
+   1,
+   3,
+   2
+  ],
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_004_1": {
+  "solver_a": 2,
+  "solver_b": 2,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_004_2": {
+  "solver_a": 4,
+  "solver_b": 4,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_004_3": {
+  "solver_a": 3,
+  "solver_b": 3,
+  "seq_a": [
+   4,
+   1,
+   2,
+   3
+  ],
+  "seq_b": [
+   4,
+   1,
+   2,
+   3
+  ],
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_005_1": {
+  "solver_a": 3,
+  "solver_b": 3,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_005_2": {
+  "solver_a": 4,
+  "solver_b": 4,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_005_3": {
+  "solver_a": 2,
+  "solver_b": 2,
+  "seq_a": [
+   3,
+   4,
+   2,
+   1
+  ],
+  "seq_b": [
+   3,
+   4,
+   2,
+   1
+  ],
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_006_1": {
+  "solver_a": 2,
+  "solver_b": 2,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_006_2": {
+  "solver_a": 3,
+  "solver_b": 3,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_006_3": {
+  "solver_a": 4,
+  "solver_b": 4,
+  "seq_a": [
+   4,
+   1,
+   3,
+   2
+  ],
+  "seq_b": [
+   4,
+   1,
+   3,
+   2
+  ],
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_007_1": {
+  "solver_a": 1,
+  "solver_b": 1,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_007_2": {
+  "solver_a": 4,
+  "solver_b": 4,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_007_3": {
+  "solver_a": 3,
+  "solver_b": 3,
+  "seq_a": [
+   3,
+   4,
+   1,
+   2
+  ],
+  "seq_b": [
+   3,
+   4,
+   1,
+   2
+  ],
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_008_1": {
+  "solver_a": 2,
+  "solver_b": 2,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_008_2": {
+  "solver_a": 1,
+  "solver_b": 1,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_008_3": {
+  "solver_a": 4,
+  "solver_b": 4,
+  "seq_a": [
+   2,
+   3,
+   4,
+   1
+  ],
+  "seq_b": [
+   2,
+   3,
+   4,
+   1
+  ],
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_009_1": {
+  "solver_a": 3,
+  "solver_b": 3,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_009_2": {
+  "solver_a": 2,
+  "solver_b": 2,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_009_3": {
+  "solver_a": 3,
+  "solver_b": 3,
+  "seq_a": [
+   4,
+   3,
+   1,
+   2
+  ],
+  "seq_b": [
+   4,
+   3,
+   1,
+   2
+  ],
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_010_1": {
+  "solver_a": 1,
+  "solver_b": 1,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_010_2": {
+  "solver_a": 4,
+  "solver_b": 4,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_010_3": {
+  "solver_a": 2,
+  "solver_b": 2,
+  "seq_a": [
+   2,
+   4,
+   3,
+   1
+  ],
+  "seq_b": [
+   2,
+   4,
+   3,
+   1
+  ],
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_011_1": {
+  "solver_a": 1,
+  "solver_b": 1,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_011_2": {
+  "solver_a": 2,
+  "solver_b": 2,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_011_3": {
+  "solver_a": 4,
+  "solver_b": 4,
+  "seq_a": [
+   3,
+   1,
+   4,
+   2
+  ],
+  "seq_b": [
+   3,
+   1,
+   4,
+   2
+  ],
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_012_1": {
+  "solver_a": 3,
+  "solver_b": 3,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_012_2": {
+  "solver_a": 4,
+  "solver_b": 4,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_012_3": {
+  "solver_a": 2,
+  "solver_b": 2,
+  "seq_a": [
+   3,
+   2,
+   1,
+   4
+  ],
+  "seq_b": [
+   3,
+   2,
+   1,
+   4
+  ],
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_013_1": {
+  "solver_a": 4,
+  "solver_b": 4,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_013_2": {
+  "solver_a": 2,
+  "solver_b": 2,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_013_3": {
+  "solver_a": 1,
+  "solver_b": 1,
+  "seq_a": [
+   1,
+   4,
+   2,
+   3
+  ],
+  "seq_b": [
+   1,
+   4,
+   2,
+   3
+  ],
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_014_1": {
+  "solver_a": 1,
+  "solver_b": 1,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_014_2": {
+  "solver_a": 4,
+  "solver_b": 4,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_014_3": {
+  "solver_a": 1,
+  "solver_b": 1,
+  "seq_a": [
+   4,
+   1,
+   2,
+   3
+  ],
+  "seq_b": [
+   4,
+   1,
+   2,
+   3
+  ],
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_015_1": {
+  "solver_a": 4,
+  "solver_b": 4,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_015_2": {
+  "solver_a": 3,
+  "solver_b": 3,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_015_3": {
+  "solver_a": 4,
+  "solver_b": 4,
+  "seq_a": [
+   3,
+   4,
+   1,
+   2
+  ],
+  "seq_b": [
+   3,
+   4,
+   1,
+   2
+  ],
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_016_1": {
+  "solver_a": 2,
+  "solver_b": 2,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_016_2": {
+  "solver_a": 4,
+  "solver_b": 4,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_016_3": {
+  "solver_a": 3,
+  "solver_b": 3,
+  "seq_a": [
+   2,
+   4,
+   3,
+   1
+  ],
+  "seq_b": [
+   2,
+   4,
+   3,
+   1
+  ],
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_017_1": {
+  "solver_a": 4,
+  "solver_b": 4,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_017_2": {
+  "solver_a": 1,
+  "solver_b": 1,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_017_3": {
+  "solver_a": 2,
+  "solver_b": 2,
+  "seq_a": [
+   3,
+   4,
+   1,
+   2
+  ],
+  "seq_b": [
+   3,
+   4,
+   1,
+   2
+  ],
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_018_1": {
+  "solver_a": 3,
+  "solver_b": 3,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_018_2": {
+  "solver_a": 1,
+  "solver_b": 1,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_018_3": {
+  "solver_a": 2,
+  "solver_b": 2,
+  "seq_a": [
+   2,
+   1,
+   4,
+   3
+  ],
+  "seq_b": [
+   2,
+   1,
+   4,
+   3
+  ],
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_019_1": {
+  "solver_a": 3,
+  "solver_b": 3,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_019_2": {
+  "solver_a": 1,
+  "solver_b": 1,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_019_3": {
+  "solver_a": 3,
+  "solver_b": 3,
+  "seq_a": [
+   4,
+   3,
+   1,
+   2
+  ],
+  "seq_b": [
+   4,
+   3,
+   1,
+   2
+  ],
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_020_1": {
+  "solver_a": 1,
+  "solver_b": 1,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_020_2": {
+  "solver_a": 2,
+  "solver_b": 2,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_020_3": {
+  "solver_a": 1,
+  "solver_b": 1,
+  "seq_a": [
+   2,
+   4,
+   3,
+   1
+  ],
+  "seq_b": [
+   2,
+   4,
+   3,
+   1
+  ],
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_021_1": {
+  "solver_a": 3,
+  "solver_b": 3,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_021_2": {
+  "solver_a": 2,
+  "solver_b": 2,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_021_3": {
+  "solver_a": 3,
+  "solver_b": 3,
+  "seq_a": [
+   4,
+   1,
+   3,
+   2
+  ],
+  "seq_b": [
+   4,
+   1,
+   3,
+   2
+  ],
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_022_1": {
+  "solver_a": 1,
+  "solver_b": 1,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_022_2": {
+  "solver_a": 3,
+  "solver_b": 3,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_022_3": {
+  "solver_a": 4,
+  "solver_b": 4,
+  "seq_a": [
+   2,
+   4,
+   1,
+   3
+  ],
+  "seq_b": [
+   2,
+   4,
+   1,
+   3
+  ],
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_023_1": {
+  "solver_a": 1,
+  "solver_b": 1,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_023_2": {
+  "solver_a": 2,
+  "solver_b": 2,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_023_3": {
+  "solver_a": 1,
+  "solver_b": 1,
+  "seq_a": [
+   3,
+   4,
+   1,
+   2
+  ],
+  "seq_b": [
+   3,
+   4,
+   1,
+   2
+  ],
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_024_1": {
+  "solver_a": 1,
+  "solver_b": 1,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_024_2": {
+  "solver_a": 2,
+  "solver_b": 2,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_024_3": {
+  "solver_a": 2,
+  "solver_b": 2,
+  "seq_a": [
+   3,
+   4,
+   2,
+   1
+  ],
+  "seq_b": [
+   3,
+   4,
+   2,
+   1
+  ],
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_025_1": {
+  "solver_a": 4,
+  "solver_b": 4,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_025_2": {
+  "solver_a": 3,
+  "solver_b": 3,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_025_3": {
+  "solver_a": 3,
+  "solver_b": 3,
+  "seq_a": [
+   4,
+   3,
+   1,
+   2
+  ],
+  "seq_b": [
+   4,
+   3,
+   1,
+   2
+  ],
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_026_1": {
+  "solver_a": 2,
+  "solver_b": 2,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_026_2": {
+  "solver_a": 4,
+  "solver_b": 4,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_026_3": {
+  "solver_a": 1,
+  "solver_b": 1,
+  "seq_a": [
+   4,
+   2,
+   3,
+   1
+  ],
+  "seq_b": [
+   4,
+   2,
+   3,
+   1
+  ],
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_027_1": {
+  "solver_a": 1,
+  "solver_b": 1,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_027_2": {
+  "solver_a": 3,
+  "solver_b": 3,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_027_3": {
+  "solver_a": 2,
+  "solver_b": 2,
+  "seq_a": [
+   2,
+   4,
+   1,
+   3
+  ],
+  "seq_b": [
+   2,
+   4,
+   1,
+   3
+  ],
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_028_1": {
+  "solver_a": 2,
+  "solver_b": 2,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_028_2": {
+  "solver_a": 4,
+  "solver_b": 4,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_028_3": {
+  "solver_a": 1,
+  "solver_b": 1,
+  "seq_a": [
+   3,
+   4,
+   2,
+   1
+  ],
+  "seq_b": [
+   3,
+   4,
+   2,
+   1
+  ],
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_029_1": {
+  "solver_a": 3,
+  "solver_b": 3,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_029_2": {
+  "solver_a": 2,
+  "solver_b": 2,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_029_3": {
+  "solver_a": 1,
+  "solver_b": 1,
+  "seq_a": [
+   3,
+   4,
+   1,
+   2
+  ],
+  "seq_b": [
+   3,
+   4,
+   1,
+   2
+  ],
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_030_1": {
+  "solver_a": 4,
+  "solver_b": 4,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_030_2": {
+  "solver_a": 3,
+  "solver_b": 3,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_030_3": {
+  "solver_a": 2,
+  "solver_b": 2,
+  "seq_a": [
+   3,
+   4,
+   1,
+   2
+  ],
+  "seq_b": [
+   3,
+   4,
+   1,
+   2
+  ],
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_031_1": {
+  "solver_a": 4,
+  "solver_b": 4,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_031_2": {
+  "solver_a": 1,
+  "solver_b": 1,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_031_3": {
+  "solver_a": 4,
+  "solver_b": 4,
+  "seq_a": [
+   3,
+   4,
+   2,
+   1
+  ],
+  "seq_b": [
+   3,
+   4,
+   2,
+   1
+  ],
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_032_1": {
+  "solver_a": 2,
+  "solver_b": 2,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_032_2": {
+  "solver_a": 4,
+  "solver_b": 4,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_032_3": {
+  "solver_a": 3,
+  "solver_b": 3,
+  "seq_a": [
+   4,
+   1,
+   3,
+   2
+  ],
+  "seq_b": [
+   4,
+   1,
+   3,
+   2
+  ],
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_033_1": {
+  "solver_a": 1,
+  "solver_b": 1,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_033_2": {
+  "solver_a": 4,
+  "solver_b": 4,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_033_3": {
+  "solver_a": 3,
+  "solver_b": 3,
+  "seq_a": [
+   3,
+   1,
+   4,
+   2
+  ],
+  "seq_b": [
+   3,
+   1,
+   4,
+   2
+  ],
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_034_1": {
+  "solver_a": 2,
+  "solver_b": 2,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_034_2": {
+  "solver_a": 4,
+  "solver_b": 4,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_034_3": {
+  "solver_a": 1,
+  "solver_b": 1,
+  "seq_a": [
+   4,
+   1,
+   2,
+   3
+  ],
+  "seq_b": [
+   4,
+   1,
+   2,
+   3
+  ],
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_035_1": {
+  "solver_a": 1,
+  "solver_b": 1,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_035_2": {
+  "solver_a": 4,
+  "solver_b": 4,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_035_3": {
+  "solver_a": 3,
+  "solver_b": 3,
+  "seq_a": [
+   3,
+   4,
+   1,
+   2
+  ],
+  "seq_b": [
+   3,
+   4,
+   1,
+   2
+  ],
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_036_1": {
+  "solver_a": 3,
+  "solver_b": 3,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_036_2": {
+  "solver_a": 2,
+  "solver_b": 2,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_036_3": {
+  "solver_a": 2,
+  "solver_b": 2,
+  "seq_a": [
+   3,
+   4,
+   2,
+   1
+  ],
+  "seq_b": [
+   3,
+   4,
+   2,
+   1
+  ],
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_037_1": {
+  "solver_a": 4,
+  "solver_b": 4,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_037_2": {
+  "solver_a": 3,
+  "solver_b": 3,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_037_3": {
+  "solver_a": 2,
+  "solver_b": 2,
+  "seq_a": [
+   3,
+   4,
+   1,
+   2
+  ],
+  "seq_b": [
+   3,
+   4,
+   1,
+   2
+  ],
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_038_1": {
+  "solver_a": 1,
+  "solver_b": 1,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_038_2": {
+  "solver_a": 1,
+  "solver_b": 1,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_038_3": {
+  "solver_a": 3,
+  "solver_b": 3,
+  "seq_a": [
+   2,
+   4,
+   3,
+   1
+  ],
+  "seq_b": [
+   2,
+   4,
+   3,
+   1
+  ],
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_039_1": {
+  "solver_a": 1,
+  "solver_b": 1,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_039_2": {
+  "solver_a": 3,
+  "solver_b": 3,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_039_3": {
+  "solver_a": 4,
+  "solver_b": 4,
+  "seq_a": [
+   3,
+   4,
+   1,
+   2
+  ],
+  "seq_b": [
+   3,
+   4,
+   1,
+   2
+  ],
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_040_1": {
+  "solver_a": 2,
+  "solver_b": 2,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_040_2": {
+  "solver_a": 2,
+  "solver_b": 2,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_040_3": {
+  "solver_a": 3,
+  "solver_b": 3,
+  "seq_a": [
+   4,
+   3,
+   1,
+   2
+  ],
+  "seq_b": [
+   4,
+   3,
+   1,
+   2
+  ],
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_041_1": {
+  "solver_a": 3,
+  "solver_b": 3,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_041_2": {
+  "solver_a": 1,
+  "solver_b": 1,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_041_3": {
+  "solver_a": 2,
+  "solver_b": 2,
+  "seq_a": [
+   3,
+   4,
+   1,
+   2
+  ],
+  "seq_b": [
+   3,
+   4,
+   1,
+   2
+  ],
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_042_1": {
+  "solver_a": 1,
+  "solver_b": 1,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_042_2": {
+  "solver_a": 3,
+  "solver_b": 3,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_042_3": {
+  "solver_a": 4,
+  "solver_b": 4,
+  "seq_a": [
+   3,
+   4,
+   1,
+   2
+  ],
+  "seq_b": [
+   3,
+   4,
+   1,
+   2
+  ],
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_043_1": {
+  "solver_a": 3,
+  "solver_b": 3,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_043_2": {
+  "solver_a": 2,
+  "solver_b": 2,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_043_3": {
+  "solver_a": 4,
+  "solver_b": 4,
+  "seq_a": [
+   3,
+   4,
+   2,
+   1
+  ],
+  "seq_b": [
+   3,
+   4,
+   2,
+   1
+  ],
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_044_1": {
+  "solver_a": 4,
+  "solver_b": 4,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_044_2": {
+  "solver_a": 1,
+  "solver_b": 1,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_044_3": {
+  "solver_a": 1,
+  "solver_b": 1,
+  "seq_a": [
+   4,
+   3,
+   1,
+   2
+  ],
+  "seq_b": [
+   4,
+   3,
+   1,
+   2
+  ],
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_045_1": {
+  "solver_a": 3,
+  "solver_b": 3,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_045_2": {
+  "solver_a": 1,
+  "solver_b": 1,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_045_3": {
+  "solver_a": 3,
+  "solver_b": 3,
+  "seq_a": [
+   4,
+   3,
+   2,
+   1
+  ],
+  "seq_b": [
+   4,
+   3,
+   2,
+   1
+  ],
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_046_1": {
+  "solver_a": 2,
+  "solver_b": 2,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_046_2": {
+  "solver_a": 4,
+  "solver_b": 4,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_046_3": {
+  "solver_a": 4,
+  "solver_b": 4,
+  "seq_a": [
+   3,
+   2,
+   4,
+   1
+  ],
+  "seq_b": [
+   3,
+   2,
+   4,
+   1
+  ],
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_047_1": {
+  "solver_a": 4,
+  "solver_b": 4,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_047_2": {
+  "solver_a": 2,
+  "solver_b": 2,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_047_3": {
+  "solver_a": 2,
+  "solver_b": 2,
+  "seq_a": [
+   2,
+   4,
+   3,
+   1
+  ],
+  "seq_b": [
+   2,
+   4,
+   3,
+   1
+  ],
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_048_1": {
+  "solver_a": 1,
+  "solver_b": 1,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_048_2": {
+  "solver_a": 3,
+  "solver_b": 3,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_048_3": {
+  "solver_a": 1,
+  "solver_b": 1,
+  "seq_a": [
+   4,
+   1,
+   3,
+   2
+  ],
+  "seq_b": [
+   4,
+   1,
+   3,
+   2
+  ],
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_049_1": {
+  "solver_a": 2,
+  "solver_b": 2,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_049_2": {
+  "solver_a": 4,
+  "solver_b": 4,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_049_3": {
+  "solver_a": 3,
+  "solver_b": 3,
+  "seq_a": [
+   4,
+   2,
+   1,
+   3
+  ],
+  "seq_b": [
+   4,
+   2,
+   1,
+   3
+  ],
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_050_1": {
+  "solver_a": 3,
+  "solver_b": 3,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_050_2": {
+  "solver_a": 1,
+  "solver_b": 1,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_050_3": {
+  "solver_a": 4,
+  "solver_b": 4,
+  "seq_a": [
+   4,
+   3,
+   2,
+   1
+  ],
+  "seq_b": [
+   4,
+   3,
+   2,
+   1
+  ],
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_051_1": {
+  "solver_a": 4,
+  "solver_b": 4,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_051_2": {
+  "solver_a": 2,
+  "solver_b": 2,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_051_3": {
+  "solver_a": 2,
+  "solver_b": 2,
+  "seq_a": [
+   4,
+   3,
+   1,
+   2
+  ],
+  "seq_b": [
+   4,
+   3,
+   1,
+   2
+  ],
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_052_1": {
+  "solver_a": 3,
+  "solver_b": 3,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_052_2": {
+  "solver_a": 1,
+  "solver_b": 1,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_052_3": {
+  "solver_a": 1,
+  "solver_b": 1,
+  "seq_a": [
+   4,
+   3,
+   1,
+   2
+  ],
+  "seq_b": [
+   4,
+   3,
+   1,
+   2
+  ],
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_053_1": {
+  "solver_a": 3,
+  "solver_b": 3,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_053_2": {
+  "solver_a": 2,
+  "solver_b": 2,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_053_3": {
+  "solver_a": 3,
+  "solver_b": 3,
+  "seq_a": [
+   4,
+   3,
+   2,
+   1
+  ],
+  "seq_b": [
+   4,
+   3,
+   2,
+   1
+  ],
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_054_1": {
+  "solver_a": 4,
+  "solver_b": 4,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_054_2": {
+  "solver_a": 1,
+  "solver_b": 1,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_054_3": {
+  "solver_a": 4,
+  "solver_b": 4,
+  "seq_a": [
+   3,
+   2,
+   4,
+   1
+  ],
+  "seq_b": [
+   3,
+   2,
+   4,
+   1
+  ],
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_055_1": {
+  "solver_a": 2,
+  "solver_b": 2,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_055_2": {
+  "solver_a": 3,
+  "solver_b": 3,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_055_3": {
+  "solver_a": 1,
+  "solver_b": 1,
+  "seq_a": [
+   4,
+   3,
+   2,
+   1
+  ],
+  "seq_b": [
+   4,
+   3,
+   2,
+   1
+  ],
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_056_1": {
+  "solver_a": 2,
+  "solver_b": 2,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_056_2": {
+  "solver_a": 4,
+  "solver_b": 4,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_056_3": {
+  "solver_a": 2,
+  "solver_b": 2,
+  "seq_a": [
+   4,
+   2,
+   3,
+   1
+  ],
+  "seq_b": [
+   4,
+   2,
+   3,
+   1
+  ],
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_057_1": {
+  "solver_a": 1,
+  "solver_b": 1,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_057_2": {
+  "solver_a": 3,
+  "solver_b": 3,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_057_3": {
+  "solver_a": 1,
+  "solver_b": 1,
+  "seq_a": [
+   2,
+   1,
+   4,
+   3
+  ],
+  "seq_b": [
+   2,
+   1,
+   4,
+   3
+  ],
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_058_1": {
+  "solver_a": 2,
+  "solver_b": 2,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_058_2": {
+  "solver_a": 3,
+  "solver_b": 3,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_058_3": {
+  "solver_a": 4,
+  "solver_b": 4,
+  "seq_a": [
+   3,
+   1,
+   2,
+   4
+  ],
+  "seq_b": [
+   3,
+   1,
+   2,
+   4
+  ],
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_059_1": {
+  "solver_a": 3,
+  "solver_b": 3,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_059_2": {
+  "solver_a": 1,
+  "solver_b": 1,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_059_3": {
+  "solver_a": 2,
+  "solver_b": 2,
+  "seq_a": [
+   2,
+   1,
+   4,
+   3
+  ],
+  "seq_b": [
+   2,
+   1,
+   4,
+   3
+  ],
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_060_1": {
+  "solver_a": 2,
+  "solver_b": 2,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_060_2": {
+  "solver_a": 3,
+  "solver_b": 3,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_060_3": {
+  "solver_a": 1,
+  "solver_b": 1,
+  "seq_a": [
+   2,
+   4,
+   1,
+   3
+  ],
+  "seq_b": [
+   2,
+   4,
+   1,
+   3
+  ],
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_061_1": {
+  "solver_a": 2,
+  "solver_b": 2,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_061_2": {
+  "solver_a": 4,
+  "solver_b": 4,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_061_3": {
+  "solver_a": 1,
+  "solver_b": 1,
+  "seq_a": [
+   4,
+   1,
+   2,
+   3
+  ],
+  "seq_b": [
+   4,
+   1,
+   2,
+   3
+  ],
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_062_1": {
+  "solver_a": 2,
+  "solver_b": 2,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_062_2": {
+  "solver_a": 4,
+  "solver_b": 4,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_062_3": {
+  "solver_a": 3,
+  "solver_b": 3,
+  "seq_a": [
+   2,
+   1,
+   3,
+   4
+  ],
+  "seq_b": [
+   2,
+   1,
+   3,
+   4
+  ],
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_063_1": {
+  "solver_a": 1,
+  "solver_b": 1,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_063_2": {
+  "solver_a": 3,
+  "solver_b": 3,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_063_3": {
+  "solver_a": 4,
+  "solver_b": 4,
+  "seq_a": [
+   1,
+   3,
+   2,
+   4
+  ],
+  "seq_b": [
+   1,
+   3,
+   2,
+   4
+  ],
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_064_1": {
+  "solver_a": 4,
+  "solver_b": 4,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_064_2": {
+  "solver_a": 1,
+  "solver_b": 1,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_064_3": {
+  "solver_a": 1,
+  "solver_b": 1,
+  "seq_a": [
+   2,
+   1,
+   4,
+   3
+  ],
+  "seq_b": [
+   2,
+   1,
+   4,
+   3
+  ],
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_065_1": {
+  "solver_a": 1,
+  "solver_b": 1,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_065_2": {
+  "solver_a": 3,
+  "solver_b": 3,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_065_3": {
+  "solver_a": 3,
+  "solver_b": 3,
+  "seq_a": [
+   2,
+   1,
+   3,
+   4
+  ],
+  "seq_b": [
+   2,
+   1,
+   3,
+   4
+  ],
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_066_1": {
+  "solver_a": 2,
+  "solver_b": 2,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_066_2": {
+  "solver_a": 3,
+  "solver_b": 3,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_066_3": {
+  "solver_a": 3,
+  "solver_b": 3,
+  "seq_a": [
+   3,
+   1,
+   4,
+   2
+  ],
+  "seq_b": [
+   3,
+   1,
+   4,
+   2
+  ],
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_067_1": {
+  "solver_a": 2,
+  "solver_b": 2,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_067_2": {
+  "solver_a": 4,
+  "solver_b": 4,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_067_3": {
+  "solver_a": 4,
+  "solver_b": 4,
+  "seq_a": [
+   3,
+   1,
+   2,
+   4
+  ],
+  "seq_b": [
+   3,
+   1,
+   2,
+   4
+  ],
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_068_1": {
+  "solver_a": 2,
+  "solver_b": 2,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_068_2": {
+  "solver_a": 1,
+  "solver_b": 1,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_068_3": {
+  "solver_a": 1,
+  "solver_b": 1,
+  "seq_a": [
+   2,
+   1,
+   4,
+   3
+  ],
+  "seq_b": [
+   2,
+   1,
+   4,
+   3
+  ],
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_069_1": {
+  "solver_a": 2,
+  "solver_b": 2,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_069_2": {
+  "solver_a": 1,
+  "solver_b": 1,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_069_3": {
+  "solver_a": 4,
+  "solver_b": 4,
+  "seq_a": [
+   2,
+   1,
+   4,
+   3
+  ],
+  "seq_b": [
+   2,
+   1,
+   4,
+   3
+  ],
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_070_1": {
+  "solver_a": 3,
+  "solver_b": 3,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_070_2": {
+  "solver_a": 1,
+  "solver_b": 1,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_070_3": {
+  "solver_a": 3,
+  "solver_b": 3,
+  "seq_a": [
+   3,
+   1,
+   2,
+   4
+  ],
+  "seq_b": [
+   3,
+   1,
+   2,
+   4
+  ],
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_071_1": {
+  "solver_a": 1,
+  "solver_b": 1,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_071_2": {
+  "solver_a": 3,
+  "solver_b": 3,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_071_3": {
+  "solver_a": 4,
+  "solver_b": 4,
+  "seq_a": [
+   3,
+   4,
+   1,
+   2
+  ],
+  "seq_b": [
+   3,
+   4,
+   1,
+   2
+  ],
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_072_1": {
+  "solver_a": 3,
+  "solver_b": 3,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_072_2": {
+  "solver_a": 1,
+  "solver_b": 1,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_072_3": {
+  "solver_a": 1,
+  "solver_b": 1,
+  "seq_a": [
+   2,
+   4,
+   3,
+   1
+  ],
+  "seq_b": [
+   2,
+   4,
+   3,
+   1
+  ],
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_073_1": {
+  "solver_a": 4,
+  "solver_b": 4,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_073_2": {
+  "solver_a": 2,
+  "solver_b": 2,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_073_3": {
+  "solver_a": 1,
+  "solver_b": 1,
+  "seq_a": [
+   3,
+   1,
+   4,
+   2
+  ],
+  "seq_b": [
+   3,
+   1,
+   4,
+   2
+  ],
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_074_1": {
+  "solver_a": 4,
+  "solver_b": 4,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_074_2": {
+  "solver_a": 2,
+  "solver_b": 2,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_074_3": {
+  "solver_a": 2,
+  "solver_b": 2,
+  "seq_a": [
+   3,
+   4,
+   2,
+   1
+  ],
+  "seq_b": [
+   3,
+   4,
+   2,
+   1
+  ],
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_075_1": {
+  "solver_a": 3,
+  "solver_b": 3,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_075_2": {
+  "solver_a": 2,
+  "solver_b": 2,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_075_3": {
+  "solver_a": 1,
+  "solver_b": 1,
+  "seq_a": [
+   2,
+   4,
+   1,
+   3
+  ],
+  "seq_b": [
+   2,
+   4,
+   1,
+   3
+  ],
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_076_1": {
+  "solver_a": 1,
+  "solver_b": 1,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_076_2": {
+  "solver_a": 4,
+  "solver_b": 4,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_076_3": {
+  "solver_a": 3,
+  "solver_b": 3,
+  "seq_a": [
+   4,
+   3,
+   2,
+   1
+  ],
+  "seq_b": [
+   4,
+   3,
+   2,
+   1
+  ],
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_077_1": {
+  "solver_a": 2,
+  "solver_b": 2,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_077_2": {
+  "solver_a": 1,
+  "solver_b": 1,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_077_3": {
+  "solver_a": 3,
+  "solver_b": 3,
+  "seq_a": [
+   4,
+   1,
+   3,
+   2
+  ],
+  "seq_b": [
+   4,
+   1,
+   3,
+   2
+  ],
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_078_1": {
+  "solver_a": 4,
+  "solver_b": 4,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_078_2": {
+  "solver_a": 3,
+  "solver_b": 3,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_078_3": {
+  "solver_a": 2,
+  "solver_b": 2,
+  "seq_a": [
+   3,
+   4,
+   2,
+   1
+  ],
+  "seq_b": [
+   3,
+   4,
+   2,
+   1
+  ],
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_079_1": {
+  "solver_a": 4,
+  "solver_b": 4,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_079_2": {
+  "solver_a": 1,
+  "solver_b": 1,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_079_3": {
+  "solver_a": 2,
+  "solver_b": 2,
+  "seq_a": [
+   3,
+   4,
+   1,
+   2
+  ],
+  "seq_b": [
+   3,
+   4,
+   1,
+   2
+  ],
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_080_1": {
+  "solver_a": 3,
+  "solver_b": 3,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_080_2": {
+  "solver_a": 1,
+  "solver_b": 1,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_080_3": {
+  "solver_a": 4,
+  "solver_b": 4,
+  "seq_a": [
+   3,
+   4,
+   1,
+   2
+  ],
+  "seq_b": [
+   3,
+   4,
+   1,
+   2
+  ],
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_081_1": {
+  "solver_a": 3,
+  "solver_b": 3,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_081_2": {
+  "solver_a": 1,
+  "solver_b": 1,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_081_3": {
+  "solver_a": 4,
+  "solver_b": 4,
+  "seq_a": [
+   3,
+   2,
+   4,
+   1
+  ],
+  "seq_b": [
+   3,
+   2,
+   4,
+   1
+  ],
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_082_1": {
+  "solver_a": 4,
+  "solver_b": 4,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_082_2": {
+  "solver_a": 2,
+  "solver_b": 2,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_082_3": {
+  "solver_a": 2,
+  "solver_b": 2,
+  "seq_a": [
+   4,
+   3,
+   2,
+   1
+  ],
+  "seq_b": [
+   4,
+   3,
+   2,
+   1
+  ],
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_083_1": {
+  "solver_a": 3,
+  "solver_b": 3,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_083_2": {
+  "solver_a": 1,
+  "solver_b": 1,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_083_3": {
+  "solver_a": 2,
+  "solver_b": 2,
+  "seq_a": [
+   2,
+   4,
+   3,
+   1
+  ],
+  "seq_b": [
+   2,
+   4,
+   3,
+   1
+  ],
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_084_1": {
+  "solver_a": 3,
+  "solver_b": 3,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_084_2": {
+  "solver_a": 4,
+  "solver_b": 4,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_084_3": {
+  "solver_a": 3,
+  "solver_b": 3,
+  "seq_a": [
+   3,
+   4,
+   1,
+   2
+  ],
+  "seq_b": [
+   3,
+   4,
+   1,
+   2
+  ],
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_085_1": {
+  "solver_a": 1,
+  "solver_b": 1,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_085_2": {
+  "solver_a": 3,
+  "solver_b": 3,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_085_3": {
+  "solver_a": 4,
+  "solver_b": 4,
+  "seq_a": [
+   3,
+   4,
+   1,
+   2
+  ],
+  "seq_b": [
+   3,
+   4,
+   1,
+   2
+  ],
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_086_1": {
+  "solver_a": 1,
+  "solver_b": 1,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_086_2": {
+  "solver_a": 4,
+  "solver_b": 4,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_086_3": {
+  "solver_a": 2,
+  "solver_b": 2,
+  "seq_a": [
+   3,
+   4,
+   1,
+   2
+  ],
+  "seq_b": [
+   3,
+   4,
+   1,
+   2
+  ],
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_087_1": {
+  "solver_a": 1,
+  "solver_b": 1,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_087_2": {
+  "solver_a": 4,
+  "solver_b": 4,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_087_3": {
+  "solver_a": 3,
+  "solver_b": 3,
+  "seq_a": [
+   3,
+   1,
+   4,
+   2
+  ],
+  "seq_b": [
+   3,
+   1,
+   4,
+   2
+  ],
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_088_1": {
+  "solver_a": 3,
+  "solver_b": 3,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_088_2": {
+  "solver_a": 4,
+  "solver_b": 4,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_088_3": {
+  "solver_a": 1,
+  "solver_b": 1,
+  "seq_a": [
+   4,
+   2,
+   1,
+   3
+  ],
+  "seq_b": [
+   4,
+   2,
+   1,
+   3
+  ],
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_089_1": {
+  "solver_a": 3,
+  "solver_b": 3,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_089_2": {
+  "solver_a": 1,
+  "solver_b": 1,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_089_3": {
+  "solver_a": 1,
+  "solver_b": 1,
+  "seq_a": [
+   3,
+   4,
+   1,
+   2
+  ],
+  "seq_b": [
+   3,
+   4,
+   1,
+   2
+  ],
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_090_1": {
+  "solver_a": 2,
+  "solver_b": 2,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_090_2": {
+  "solver_a": 2,
+  "solver_b": 2,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_090_3": {
+  "solver_a": 2,
+  "solver_b": 2,
+  "seq_a": [
+   3,
+   4,
+   2,
+   1
+  ],
+  "seq_b": [
+   3,
+   4,
+   2,
+   1
+  ],
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_091_1": {
+  "solver_a": 2,
+  "solver_b": 2,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_091_2": {
+  "solver_a": 1,
+  "solver_b": 1,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_091_3": {
+  "solver_a": 1,
+  "solver_b": 1,
+  "seq_a": [
+   2,
+   1,
+   4,
+   3
+  ],
+  "seq_b": [
+   2,
+   1,
+   4,
+   3
+  ],
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_092_1": {
+  "solver_a": 2,
+  "solver_b": 2,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_092_2": {
+  "solver_a": 1,
+  "solver_b": 1,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_092_3": {
+  "solver_a": 4,
+  "solver_b": 4,
+  "seq_a": [
+   2,
+   4,
+   1,
+   3
+  ],
+  "seq_b": [
+   2,
+   4,
+   1,
+   3
+  ],
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_093_1": {
+  "solver_a": 2,
+  "solver_b": 2,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_093_2": {
+  "solver_a": 4,
+  "solver_b": 4,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_093_3": {
+  "solver_a": 4,
+  "solver_b": 4,
+  "seq_a": [
+   3,
+   4,
+   1,
+   2
+  ],
+  "seq_b": [
+   3,
+   4,
+   1,
+   2
+  ],
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_094_1": {
+  "solver_a": 3,
+  "solver_b": 3,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_094_2": {
+  "solver_a": 2,
+  "solver_b": 2,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_094_3": {
+  "solver_a": 1,
+  "solver_b": 1,
+  "seq_a": [
+   2,
+   4,
+   3,
+   1
+  ],
+  "seq_b": [
+   2,
+   4,
+   3,
+   1
+  ],
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_095_1": {
+  "solver_a": 1,
+  "solver_b": 1,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_095_2": {
+  "solver_a": 4,
+  "solver_b": 4,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_095_3": {
+  "solver_a": 3,
+  "solver_b": 3,
+  "seq_a": [
+   3,
+   4,
+   1,
+   2
+  ],
+  "seq_b": [
+   3,
+   4,
+   1,
+   2
+  ],
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_096_1": {
+  "solver_a": 2,
+  "solver_b": 2,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_096_2": {
+  "solver_a": 1,
+  "solver_b": 1,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_096_3": {
+  "solver_a": 4,
+  "solver_b": 4,
+  "seq_a": [
+   3,
+   2,
+   4,
+   1
+  ],
+  "seq_b": [
+   3,
+   2,
+   4,
+   1
+  ],
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_097_1": {
+  "solver_a": 3,
+  "solver_b": 3,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_097_2": {
+  "solver_a": 1,
+  "solver_b": 1,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_097_3": {
+  "solver_a": 4,
+  "solver_b": 4,
+  "seq_a": [
+   2,
+   4,
+   3,
+   1
+  ],
+  "seq_b": [
+   2,
+   4,
+   3,
+   1
+  ],
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_098_1": {
+  "solver_a": 2,
+  "solver_b": 2,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_098_2": {
+  "solver_a": 3,
+  "solver_b": 3,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_098_3": {
+  "solver_a": 3,
+  "solver_b": 3,
+  "seq_a": [
+   4,
+   3,
+   1,
+   2
+  ],
+  "seq_b": [
+   4,
+   3,
+   1,
+   2
+  ],
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_099_1": {
+  "solver_a": 2,
+  "solver_b": 2,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_099_2": {
+  "solver_a": 3,
+  "solver_b": 3,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_099_3": {
+  "solver_a": 2,
+  "solver_b": 2,
+  "seq_a": [
+   3,
+   2,
+   4,
+   1
+  ],
+  "seq_b": [
+   3,
+   2,
+   4,
+   1
+  ],
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_100_1": {
+  "solver_a": 1,
+  "solver_b": 1,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_100_2": {
+  "solver_a": 4,
+  "solver_b": 4,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_100_3": {
+  "solver_a": 2,
+  "solver_b": 2,
+  "seq_a": [
+   3,
+   4,
+   2,
+   1
+  ],
+  "seq_b": [
+   3,
+   4,
+   2,
+   1
+  ],
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_101_1": {
+  "solver_a": 2,
+  "solver_b": 2,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_101_2": {
+  "solver_a": 4,
+  "solver_b": 4,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_101_3": {
+  "solver_a": 2,
+  "solver_b": 2,
+  "seq_a": [
+   2,
+   4,
+   1,
+   3
+  ],
+  "seq_b": [
+   2,
+   4,
+   1,
+   3
+  ],
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_102_1": {
+  "solver_a": 3,
+  "solver_b": 3,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_102_2": {
+  "solver_a": 1,
+  "solver_b": 1,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_102_3": {
+  "solver_a": 1,
+  "solver_b": 1,
+  "seq_a": [
+   3,
+   4,
+   1,
+   2
+  ],
+  "seq_b": [
+   3,
+   4,
+   1,
+   2
+  ],
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_103_1": {
+  "solver_a": 4,
+  "solver_b": 4,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_103_2": {
+  "solver_a": 1,
+  "solver_b": 1,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_103_3": {
+  "solver_a": 3,
+  "solver_b": 3,
+  "seq_a": [
+   4,
+   3,
+   1,
+   2
+  ],
+  "seq_b": [
+   4,
+   3,
+   1,
+   2
+  ],
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_104_1": {
+  "solver_a": 3,
+  "solver_b": 3,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_104_2": {
+  "solver_a": 2,
+  "solver_b": 2,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_104_3": {
+  "solver_a": 1,
+  "solver_b": 1,
+  "seq_a": [
+   1,
+   4,
+   3,
+   2
+  ],
+  "seq_b": [
+   1,
+   4,
+   3,
+   2
+  ],
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_105_1": {
+  "solver_a": 4,
+  "solver_b": 4,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_105_2": {
+  "solver_a": 1,
+  "solver_b": 1,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_105_3": {
+  "solver_a": 3,
+  "solver_b": 3,
+  "seq_a": [
+   2,
+   4,
+   1,
+   3
+  ],
+  "seq_b": [
+   2,
+   4,
+   1,
+   3
+  ],
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_106_1": {
+  "solver_a": 3,
+  "solver_b": 3,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_106_2": {
+  "solver_a": 4,
+  "solver_b": 4,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_N4_GQ_106_3": {
+  "solver_a": 4,
+  "solver_b": 4,
+  "seq_a": [
+   2,
+   4,
+   3,
+   1
+  ],
+  "seq_b": [
+   2,
+   4,
+   3,
+   1
+  ],
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ }
+}

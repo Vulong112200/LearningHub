@@ -4482,6 +4482,1126 @@
    "review_log": []
   },
   {
+   "question_id": "Q_N4_GQ_057_1",
+   "grammar_id": "GRA_N4_057",
+   "mondai_type": "grammar_form",
+   "question_text": "どの へやが いちばん（　　）、まだ わかりません。",
+   "options": [
+    "しずかか",
+    "しずかだか",
+    "しずかなか",
+    "しずかのか"
+   ],
+   "answer": 1,
+   "star_position": null,
+   "expected_sequence": null,
+   "explanation_vi": "Câu đúng: 「どの へやが いちばん しずかか、まだ わかりません。」 – Tôi vẫn chưa biết căn phòng nào yên tĩnh nhất. Trong câu hỏi gián tiếp có nghi vấn từ + か, tính từ đuôi な ở hiện tại khẳng định bỏ だ, nối trực tiếp với か.",
+   "option_explanations": {
+    "1": "Đúng. Tính từ đuôi な (しずか) bỏ だ rồi nối trực tiếp với か.",
+    "2": "Sai. Không dùng だ trước か với tính từ đuôi な ở hiện tại khẳng định.",
+    "3": "Sai. な chỉ dùng khi bổ nghĩa trực tiếp cho danh từ.",
+    "4": "Sai. Không dùng の giữa tính từ đuôi な và か."
+   },
+   "audited": true,
+   "excluded": false,
+   "review_log": []
+  },
+  {
+   "question_id": "Q_N4_GQ_057_2",
+   "grammar_id": "GRA_N4_057",
+   "mondai_type": "grammar_form",
+   "question_text": "A「つぎの 電車は いつ（　　）知っていますか。」B「10分 後ですよ。」",
+   "options": [
+    "来るかどうか",
+    "来たか",
+    "来るか",
+    "来るのに"
+   ],
+   "answer": 3,
+   "star_position": null,
+   "expected_sequence": null,
+   "explanation_vi": "Câu đúng: 「次の 電車は いつ 来るか 知っていますか。」 – Bạn có biết chuyến tàu tiếp theo khi nào đến không? Vì có từ để hỏi いつ nên chỉ dùng 普通形 + か (không dùng かどうか), và hỏi về chuyến tàu sắp tới nên dùng 来るか.",
+   "option_explanations": {
+    "1": "Sai. Đã có từ để hỏi いつ nên không dùng かどうか.",
+    "2": "Sai. 来たか là thì quá khứ, trái nghĩa với câu trả lời 「10分 後ですよ」.",
+    "3": "Đúng. いつ + 来るか tạo thành câu hỏi gián tiếp về thời gian tàu sắp đến.",
+    "4": "Sai. のに không tạo thành câu hỏi gián tiếp đi với 知っていますか."
+   },
+   "audited": true,
+   "excluded": false,
+   "review_log": []
+  },
+  {
+   "question_id": "Q_N4_GQ_057_3",
+   "grammar_id": "GRA_N4_057",
+   "mondai_type": "sentence_composition",
+   "question_text": "駅前の 新しい ＿＿ ★ ＿＿ ＿＿ 電話で しらべました。",
+   "options": [
+    "何時に",
+    "店が",
+    "か",
+    "開く"
+   ],
+   "answer": 1,
+   "star_position": 2,
+   "expected_sequence": [
+    2,
+    1,
+    4,
+    3
+   ],
+   "explanation_vi": "Câu đúng: 「駅前の 新しい 店が 何時に 開く か 電話で しらべました。」 – Tôi đã gọi điện hỏi xem cửa hàng mới trước ga mở cửa lúc mấy giờ. Sau 新しい phải là danh từ 店が, tiếp theo là nghi vấn từ 何時に + động từ 開く + か. Thứ tự: 店が → 何時に → 開く → か; ô ★ (ô 2) là 「何時に」.",
+   "option_explanations": {
+    "1": "Đúng. 「何時に」 nằm ở ô thứ 2 — chính là ô ★.",
+    "2": "Sai. 「店が」 nằm ở ô thứ 1, không phải ô ★ (ô 2).",
+    "3": "Sai. 「か」 nằm ở ô thứ 4, không phải ô ★ (ô 2).",
+    "4": "Sai. 「開く」 nằm ở ô thứ 3, không phải ô ★ (ô 2)."
+   },
+   "audited": true,
+   "excluded": false,
+   "review_log": []
+  },
+  {
+   "question_id": "Q_N4_GQ_058_1",
+   "grammar_id": "GRA_N4_058",
+   "mondai_type": "grammar_form",
+   "question_text": "その 話が（　　）、自分で たしかめます。",
+   "options": [
+    "ほんとうだかどうか",
+    "ほんとうかどうか",
+    "ほんとうのかどうか",
+    "ほんとうなかどうか"
+   ],
+   "answer": 2,
+   "star_position": null,
+   "expected_sequence": null,
+   "explanation_vi": "Câu đúng: 「その 話が ほんとうかどうか、自分で たしかめます。」 – Tôi sẽ tự mình kiểm chứng xem câu chuyện đó có thật hay không. Danh từ/tính từ な ở hiện tại khẳng định bỏ だ khi nối với かどうか.",
+   "option_explanations": {
+    "1": "Sai. Phải bỏ だ trước かどうか.",
+    "2": "Đúng. ほんとう + かどうか là cách nối chuẩn.",
+    "3": "Sai. Không thêm の trước かどうか.",
+    "4": "Sai. Không thêm な trước かどうか."
+   },
+   "audited": true,
+   "excluded": false,
+   "review_log": []
+  },
+  {
+   "question_id": "Q_N4_GQ_058_2",
+   "grammar_id": "GRA_N4_058",
+   "mondai_type": "grammar_form",
+   "question_text": "A「山田さんも りょこうに（　　）わかりますか。」B「いいえ、まだ 聞いていません。」",
+   "options": [
+    "行くのに",
+    "行くから",
+    "行くかどうか",
+    "行くため"
+   ],
+   "answer": 3,
+   "star_position": null,
+   "expected_sequence": null,
+   "explanation_vi": "Câu đúng: 「山田さんも りょこうに 行くかどうか わかりますか。」 – Bạn có biết anh Yamada có đi du lịch cùng không? Câu hỏi gián tiếp dạng Có/Không dùng 普通形 + かどうか.",
+   "option_explanations": {
+    "1": "Sai. のに mang nghĩa 'mặc dù' hoặc 'để dùng vào việc', không hợp ngữ cảnh hỏi thông tin.",
+    "2": "Sai. から chỉ nguyên nhân, không tạo câu hỏi gián tiếp đi với わかりますか.",
+    "3": "Đúng. 行くかどうか diễn tả 'có đi hay không'.",
+    "4": "Sai. ため chỉ mục đích hoặc nguyên nhân, sai ngữ pháp và ngữ nghĩa ở đây."
+   },
+   "audited": true,
+   "excluded": false,
+   "review_log": []
+  },
+  {
+   "question_id": "Q_N4_GQ_058_3",
+   "grammar_id": "GRA_N4_058",
+   "mondai_type": "sentence_composition",
+   "question_text": "あしたの ＿＿ ＿＿ ＿＿ ★ わかりません。",
+   "options": [
+    "時間どおりに",
+    "来るか",
+    "電車が",
+    "どうか"
+   ],
+   "answer": 4,
+   "star_position": 4,
+   "expected_sequence": [
+    3,
+    1,
+    2,
+    4
+   ],
+   "explanation_vi": "Câu đúng: 「あしたの 電車が 時間どおりに 来るか どうか わかりません。」 – Tôi không biết tàu điện ngày mai có đến đúng giờ hay không. Sau あしたの là danh từ 電車が, tiếp đến 時間どおりに + 来るか + どうか. Thứ tự: 電車が → 時間どおりに → 来るか → どうか; ô ★ (ô 4) là 「どうか」.",
+   "option_explanations": {
+    "1": "Sai. 「時間どおりに」 nằm ở ô thứ 2, không phải ô ★ (ô 4).",
+    "2": "Sai. 「来るか」 nằm ở ô thứ 3, không phải ô ★ (ô 4).",
+    "3": "Sai. 「電車が」 nằm ở ô thứ 1, không phải ô ★ (ô 4).",
+    "4": "Đúng. 「どうか」 nằm ở ô thứ 4 — chính là ô ★."
+   },
+   "audited": true,
+   "excluded": false,
+   "review_log": []
+  },
+  {
+   "question_id": "Q_N4_GQ_059_1",
+   "grammar_id": "GRA_N4_059",
+   "mondai_type": "grammar_form",
+   "question_text": "この くつは とても かるいので、いちど（　　）みたいです。",
+   "options": [
+    "はく",
+    "はいた",
+    "はいて",
+    "はき"
+   ],
+   "answer": 3,
+   "star_position": null,
+   "expected_sequence": null,
+   "explanation_vi": "Câu đúng: 「この くつは とても かるいので、いちど はいて みたいです。」 – Đôi giày này rất nhẹ nên tôi muốn đi thử một lần. Mẫu 'làm thử' dùng Vて + みます (ở đây chia thành Vてみたいです).",
+   "option_explanations": {
+    "1": "Sai. Thể từ điển はく không nối với みます để mang nghĩa 'thử'.",
+    "2": "Sai. Thể た (はいた) không dùng trước みます.",
+    "3": "Đúng. Thể て (はいて) + みたいです = muốn đi thử.",
+    "4": "Sai. Thể ます bỏ ます (はき) không nối với みたいです."
+   },
+   "audited": true,
+   "excluded": false,
+   "review_log": []
+  },
+  {
+   "question_id": "Q_N4_GQ_059_2",
+   "grammar_id": "GRA_N4_059",
+   "mondai_type": "grammar_form",
+   "question_text": "A「この コーヒー、おいしそうですね。」B「ぜひ いちど 飲んで（　　）ください。」",
+   "options": [
+    "みて",
+    "おいて",
+    "しまって",
+    "あって"
+   ],
+   "answer": 1,
+   "star_position": null,
+   "expected_sequence": null,
+   "explanation_vi": "Câu đúng: 「ぜひ いちど 飲んで みて ください。」 – Nhất định bạn hãy uống thử một lần xem nhé. Lời mời làm thử dùng Vて + みてください.",
+   "option_explanations": {
+    "1": "Đúng. 飲んでみてください = hãy uống thử xem.",
+    "2": "Sai. ておいてください là 'hãy làm sẵn để chuẩn bị', không hợp ngữ cảnh mời nếm thử.",
+    "3": "Sai. てしまってください không tự nhiên để mời uống thử.",
+    "4": "Sai. てある diễn tả trạng thái kết quả, không dùng với ください."
+   },
+   "audited": true,
+   "excluded": false,
+   "review_log": []
+  },
+  {
+   "question_id": "Q_N4_GQ_059_3",
+   "grammar_id": "GRA_N4_059",
+   "mondai_type": "sentence_composition",
+   "question_text": "母に ならった ★ ＿＿ ＿＿ ＿＿ おいしかったです。",
+   "options": [
+    "作って",
+    "料理を",
+    "とても",
+    "みたら"
+   ],
+   "answer": 2,
+   "star_position": 1,
+   "expected_sequence": [
+    2,
+    1,
+    4,
+    3
+   ],
+   "explanation_vi": "Câu đúng: 「母に ならった 料理を 作って みたら とても おいしかったです。」 – Khi tôi làm thử món ăn học từ mẹ thì rất ngon. Mệnh đề bổ nghĩa 母に ならった đứng trước danh từ 料理を, tiếp theo là 作って みたら + とても おいしかったです. Thứ tự: 料理を → 作って → みたら → とても; ô ★ (ô 1) là 「料理を」.",
+   "option_explanations": {
+    "1": "Sai. 「作って」 nằm ở ô thứ 2, không phải ô ★ (ô 1).",
+    "2": "Đúng. 「料理を」 nằm ở ô thứ 1 — chính là ô ★.",
+    "3": "Sai. 「とても」 nằm ở ô thứ 4, không phải ô ★ (ô 1).",
+    "4": "Sai. 「みたら」 nằm ở ô thứ 3, không phải ô ★ (ô 1)."
+   },
+   "audited": true,
+   "excluded": false,
+   "review_log": []
+  },
+  {
+   "question_id": "Q_N4_GQ_060_1",
+   "grammar_id": "GRA_N4_060",
+   "mondai_type": "grammar_form",
+   "question_text": "この 山の（　　）は 3,000メートル ぐらいです。",
+   "options": [
+    "高いさ",
+    "高さ",
+    "高くさ",
+    "高いの"
+   ],
+   "answer": 2,
+   "star_position": null,
+   "expected_sequence": null,
+   "explanation_vi": "Câu đúng: 「この 山の 高さは 3,000メートル ぐらいです。」 – Chiều cao của ngọn núi này khoảng 3.000 mét. Danh từ hóa tính từ đuôi い bằng cách bỏ い rồi thêm さ (高い → 高さ).",
+   "option_explanations": {
+    "1": "Sai. Phải bỏ い trước khi thêm さ.",
+    "2": "Đúng. 高さ là danh từ 'chiều cao / độ cao'.",
+    "3": "Sai. Không đổi い thành く trước さ.",
+    "4": "Sai. 高いの mang nghĩa 'cái cao', không chỉ thông số chiều cao 3.000 mét."
+   },
+   "audited": true,
+   "excluded": false,
+   "review_log": []
+  },
+  {
+   "question_id": "Q_N4_GQ_060_2",
+   "grammar_id": "GRA_N4_060",
+   "mondai_type": "grammar_form",
+   "question_text": "長く 住んで みると、この 町の（　　）が よく わかります。",
+   "options": [
+    "いいさ",
+    "いさ",
+    "よさ",
+    "よくさ"
+   ],
+   "answer": 3,
+   "star_position": null,
+   "expected_sequence": null,
+   "explanation_vi": "Câu đúng: 「長く 住んで みると、この 町の よさが よく わかります。」 – Khi thử sống lâu ở đây, bạn sẽ hiểu rõ cái hay của thị trấn này. Ngoại lệ của tính từ いい khi gắn さ là よさ.",
+   "option_explanations": {
+    "1": "Sai. Không giữ nguyên いい trước さ.",
+    "2": "Sai. いい không chia thành いさ mà phải lấy gốc よい → よさ.",
+    "3": "Đúng. よさ là dạng danh từ hóa đúng của いい.",
+    "4": "Sai. Không dùng dạng phó từ よく trước さ."
+   },
+   "audited": true,
+   "excluded": false,
+   "review_log": []
+  },
+  {
+   "question_id": "Q_N4_GQ_060_3",
+   "grammar_id": "GRA_N4_060",
+   "mondai_type": "sentence_composition",
+   "question_text": "ゆうびんきょくで ＿＿ ＿＿ ★ ＿＿ もらいました。",
+   "options": [
+    "重さを",
+    "この",
+    "はかって",
+    "はこの"
+   ],
+   "answer": 1,
+   "star_position": 3,
+   "expected_sequence": [
+    2,
+    4,
+    1,
+    3
+   ],
+   "explanation_vi": "Câu đúng: 「ゆうびんきょくで この はこの 重さを はかって もらいました。」 – Tôi đã nhờ bưu điện cân giúp trọng lượng của chiếc hộp này. Cụm danh từ この はこの 重さを làm tân ngữ cho はかって もらいました. Thứ tự: この → はこの → 重さを → はかって; ô ★ (ô 3) là 「重さを」.",
+   "option_explanations": {
+    "1": "Đúng. 「重さを」 nằm ở ô thứ 3 — chính là ô ★.",
+    "2": "Sai. 「この」 nằm ở ô thứ 1, không phải ô ★ (ô 3).",
+    "3": "Sai. 「はかって」 nằm ở ô thứ 4, không phải ô ★ (ô 3).",
+    "4": "Sai. 「はこの」 nằm ở ô thứ 2, không phải ô ★ (ô 3)."
+   },
+   "audited": true,
+   "excluded": false,
+   "review_log": []
+  },
+  {
+   "question_id": "Q_N4_GQ_061_1",
+   "grammar_id": "GRA_N4_061",
+   "mondai_type": "grammar_form",
+   "question_text": "たんじょうびに 社長が わたしに すてきな 花を（　　）。",
+   "options": [
+    "いただきました",
+    "くださいました",
+    "やりました",
+    "あげました"
+   ],
+   "answer": 2,
+   "star_position": null,
+   "expected_sequence": null,
+   "explanation_vi": "Câu đúng: 「たんじょうびに 社長が わたしに すてきな 花を くださいました。」 – Vào ngày sinh nhật, giám đốc đã tặng cho tôi bó hoa tuyệt đẹp. Chủ ngữ là bề trên (社長) tặng cho phía mình (わたしに) nên dùng tôn kính ngữ くださいました.",
+   "option_explanations": {
+    "1": "Sai. いただきました là 'tôi nhận từ bề trên', chủ ngữ phải là わたし.",
+    "2": "Đúng. くださいました dùng khi bề trên (社長) cho phía mình (わたし).",
+    "3": "Sai. やりました dùng khi mình cho người dưới/vật nuôi/cây cối.",
+    "4": "Sai. あげました không dùng khi đối phương tặng cho mình."
+   },
+   "audited": true,
+   "excluded": false,
+   "review_log": []
+  },
+  {
+   "question_id": "Q_N4_GQ_061_2",
+   "grammar_id": "GRA_N4_061",
+   "mondai_type": "grammar_form",
+   "question_text": "わたしは 先生に 日本の じしょを（　　）。",
+   "options": [
+    "くださいました",
+    "やりました",
+    "くれました",
+    "いただきました"
+   ],
+   "answer": 4,
+   "star_position": null,
+   "expected_sequence": null,
+   "explanation_vi": "Câu đúng: 「わたしは 先生に 日本の じしょを いただきました。」 – Tôi đã nhận được cuốn từ điển tiếng Nhật từ thầy/cô giáo. Chủ ngữ là わたし nhận từ bề trên (先生に) nên dùng khiêm nhường ngữ いただきました.",
+   "option_explanations": {
+    "1": "Sai. くださいました đòi hỏi chủ ngữ là 先生が (người cho).",
+    "2": "Sai. やりました là 'cho người dưới/động thực vật', tuyệt đối không dùng với 先生.",
+    "3": "Sai. くれました đòi hỏi chủ ngữ là người cho (先生が).",
+    "4": "Đúng. いただきました diễn tả việc mình nhận đồ từ bề trên."
+   },
+   "audited": true,
+   "excluded": false,
+   "review_log": []
+  },
+  {
+   "question_id": "Q_N4_GQ_061_3",
+   "grammar_id": "GRA_N4_061",
+   "mondai_type": "sentence_composition",
+   "question_text": "毎朝、わたしは ＿＿ ★ ＿＿ ＿＿ 出かけます。",
+   "options": [
+    "犬に",
+    "ご飯を",
+    "やってから",
+    "うちの"
+   ],
+   "answer": 1,
+   "star_position": 2,
+   "expected_sequence": [
+    4,
+    1,
+    2,
+    3
+   ],
+   "explanation_vi": "Câu đúng: 「毎朝、わたしは うちの 犬に ご飯を やってから 出かけます。」 – Mỗi sáng, tôi cho con chó nhà mình ăn rồi mới đi ra ngoài. Cụm うちの 犬に là đối tượng nhận (vật nuôi dùng やる), tiếp theo là ご飯を やってから. Thứ tự: うちの → 犬に → ご飯を → やってから; ô ★ (ô 2) là 「犬に」.",
+   "option_explanations": {
+    "1": "Đúng. 「犬に」 nằm ở ô thứ 2 — chính là ô ★.",
+    "2": "Sai. 「ご飯を」 nằm ở ô thứ 3, không phải ô ★ (ô 2).",
+    "3": "Sai. 「やってから」 nằm ở ô thứ 4, không phải ô ★ (ô 2).",
+    "4": "Sai. 「うちの」 nằm ở ô thứ 1, không phải ô ★ (ô 2)."
+   },
+   "audited": true,
+   "excluded": false,
+   "review_log": []
+  },
+  {
+   "question_id": "Q_N4_GQ_062_1",
+   "grammar_id": "GRA_N4_062",
+   "mondai_type": "grammar_form",
+   "question_text": "わたしは 先生に 日本語の さくぶんを なおして（　　）。",
+   "options": [
+    "くださいました",
+    "いただきました",
+    "やりました",
+    "くれました"
+   ],
+   "answer": 2,
+   "star_position": null,
+   "expected_sequence": null,
+   "explanation_vi": "Câu đúng: 「わたしは 先生に 日本語の さくぶんを なおして いただきました。」 – Tôi đã được thầy/cô sửa giúp bài văn tiếng Nhật. Chủ ngữ là わたし nhận sự giúp đỡ từ bề trên (先生に) nên dùng Vていただきました.",
+   "option_explanations": {
+    "1": "Sai. Vてくださいました đòi hỏi chủ ngữ là người thực hiện hành động (先生が).",
+    "2": "Đúng. Vていただきました diễn tả việc mình được bề trên làm giúp hành động.",
+    "3": "Sai. Vてやりました là 'mình làm giúp người dưới/động thực vật'.",
+    "4": "Sai. Vてくれました đòi hỏi chủ ngữ là người làm giúp và không kính trọng bằng くださいました."
+   },
+   "audited": true,
+   "excluded": false,
+   "review_log": []
+  },
+  {
+   "question_id": "Q_N4_GQ_062_2",
+   "grammar_id": "GRA_N4_062",
+   "mondai_type": "grammar_form",
+   "question_text": "雨の 日に、先生が 駅まで 車で 送って（　　）。",
+   "options": [
+    "いただきました",
+    "やりました",
+    "あげました",
+    "くださいました"
+   ],
+   "answer": 4,
+   "star_position": null,
+   "expected_sequence": null,
+   "explanation_vi": "Câu đúng: 「雨の 日に、先生が 駅まで 車で 送って くださいました。」 – Vào ngày mưa, thầy giáo đã lái xe đưa tôi ra tận ga. Chủ ngữ là bề trên (先生が) làm giúp phía mình nên dùng Vてくださいました.",
+   "option_explanations": {
+    "1": "Sai. Vていただきました đòi hỏi chủ ngữ là người nhận (わたしは 先生に).",
+    "2": "Sai. Vてやりました là làm giúp người dưới/động thực vật.",
+    "3": "Sai. Vてあげました không dùng khi bề trên làm giúp mình.",
+    "4": "Đúng. Vてくださいました diễn tả bề trên làm giúp hành động cho phía mình."
+   },
+   "audited": true,
+   "excluded": false,
+   "review_log": []
+  },
+  {
+   "question_id": "Q_N4_GQ_062_3",
+   "grammar_id": "GRA_N4_062",
+   "mondai_type": "sentence_composition",
+   "question_text": "わたしは きのう、＿＿ ＿＿ ★ ＿＿ やりました。",
+   "options": [
+    "自転車の",
+    "弟の",
+    "タイヤを",
+    "なおして"
+   ],
+   "answer": 3,
+   "star_position": 3,
+   "expected_sequence": [
+    2,
+    1,
+    3,
+    4
+   ],
+   "explanation_vi": "Câu đúng: 「わたしは きのう、弟の 自転車の タイヤを なおして やりました。」 – Hôm qua tôi đã sửa lốp xe đạp cho em trai. Chuỗi danh từ 弟の 自転車の タイヤを đi trước なおして やりました. Thứ tự: 弟の → 自転車の → タイヤを → なおして; ô ★ (ô 3) là 「タイヤを」.",
+   "option_explanations": {
+    "1": "Sai. 「自転車の」 nằm ở ô thứ 2, không phải ô ★ (ô 3).",
+    "2": "Sai. 「弟の」 nằm ở ô thứ 1, không phải ô ★ (ô 3).",
+    "3": "Đúng. 「タイヤを」 nằm ở ô thứ 3 — chính là ô ★.",
+    "4": "Sai. 「なおして」 nằm ở ô thứ 4, không phải ô ★ (ô 3)."
+   },
+   "audited": true,
+   "excluded": false,
+   "review_log": []
+  },
+  {
+   "question_id": "Q_N4_GQ_063_1",
+   "grammar_id": "GRA_N4_063",
+   "mondai_type": "grammar_form",
+   "question_text": "すみませんが、この 漢字の 読み方を 教えて（　　）。",
+   "options": [
+    "いただけませんか",
+    "いただきますか",
+    "やれませんか",
+    "あげませんか"
+   ],
+   "answer": 1,
+   "star_position": null,
+   "expected_sequence": null,
+   "explanation_vi": "Câu đúng: 「すみませんが、この 漢字の 読み方を 教えて いただけませんか。」 – Xin lỗi, anh/chị có thể chỉ cho tôi cách đọc chữ Hán này được không ạ? Nhờ vả lịch sự dùng Vていただけませんか.",
+   "option_explanations": {
+    "1": "Đúng. Vていただけませんか là mẫu nhờ vả rất lịch sự (dạng khả năng phủ định của いただく).",
+    "2": "Sai. Vていただきますか không dùng để nhờ người khác làm giúp mình.",
+    "3": "Sai. やる là cho người dưới, sai cả chiều lẫn sắc thái kính ngữ.",
+    "4": "Sai. あげる là mình làm cho người khác, ngược chiều nhờ vả."
+   },
+   "audited": true,
+   "excluded": false,
+   "review_log": []
+  },
+  {
+   "question_id": "Q_N4_GQ_063_2",
+   "grammar_id": "GRA_N4_063",
+   "mondai_type": "grammar_form",
+   "question_text": "社長、少し わたしの 話を 聞いて（　　）。",
+   "options": [
+    "やりますか",
+    "あげますか",
+    "くださいますか",
+    "いただきますか"
+   ],
+   "answer": 3,
+   "star_position": null,
+   "expected_sequence": null,
+   "explanation_vi": "Câu đúng: 「社長、少し わたしの 話を 聞いて くださいますか。」 – Thưa giám đốc, ngài có thể nghe tôi nói một chút được không ạ? Nhờ vả bề trên lịch sự dùng Vてくださいますか.",
+   "option_explanations": {
+    "1": "Sai. やりますか không dùng với bề trên và sai chiều hành động.",
+    "2": "Sai. あげますか mang nghĩa mình làm giúp đối phương.",
+    "3": "Đúng. Vてくださいますか là cách nhờ bề trên làm giúp một cách lịch sự.",
+    "4": "Sai. Vていただきますか không dùng để nhờ người nghe làm giúp."
+   },
+   "audited": true,
+   "excluded": false,
+   "review_log": []
+  },
+  {
+   "question_id": "Q_N4_GQ_063_3",
+   "grammar_id": "GRA_N4_063",
+   "mondai_type": "sentence_composition",
+   "question_text": "すみませんが、＿＿ ＿＿ ＿＿ ★ くださいますか。",
+   "options": [
+    "この",
+    "読み方を",
+    "漢字の",
+    "教えて"
+   ],
+   "answer": 4,
+   "star_position": 4,
+   "expected_sequence": [
+    1,
+    3,
+    2,
+    4
+   ],
+   "explanation_vi": "Câu đúng: 「すみませんが、この 漢字の 読み方を 教えて くださいますか。」 – Xin lỗi, anh/chị có thể chỉ cho tôi cách đọc chữ Hán này được không ạ? Cụm この 漢字の 読み方を đứng trước 教えて くださいますか. Thứ tự: この → 漢字の → 読み方を → 教えて; ô ★ (ô 4) là 「教えて」.",
+   "option_explanations": {
+    "1": "Sai. 「この」 nằm ở ô thứ 1, không phải ô ★ (ô 4).",
+    "2": "Sai. 「読み方を」 nằm ở ô thứ 3, không phải ô ★ (ô 4).",
+    "3": "Sai. 「漢字の」 nằm ở ô thứ 2, không phải ô ★ (ô 4).",
+    "4": "Đúng. 「教えて」 nằm ở ô thứ 4 — chính là ô ★."
+   },
+   "audited": true,
+   "excluded": false,
+   "review_log": []
+  },
+  {
+   "question_id": "Q_N4_GQ_064_1",
+   "grammar_id": "GRA_N4_064",
+   "mondai_type": "grammar_form",
+   "question_text": "友だちの けっこんの おいわい（　　）、花と とけいを あげました。",
+   "options": [
+    "が",
+    "を",
+    "へ",
+    "に"
+   ],
+   "answer": 4,
+   "star_position": null,
+   "expected_sequence": null,
+   "explanation_vi": "Câu đúng: 「友達の けっこんの おいわいに、花と とけいを あげました。」 – Tôi đã tặng hoa và đồng hồ làm quà mừng đám cưới của bạn. Trợ từ に đặt sau danh từ chỉ dịp quà tặng/kỷ niệm (おいわいに, きねんに, おれいに).",
+   "option_explanations": {
+    "1": "Sai. が chỉ chủ ngữ, không chỉ mục đích quà mừng.",
+    "2": "Sai. を chỉ tân ngữ trực tiếp, trong câu đã có 花と とけいを.",
+    "3": "Sai. へ chỉ phương hướng di chuyển.",
+    "4": "Đúng. N に biểu thị mục đích làm quà mừng (おいわいに)."
+   },
+   "audited": true,
+   "excluded": false,
+   "review_log": []
+  },
+  {
+   "question_id": "Q_N4_GQ_064_2",
+   "grammar_id": "GRA_N4_064",
+   "mondai_type": "grammar_form",
+   "question_text": "てつだって もらった（　　）、山田さんに コーヒーを ごちそうしました。",
+   "options": [
+    "おれいに",
+    "おれいを",
+    "おれいが",
+    "おれいへ"
+   ],
+   "answer": 1,
+   "star_position": null,
+   "expected_sequence": null,
+   "explanation_vi": "Câu đúng: 「てつだって もらった おれいに、山田さんに コーヒーを ごちそうしました。」 – Để cảm ơn vì đã được giúp đỡ, tôi đã mời anh Yamada uống cà phê. Cấu trúc N に biểu thị mục đích cảm ơn/kỷ niệm (おれいに).",
+   "option_explanations": {
+    "1": "Đúng. おれいに mang nghĩa 'để cảm ơn / làm quà cảm ơn'.",
+    "2": "Sai. Câu đã có tân ngữ コーヒーを, không dùng おれいを ở đây.",
+    "3": "Sai. が không biểu thị mục đích quà cảm ơn.",
+    "4": "Sai. へ chỉ phương hướng, sai ngữ pháp."
+   },
+   "audited": true,
+   "excluded": false,
+   "review_log": []
+  },
+  {
+   "question_id": "Q_N4_GQ_064_3",
+   "grammar_id": "GRA_N4_064",
+   "mondai_type": "sentence_composition",
+   "question_text": "日本へ ＿＿ ★ ＿＿ ＿＿ 買いました。",
+   "options": [
+    "きねんに",
+    "来た",
+    "ちゃわんを",
+    "この"
+   ],
+   "answer": 1,
+   "star_position": 2,
+   "expected_sequence": [
+    2,
+    1,
+    4,
+    3
+   ],
+   "explanation_vi": "Câu đúng: 「日本へ 来た きねんに この ちゃわんを 買いました。」 – Để làm kỷ niệm chuyến đến Nhật, tôi đã mua chiếc bát này. Sau 日本へ là 来た bổ nghĩa cho きねんに, tiếp theo là この ちゃわんを 買いました. Thứ tự: 来た → きねんに → この → ちゃわんを; ô ★ (ô 2) là 「きねんに」.",
+   "option_explanations": {
+    "1": "Đúng. 「きねんに」 nằm ở ô thứ 2 — chính là ô ★.",
+    "2": "Sai. 「来た」 nằm ở ô thứ 1, không phải ô ★ (ô 2).",
+    "3": "Sai. 「ちゃわんを」 nằm ở ô thứ 4, không phải ô ★ (ô 2).",
+    "4": "Sai. 「この」 nằm ở ô thứ 3, không phải ô ★ (ô 2)."
+   },
+   "audited": true,
+   "excluded": false,
+   "review_log": []
+  },
+  {
+   "question_id": "Q_N4_GQ_065_1",
+   "grammar_id": "GRA_N4_065",
+   "mondai_type": "grammar_form",
+   "question_text": "しょうらいの 仕事（　　）、今 英語を べんきょうして います。",
+   "options": [
+    "のために",
+    "ために",
+    "なために",
+    "にために"
+   ],
+   "answer": 1,
+   "star_position": null,
+   "expected_sequence": null,
+   "explanation_vi": "Câu đúng: 「しょうらいの 仕事の ために、今 英語を べんきょうして います。」 – Vì công việc tương lai, hiện tại tôi đang học tiếng Anh. Danh từ nối với ために phải có trợ từ の (N の ために).",
+   "option_explanations": {
+    "1": "Đúng. Danh từ 仕事 + の + ために.",
+    "2": "Sai. Thiếu trợ từ の giữa danh từ và ために.",
+    "3": "Sai. Không dùng な sau danh từ trước ために.",
+    "4": "Sai. Không dùng に trước ために."
+   },
+   "audited": true,
+   "excluded": false,
+   "review_log": []
+  },
+  {
+   "question_id": "Q_N4_GQ_065_2",
+   "grammar_id": "GRA_N4_065",
+   "mondai_type": "grammar_form",
+   "question_text": "新しい 車を（　　）ために、毎月 お金を ためて います。",
+   "options": [
+    "買い",
+    "買って",
+    "買う",
+    "買おう"
+   ],
+   "answer": 3,
+   "star_position": null,
+   "expected_sequence": null,
+   "explanation_vi": "Câu đúng: 「新しい 車を 買う ために、毎月 お金を ためて います。」 – Để mua xe hơi mới, hàng tháng tôi đều tiết kiệm tiền. Mẫu mục đích dùng động từ thể từ điển (Vる) + ために.",
+   "option_explanations": {
+    "1": "Sai. Không dùng thể ます bỏ ます trước ために.",
+    "2": "Sai. Không dùng thể て trước ために.",
+    "3": "Đúng. Động từ ý chí ở thể từ điển 買う + ために chỉ mục đích.",
+    "4": "Sai. Không dùng thể ý chí (買おう) trước ために."
+   },
+   "audited": true,
+   "excluded": false,
+   "review_log": []
+  },
+  {
+   "question_id": "Q_N4_GQ_065_3",
+   "grammar_id": "GRA_N4_065",
+   "mondai_type": "sentence_composition",
+   "question_text": "わたしは 日本の ＿＿ ＿＿ ★ ＿＿ べんきょうしています。",
+   "options": [
+    "入る",
+    "大学に",
+    "ために",
+    "毎日"
+   ],
+   "answer": 3,
+   "star_position": 3,
+   "expected_sequence": [
+    2,
+    1,
+    3,
+    4
+   ],
+   "explanation_vi": "Câu đúng: 「わたしは 日本の 大学に 入る ために 毎日 べんきょうしています。」 – Để vào đại học Nhật Bản, tôi học bài mỗi ngày. Sau 日本の là danh từ 大学に, tiếp theo là 入る ために + 毎日 べんきょうしています. Thứ tự: 大学に → 入る → ために → 毎日; ô ★ (ô 3) là 「ために」.",
+   "option_explanations": {
+    "1": "Sai. 「入る」 nằm ở ô thứ 2, không phải ô ★ (ô 3).",
+    "2": "Sai. 「大学に」 nằm ở ô thứ 1, không phải ô ★ (ô 3).",
+    "3": "Đúng. 「ために」 nằm ở ô thứ 3 — chính là ô ★.",
+    "4": "Sai. 「毎日」 nằm ở ô thứ 4, không phải ô ★ (ô 3)."
+   },
+   "audited": true,
+   "excluded": false,
+   "review_log": []
+  },
+  {
+   "question_id": "Q_N4_GQ_066_1",
+   "grammar_id": "GRA_N4_066",
+   "mondai_type": "grammar_form",
+   "question_text": "この アプリは 漢字の 読み方を（　　）のに とても べんりです。",
+   "options": [
+    "しらべて",
+    "しらべる",
+    "しらべた",
+    "しらべ"
+   ],
+   "answer": 2,
+   "star_position": null,
+   "expected_sequence": null,
+   "explanation_vi": "Câu đúng: 「この アプリは 漢字の 読み方を しらべるのに とても べんりです。」 – Ứng dụng này rất tiện cho việc tra cách đọc chữ Hán. Mẫu chỉ công dụng dùng Vる (thể từ điển) + のに + べんりです.",
+   "option_explanations": {
+    "1": "Sai. Không dùng thể て trước のに.",
+    "2": "Đúng. Thể từ điển しらべる + のに + べんりです.",
+    "3": "Sai. Không dùng thể quá khứ しらべた trước のに chỉ công dụng chung.",
+    "4": "Sai. Không dùng thể ます bỏ ます trước のに."
+   },
+   "audited": true,
+   "excluded": false,
+   "review_log": []
+  },
+  {
+   "question_id": "Q_N4_GQ_066_2",
+   "grammar_id": "GRA_N4_066",
+   "mondai_type": "grammar_form",
+   "question_text": "ここから 駅まで 歩いて 行く（　　）、20分 ぐらい かかります。",
+   "options": [
+    "ために",
+    "ように",
+    "のに",
+    "ことに"
+   ],
+   "answer": 3,
+   "star_position": null,
+   "expected_sequence": null,
+   "explanation_vi": "Câu đúng: 「ここから 駅まで 歩いて 行くのに、20分 ぐらい かかります。」 – Đi bộ từ đây đến ga mất khoảng 20 phút. Diễn tả chi phí thời gian/tiền bạc cho một việc dùng Vる のに + かかります.",
+   "option_explanations": {
+    "1": "Sai. ために chỉ mục đích hành động ý chí ở vế sau, không đi với かかります chỉ thời gian tiêu tốn.",
+    "2": "Sai. ように không dùng với かかります theo nghĩa tốn thời gian.",
+    "3": "Đúng. Vる のに + かかります là cấu trúc chuẩn chỉ thời gian/chi phí cần thiết.",
+    "4": "Sai. ことに không mang nghĩa 'mất bao nhiêu thời gian để làm việc gì'."
+   },
+   "audited": true,
+   "excluded": false,
+   "review_log": []
+  },
+  {
+   "question_id": "Q_N4_GQ_066_3",
+   "grammar_id": "GRA_N4_066",
+   "mondai_type": "sentence_composition",
+   "question_text": "この はさみは ★ ＿＿ ＿＿ ＿＿ 使います。",
+   "options": [
+    "紙を",
+    "のに",
+    "あつい",
+    "切る"
+   ],
+   "answer": 3,
+   "star_position": 1,
+   "expected_sequence": [
+    3,
+    1,
+    4,
+    2
+   ],
+   "explanation_vi": "Câu đúng: 「この はさみは あつい 紙を 切る のに 使います。」 – Cái kéo này dùng để cắt giấy dày. Tính từ あつい bổ nghĩa cho 紙を, tiếp theo là 切る のに 使います. Thứ tự: あつい → 紙を → 切る → のに; ô ★ (ô 1) là 「あつい」.",
+   "option_explanations": {
+    "1": "Sai. 「紙を」 nằm ở ô thứ 2, không phải ô ★ (ô 1).",
+    "2": "Sai. 「のに」 nằm ở ô thứ 4, không phải ô ★ (ô 1).",
+    "3": "Đúng. 「あつい」 nằm ở ô thứ 1 — chính là ô ★.",
+    "4": "Sai. 「切る」 nằm ở ô thứ 3, không phải ô ★ (ô 1)."
+   },
+   "audited": true,
+   "excluded": false,
+   "review_log": []
+  },
+  {
+   "question_id": "Q_N4_GQ_067_1",
+   "grammar_id": "GRA_N4_067",
+   "mondai_type": "grammar_form",
+   "question_text": "きのうの パーティーには、100人（　　）来ました。とても にぎやかでした。",
+   "options": [
+    "しか",
+    "も",
+    "を",
+    "で"
+   ],
+   "answer": 2,
+   "star_position": null,
+   "expected_sequence": null,
+   "explanation_vi": "Câu đúng: 「きのうの パーティーには、100人も 来ました。とても にぎやかでした。」 – Bữa tiệc hôm qua có tới tận 100 người đến. Rất náo nhiệt. Số lượng + も đi với câu khẳng định nhấn mạnh con số nhiều bất ngờ.",
+   "option_explanations": {
+    "1": "Sai. しか bắt buộc đi với thể phủ định (来ませんでした) để nhấn mạnh số lượng ít.",
+    "2": "Đúng. 100人も + 来ました nhấn mạnh có tới tận 100 người.",
+    "3": "Sai. Không dùng を sau lượng từ bổ nghĩa cho 来ました.",
+    "4": "Sai. で không mang sắc thái nhấn mạnh số lượng nhiều ở đây."
+   },
+   "audited": true,
+   "excluded": false,
+   "review_log": []
+  },
+  {
+   "question_id": "Q_N4_GQ_067_2",
+   "grammar_id": "GRA_N4_067",
+   "mondai_type": "grammar_form",
+   "question_text": "新しい パソコンを 買うのに、すくなくとも 10万円（　　）かかります。",
+   "options": [
+    "しか",
+    "を",
+    "が",
+    "は"
+   ],
+   "answer": 4,
+   "star_position": null,
+   "expected_sequence": null,
+   "explanation_vi": "Câu đúng: 「新しい パソコンを 買うのに、すくなくとも 10万円は かかります。」 – Để mua máy tính mới thì ít nhất cũng tốn 10 vạn yên. Số lượng + は diễn tả mức tối thiểu cần thiết, thường đi với すくなくとも.",
+   "option_explanations": {
+    "1": "Sai. しか phải đi với phủ định (かかりません).",
+    "2": "Sai. Không thêm を sau số tiền trước かかります.",
+    "3": "Sai. Không dùng が để diễn tả mức tối thiểu đi với すくなくとも.",
+    "4": "Đúng. 10万円は かかります diễn tả 'ít nhất cũng tốn 10 vạn yên'."
+   },
+   "audited": true,
+   "excluded": false,
+   "review_log": []
+  },
+  {
+   "question_id": "Q_N4_GQ_067_3",
+   "grammar_id": "GRA_N4_067",
+   "mondai_type": "sentence_composition",
+   "question_text": "その 本は ＿＿ ＿＿ ＿＿ ★ あります。",
+   "options": [
+    "長くて",
+    "500ページ",
+    "とても",
+    "も"
+   ],
+   "answer": 4,
+   "star_position": 4,
+   "expected_sequence": [
+    3,
+    1,
+    2,
+    4
+   ],
+   "explanation_vi": "Câu đúng: 「その 本は とても 長くて 500ページ も あります。」 – Cuốn sách đó rất dài, dày tới tận 500 trang. Phó từ とても bổ nghĩa cho 長くて, tiếp theo là 500ページ も あります nhấn mạnh số trang nhiều. Thứ tự: とても → 長くて → 500ページ → も; ô ★ (ô 4) là 「も」.",
+   "option_explanations": {
+    "1": "Sai. 「長くて」 nằm ở ô thứ 2, không phải ô ★ (ô 4).",
+    "2": "Sai. 「500ページ」 nằm ở ô thứ 3, không phải ô ★ (ô 4).",
+    "3": "Sai. 「とても」 nằm ở ô thứ 1, không phải ô ★ (ô 4).",
+    "4": "Đúng. 「も」 nằm ở ô thứ 4 — chính là ô ★."
+   },
+   "audited": true,
+   "excluded": false,
+   "review_log": []
+  },
+  {
+   "question_id": "Q_N4_GQ_068_1",
+   "grammar_id": "GRA_N4_068",
+   "mondai_type": "grammar_form",
+   "question_text": "かぜを ひかない（　　）、毎日 よく ねて います。",
+   "options": [
+    "ために",
+    "ように",
+    "のに",
+    "そうに"
+   ],
+   "answer": 2,
+   "star_position": null,
+   "expected_sequence": null,
+   "explanation_vi": "Câu đúng: 「かぜを ひかない ように、毎日 よく ねて います。」 – Để không bị cảm lạnh, ngày nào tôi cũng ngủ đủ giấc. Mục đích phòng tránh với Vない bắt buộc dùng ように, không dùng ために.",
+   "option_explanations": {
+    "1": "Sai. Không dùng ために sau động từ phủ định Vない.",
+    "2": "Đúng. Vない + ように diễn tả mục đích 'để không...'.",
+    "3": "Sai. のに mang nghĩa 'mặc dù' hoặc công dụng, không hợp câu này.",
+    "4": "Sai. そうに không đi trực tiếp sau thể ない (phải là なさそうに và khác nghĩa)."
+   },
+   "audited": true,
+   "excluded": false,
+   "review_log": []
+  },
+  {
+   "question_id": "Q_N4_GQ_068_2",
+   "grammar_id": "GRA_N4_068",
+   "mondai_type": "grammar_form",
+   "question_text": "漢字が たくさん 読める（　　）、毎日 本を 読んで います。",
+   "options": [
+    "ように",
+    "ために",
+    "のに",
+    "そうに"
+   ],
+   "answer": 1,
+   "star_position": null,
+   "expected_sequence": null,
+   "explanation_vi": "Câu đúng: 「漢字が たくさん 読める ように、毎日 本を 読んで います。」 – Để có thể đọc được nhiều chữ Hán, mỗi ngày tôi đều đọc sách. Động từ ở thể khả năng (読める) là trạng thái không ý chí nên phải dùng ように, không dùng ために.",
+   "option_explanations": {
+    "1": "Đúng. Thể khả năng 読める + ように chỉ mục tiêu đạt được năng lực.",
+    "2": "Sai. ために chỉ đi với động từ ý chí, không đi với thể khả năng 読める.",
+    "3": "Sai. のに không diễn tả mục tiêu nỗ lực ở đây.",
+    "4": "Sai. そうに không nối sau thể từ điển 読める."
+   },
+   "audited": true,
+   "excluded": false,
+   "review_log": []
+  },
+  {
+   "question_id": "Q_N4_GQ_068_3",
+   "grammar_id": "GRA_N4_068",
+   "mondai_type": "sentence_composition",
+   "question_text": "子どもでも ＿＿ ★ ＿＿ ＿＿ せつめいしました。",
+   "options": [
+    "ように",
+    "わかる",
+    "ことばで",
+    "やさしい"
+   ],
+   "answer": 1,
+   "star_position": 2,
+   "expected_sequence": [
+    2,
+    1,
+    4,
+    3
+   ],
+   "explanation_vi": "Câu đúng: 「子どもでも わかる ように やさしい ことばで せつめいしました。」 – Tôi đã giải thích bằng từ ngữ dễ hiểu để ngay cả trẻ em cũng hiểu được. Động từ vô ý chí わかる + ように (khác chủ ngữ với vế sau), tiếp theo là やさしい ことばで せつめいしました. Thứ tự: わかる → ように → やさしい → ことばで; ô ★ (ô 2) là 「ように」.",
+   "option_explanations": {
+    "1": "Đúng. 「ように」 nằm ở ô thứ 2 — chính là ô ★.",
+    "2": "Sai. 「わかる」 nằm ở ô thứ 1, không phải ô ★ (ô 2).",
+    "3": "Sai. 「ことばで」 nằm ở ô thứ 4, không phải ô ★ (ô 2).",
+    "4": "Sai. 「やさしい」 nằm ở ô thứ 3, không phải ô ★ (ô 2)."
+   },
+   "audited": true,
+   "excluded": false,
+   "review_log": []
+  },
+  {
+   "question_id": "Q_N4_GQ_069_1",
+   "grammar_id": "GRA_N4_069",
+   "mondai_type": "grammar_form",
+   "question_text": "空に 黒い くもが 出て きました。今にも 雨が（　　）そうです。",
+   "options": [
+    "ふる",
+    "ふり",
+    "ふって",
+    "ふった"
+   ],
+   "answer": 2,
+   "star_position": null,
+   "expected_sequence": null,
+   "explanation_vi": "Câu đúng: 「今にも 雨が ふりそうです。」 – Trông có vẻ trời sắp mưa đến nơi rồi. Phó từ 今にも ('sắp sửa bất cứ lúc nào') đi với mẫu phỏng đoán trực quan Vます (bỏ ます) + そうです.",
+   "option_explanations": {
+    "1": "Sai. ふるそうです là 'nghe nói trời sẽ mưa' (truyền đạt), không đi với dấu hiệu trực quan và 今にも.",
+    "2": "Đúng. Vます bỏ ます (ふり) + そうです = trông sắp mưa.",
+    "3": "Sai. Không dùng thể て trước そうです.",
+    "4": "Sai. ふったそうです là 'nghe nói trời đã mưa', sai ngữ cảnh."
+   },
+   "audited": true,
+   "excluded": false,
+   "review_log": []
+  },
+  {
+   "question_id": "Q_N4_GQ_069_2",
+   "grammar_id": "GRA_N4_069",
+   "mondai_type": "grammar_form",
+   "question_text": "あ、シャツの ボタンが（　　）そうですよ。気をつけて ください。",
+   "options": [
+    "とれ",
+    "とれる",
+    "とれて",
+    "とれた"
+   ],
+   "answer": 1,
+   "star_position": null,
+   "expected_sequence": null,
+   "explanation_vi": "Câu đúng: 「あ、シャツの ボタンが とれそうですよ。気をつけて ください。」 – Ơ, cúc áo sơ mi trông sắp tuột ra rồi đấy, cẩn thận nhé. Quan sát trực tiếp thấy sắp xảy ra dùng Vます bỏ ます (とれ) + そうです.",
+   "option_explanations": {
+    "1": "Đúng. とれる (nhóm II) bỏ る thành とれ + そうです = trông sắp tuột.",
+    "2": "Sai. とれるそうです là 'nghe nói có thể tuột', không hợp ngữ cảnh cảnh báo ngay trước mắt.",
+    "3": "Sai. Không dùng thể て trước そうです.",
+    "4": "Sai. とれたそうです là 'nghe nói đã tuột', trái với lời nhắc 気をつけてください."
+   },
+   "audited": true,
+   "excluded": false,
+   "review_log": []
+  },
+  {
+   "question_id": "Q_N4_GQ_069_3",
+   "grammar_id": "GRA_N4_069",
+   "mondai_type": "sentence_composition",
+   "question_text": "この にもつは 重すぎて、＿＿ ＿＿ ★ ＿＿ ありません。",
+   "options": [
+    "力では",
+    "わたしの",
+    "そうに",
+    "持て"
+   ],
+   "answer": 4,
+   "star_position": 3,
+   "expected_sequence": [
+    2,
+    1,
+    4,
+    3
+   ],
+   "explanation_vi": "Câu đúng: 「この にもつは 重すぎて、わたしの 力では 持て そうに ありません。」 – Hành lý này nặng quá, với sức của tôi thì có vẻ không xách nổi. Cụm わたしの 力では đứng trước 持てそうに ありません (dạng phủ định của Vますそうです). Thứ tự: わたしの → 力では → 持て → そうに; ô ★ (ô 3) là 「持て」.",
+   "option_explanations": {
+    "1": "Sai. 「力では」 nằm ở ô thứ 2, không phải ô ★ (ô 3).",
+    "2": "Sai. 「わたしの」 nằm ở ô thứ 1, không phải ô ★ (ô 3).",
+    "3": "Sai. 「そうに」 nằm ở ô thứ 4, không phải ô ★ (ô 3).",
+    "4": "Đúng. 「持て」 nằm ở ô thứ 3 — chính là ô ★."
+   },
+   "audited": true,
+   "excluded": false,
+   "review_log": []
+  },
+  {
+   "question_id": "Q_N4_GQ_070_1",
+   "grammar_id": "GRA_N4_070",
+   "mondai_type": "grammar_form",
+   "question_text": "駅の 近くに、とても（　　）そうな レストランが できました。",
+   "options": [
+    "いい",
+    "い",
+    "よさ",
+    "よく"
+   ],
+   "answer": 3,
+   "star_position": null,
+   "expected_sequence": null,
+   "explanation_vi": "Câu đúng: 「駅の 近くに、とても よさそうな レストランが できました。」 – Gần nhà ga mới mở một nhà hàng trông có vẻ rất tốt. Ngoại lệ bắt buộc của いい trước そうです／そうな là よさ (よさそうな).",
+   "option_explanations": {
+    "1": "Sai. Không dùng いい trước そうな.",
+    "2": "Sai. いい không bỏ い thành いそうな.",
+    "3": "Đúng. いい → よさそうな là dạng ngoại lệ chuẩn.",
+    "4": "Sai. Không dùng dạng phó từ よく trước そうな."
+   },
+   "audited": true,
+   "excluded": false,
+   "review_log": []
+  },
+  {
+   "question_id": "Q_N4_GQ_070_2",
+   "grammar_id": "GRA_N4_070",
+   "mondai_type": "grammar_form",
+   "question_text": "子どもたちが こうえんで（　　）あそんで います。",
+   "options": [
+    "楽しそうに",
+    "楽しいそうに",
+    "楽しそうな",
+    "楽しそうで"
+   ],
+   "answer": 1,
+   "star_position": null,
+   "expected_sequence": null,
+   "explanation_vi": "Câu đúng: 「子どもたちが こうえんで 楽しそうに あそんで います。」 – Bọn trẻ đang chơi trông có vẻ vui vẻ ở công viên. Tính từ い bỏ い + そうに để bổ nghĩa cho động từ あそんでいます.",
+   "option_explanations": {
+    "1": "Đúng. 楽しい bỏ い → 楽しそうに bổ nghĩa cho động từ あそんでいます.",
+    "2": "Sai. Phải bỏ い trước そうに.",
+    "3": "Sai. 楽しそうな dùng để bổ nghĩa cho danh từ, không đứng trước động từ.",
+    "4": "Sai. 楽しそうで dùng để nối hai vế câu, không bổ nghĩa trạng thái cho động từ あそんでいます."
+   },
+   "audited": true,
+   "excluded": false,
+   "review_log": []
+  },
+  {
+   "question_id": "Q_N4_GQ_070_3",
+   "grammar_id": "GRA_N4_070",
+   "mondai_type": "sentence_composition",
+   "question_text": "この 店の ★ ＿＿ ＿＿ ＿＿ 買いたいです。",
+   "options": [
+    "おいし",
+    "そうな",
+    "とても",
+    "パンを"
+   ],
+   "answer": 3,
+   "star_position": 1,
+   "expected_sequence": [
+    3,
+    1,
+    2,
+    4
+   ],
+   "explanation_vi": "Câu đúng: 「この 店の とても おいし そうな パンを 買いたいです。」 – Tôi muốn mua chiếc bánh mì trông rất ngon của tiệm này. Phó từ とても bổ nghĩa cho おいしそうな + danh từ パンを + 買いたいです. Thứ tự: とても → おいし → そうな → パンを; ô ★ (ô 1) là 「とても」.",
+   "option_explanations": {
+    "1": "Sai. 「おいし」 nằm ở ô thứ 2, không phải ô ★ (ô 1).",
+    "2": "Sai. 「そうな」 nằm ở ô thứ 3, không phải ô ★ (ô 1).",
+    "3": "Đúng. 「とても」 nằm ở ô thứ 1 — chính là ô ★.",
+    "4": "Sai. 「パンを」 nằm ở ô thứ 4, không phải ô ★ (ô 1)."
+   },
+   "audited": true,
+   "excluded": false,
+   "review_log": []
+  },
+  {
    "question_id": "Q_N4_GQ_071_1",
    "grammar_id": "GRA_N4_071",
    "mondai_type": "grammar_form",
@@ -6135,31 +7255,37 @@
    "question_id": "Q_N4_GQ_091_3",
    "grammar_id": "GRA_N4_091",
    "mondai_type": "sentence_composition",
-   "question_text": "すみません、＿＿ ＿＿ ★ ＿＿ いただけませんか。",
+   "question_text": "あした ＿＿ ★ ＿＿ ＿＿ いただけませんか。",
    "options": [
-    "早く",
-    "帰らせて",
-    "あるので",
-    "用事が"
+    "行くので、",
+    "病院へ",
+    "休ませて",
+    "会社を"
    ],
    "answer": 1,
-   "star_position": 3,
+   "star_position": 2,
    "expected_sequence": [
-    4,
-    3,
+    2,
     1,
-    2
+    4,
+    3
    ],
-   "explanation_vi": "Câu đúng: 「すみません、用事が あるので 早く 帰らせて いただけませんか。」 – Xin lỗi, vì tôi có việc nên cho tôi về sớm được không ạ. Lý do (用事があるので) + 早く帰らせていただけませんか. Thứ tự: 用事が → あるので → 早く → 帰らせて; ô ★ (ô 3) là 「早く」.",
+   "explanation_vi": "Câu đúng: 「あした 病院へ 行くので、会社を 休ませて いただけませんか。」 – Vì ngày mai tôi đi bệnh viện nên cho phép tôi nghỉ làm có được không ạ? Lý do (病院へ 行くので、) đứng trước, lời xin phép lịch sự bằng thể sai khiến (会社を 休ませて いただけませんか) đứng sau. Thứ tự: 病院へ → 行くので、 → 会社を → 休ませて; ô ★ (ô 2) là 「行くので、」.",
    "option_explanations": {
-    "1": "Đúng. 「早く」 nằm ở ô thứ 3 — chính là ô ★.",
-    "2": "Sai. 「帰らせて」 nằm ở ô thứ 4, không phải ô ★ (ô 3).",
-    "3": "Sai. 「あるので」 nằm ở ô thứ 2, không phải ô ★ (ô 3).",
-    "4": "Sai. 「用事が」 nằm ở ô thứ 1, không phải ô ★ (ô 3)."
+    "1": "Đúng. 「行くので、」 nằm ở ô thứ 2 — chính là ô ★.",
+    "2": "Sai. 「病院へ」 nằm ở ô thứ 1, không phải ô ★ (ô 2).",
+    "3": "Sai. 「休ませて」 nằm ở ô thứ 4, không phải ô ★ (ô 2).",
+    "4": "Sai. 「会社を」 nằm ở ô thứ 3, không phải ô ★ (ô 2)."
    },
    "audited": true,
    "excluded": false,
-   "review_log": []
+   "review_log": [
+    {
+     "date": "2026-12-08",
+     "by": "author",
+     "note": "Soạn lại để tránh trùng khung câu với Q_N4_GQ_002_3"
+    }
+   ]
   },
   {
    "question_id": "Q_N4_GQ_092_1",
