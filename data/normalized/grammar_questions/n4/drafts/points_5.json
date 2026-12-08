@@ -1,0 +1,554 @@
+[
+ {
+  "id": "GRA_N4_057",
+  "pattern": "Nghi vấn từ + 普通形 + か、～",
+  "lesson_number": 40,
+  "grammar_name_vi": "Câu hỏi gián tiếp có từ để hỏi: Nghi vấn từ + 普通形 + か、～",
+  "meaning_vi": "(Không biết / hỏi / điều tra / nhớ) ... cái gì / khi nào / ở đâu / tại sao / bao nhiêu...",
+  "formation": "Nghi vấn từ (だれ, なに, どこ, いつ, どうして, いくら, どのくらい...) + mệnh đề thể thông thường + か + động từ tri giác/hỏi (知っていますか, わかりません, 聞きます, 覚えていますか, 調べます...).\nQUAN TRỌNG: Danh từ và tính từ đuôi な ở thì hiện tại khẳng định bỏ だ, nối trực tiếp với か (× いくらのだか / × だれだか → いくらか / だれか).",
+  "restrictions": [
+   "Danh từ và tính từ đuôi な ở hiện tại khẳng định KHÔNG dùng だ trước か (× だれだか → だれか; × どれが便利だか → どれが便利か).",
+   "Nếu động từ sau か đi với trợ từ を vẫn được (例: 何を買ったかを忘れました), nhưng trong giao tiếp thông thường thường lược bỏ を và chỉ giữ か."
+  ],
+  "similar_patterns": [
+   {
+    "pattern": "普通形 + かどうか、～",
+    "difference_vi": "Nghi vấn từ + 普通形 + か dùng khi câu hỏi bên trong có từ để hỏi (ai, ở đâu, khi nào, mấy giờ...). Nếu câu hỏi bên trong là dạng Có/Không (không có từ để hỏi) thì phải dùng かどうか."
+   }
+  ],
+  "examples": [
+   {
+    "jp": "電車が何時に出るか、駅で調べました。",
+    "hiragana": "でんしゃが なんじに でるか、えきで しらべました。",
+    "romaji": "Densha ga nanji ni deru ka, eki de shirabemashita.",
+    "vi": "Tôi đã tra ở nhà ga xem tàu điện chạy lúc mấy giờ."
+   },
+   {
+    "jp": "この漢字はどう読むか、わかりません。",
+    "hiragana": "この かんじは どう よむか、わかりません。",
+    "romaji": "Kono kanji wa dō yomu ka, wakarimasen.",
+    "vi": "Tôi không biết chữ Hán này đọc như thế nào."
+   },
+   {
+    "jp": "犯人がだれか、まだわかっていません。",
+    "hiragana": "はんにんが だれか、まだ わかっていません。",
+    "romaji": "Hannin ga dare ka, mada wakatte imasen.",
+    "vi": "Hiện vẫn chưa biết hung thủ là ai."
+   }
+  ]
+ },
+ {
+  "id": "GRA_N4_058",
+  "pattern": "普通形 + かどうか、～",
+  "lesson_number": 40,
+  "grammar_name_vi": "Câu hỏi gián tiếp Có/Không: ～かどうか、～",
+  "meaning_vi": "(Không biết / kiểm tra / nhớ) xem có ~ hay không.",
+  "formation": "Mệnh đề thể thông thường (V / いAdj / なAdj / N — bỏ だ ở hiện tại khẳng định của N và なAdj) + かどうか + [động từ biết, hỏi, kiểm tra, nhớ...].",
+  "restrictions": [
+   "Không dùng かどうか nếu trong mệnh đề đã có từ để hỏi (× いつ来るかどうか → いつ来るか).",
+   "Bỏ だ sau danh từ và tính từ đuôi な ở hiện tại khẳng định (× 本当だかどうか → 本当かどうか; × 簡単だかどうか → 簡単かどうか)."
+  ],
+  "similar_patterns": [
+   {
+    "pattern": "Nghi vấn từ + 普通形 + か、～",
+    "difference_vi": "Dùng khi câu hỏi lồng có từ để hỏi (なにか, いつか, どこへ行くか); còn かどうか dùng khi câu hỏi lồng là dạng Có/Không."
+   },
+   {
+    "pattern": "Vるか Vないか",
+    "difference_vi": "Cũng mang nghĩa \"có làm V hay không\" nhưng lặp lại động từ (行くか行かないか), nhấn mạnh hai lựa chọn đối lập; かどうか dùng được với cả động từ, tính từ lẫn danh từ."
+   }
+  ],
+  "examples": [
+   {
+    "jp": "田中さんがパーティーに来るかどうか、聞いてみます。",
+    "hiragana": "たなかさんが パーティーに くるかどうか、きいてみます。",
+    "romaji": "Tanaka-san ga paatii ni kuru ka dō ka, kiite mimasu.",
+    "vi": "Tôi sẽ hỏi thử xem anh Tanaka có đến bữa tiệc hay không."
+   },
+   {
+    "jp": "この服のサイズが合うかどうか、着てみてもいいですか。",
+    "hiragana": "この ふくの サイズが あうかどうか、きてみても いいですか。",
+    "romaji": "Kono fuku no saizu ga au ka dō ka, kite mite mo ii desu ka.",
+    "vi": "Tôi mặc thử xem bộ quần áo này có vừa cỡ không được không ạ?"
+   },
+   {
+    "jp": "その話が本当かどうか、まだわかりません。",
+    "hiragana": "その はなしが ほんとうかどうか、まだ わかりません。",
+    "romaji": "Sono hanashi ga hontō ka dō ka, mada wakarimasen.",
+    "vi": "Tôi vẫn chưa biết câu chuyện đó có thật hay không."
+   }
+  ]
+ },
+ {
+  "id": "GRA_N4_059",
+  "pattern": "Vてみます",
+  "lesson_number": 40,
+  "grammar_name_vi": "Làm thử: Vてみます",
+  "meaning_vi": "Làm thử V (để xem kết quả / cảm giác thế nào).",
+  "formation": "V (thể て) + みます（見ます）。Bản thân みます là động từ nhóm II nên chia tiếp bình thường: Vてみたい (muốn làm thử), Vてみてください (hãy làm thử xem), Vてみました (đã làm thử).",
+  "restrictions": [
+   "Không viết Kanji 見 cho みます trong mẫu trợ động từ này (viết てみます, không viết × て見ます).",
+   "Khác với ～ようとします (cố gắng/định làm nhưng có thể chưa làm được): Vてみます là thực sự bắt tay vào làm thử để xem kết quả."
+  ],
+  "similar_patterns": [
+   {
+    "pattern": "Vたことが あります（Bài 19）",
+    "difference_vi": "Vたことがあります hỏi/kể về kinh nghiệm đã từng trải qua trong quá khứ; Vてみます là hành động thử làm (chưa hoặc sẽ làm thử để xem kết quả)."
+   },
+   {
+    "pattern": "Vようとします（Bài 31/N4）",
+    "difference_vi": "Vようとします nhấn mạnh sự nỗ lực để làm điều gì đó (thường khó hoặc sắp xảy ra); Vてみます là thử làm nhẹ nhàng để xem thế nào."
+   }
+  ],
+  "examples": [
+   {
+    "jp": "日本の着物を着てみたいです。",
+    "hiragana": "にほんの きものを きてみたいです。",
+    "romaji": "Nihon no kimono o kite mitai desu.",
+    "vi": "Tôi muốn mặc thử kimono của Nhật."
+   },
+   {
+    "jp": "わからないときは、辞書を引いてみてください。",
+    "hiragana": "わからないときは、じしょを ひいてみてください。",
+    "romaji": "Wakaranai toki wa, jisho o hiite mite kudasai.",
+    "vi": "Khi không hiểu, bạn hãy thử tra từ điển xem nhé."
+   },
+   {
+    "jp": "初めて日本のカレーを作ってみました。",
+    "hiragana": "はじめて にほんの カレーを つくってみました。",
+    "romaji": "Hajimete nihon no karee o tsukutte mimashita.",
+    "vi": "Lần đầu tiên tôi đã làm thử món cà ri Nhật Bản."
+   }
+  ]
+ },
+ {
+  "id": "GRA_N4_060",
+  "pattern": "いAdjさ（danh từ hóa tính từ đuôi い）",
+  "lesson_number": 40,
+  "grammar_name_vi": "Danh từ hóa tính từ đuôi い: ～さ",
+  "meaning_vi": "Độ ~ / mức độ ~ (độ cao, độ dài, độ nặng, độ lớn...).",
+  "formation": "いAdj bỏ い + さ (例: 高い→高さ chiều cao, 長い→長さ chiều dài, 重い→重さ trọng lượng, 広い→広さ diện tích/độ rộng, 深い→深さ độ sâu, 速い→速さ tốc độ, 大きい→大きさ kích cỡ, いい→よさ điểm tốt).\nMột số tính từ đuôi な thông dụng cũng có thể gắn さ như 静かさ, 便利さ, 大切さ, nhưng trọng tâm Bài 40 là các tính từ đuôi い chỉ kích thước, mức độ.",
+  "restrictions": [
+   "Không gắn さ cho tính từ giữ nguyên đuôi い (× 長いさ → 長さ); riêng いい đổi thành よさ.",
+   "Chú ý một số tính từ chỉ có nghĩa đo lường một chiều (nói chiều cao dùng 高さ, không dùng × 低さ để đo thông số; nói chiều dài dùng 長さ, không dùng × 短さ để hỏi thông số)."
+  ],
+  "similar_patterns": [
+   {
+    "pattern": "いAdjみ（chỉ cảm giác/trạng thái trừu tượng）",
+    "difference_vi": "～さ dùng cho đại lượng đo đếm được hoặc mức độ khách quan (高さ, 重さ, 暑さ); ～み chỉ xuất hiện ở một số ít từ như 痛み (cơn đau), 楽しみ (niềm vui), 深み (chiều sâu tinh thần)."
+   }
+  ],
+  "examples": [
+   {
+    "jp": "富士山の高さは知っていますか。",
+    "hiragana": "ふじさんの たかさは しっていますか。",
+    "romaji": "Fujisan no takasa wa shitte imasu ka.",
+    "vi": "Bạn có biết chiều cao của núi Phú Sĩ không?"
+   },
+   {
+    "jp": "この部屋はどのくらいの広さがありますか。",
+    "hiragana": "この へやは どのくらいの ひろさが ありますか。",
+    "romaji": "Kono heya wa dono kurai no hirosa ga arimasu ka.",
+    "vi": "Căn phòng này có diện tích (độ rộng) khoảng bao nhiêu?"
+   },
+   {
+    "jp": "郵便局で荷物の重さを量ってもらいました。",
+    "hiragana": "ゆうびんきょくで にもつの おもさを はかってもらいました。",
+    "romaji": "Yūbinkyoku de nimotsu no omosa o hakatte moraimashita.",
+    "vi": "Tôi đã nhờ bưu điện cân giúp trọng lượng của hành lý."
+   }
+  ]
+ },
+ {
+  "id": "GRA_N4_061",
+  "pattern": "いただきます／くださいます／やります",
+  "lesson_number": 41,
+  "grammar_name_vi": "Cho và nhận đồ vật có phân biệt vai vế trên/dưới: いただきます・くださいます・やります",
+  "meaning_vi": "Tôi nhận từ người trên (いただきます) / Người trên cho tôi (くださいます) / Tôi cho người dưới, con vật, cây cối (やります)",
+  "formation": "1. Người nhận (tôi / phía tôi) は Người trên に N を いただきます。\n2. Người trên は (Tôi / phía tôi に) N を くださいます。\n3. Người cho (tôi / phía tôi) は Người dưới / động vật / thực vật に N を やります。",
+  "restrictions": [
+   "Không dùng くださいます khi chủ ngữ là người ngoài tặng cho một người thứ ba không thuộc phía mình (khi đó dùng さしあげます／さしあげる hoặc nêu đúng quan hệ).",
+   "Tuyệt đối không dùng やります với người ngang hàng hoặc người trên vì mang sắc thái bề trên nhìn xuống, rất thất lễ."
+  ],
+  "similar_patterns": [
+   {
+    "pattern": "もらいます／くれます／あげます",
+    "difference_vi": "Dùng cho quan hệ ngang hàng, bạn bè, đồng nghiệp. いただきます／くださいます thể hiện kính trọng với bề trên; やります chỉ dùng cho người dưới hẳn, trẻ em, động thực vật."
+   },
+   {
+    "pattern": "さしあげます",
+    "difference_vi": "Là khiêm nhường ngữ của あげます (mình tặng cho bề trên), mang mức độ trang trọng cao hơn hẳn so với あげます."
+   }
+  ],
+  "examples": [
+   {
+    "jp": "私は社長にお土産をいただきました。",
+    "hiragana": "わたしは しゃちょうに おみやげを いただきました。",
+    "romaji": "Watashi wa shachō ni omiyage o itadakimashita.",
+    "vi": "Tôi đã nhận được quà từ giám đốc."
+   },
+   {
+    "jp": "先生がこの本をくださいました。",
+    "hiragana": "せんせいが この ほんを くださいました。",
+    "romaji": "Sensei ga kono hon o kudasaimashita.",
+    "vi": "Thầy/Cô giáo đã tặng cho tôi cuốn sách này."
+   },
+   {
+    "jp": "毎朝犬にえさをやります。",
+    "hiragana": "まいあさ いぬに えさを やります。",
+    "romaji": "Maiasa inu ni esa o yarimasu.",
+    "vi": "Mỗi sáng tôi cho chó ăn."
+   }
+  ]
+ },
+ {
+  "id": "GRA_N4_062",
+  "pattern": "Vていただきます／Vてくださいます／Vてやります",
+  "lesson_number": 41,
+  "grammar_name_vi": "Nhận / được làm giúp / làm giúp hành động theo vai vế: Vていただきます・Vてくださいます・Vてやります",
+  "meaning_vi": "Được người trên làm V cho (Vていただきます) / Người trên làm V cho tôi (Vてくださいます) / Làm V cho người dưới, trẻ em, thú cưng (Vてやります)",
+  "formation": "1. (Tôi) は Người trên に Vて + いただきます。\n2. Người trên は (tôi に) Vて + くださいます。\n3. (Tôi) は Người dưới / động vật / cây に Vて + やります。",
+  "restrictions": [
+   "Không nói trực tiếp trước mặt bề trên câu 「私が～してやります」; ngay cả với học sinh hay cấp dưới, người Nhật cũng thường tránh Vてやります vì dễ gây cảm giác ban ơn.",
+   "Khi chủ ngữ của Vてくださいます là bề trên nói chuyện trực tiếp với họ, thường tránh nói あなたは... mà lược chủ ngữ hoặc gọi tên + chức danh (部長が...)."
+  ],
+  "similar_patterns": [
+   {
+    "pattern": "Vてもらいます／Vてくれます／Vてあげます",
+    "difference_vi": "Dùng với người ngang hàng, bạn bè, người thân cùng vai vế. Với cấp trên hoặc giáo viên phải nâng lên Vていただきます／Vてくださいます."
+   },
+   {
+    "pattern": "Vてさしあげます",
+    "difference_vi": "Mình làm giúp việc gì đó cho bề trên (khiêm nhường ngữ của Vてあげます); tuy nhiên trong thực tế ít nói trực tiếp với người trên bằng mẫu này vì dễ bị xem là kể công."
+   }
+  ],
+  "examples": [
+   {
+    "jp": "部長にレポートを直していただきました。",
+    "hiragana": "ぶちょうに レポートを なおして いただきました。",
+    "romaji": "Buchō ni repōto o naoshite itadakimashita.",
+    "vi": "Tôi đã được trưởng phòng sửa báo cáo giúp."
+   },
+   {
+    "jp": "先生が駅まで車で送ってくださいました。",
+    "hiragana": "せんせいが えきまで くるまで おくって くださいました。",
+    "romaji": "Sensei ga eki made kuruma de okutte kudasaimashita.",
+    "vi": "Thầy giáo đã lái xe đưa tôi ra tận ga."
+   },
+   {
+    "jp": "弟の自転車を直してやりました。",
+    "hiragana": "おとうとの じてんしゃを なおして やりました。",
+    "romaji": "Otōto no jitensha o naoshite yarimashita.",
+    "vi": "Tôi đã sửa xe đạp cho em trai."
+   }
+  ]
+ },
+ {
+  "id": "GRA_N4_063",
+  "pattern": "Vてくださいますか／Vていただけませんか",
+  "lesson_number": 41,
+  "grammar_name_vi": "Nhờ vả lịch sự bề trên hoặc người lạ: Vてくださいますか・Vていただけませんか",
+  "meaning_vi": "Anh/Chị (Thầy/Cô) có thể làm V giúp tôi được không ạ?",
+  "formation": "Vて + くださいますか (lịch sự)\nVて + いただけませんか (rất lịch sự, trang trọng hơn; dạng khả năng phủ định của いただく)",
+  "restrictions": [
+   "Không dùng trực tiếp với bạn thân, em nhỏ hoặc người trong gia đình (sẽ nghe rất xa lạ hoặc mỉa mai).",
+   "Khi nhờ việc hơi phiền phức, nên thêm câu mở đầu như すみませんが hoặc お忙しいところ恐れ入りますが để câu nói tự nhiên hơn."
+  ],
+  "similar_patterns": [
+   {
+    "pattern": "Vてくれますか／Vてもらえますか",
+    "difference_vi": "Dùng với bạn bè, đồng nghiệp thân thiết hoặc người ngang hàng. Không đủ trang trọng khi nói với cấp trên, khách hàng hay người lạ."
+   },
+   {
+    "pattern": "Vてください",
+    "difference_vi": "Mang tính chỉ dẫn hoặc yêu cầu trực tiếp; dùng khi nhờ người trên sẽ nghe như ra lệnh, nên đổi sang Vていただけませんか."
+   }
+  ],
+  "examples": [
+   {
+    "jp": "すみませんが、この漢字の読み方を教えてくださいますか。",
+    "hiragana": "すみませんが、この かんじの よみかたを おしえて くださいますか。",
+    "romaji": "Sumimasen ga, kono kanji no yomikata o oshiete kudasaimasu ka.",
+    "vi": "Xin lỗi, thầy/anh có thể chỉ cho tôi cách đọc chữ Kanji này được không ạ?"
+   },
+   {
+    "jp": "お忙しいところすみませんが、書類を見ていただけませんか。",
+    "hiragana": "おいそがしい ところ すみませんが、しょるいを みて いただけませんか。",
+    "romaji": "Oisogashii tokoro sumimasen ga, shorui o mite itadakemasen ka.",
+    "vi": "Xin lỗi lúc anh/chị đang bận, anh/chị có thể xem giúp tôi tài liệu này được không ạ?"
+   }
+  ]
+ },
+ {
+  "id": "GRA_N4_064",
+  "pattern": "N に V（làm kỷ niệm / quà mừng）",
+  "lesson_number": 41,
+  "grammar_name_vi": "Trợ từ に chỉ mục đích quà tặng hoặc kỷ niệm: N に V",
+  "meaning_vi": "Làm V (tặng/mua/mang) để làm N (quà mừng, kỷ niệm, quà lưu niệm...)",
+  "formation": "Danh từ chỉ dịp/mục đích (お祝い, お礼, お土産, 記念, プレゼント...) + に + Động từ (あげます, いただきます, 買います, もらいます, 贈ります...)",
+  "restrictions": [
+   "N trước に phải là danh từ mang ý nghĩa dịp, quà, kỷ niệm hoặc danh nghĩa mục đích tương tự (không dùng tùy tiện với mọi danh từ cụ thể như × りんごにあげます).",
+   "Không nhầm với trợ từ に chỉ người nhận trong mẫu cho – nhận; một câu có thể có cả hai に (VD: 友達に結婚のお祝いに時計をあげました) nhưng nếu rối có thể dùng として cho rõ hoặc giữ hai cụm tách nghĩa."
+  ],
+  "similar_patterns": [
+   {
+    "pattern": "N の ために",
+    "difference_vi": "N の ために nhấn mạnh mục đích hoặc lợi ích rộng (vì công ty, vì sức khỏe); N に ngắn gọn và chuyên dùng cho các danh từ dịp/kỷ niệm/quà như お祝いに, 記念に, お礼に."
+   },
+   {
+    "pattern": "N として",
+    "difference_vi": "N として mang nghĩa 'với tư cách là N / như là N'; còn N に nhấn vào mục đích dịp tặng hay kỷ niệm ('để chúc mừng / để làm kỷ niệm')."
+   }
+  ],
+  "examples": [
+   {
+    "jp": "姉の結婚のお祝いに、お皿を贈りました。",
+    "hiragana": "あねの けっこんの おいわいに、おさらを おくりました。",
+    "romaji": "Ane no kekkon no oiwai ni, osara o okurimashita.",
+    "vi": "Tôi đã tặng bộ đĩa làm quà mừng đám cưới của chị gái."
+   },
+   {
+    "jp": "京都へ行った記念に、みんなで写真を撮りました。",
+    "hiragana": "きょうとへ いった きねんに、みんなで しゃしんを とりました。",
+    "romaji": "Kyōto e itta kinen ni, minna de shashin o torimashita.",
+    "vi": "Để làm kỷ niệm chuyến đi Kyoto, mọi người đã cùng nhau chụp ảnh."
+   }
+  ]
+ },
+ {
+  "id": "GRA_N4_065",
+  "pattern": "Vる／Nの ために、～",
+  "lesson_number": 42,
+  "grammar_name_vi": "Mục đích có chủ ý hoặc vì lợi ích: Vる／Nの ために",
+  "meaning_vi": "Để làm V / Vì N (mục đích hoặc lợi ích của N)",
+  "formation": "Vる (thể từ điển) + ために、～\nN + の + ために、～",
+  "restrictions": [
+   "Động từ đứng trước ために phải là động từ ý chí (hành động có thể chủ động làm); KHÔNG dùng với động từ khả năng, phủ định ない, hay động từ vô ý chí (× 日本語が話せるために → dùng ように).",
+   "Với Vる ために, chủ ngữ của hai vế phải đồng nhất (nếu khác chủ ngữ phải dùng ように)."
+  ],
+  "similar_patterns": [
+   {
+    "pattern": "Vる／Vない ように",
+    "difference_vi": "ように dùng cho mục đích là trạng thái/khả năng không kiểm soát trực tiếp (話せるように, 忘れないように) hoặc khi hai vế khác chủ ngữ; ために dùng cho hành động ý chí cùng chủ ngữ."
+   },
+   {
+    "pattern": "Vます に行きます",
+    "difference_vi": "Vます に chỉ đi cùng động từ di chuyển (行きます, 来ます, 帰ります) để nói mục đích chuyến đi ngay lúc đó; Vる ために dùng được với mọi động từ nỗ lực dài hạn."
+   }
+  ],
+  "examples": [
+   {
+    "jp": "自分の店を持つために、今お金を貯めています。",
+    "hiragana": "じぶんの みせを もつ ために、いま おかねを ためています。",
+    "romaji": "Jibun no mise o motsu tame ni, ima okane o tamete imasu.",
+    "vi": "Để có cửa hàng của riêng mình, hiện tại tôi đang tiết kiệm tiền."
+   },
+   {
+    "jp": "家族のために、毎日一生懸命働いています。",
+    "hiragana": "かぞくの ために、まいにち いっしょうけんめい はたらいています。",
+    "romaji": "Kazoku no tame ni, mainichi isshōkenmei hataraite imasu.",
+    "vi": "Vì gia đình, ngày nào tôi cũng làm việc hết sức mình."
+   }
+  ]
+ },
+ {
+  "id": "GRA_N4_066",
+  "pattern": "Vる のに（つかう／いい／べんり／かかる）",
+  "lesson_number": 42,
+  "grammar_name_vi": "Công dụng, đánh giá hoặc chi phí cho một việc: Vる のに",
+  "meaning_vi": "Dùng vào việc V / Tốt (tiện, cần thiết) cho việc V / Tốn (thời gian, tiền bạc) để làm V",
+  "formation": "Vる (thể từ điển) + のに + 使います／いいです／便利です／役に立ちます／時間がかかります／お金がかかります／必要です",
+  "restrictions": [
+   "Động từ đứng trước のに phải ở thể từ điển (Vる), không dùng Vます hay danh từ trực tiếp gắn のに (nếu là danh từ thì bỏ の, chỉ dùng N に 使います／便利です).",
+   "Không nhầm lẫn cấu trúc mục đích/công dụng này với liên từ nghịch tiếp のに (\"mặc dù\")."
+  ],
+  "similar_patterns": [
+   {
+    "pattern": "Vる ために",
+    "difference_vi": "Vる ために nêu mục tiêu hành động chủ ý ở mệnh đề sau ('Để làm A thì tôi làm B'); Vる のに đi với các từ cố định chỉ công dụng, đánh giá, chi phí (使います, 便利です, かかります, 必要です)."
+   },
+   {
+    "pattern": "～のに（nghịch tiếp, Bài 45）",
+    "difference_vi": "Bài 42 là danh từ hóa の + trợ từ に ('vào việc V'); Bài 45 là liên từ のに nối hai vế trái ngược ('mặc dù ~ nhưng mà ~')."
+   }
+  ],
+  "examples": [
+   {
+    "jp": "この辞書は漢字を調べるのにとても便利です。",
+    "hiragana": "この じしょは かんじを しらべるのに とても べんりです。",
+    "romaji": "Kono jisho wa kanji o shiraberu no ni totemo benri desu.",
+    "vi": "Cuốn từ điển này rất tiện cho việc tra chữ Kanji."
+   },
+   {
+    "jp": "大学を卒業するのにあと半年かかります。",
+    "hiragana": "だいがくを そつぎょうするのに あと はんとし かかります。",
+    "romaji": "Daigaku o sotsugyō suru no ni ato hantoshi kakarimasu.",
+    "vi": "Để tốt nghiệp đại học thì cần thêm nửa năm nữa."
+   },
+   {
+    "jp": "このナイフはパンを切るのに使います。",
+    "hiragana": "この ナイフは パンを きるのに つかいます。",
+    "romaji": "Kono naifu wa pan o kiru no ni tsukaimasu.",
+    "vi": "Con dao này dùng để cắt bánh mì."
+   }
+  ]
+ },
+ {
+  "id": "GRA_N4_067",
+  "pattern": "Số lượng + は／も",
+  "lesson_number": 42,
+  "grammar_name_vi": "Nhấn mạnh mức tối thiểu hoặc sự nhiều/bất ngờ của số lượng: Số lượng + は／も",
+  "meaning_vi": "Ít nhất là ~ / Cần đến mức tối thiểu ~ (は); Tới tận ~ / Nhiều đến mức ~ (も)",
+  "formation": "Số lượng (lượng từ, số tiền, thời gian, số người...) + は + Động từ / 必要です / かかります\nSố lượng + も + Động từ / かかります (đôi khi đi kèm あります／います)",
+  "restrictions": [
+   "Không dùng 「Số lượng + も」 với động từ khẳng định nếu muốn diễn đạt con số đó là ÍT (muốn nói ít phải dùng 「Số lượng + しか + Vない」 hoặc 「Số lượng + だけ」).",
+   "Trợ từ は／も đặt ngay sau lượng từ và KHÔNG thêm を hoặc が đè lên (× 3時間をかかります → ○ 3時間もかかります)."
+  ],
+  "similar_patterns": [
+   {
+    "pattern": "Số lượng + しか ～ない",
+    "difference_vi": "も đi với khẳng định nhấn mạnh nhiều ('tới tận ~'); しか đi với phủ định nhấn mạnh ít ('chỉ vỏn vẹn ~')."
+   },
+   {
+    "pattern": "少なくとも／最低",
+    "difference_vi": "Là phó từ chỉ mức tối thiểu rõ nghĩa hơn, thường dùng trong văn viết/trang trọng; trong hội thoại tự nhiên chỉ cần gắn は sau số lượng."
+   }
+  ],
+  "examples": [
+   {
+    "jp": "結婚式をするのに、少なくとも二百万円はかかります。",
+    "hiragana": "けっこんしきを するのに、すくなくとも にひゃくまんえんは かかります。",
+    "romaji": "Kekkonshiki o suru no ni, sukunakutomo nihyakuman'en wa kakarimasu.",
+    "vi": "Để tổ chức đám cưới thì ít nhất cũng tốn 2 triệu yên."
+   },
+   {
+    "jp": "パーティーに五十人も人が来ました。",
+    "hiragana": "パーティーに ごじゅうにんも ひとが きました。",
+    "romaji": "Pātī ni gojūnin mo hito ga kimashita.",
+    "vi": "Có tới tận 50 người đã đến bữa tiệc."
+   }
+  ]
+ },
+ {
+  "id": "GRA_N4_068",
+  "pattern": "Phân biệt ために và ように",
+  "lesson_number": 42,
+  "grammar_name_vi": "So sánh diễn tả mục đích: ために và ように",
+  "meaning_vi": "Đều dịch là 'để ~', nhưng ために dùng cho mục đích hành động ý chí cùng chủ ngữ, còn ように dùng cho trạng thái/khả năng hoặc khác chủ ngữ",
+  "formation": "• Vる（động từ ý chí）／ Nの + ために、V（cùng chủ ngữ）\n• Vる（không ý chí / khả năng）／ Vない + ように、V",
+  "restrictions": [
+   "Không dùng Vない ために để diễn tả mục đích phòng tránh (phải dùng Vない ように).",
+   "Không dùng thể khả năng Vられる trước ために (× 合格できるために → ○ 合格するために hoặc ○ 合格できるように)."
+  ],
+  "similar_patterns": [
+   {
+    "pattern": "Vる／Nの ために（nguyên nhân）",
+    "difference_vi": "Ngoài nghĩa mục đích, Vた／A／Nの ために ở N4–N3 còn có nghĩa nguyên nhân ('vì lý do...'), khác hẳn với Vる ように."
+   }
+  ],
+  "examples": [
+   {
+    "jp": "留学するために、アルバイトをしてお金を貯めています。",
+    "hiragana": "りゅうがくする ために、アルバイトを して おかねを ためています。",
+    "romaji": "Ryūgaku suru tame ni, arubaito o shite okane o tamete imasu.",
+    "vi": "Để đi du học, tôi đang làm thêm và tiết kiệm tiền."
+   },
+   {
+    "jp": "日本語が上手に話せるように、毎日練習しています。",
+    "hiragana": "にほんごが じょうずに はなせる ように、まいにち れんしゅうして います。",
+    "romaji": "Nihongo ga jōzu ni hanaseru yō ni, mainichi renshū shite imasu.",
+    "vi": "Để có thể nói tiếng Nhật giỏi, mỗi ngày tôi đều luyện tập."
+   },
+   {
+    "jp": "後ろの人も聞こえるように、大きい声で話しました。",
+    "hiragana": "うしろの ひとも きこえる ように、おおきい こえで はなしました。",
+    "romaji": "Ushiro no hito mo kikoeru yō ni, ōkii koe de hanashimashita.",
+    "vi": "Tôi đã nói to để người ngồi phía sau cũng nghe thấy được."
+   }
+  ]
+ },
+ {
+  "id": "GRA_N4_069",
+  "pattern": "Vます そうです（様態）",
+  "lesson_number": 43,
+  "grammar_name_vi": "Phỏng đoán dựa vào quan sát trực tiếp (động từ): Vます そうです",
+  "meaning_vi": "Trông có vẻ sắp V / Có vẻ như sắp sửa V",
+  "formation": "Vます (bỏ ます) + そうです／そうな N／そうに V\n(Phủ định: ～そうにありません / ～なさそうです)",
+  "restrictions": [
+   "Không dùng cho việc chắc chắn đã xảy ra hoặc những điều chỉ nghe kể lại mà không trực tiếp quan sát dấu hiệu.",
+   "Đứng trước danh từ phải đổi thành そうな N; đứng trước động từ đổi thành そうに V (không dùng そうですの)."
+  ],
+  "similar_patterns": [
+   {
+    "pattern": "Thể thông thường + そうです（Bài 47 - 伝聞）",
+    "difference_vi": "Bài 43 (Vます + そうです) là 'trông có vẻ sắp...' do mắt thấy; Bài 47 (Vる／Vた + そうです) là 'nghe nói là...' truyền đạt thông tin từ nguồn khác."
+   },
+   {
+    "pattern": "～かもしれません",
+    "difference_vi": "かもしれません là suy đoán trong đầu dựa trên xác suất ('có lẽ'); Vます そうです là cảm nhận trực giác từ hình dáng/dấu hiệu bên ngoài nhìn thấy ngay trước mắt."
+   }
+  ],
+  "examples": [
+   {
+    "jp": "空が暗くなってきました。もうすぐ雨が降りそうです。",
+    "hiragana": "そらが くらく なってきました。もうすぐ あめが ふりそうです。",
+    "romaji": "Sora ga kuraku natte kimashita. Mō sugu ame ga furisō desu.",
+    "vi": "Bầu trời tối sầm lại rồi. Trông có vẻ trời sắp mưa đến nơi rồi."
+   },
+   {
+    "jp": "荷物が多くて、袋が破れそうです。",
+    "hiragana": "にもつが おおくて、ふくろが やぶれそうです。",
+    "romaji": "Nimotsu ga ōkute, fukuro ga yaburesō desu.",
+    "vi": "Đồ đạc nhiều quá, cái túi trông có vẻ sắp rách rồi."
+   },
+   {
+    "jp": "道が混んでいるから、会議に間に合いそうにありません。",
+    "hiragana": "みちが こんでいるから、かいぎに まにあいそうに ありません。",
+    "romaji": "Michi ga konde iru kara, kaigi ni maniaisō ni arimasen.",
+    "vi": "Vì đường đông nên có vẻ không kịp giờ họp rồi."
+   }
+  ]
+ },
+ {
+  "id": "GRA_N4_070",
+  "pattern": "いAdj（～い→さ）そうです／なAdj そうです",
+  "lesson_number": 43,
+  "grammar_name_vi": "Nhận xét cảm quan bên ngoài (tính từ): Aそうです",
+  "meaning_vi": "Trông có vẻ (ngon, vui, khó, rảnh...)",
+  "formation": "• いAdj (bỏ い) + そうです\n  * Ngoại lệ bắt buộc nhớ: いい → よさそうです；ない → なさそうです\n• なAdj (bỏ な) + そうです\n• Bổ nghĩa danh từ: ～そうな + N / Bổ nghĩa động từ: ～そうに + V\n• Phủ định thông dụng: ～そうじゃありません／～なさそうです (VD: おいしくなさそうです)",
+  "restrictions": [
+   "KHÔNG dùng そうです với các tính từ chỉ màu sắc, kích thước, hình dáng hiển nhiên nhìn thấy rõ (× 赤い→赤そうです, × 小さい→小さそうです) và không dùng với きれい → きれいだ (chỉ nói rõ きれいです).",
+   "Hai ngoại lệ いい → よさそうです và ない → なさそうです phải thêm さ trước そうです (× いそうです, × いいそうです)."
+  ],
+  "similar_patterns": [
+   {
+    "pattern": "Vます そうです（Bài 43）",
+    "difference_vi": "Cùng là mẫu phỏng đoán trực quan (chia như tính từ đuôi な): đi với động từ mang nghĩa 'trông sắp sửa làm V', đi với tính từ mang nghĩa 'trông có vẻ có tính chất A'."
+   },
+   {
+    "pattern": "Aらしいです／ようです",
+    "difference_vi": "らしい (nghe nói/có dấu hiệu gián tiếp) và よう (phỏng đoán tổng hợp từ nhiều căn cứ) dùng sau thể thông thường; còn そうです nhấn mạnh ấn tượng thị giác trực tiếp ngay khi nhìn."
+   }
+  ],
+  "examples": [
+   {
+    "jp": "このケーキ、とてもおいしそうですね。",
+    "hiragana": "この ケーキ、とても おいしそうですね。",
+    "romaji": "Kono kēki, totemo oishisō desu ne.",
+    "vi": "Chiếc bánh ngọt này trông có vẻ ngon quá nhỉ."
+   },
+   {
+    "jp": "田中さんは今日とても元気なさそうです。",
+    "hiragana": "たなかさんは きょう とても げんきなさそうです。",
+    "romaji": "Tanaka-san wa kyō totemo genki nasasō desu.",
+    "vi": "Anh Tanaka hôm nay trông có vẻ chẳng khỏe chút nào."
+   },
+   {
+    "jp": "あの映画は面白そうだから、見に行きませんか。",
+    "hiragana": "あの えいがは おもしろそうだから、みに いきませんか。",
+    "romaji": "Ano eiga wa omoshirosō da kara, mi ni ikimasen ka.",
+    "vi": "Bộ phim kia trông có vẻ hay đấy, chúng ta đi xem không?"
+   }
+  ]
+ }
+]

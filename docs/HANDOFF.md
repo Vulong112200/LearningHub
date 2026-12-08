@@ -1,6 +1,6 @@
 # HANDOFF — tiếp tục phát triển Learning Hub
 
-Cập nhật: 2026-12-07, phiên 22. Dành cho phiên tiếp theo mở project `D:\LearningHub` (và người dùng).
+Cập nhật: 2026-12-08, phiên 23. Dành cho phiên tiếp theo mở project `D:\LearningHub` (và người dùng).
 
 Thứ tự đọc:
 1. File này.
@@ -20,7 +20,7 @@ Thứ tự đọc:
   - Hạ tầng: bảng `lessons`, `cards`; `exam_guide.json` (4 domain, 12 task, 72 skill, 11 nhóm dịch vụ) + `AUTHORING_BRIEF.md`; `modules/cert/{content,importer,router}.py`; CLI `cert-check` / `cert-import`; giao diện 5 màn `#/cert/*`; `Exam.tsx` hỗ trợ toggle dịch VI; test `test_cert.py` (4 test xanh).
   - Nội dung đầy đủ (phiên 21): **73 bài học** phủ **72/72 skill** (`topics/*.json`), **216 thẻ SRS song ngữ** (`flashcards/*.json`, 3 thẻ/skill), **308 câu tình huống song ngữ** (`questions/*.json`, 92/80/68/68 theo trọng số domain, 79 câu chọn nhiều `(Choose TWO.)`).
   - Kiểm chứng: `python -m hub cert-check` báo `errors: 0`; 2 lượt AI giải mù độc lập đạt **308/308 khớp đáp án** (`data/normalized/ai_review/aws_dva_c03_questions_review.json`); `python -m hub cert-import AWS_DVA_C03` nhập `73/73` bài học, `216/216` thẻ (+216 SRS), `308/308` câu hỏi ở trạng thái `verified` (`needs_review: 0`).
-- **Phase 3 JLPT N4 — nền xong** (phiên 22, ADR-039): chọn cấp N5/N4, `hub n4-check`/`n4-import`, nội dung AI (106 ngữ pháp, 181 kanji, 486 từ, 40 câu đọc) đã nhập DB thật. Còn: bổ sung từ vựng (mới phủ 350/668 danh sách JLPT N4), rà soát 2 vòng kanji + từ vựng, ngân hàng câu ngữ pháp N4.
+- **Phase 3 JLPT N4 — gần xong** (phiên 22–23, ADR-039): chọn cấp N5/N4, `hub n4-check`/`n4-import`; 106 ngữ pháp, 181 kanji, **1.057 từ** (Minna 26–50 + "N4 bổ sung", phủ 662/668 danh sách JLPT N4), 40 câu đọc — từ vựng + kanji đã **rà soát 2 vòng** (`ai_review/n4_knowledge_review.json`) và nhập DB thật. **Còn dở: ngân hàng câu ngữ pháp N4** — bản nháp 276 câu/92 điểm ở `data/normalized/grammar_questions/n4/drafts/` (thiếu GRA_N4_057–070, 1 câu trùng, chưa giải mù, chưa nhập DB). Các bước cụ thể: `docs/PROGRESS.md` → Việc tiếp theo mục 4.
 - **Phase 4 VSTEP B1 — bản đầu xong** (phiên 22, ADR-040): `#/en/*`, `hub en-check`/`en-import`, 75 câu L/R + 21 đề W/S + 160 thẻ đã nhập DB. **Phase 5**: skill `/tao-cau-hoi`, `/cham-viet-vstep`, `/nhap-udemy` đã có; chờ người dùng đưa nội dung Udemy.
 - **Việc tiếp theo (trước đây)**: **Phase 3 JLPT N4** (07/2027: đối chiếu mốc đỗ trên `jlpt.jp`, gỡ cứng N5 trong backend, UI chọn cấp N5/N4, dữ liệu Minna 26–50), **Phase 4 Tiếng Anh VSTEP B1** (`#/en/*`), **Phase 5 nhập Udemy**. (Nếu đổi tên thư mục trên máy chính: đóng IDE, đổi `D:\Japanese` → `D:\LearningHub` và cập nhật shortcut "Learning Hub").
 

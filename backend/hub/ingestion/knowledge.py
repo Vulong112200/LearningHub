@@ -28,7 +28,7 @@ USER_OWNED = ("user", "pending_user")
 N4_SOURCE_ID = "SRC_N4_MINNA_AI"
 N4_SOURCE = {
     "source_id": N4_SOURCE_ID, "source_type": "curated_json",
-    "name": "JLPT N4 — Minna no Nihongo II (bài 26–50) + đối chiếu JMdict/KANJIDIC2",
+    "name": "JLPT N4 — Minna no Nihongo II (bài 26–50) + danh sách JLPT N4 (tanos) + đối chiếu JMdict/KANJIDIC2",
     "url": "https://www.jlpt.jp/e/guideline/testsections.html",
     "location": "data/normalized/supplements/vocabulary_n4.json",
     "reliability": "AI_GENERATED",

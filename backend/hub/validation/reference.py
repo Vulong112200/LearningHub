@@ -210,6 +210,11 @@ HV_OVERRIDES = {
     "払": ["PHẤT"], "県": ["HUYỆN"], "住": ["TRÚ"], "画": ["HỌA"], "政": ["CHÍNH"], "領": ["LÃNH"],
     "予": ["DỰ"],                     # 予 = shinjitai of 豫 (予約 DỰ ƯỚC, 予定 DỰ ĐỊNH)
     "戦": ["CHIẾN"],                  # 戦 = shinjitai of 戰 (戦争 CHIẾN TRANH; KANJIDIC2 mis-maps to KHUYẾT)
+    "締": ["ĐẾ"],                     # Thiều Chửu 締 đế (締結 ĐẾ KẾT, 締約 ĐẾ ƯỚC); KANJIDIC2 gives only ĐỀ
+    "芸": ["NGHỆ"],                   # 芸 = shinjitai of 藝 (芸術 NGHỆ THUẬT); KANJIDIC2 gives VÂN (the rue herb)
+    "拝": ["BÁI"],                    # 拝 = shinjitai of 拜 (拝見 BÁI KIẾN, 拝啓 BÁI KHẢI); KANJIDIC2 gives BÀI
+    "容": ["DUNG"],                   # Thiều Chửu 容 dung (美容 MỸ DUNG, 内容 NỘI DUNG); KANJIDIC2 gives only DONG
+    "姫": ["CƠ"],                     # 姫 = Japanese form of 姬 (お姫様 CƠ DẠNG); KANJIDIC2 gives CHẨN (a different Chinese char)
 }
 
 
