@@ -225,10 +225,12 @@ class RoadmapFund(BaseModel):
 
 
 class RoadmapIn(BaseModel):
-    version: int = 1
+    version: int = 2
     updated_at: str | None = None
     profile: dict
     vision: dict
+    gantt_tracks: dict = Field(default_factory=dict)
+    monthly_plans: dict = Field(default_factory=dict)
     phases: list[dict]
     milestones: list[RoadmapMilestone]
     decisions: list[RoadmapDecision] = Field(default_factory=list)

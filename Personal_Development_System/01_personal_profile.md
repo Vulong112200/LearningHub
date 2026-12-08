@@ -3,14 +3,17 @@
 ## 1. Bối cảnh tại tháng 12/2026
 
 -   Tuổi: 26.
+-   Vai trò hiện tại: **Senior Software Engineer**.
 -   Bằng cấp: Cử nhân Công nghệ thông tin, định hướng Kỹ thuật phần mềm
     và Hệ quản trị cơ sở dữ liệu.
 -   Kinh nghiệm: khoảng 4 năm phát triển hệ thống doanh nghiệp, chủ yếu
     phục vụ thị trường Nhật Bản.
 -   Môi trường: công ty Nhật tại Việt Nam; có tài liệu thiết kế, quy
     trình kiểm thử và giao tiếp công việc bằng tiếng Nhật.
--   Công việc có mùa cao điểm OT, đặc biệt khoảng tháng 3 và giữa tháng
-    12; thời gian nhẹ hơn thường rơi vào tháng 4--5 và tháng 8--10.
+-   Công việc có mùa cao điểm OT:
+    -   **Tháng 3**: chốt năm tài chính Nhật Bản (Fiscal Year-End 31/03), cao điểm release/bàn giao.
+    -   **Giữa tháng 12**: chốt release cuối năm dương lịch trước kỳ nghỉ lễ Nhật Bản (年末年始).
+    -   **Tháng 4–5** (đầu năm tài chính mới) và **tháng 8–10** (sau kỳ nghỉ giữa năm): nhịp công việc nhẹ hơn, phù hợp đẩy lab/dự án và ôn thi nước rút.
 
 ## 2. Năng lực kỹ thuật
 
@@ -77,11 +80,11 @@
 
 ## 5. Định hướng vai trò
 
-Các vai trò là mục tiêu định hướng, không phải cam kết thăng chức: -
-Giai đoạn đầu: Senior Engineer / Tech Lead / System Builder. - Giai đoạn
-giữa: Solution Architect hoặc Technical Manager / Delivery Manager; có
-thể phát triển nhánh AI-powered BrSE nếu phù hợp. - Giai đoạn dài:
-Technology Leader hoặc Business Owner.
+Các vai trò là mục tiêu định hướng, không phải cam kết thăng chức:
+- Hiện tại (12/2026): **Senior Software Engineer**.
+- Giai đoạn 2027--2028: **Tech Lead / System Builder / Junior Solution Architect** (nâng từ Senior cá nhân sang dẫn dắt kỹ thuật, thiết kế kiến trúc Cloud/AI và kiểm soát delivery/chi phí).
+- Giai đoạn 2029--2031: **Solution Architect** hoặc **Technical Manager / Delivery Manager**; có thể phát triển nhánh AI-powered BrSE nếu phù hợp.
+- Giai đoạn 2032--2036+: **Technology Leader / Head of Engineering / Business Owner**.
 
 ## 6. Cách cập nhật hồ sơ
 

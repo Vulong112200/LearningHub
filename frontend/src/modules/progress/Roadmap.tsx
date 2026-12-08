@@ -1,11 +1,12 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import {
-  AlertTriangle, ArrowUpRight, Briefcase, Calendar, CheckCircle2, Circle, Clock, Compass,
-  Cpu, Edit3, Flame, Globe, Heart, HelpCircle, Landmark, Layers, Map as MapIcon, Plus,
-  RotateCcw, ShieldCheck, Sparkles, Target, Trash2, TrendingUp, Wallet,
+  AlertTriangle, ArrowUpRight, Award, Briefcase, Calendar, CheckCircle2, ChevronLeft, ChevronRight,
+  Circle, Clock, Compass, Cpu, Edit3, Flame, Globe, Heart, HelpCircle, Info, Landmark, Layers,
+  Map as MapIcon, Plus, RotateCcw, ShieldCheck, Sparkles, Star, Target, Trash2, TrendingUp, Wallet,
 } from 'lucide-react'
 import {
   api,
+  type GanttBar,
   type MilestoneStatus,
   type PersonalRoadmap,
   type ProgressOverview,
@@ -22,12 +23,12 @@ const INPUT = 'w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text
 
 type RoadmapTab = 'timeline' | 'gates' | 'decisions' | 'finance'
 
-const PILLAR_META: Record<RoadmapPillar, { label: string; tone: TagTone; icon: typeof Cpu; ring: string }> = {
-  technical: { label: 'Technical & Cloud', tone: 'indigo', icon: Cpu, ring: 'border-indigo-200 dark:border-indigo-900/70' },
-  language: { label: 'Ngoại ngữ', tone: 'teal', icon: Globe, ring: 'border-teal-200 dark:border-teal-900/70' },
-  management: { label: 'Management & PM', tone: 'amber', icon: Briefcase, ring: 'border-amber-200 dark:border-amber-900/70' },
-  business: { label: 'Business & Finance', tone: 'emerald', icon: Landmark, ring: 'border-emerald-200 dark:border-emerald-900/70' },
-  life: { label: 'Đời sống & Tài sản', tone: 'rose', icon: Heart, ring: 'border-rose-200 dark:border-rose-900/70' },
+const PILLAR_META: Record<RoadmapPillar, { label: string; tone: TagTone; icon: typeof Cpu; barBg: string; dot: string }> = {
+  technical: { label: 'Technical & Cloud', tone: 'indigo', icon: Cpu, barBg: 'bg-indigo-500', dot: 'bg-indigo-500' },
+  language: { label: 'Ngoại ngữ', tone: 'teal', icon: Globe, barBg: 'bg-teal-500', dot: 'bg-teal-500' },
+  management: { label: 'Management & PM', tone: 'amber', icon: Briefcase, barBg: 'bg-amber-500', dot: 'bg-amber-500' },
+  business: { label: 'Business & Finance', tone: 'emerald', icon: Landmark, barBg: 'bg-emerald-500', dot: 'bg-emerald-500' },
+  life: { label: 'Đời sống & Tài sản', tone: 'rose', icon: Heart, barBg: 'bg-rose-500', dot: 'bg-rose-500' },
 }
 
 const STATUS_META: Record<MilestoneStatus, { label: string; tone: TagTone; next: MilestoneStatus; icon: typeof Circle }> = {
@@ -38,17 +39,44 @@ const STATUS_META: Record<MilestoneStatus, { label: string; tone: TagTone; next:
 }
 
 const WORKLOAD_BADGE: Record<string, { label: string; tone: TagTone }> = {
-  light: { label: 'Mùa nhẹ · đẩy dự án', tone: 'emerald' },
-  normal: { label: 'Nhịp bình thường', tone: 'slate' },
+  light: { label: 'Mùa nhẹ · 12g/tuần', tone: 'emerald' },
+  normal: { label: 'Bình thường · 10g/tuần', tone: 'slate' },
   mixed: { label: 'Có đợt OT · cần điều tiết', tone: 'amber' },
-  high: { label: 'OT cao · giữ thói quen tối thiểu', tone: 'rose' },
+  high: { label: 'OT cao · 6g/tuần', tone: 'rose' },
 }
 
-const MONTHS = Array.from({ length: 12 }, (_, i) => i + 1)
-const EXAM_MONTH_LABELS: Record<number, string> = {
-  5: 'DVA-C03',
-  7: 'JLPT N4',
-  11: 'SAA-C03',
+function ganttBarStyle(pillar: RoadmapPillar, intensity: GanttBar['intensity']) {
+  if (intensity === 'exam') {
+    return 'bg-gradient-to-r from-rose-600 to-amber-500 text-white font-semibold shadow-xs ring-1 ring-rose-500/30'
+  }
+  const styles: Record<RoadmapPillar, Record<'light' | 'focus' | 'sprint', string>> = {
+    technical: {
+      light: 'bg-indigo-100/90 text-indigo-800 border border-indigo-200 dark:bg-indigo-950/70 dark:text-indigo-200 dark:border-indigo-800',
+      focus: 'bg-indigo-500/90 text-white font-medium shadow-2xs',
+      sprint: 'bg-indigo-700 text-white font-semibold shadow-xs',
+    },
+    language: {
+      light: 'bg-teal-100/90 text-teal-800 border border-teal-200 dark:bg-teal-950/70 dark:text-teal-200 dark:border-teal-800',
+      focus: 'bg-teal-500/90 text-white font-medium shadow-2xs',
+      sprint: 'bg-teal-700 text-white font-semibold shadow-xs',
+    },
+    management: {
+      light: 'bg-amber-100/90 text-amber-900 border border-amber-200 dark:bg-amber-950/70 dark:text-amber-200 dark:border-amber-800',
+      focus: 'bg-amber-500/90 text-white font-medium shadow-2xs',
+      sprint: 'bg-amber-600 text-white font-semibold shadow-xs',
+    },
+    business: {
+      light: 'bg-emerald-100/90 text-emerald-900 border border-emerald-200 dark:bg-emerald-950/70 dark:text-emerald-200 dark:border-emerald-800',
+      focus: 'bg-emerald-500/90 text-white font-medium shadow-2xs',
+      sprint: 'bg-emerald-700 text-white font-semibold shadow-xs',
+    },
+    life: {
+      light: 'bg-rose-100/90 text-rose-900 border border-rose-200 dark:bg-rose-950/70 dark:text-rose-200 dark:border-rose-800',
+      focus: 'bg-rose-500/90 text-white font-medium shadow-2xs',
+      sprint: 'bg-rose-600 text-white font-semibold shadow-xs',
+    },
+  }
+  return styles[pillar][intensity]
 }
 
 const fmtVnd = (n: number | null | undefined) => {
@@ -71,6 +99,10 @@ export default function Roadmap() {
   const [saving, setSaving] = useState(false)
   const [tab, setTab] = useState<RoadmapTab>('timeline')
 
+  // Gantt & Monthly Inspector state
+  const [ganttYear, setGanttYear] = useState<'2027' | '2028'>('2027')
+  const [selectedMonth, setSelectedMonth] = useState<number>(1)
+
   // Filters
   const [yearFilter, setYearFilter] = useState<string>('ALL')
   const [pillarFilter, setPillarFilter] = useState<RoadmapPillar | 'ALL'>('ALL')
@@ -79,7 +111,7 @@ export default function Roadmap() {
   // Milestone modal
   const [msOpen, setMsOpen] = useState(false)
   const [editingMsId, setEditingMsId] = useState<string | null>(null)
-  const [mPhase, setMPhase] = useState('2027-q1q2')
+  const [mPhase, setMPhase] = useState('2027-q1')
   const [mTitle, setMTitle] = useState('')
   const [mPillar, setMPillar] = useState<RoadmapPillar>('technical')
   const [mStatus, setMStatus] = useState<MilestoneStatus>('planned')
@@ -162,12 +194,14 @@ export default function Roadmap() {
     .filter(t => t.days_left !== null && t.days_left >= 0)
     .sort((a, b) => (a.days_left ?? 9999) - (b.days_left ?? 9999))[0]
 
-  const currentMonth = new Date().getMonth() + 1
+  const yearGantt = data.gantt_tracks?.[ganttYear] ?? []
+  const yearMonths = data.monthly_plans?.[ganttYear] ?? []
+  const activeMonthPlan = yearMonths.find(m => m.month === selectedMonth) ?? yearMonths[0] ?? null
 
   // --- Handlers ---
   const openAddMilestone = (phaseId?: string) => {
     setEditingMsId(null)
-    setMPhase(phaseId ?? data.phases[0]?.id ?? '2027-q1q2')
+    setMPhase(phaseId ?? data.phases[0]?.id ?? '2027-q1')
     setMTitle('')
     setMPillar('technical')
     setMStatus('planned')
@@ -285,7 +319,7 @@ export default function Roadmap() {
     try {
       const fresh = await api.resetProgressRoadmap()
       setData(fresh)
-      toast('Đã khôi phục lộ trình mặc định từ hồ sơ cá nhân')
+      toast('Đã khôi phục lộ trình chuẩn v2')
     } catch (e) {
       toast(`Lỗi: ${e instanceof Error ? e.message : String(e)}`, 'error')
     }
@@ -294,7 +328,7 @@ export default function Roadmap() {
   const visiblePhases = data.phases.filter(p => yearFilter === 'ALL' || p.year === yearFilter)
 
   const TABS: { id: RoadmapTab; label: string; icon: typeof MapIcon; badge?: string }[] = [
-    { id: 'timeline', label: 'Lộ trình & Cột mốc', icon: MapIcon, badge: `${stats.done}/${stats.total}` },
+    { id: 'timeline', label: 'Biểu đồ & Kế hoạch tháng', icon: MapIcon, badge: `${stats.done}/${stats.total}` },
     { id: 'gates', label: 'Quy tắc chuyển pha', icon: ShieldCheck },
     { id: 'decisions', label: 'Quyết định & Câu hỏi mở', icon: HelpCircle, badge: stats.openDecisions > 0 ? `${stats.openDecisions} mở` : undefined },
     { id: 'finance', label: 'Tài chính & Mục tiêu', icon: Wallet },
@@ -309,10 +343,16 @@ export default function Roadmap() {
 
         <div className="relative flex flex-wrap items-start justify-between gap-4">
           <div className="max-w-2xl space-y-2">
-            <div className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1 text-xs font-medium backdrop-blur-xs">
-              <Compass className="h-3.5 w-3.5" />
-              <span>Personal Development System · 2027 – 2036+</span>
-              {saving && <span className="ml-1 animate-pulse text-emerald-200">· Đang lưu…</span>}
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-medium backdrop-blur-xs">
+                <Award className="h-3.5 w-3.5 text-amber-300" />
+                <span>Hiện tại: <b>{data.profile.current_role ?? 'Senior Software Engineer'}</b></span>
+              </span>
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-950/35 px-3 py-1 text-xs font-medium backdrop-blur-xs">
+                <Compass className="h-3.5 w-3.5 text-emerald-200" />
+                <span>2027–2028: Tech Lead / System Builder</span>
+              </span>
+              {saving && <span className="animate-pulse text-xs text-emerald-200">· Đang lưu…</span>}
             </div>
             <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
               Lộ trình Phát triển Cá nhân
@@ -322,7 +362,7 @@ export default function Roadmap() {
             </p>
             <div className="flex flex-wrap items-center gap-2 pt-1 text-xs text-emerald-100/90">
               <span className="rounded-lg bg-white/10 px-2.5 py-1">Tuổi {data.profile.age} · {data.profile.experience_years} năm KN</span>
-              <span className="rounded-lg bg-white/10 px-2.5 py-1">Tải mục tiêu: {data.profile.weekly_hours_target}</span>
+              <span className="rounded-lg bg-white/10 px-2.5 py-1">Quỹ giờ: {data.profile.weekly_hours_target}</span>
               <span className="rounded-lg bg-white/10 px-2.5 py-1">{data.profile.environment}</span>
             </div>
           </div>
@@ -336,7 +376,7 @@ export default function Roadmap() {
               className="inline-flex items-center gap-1.5 rounded-xl border border-white/25 bg-white/10 px-3 py-2 text-xs font-medium text-white backdrop-blur-xs hover:bg-white/20">
               <TrendingUp className="h-3.5 w-3.5" /> Tiến độ tuần
             </a>
-            <button type="button" onClick={() => setResetConfirm(true)} title="Khôi phục dữ liệu mặc định từ hồ sơ"
+            <button type="button" onClick={() => setResetConfirm(true)} title="Khôi phục dữ liệu mặc định"
               className="inline-flex items-center gap-1 rounded-xl border border-white/20 bg-white/10 p-2 text-xs text-white/85 hover:bg-white/20">
               <RotateCcw className="h-3.5 w-3.5" />
             </button>
@@ -378,7 +418,7 @@ export default function Roadmap() {
             <div className="text-xs text-emerald-100">Giờ học tuần này</div>
             <div className="mt-1 text-xl font-bold tabular-nums">{fmtHours(thisWeekMinutes)}</div>
             <div className="mt-1 text-xs text-emerald-100/80">
-              Nhịp chuẩn: {data.profile.weekly_hours_target}
+              Chuẩn 10g · OT 6g · Nhẹ 12g
             </div>
           </div>
         </div>
@@ -408,88 +448,306 @@ export default function Roadmap() {
         })}
       </div>
 
-      {/* ==================== TAB 1: TIMELINE & MILESTONES ==================== */}
+      {/* ==================== TAB 1: GANTT + MONTHLY + TIMELINE ==================== */}
       {tab === 'timeline' && (
         <div className="space-y-6">
-          {/* 3 Strategic Pillars + 3 Career Stages */}
+          {/* 1. INTERACTIVE 12-MONTH GANTT CHART */}
+          <Panel
+            title={
+              <span className="flex items-center gap-2">
+                <span>Biểu đồ giai đoạn theo tháng (Gantt {ganttYear})</span>
+                <Tag tone="indigo">Bấm vào T1–T12 để xem chi tiết</Tag>
+              </span>
+            }
+            action={
+              <div className="flex items-center rounded-xl border border-slate-200 bg-slate-100/80 p-0.5 text-xs dark:border-slate-700 dark:bg-slate-800">
+                {(['2027', '2028'] as const).map(y => (
+                  <button key={y} type="button" onClick={() => setGanttYear(y)}
+                    className={`rounded-lg px-3 py-1 font-semibold transition-colors ${ganttYear === y
+                      ? 'bg-emerald-600 text-white shadow-xs'
+                      : 'text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white'}`}>
+                    Năm {y}
+                  </button>
+                ))}
+              </div>
+            }
+          >
+            {/* Legend */}
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+              <div className="flex flex-wrap items-center gap-3">
+                <span className="inline-flex items-center gap-1.5"><span className="h-2.5 w-4 rounded-sm border border-teal-300 bg-teal-100 dark:border-teal-800 dark:bg-teal-950" />Duy trì / Học nền</span>
+                <span className="inline-flex items-center gap-1.5"><span className="h-2.5 w-4 rounded-sm bg-indigo-500" />Trọng tâm / Thực hành</span>
+                <span className="inline-flex items-center gap-1.5"><span className="h-2.5 w-4 rounded-sm bg-teal-700" />Nước rút / Sprint</span>
+                <span className="inline-flex items-center gap-1.5"><span className="h-2.5 w-4 rounded-sm bg-gradient-to-r from-rose-600 to-amber-500" />Tháng thi</span>
+              </div>
+              <div className="flex flex-wrap items-center gap-3">
+                <span className="inline-flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-rose-500" />OT cao (6g/tuần)</span>
+                <span className="inline-flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-emerald-500" />Mùa nhẹ (12g/tuần)</span>
+              </div>
+            </div>
+
+            {/* Gantt Scroll Container */}
+            <div className="overflow-x-auto pb-2">
+              <div className="min-w-[820px] space-y-1.5">
+                {/* Quarter Labels */}
+                <div className="grid grid-cols-[155px_repeat(4,1fr)] gap-1 text-center text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                  <div className="text-left pl-1">Mạch học tập</div>
+                  <div className="rounded-md bg-slate-100/80 py-0.5 dark:bg-slate-800/70">Q1 (T1–T3)</div>
+                  <div className="rounded-md bg-slate-100/80 py-0.5 dark:bg-slate-800/70">Q2 (T4–T6)</div>
+                  <div className="rounded-md bg-slate-100/80 py-0.5 dark:bg-slate-800/70">Q3 (T7–T9)</div>
+                  <div className="rounded-md bg-slate-100/80 py-0.5 dark:bg-slate-800/70">Q4 (T10–T12)</div>
+                </div>
+
+                {/* Month Selector & Hour Budget Row */}
+                <div className="grid grid-cols-[155px_repeat(12,minmax(0,1fr))] items-stretch gap-1">
+                  <div className="flex flex-col justify-center rounded-xl bg-slate-50 px-2.5 py-1.5 text-[11px] font-semibold text-slate-600 dark:bg-slate-800/60 dark:text-slate-300">
+                    <span>Tháng &amp; Quỹ giờ</span>
+                    <span className="text-[10px] font-normal text-slate-400">giờ học / tuần</span>
+                  </div>
+                  {yearMonths.map(mp => {
+                    const isSel = mp.month === selectedMonth
+                    const isHigh = mp.workload === 'high'
+                    const isLight = mp.workload === 'light'
+                    return (
+                      <button key={mp.month} type="button" onClick={() => setSelectedMonth(mp.month)}
+                        title={mp.workload_reason}
+                        className={`flex flex-col items-center justify-center rounded-xl border px-1 py-1.5 text-center transition-all ${
+                          isSel
+                            ? 'border-emerald-600 bg-emerald-600 text-white shadow-sm ring-2 ring-emerald-500/30'
+                            : isHigh
+                              ? 'border-rose-200 bg-rose-50/80 text-rose-800 hover:border-rose-400 dark:border-rose-900/70 dark:bg-rose-950/35 dark:text-rose-200'
+                              : isLight
+                                ? 'border-emerald-200 bg-emerald-50/70 text-emerald-800 hover:border-emerald-400 dark:border-emerald-900/70 dark:bg-emerald-950/30 dark:text-emerald-200'
+                                : 'border-slate-200 bg-white text-slate-700 hover:border-slate-400 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200'
+                        }`}>
+                        <span className="text-xs font-bold tabular-nums">T{mp.month}</span>
+                        <span className={`mt-0.5 text-[10px] font-semibold tabular-nums ${isSel ? 'text-emerald-100' : ''}`}>
+                          {mp.hours_per_week}g {isHigh ? '· OT' : isLight ? '· Nhẹ' : ''}
+                        </span>
+                      </button>
+                    )
+                  })}
+                </div>
+
+                {/* Swimlanes */}
+                {yearGantt.map(track => {
+                  const pm = PILLAR_META[track.pillar]
+                  const Icon = pm.icon
+                  return (
+                    <div key={track.id} className="grid grid-cols-[155px_1fr] items-center gap-1 rounded-xl border border-slate-100 bg-slate-50/40 p-1 dark:border-slate-800/80 dark:bg-slate-800/20">
+                      <div className="flex items-center justify-between gap-1.5 px-2 py-1.5">
+                        <div className="flex min-w-0 items-center gap-1.5">
+                          <span className={`h-2 w-2 shrink-0 rounded-full ${pm.dot}`} />
+                          <Icon className="h-3.5 w-3.5 shrink-0 text-slate-500 dark:text-slate-400" />
+                          <span className="truncate text-xs font-semibold text-slate-800 dark:text-slate-100">{track.label}</span>
+                        </div>
+                        {track.hub_href && (
+                          <a href={track.hub_href} title={`Mở ${track.label}`} className="text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-300">
+                            <ArrowUpRight className="h-3.5 w-3.5" />
+                          </a>
+                        )}
+                      </div>
+
+                      <div className="relative grid grid-cols-12 gap-1 py-1">
+                        {/* Vertical guide lines + highlight selected month */}
+                        {Array.from({ length: 12 }, (_, idx) => {
+                          const m = idx + 1
+                          const isHigh = data.profile.ot_high_months.includes(m)
+                          const isSel = m === selectedMonth
+                          return (
+                            <div key={m} style={{ gridColumn: `${m} / ${m + 1}`, gridRow: 1 }}
+                              onClick={() => setSelectedMonth(m)}
+                              className={`h-8 cursor-pointer rounded-lg transition-colors ${
+                                isSel
+                                  ? 'bg-emerald-500/12 ring-1 ring-emerald-500/40'
+                                  : isHigh
+                                    ? 'bg-rose-500/5'
+                                    : 'hover:bg-slate-200/40 dark:hover:bg-slate-700/30'
+                              }`} />
+                          )
+                        })}
+
+                        {/* Bars */}
+                        {track.bars.map((bar, bi) => (
+                          <button key={bi} type="button"
+                            onClick={() => setSelectedMonth(bar.start)}
+                            title={`${bar.label}${bar.note ? ` — ${bar.note}` : ''}`}
+                            style={{ gridColumn: `${bar.start} / ${bar.end + 1}`, gridRow: 1 }}
+                            className={`z-10 my-0.5 flex h-7 items-center gap-1 overflow-hidden rounded-lg px-2 text-left text-[11px] transition-transform hover:scale-[1.01] ${ganttBarStyle(track.pillar, bar.intensity)}`}>
+                            {bar.intensity === 'exam' && <Star className="h-3 w-3 shrink-0 fill-current" />}
+                            <span className="truncate">{bar.label}</span>
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  )
+                })}
+              </div>
+            </div>
+
+            {/* OT Explanation Box */}
+            {data.profile.ot_explanation && (
+              <div className="mt-4 grid gap-2.5 text-xs md:grid-cols-2">
+                <div className="flex items-start gap-2 rounded-xl border border-rose-200/80 bg-rose-50/60 p-3 text-rose-900 dark:border-rose-900/60 dark:bg-rose-950/30 dark:text-rose-200">
+                  <Flame className="mt-0.5 h-4 w-4 shrink-0 text-rose-500" />
+                  <div>
+                    <span className="font-semibold">Vì sao tháng 3 &amp; giữa tháng 12 giảm tải (6g/tuần)?</span>
+                    <p className="mt-0.5 leading-relaxed opacity-90">{data.profile.ot_explanation.high}</p>
+                  </div>
+                </div>
+                <div className="flex items-start gap-2 rounded-xl border border-emerald-200/80 bg-emerald-50/60 p-3 text-emerald-900 dark:border-emerald-900/60 dark:bg-emerald-950/30 dark:text-emerald-200">
+                  <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
+                  <div>
+                    <span className="font-semibold">Vì sao tháng 4–5 &amp; 8–10 tăng tốc (12g/tuần)?</span>
+                    <p className="mt-0.5 leading-relaxed opacity-90">{data.profile.ot_explanation.light}</p>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* SELECTED MONTH INSPECTOR */}
+            {activeMonthPlan && (
+              <div className="mt-5 rounded-2xl border border-emerald-200/90 bg-gradient-to-br from-emerald-50/50 via-white to-slate-50 p-4 shadow-2xs dark:border-emerald-900/60 dark:from-emerald-950/20 dark:via-slate-900 dark:to-slate-900">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200/70 pb-3 dark:border-slate-800">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="rounded-xl bg-emerald-600 px-3 py-1 text-sm font-bold text-white">
+                      Tháng {activeMonthPlan.month}/{ganttYear}
+                    </span>
+                    <Tag tone={WORKLOAD_BADGE[activeMonthPlan.workload]?.tone ?? 'slate'}>
+                      {WORKLOAD_BADGE[activeMonthPlan.workload]?.label}
+                    </Tag>
+                    {activeMonthPlan.exam && (
+                      <Tag tone="rose">
+                        <Star className="h-3 w-3 fill-current" /> Thi {activeMonthPlan.exam}
+                      </Tag>
+                    )}
+                  </div>
+                  <div className="flex items-center gap-1">
+                    <button type="button" onClick={() => setSelectedMonth(m => m > 1 ? m - 1 : 12)}
+                      className="rounded-lg border border-slate-200 bg-white p-1.5 text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300" aria-label="Tháng trước">
+                      <ChevronLeft className="h-4 w-4" />
+                    </button>
+                    <button type="button" onClick={() => setSelectedMonth(m => m < 12 ? m + 1 : 1)}
+                      className="rounded-lg border border-slate-200 bg-white p-1.5 text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300" aria-label="Tháng sau">
+                      <ChevronRight className="h-4 w-4" />
+                    </button>
+                  </div>
+                </div>
+
+                <div className="mt-3 grid gap-4 lg:grid-cols-[1.35fr_1fr]">
+                  <div className="space-y-2.5 text-xs">
+                    <div className="flex items-start gap-2 rounded-xl bg-white/90 p-2.5 text-slate-600 dark:bg-slate-800/60 dark:text-slate-300">
+                      <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-slate-400" />
+                      <span><b className="text-slate-800 dark:text-slate-100">Nhịp công việc:</b> {activeMonthPlan.workload_reason}</span>
+                    </div>
+                    <div>
+                      <span className="text-[11px] font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">Trọng tâm chính</span>
+                      <p className="mt-0.5 text-sm font-semibold text-slate-900 dark:text-slate-50">{activeMonthPlan.primary_focus}</p>
+                    </div>
+                    <div className="grid gap-2 sm:grid-cols-2">
+                      <div className="rounded-xl border border-slate-200/70 bg-white/80 p-2.5 dark:border-slate-800 dark:bg-slate-800/40">
+                        <div className="text-[11px] font-semibold text-slate-500">Duy trì song song</div>
+                        <p className="mt-0.5 leading-relaxed text-slate-700 dark:text-slate-200">{activeMonthPlan.maintenance}</p>
+                      </div>
+                      <div className="rounded-xl border border-slate-200/70 bg-white/80 p-2.5 dark:border-slate-800 dark:bg-slate-800/40">
+                        <div className="text-[11px] font-semibold text-slate-500">Đầu ra cuối tháng</div>
+                        <p className="mt-0.5 leading-relaxed text-slate-700 dark:text-slate-200">{activeMonthPlan.deliverable}</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Weekly Hour Allocation Bar */}
+                  <div className="flex flex-col justify-between rounded-xl border border-slate-200/80 bg-white p-3.5 dark:border-slate-800 dark:bg-slate-900/90">
+                    <div>
+                      <div className="flex items-center justify-between text-xs">
+                        <span className="font-semibold text-slate-700 dark:text-slate-200">Phân bổ quỹ giờ / tuần</span>
+                        <span className="font-bold tabular-nums text-emerald-700 dark:text-emerald-300">{activeMonthPlan.hours_per_week} giờ</span>
+                      </div>
+
+                      {/* Stacked bar */}
+                      <div className="mt-2.5 flex h-3 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
+                        {activeMonthPlan.allocations.map((a, idx) => (
+                          <div key={idx}
+                            title={`${a.label}: ${a.hours}g/tuần`}
+                            className={`h-full transition-all ${PILLAR_META[a.pillar].barBg} ${idx > 0 ? 'border-l border-white/60 dark:border-slate-900' : ''}`}
+                            style={{ width: `${(a.hours / activeMonthPlan.hours_per_week) * 100}%` }} />
+                        ))}
+                      </div>
+
+                      <ul className="mt-3 space-y-1.5 text-xs">
+                        {activeMonthPlan.allocations.map((a, idx) => (
+                          <li key={idx} className="flex items-center justify-between gap-2">
+                            <span className="flex items-center gap-2 text-slate-700 dark:text-slate-200">
+                              <span className={`h-2.5 w-2.5 rounded-full ${PILLAR_META[a.pillar].dot}`} />
+                              <span>{a.label}</span>
+                            </span>
+                            <span className="font-semibold tabular-nums text-slate-900 dark:text-slate-100">
+                              {a.hours}g <span className="font-normal text-slate-400">({Math.round((a.hours / activeMonthPlan.hours_per_week) * 100)}%)</span>
+                            </span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <p className="mt-3 border-t border-slate-100 pt-2 text-[11px] text-slate-400 dark:border-slate-800">
+                      Tổng giờ các môn luôn khớp đúng quỹ {activeMonthPlan.hours_per_week}g/tuần của tháng {activeMonthPlan.month}.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            )}
+          </Panel>
+
+          {/* 2. CAREER PROGRESSION & 3 PILLARS */}
           <div className="grid gap-4 lg:grid-cols-2">
+            <Panel title="Lộ trình thăng tiến vai trò (từ Senior hiện tại)">
+              <div className="space-y-2.5">
+                {data.vision.stages.map(s => (
+                  <div key={s.id} className={`rounded-2xl border p-3 transition-colors ${
+                    s.completed
+                      ? 'border-slate-200 bg-slate-50/80 dark:border-slate-800 dark:bg-slate-800/40'
+                      : s.active
+                        ? 'border-emerald-400 bg-emerald-50/60 dark:border-emerald-700 dark:bg-emerald-950/30'
+                        : 'border-slate-200/80 bg-white dark:border-slate-800 dark:bg-slate-900/50'
+                  }`}>
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">{s.period}</span>
+                      {s.completed && <Tag tone="indigo">Vai trò hiện tại ✓</Tag>}
+                      {s.active && <Tag tone="emerald">Mục tiêu 2027–2028</Tag>}
+                    </div>
+                    <div className="mt-0.5 text-sm font-bold text-slate-900 dark:text-slate-100">{s.role}</div>
+                    <p className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-300">{s.focus}</p>
+                  </div>
+                ))}
+              </div>
+            </Panel>
+
             <Panel title="3 Trụ cột năng lực cốt lõi">
-              <div className="grid gap-2.5 sm:grid-cols-3">
+              <div className="space-y-2.5">
                 {data.vision.pillars.map((p, i) => {
                   const colors = [
-                    'from-indigo-50 to-white border-indigo-200/80 dark:from-indigo-950/40 dark:to-slate-900 dark:border-indigo-900/60',
-                    'from-amber-50 to-white border-amber-200/80 dark:from-amber-950/40 dark:to-slate-900 dark:border-amber-900/60',
-                    'from-emerald-50 to-white border-emerald-200/80 dark:from-emerald-950/40 dark:to-slate-900 dark:border-emerald-900/60',
+                    'from-indigo-50/80 to-white border-indigo-200/80 dark:from-indigo-950/40 dark:to-slate-900 dark:border-indigo-900/60',
+                    'from-amber-50/80 to-white border-amber-200/80 dark:from-amber-950/40 dark:to-slate-900 dark:border-amber-900/60',
+                    'from-emerald-50/80 to-white border-emerald-200/80 dark:from-emerald-950/40 dark:to-slate-900 dark:border-emerald-900/60',
                   ][i % 3]
                   return (
-                    <div key={p.id} className={`rounded-2xl border bg-gradient-to-b p-3.5 ${colors}`}>
-                      <div className="text-sm font-bold text-slate-900 dark:text-slate-50">{p.title}</div>
-                      <div className="mt-0.5 text-[11px] font-medium text-slate-500 dark:text-slate-400">{p.subtitle}</div>
-                      <p className="mt-2 text-xs leading-relaxed text-slate-600 dark:text-slate-300">{p.desc}</p>
+                    <div key={p.id} className={`rounded-2xl border bg-gradient-to-r p-3.5 ${colors}`}>
+                      <div className="flex flex-wrap items-baseline justify-between gap-2">
+                        <span className="text-sm font-bold text-slate-900 dark:text-slate-50">{p.title}</span>
+                        <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400">{p.subtitle}</span>
+                      </div>
+                      <p className="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-300">{p.desc}</p>
                     </div>
                   )
                 })}
               </div>
             </Panel>
-
-            <Panel title="Lộ trình vai trò nghề nghiệp (2027 – 2036+)">
-              <div className="space-y-2.5">
-                {data.vision.stages.map(s => (
-                  <div key={s.id} className={`rounded-2xl border p-3 transition-colors ${s.active
-                    ? 'border-emerald-400 bg-emerald-50/60 dark:border-emerald-700 dark:bg-emerald-950/30'
-                    : 'border-slate-200/80 bg-slate-50/50 dark:border-slate-800 dark:bg-slate-800/30'}`}>
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">{s.period}</span>
-                      {s.active && <Tag tone="emerald">Giai đoạn hiện tại</Tag>}
-                    </div>
-                    <div className="mt-0.5 text-sm font-semibold text-slate-900 dark:text-slate-100">{s.role}</div>
-                    <p className="mt-1 text-xs text-slate-600 dark:text-slate-300">{s.focus}</p>
-                  </div>
-                ))}
-              </div>
-            </Panel>
           </div>
 
-          {/* 12-Month OT & Exam Rhythm Strip */}
-          <Panel title="Bản đồ mùa OT & mốc thi dự kiến trong năm (2027)"
-            action={<span className="text-xs text-slate-500">Mùa OT cao: T3, giữa T12 · Mùa nhẹ: T4–5, T8–10</span>}>
-            <div className="grid grid-cols-4 gap-2 sm:grid-cols-6 lg:grid-cols-12">
-              {MONTHS.map(m => {
-                const isHigh = data.profile.ot_high_months.includes(m)
-                const isLight = data.profile.ot_light_months.includes(m)
-                const isNow = m === currentMonth
-                const examLabel = EXAM_MONTH_LABELS[m]
-                return (
-                  <div key={m} className={`relative rounded-xl border p-2 text-center transition-all ${
-                    isHigh
-                      ? 'border-rose-300 bg-rose-50/70 dark:border-rose-800/80 dark:bg-rose-950/30'
-                      : isLight
-                        ? 'border-emerald-300 bg-emerald-50/60 dark:border-emerald-800/80 dark:bg-emerald-950/25'
-                        : 'border-slate-200 bg-slate-50/70 dark:border-slate-800 dark:bg-slate-800/40'
-                  } ${isNow ? 'ring-2 ring-indigo-500 ring-offset-1 dark:ring-offset-slate-900' : ''}`}>
-                    <div className="text-xs font-bold tabular-nums text-slate-800 dark:text-slate-100">T{m}</div>
-                    <div className="mt-0.5 text-[10px] font-medium">
-                      {isHigh
-                        ? <span className="text-rose-600 dark:text-rose-300">OT cao</span>
-                        : isLight
-                          ? <span className="text-emerald-700 dark:text-emerald-300">Nhẹ</span>
-                          : <span className="text-slate-400">Thường</span>}
-                    </div>
-                    {examLabel && (
-                      <div className="mt-1 rounded-md bg-indigo-600 px-1 py-0.5 text-[10px] font-semibold text-white">
-                        {examLabel}
-                      </div>
-                    )}
-                  </div>
-                )
-              })}
-            </div>
-          </Panel>
-
-          {/* Filter Bar */}
+          {/* 3. FILTER BAR FOR QUARTERLY MILESTONES */}
           <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200/90 bg-white p-3.5 shadow-xs dark:border-slate-800 dark:bg-slate-900">
             <div className="flex flex-wrap items-center gap-1.5">
-              <span className="mr-1 text-xs font-semibold text-slate-500">Giai đoạn:</span>
+              <span className="mr-1 text-xs font-semibold text-slate-500">Cột mốc theo quý:</span>
               {(['ALL', ...years] as const).map(y => (
                 <button key={y} type="button" onClick={() => setYearFilter(y)}
                   className={`rounded-lg px-2.5 py-1 text-xs font-medium transition-colors ${yearFilter === y
@@ -520,7 +778,7 @@ export default function Roadmap() {
             </div>
           </div>
 
-          {/* VERTICAL TIMELINE */}
+          {/* 4. VERTICAL TIMELINE OF QUARTERS */}
           <div className="relative space-y-5 pl-6 before:absolute before:bottom-4 before:left-2.5 before:top-4 before:w-0.5 before:bg-gradient-to-b before:from-emerald-500 before:via-teal-400 before:to-slate-200 dark:before:to-slate-800">
             {visiblePhases.map(phase => {
               const allPhaseMs = data.milestones.filter(m => m.phase_id === phase.id)
@@ -537,7 +795,6 @@ export default function Roadmap() {
 
               return (
                 <div key={phase.id} className="relative">
-                  {/* Timeline dot */}
                   <span className={`absolute -left-6 top-5 flex h-5 w-5 items-center justify-center rounded-full border-2 bg-white dark:bg-slate-950 ${
                     phasePct === 100 && allPhaseMs.length > 0
                       ? 'border-emerald-500 text-emerald-600'
@@ -555,7 +812,6 @@ export default function Roadmap() {
                   </span>
 
                   <section className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs transition-all hover:border-slate-300 dark:border-slate-800 dark:bg-slate-900/95 dark:hover:border-slate-700">
-                    {/* Phase Header */}
                     <div className="flex flex-wrap items-start justify-between gap-3">
                       <div className="min-w-0 flex-1">
                         <div className="flex flex-wrap items-center gap-2">
@@ -583,13 +839,12 @@ export default function Roadmap() {
                             <div className="h-full rounded-full bg-emerald-500 transition-all" style={{ width: `${phasePct}%` }} />
                           </div>
                         </div>
-                        <Button size="sm" onClick={() => openAddMilestone(phase.id)} title="Thêm cột mốc vào giai đoạn này">
+                        <Button size="sm" onClick={() => openAddMilestone(phase.id)} title="Thêm cột mốc vào quý này">
                           <Plus className="h-3.5 w-3.5" />
                         </Button>
                       </div>
                     </div>
 
-                    {/* Milestones Grid */}
                     <div className="mt-4 grid gap-3 md:grid-cols-2">
                       {filteredMs.map(m => {
                         const pm = PILLAR_META[m.pillar]
@@ -695,7 +950,7 @@ export default function Roadmap() {
                 { n: '01', title: 'Mock test ổn định', desc: 'Đạt ngưỡng đỗ liên tiếp qua các đề thi thử chuẩn (không tính ăn may 1 lần).', icon: Target, cls: 'text-indigo-600 bg-indigo-50 dark:bg-indigo-950/60 dark:text-indigo-300' },
                 { n: '02', title: 'Tự giải thích được', desc: 'Có thể trình bày lại kiến thức, trade-off và cách xử lý bằng lời của chính mình.', icon: Sparkles, cls: 'text-teal-600 bg-teal-50 dark:bg-teal-950/60 dark:text-teal-300' },
                 { n: '03', title: 'Có sản phẩm / Lab minh chứng', desc: 'Mỗi chứng chỉ gắn với ít nhất 1 lab thực hành, repo hoặc bài viết/báo cáo thật.', icon: Layers, cls: 'text-amber-600 bg-amber-50 dark:bg-amber-950/60 dark:text-amber-300' },
-                { n: '04', title: 'Ngân sách & sức khỏe cho phép', desc: 'Tách riêng quỹ học tập; giảm tải vào tháng OT cao (T3, giữa T12) để bền bỉ dài hạn.', icon: Heart, cls: 'text-rose-600 bg-rose-50 dark:bg-rose-950/60 dark:text-rose-300' },
+                { n: '04', title: 'Ngân sách & sức khỏe cho phép', desc: 'Tách riêng quỹ học tập; giảm tải vào tháng OT cao (T3 chốt FY, giữa T12) để bền bỉ dài hạn.', icon: Heart, cls: 'text-rose-600 bg-rose-50 dark:bg-rose-950/60 dark:text-rose-300' },
               ].map(rule => {
                 const Icon = rule.icon
                 return (
@@ -715,7 +970,7 @@ export default function Roadmap() {
           </Panel>
 
           <Panel title="Trạng thái chuyển pha trực tiếp từ Learning Hub"
-            action={<a href="#/progress/overview" className="text-xs font-semibold text-emerald-600 hover:underline dark:text-emerald-400">Cập nhật tự đánh giá & Lab →</a>}>
+            action={<a href="#/progress/overview" className="text-xs font-semibold text-emerald-600 hover:underline dark:text-emerald-400">Cập nhật tự đánh giá &amp; Lab →</a>}>
             {!ov ? (
               <p className="text-sm text-slate-500">Không tải được dữ liệu tiến độ môn học.</p>
             ) : (
@@ -928,8 +1183,8 @@ export default function Roadmap() {
         open={resetConfirm}
         onCancel={() => setResetConfirm(false)}
         onConfirm={doReset}
-        title="Khôi phục lộ trình mặc định?"
-        message="Thao tác này sẽ đặt lại toàn bộ cột mốc, quyết định và quỹ về bản gốc từ Personal_Development_System. Các thay đổi bạn tự chỉnh trên web sẽ bị ghi đè."
+        title="Khôi phục lộ trình chuẩn?"
+        message="Thao tác này sẽ đặt lại toàn bộ cột mốc, biểu đồ tháng, quyết định và quỹ về bản chuẩn v2. Các thay đổi bạn tự chỉnh trên web sẽ bị ghi đè."
         confirmLabel="Khôi phục mặc định"
         danger
       />

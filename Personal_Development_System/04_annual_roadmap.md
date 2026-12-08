@@ -3,76 +3,57 @@
 > Các mốc dưới đây là kế hoạch mục tiêu, không phải lịch cố định. Điều
 > chỉnh theo lịch công việc, kỳ thi chính thức và sức khỏe.
 
-## 2027 --- Cloud, ngoại ngữ và năng lực kỹ thuật
+## 2027 --- Cloud, Ngoại ngữ & Chuyển mình sang Tech Lead
 
-### Q1--Q2 (01/01--31/05)
+> Nguyên tắc phân bổ tải theo mùa công ty Nhật:
+> - **Tháng 3 (Chốt FY Nhật 31/03) & Giữa tháng 12 (Chốt release cuối năm)**: OT cao → chỉ duy trì **5–6 giờ/tuần** (Minimum Viable Habit), **không đặt mốc thi hay deadline nặng**.
+> - **Tháng 4–5 & Tháng 8–10**: Mùa nhẹ → tăng tốc **12 giờ/tuần** cho lab, dự án và nước rút.
+> - **Các tháng bình thường**: **10 giờ/tuần** (1 mục tiêu chính + tối đa 2 mục tiêu duy trì).
 
-**Trọng tâm** - AWS Developer Associate (DVA). - Xây nền JLPT N4. -
-Chuẩn hóa Claude/AI workflow. - Bắt đầu nhật ký kỹ thuật và leadership
-log. - Duy trì tiếng Anh 20--30 phút/ngày.
+### Q1/2027 (01/01--31/03) --- Xây nền AWS DVA-C03 & JLPT N4 (giảm tải tháng 3 OT)
 
-**Đầu ra** - Hoàn thành lộ trình học DVA và thi dự kiến cuối tháng 5. -
-Có một ứng dụng nhỏ triển khai AWS hoặc lab có tài liệu. - Có log về các
-lần dùng AI cải tiến quy trình, kèm kết quả đo được. - Hoàn thành nền
-tảng N4.
+-   **Tháng 1 (10g/tuần):** Khởi động AWS DVA-C03 (5g/tuần), học nền JLPT N4 Minna bài 26–32 (3g/tuần), Tiếng Anh 4 kỹ năng + test đầu vào (2g/tuần).
+-   **Tháng 2 (10g/tuần):** AWS DVA-C03 Domain 1–2 (5g/tuần), N4 bài 33–38 (3g/tuần), Tiếng Anh duy trì (1,5g/tuần), chuẩn hóa AI Workflow & mở Leadership Log (0,5g/tuần).
+-   **Tháng 3 (6g/tuần — OT cao chốt FY Nhật):** Giảm tải, không dồn kiến thức mới nặng. Giữ nhịp DVA ôn thẻ SRS (3g/tuần), N4 bài 39–42 + đăng ký thi JLPT T7 (2g/tuần), Tiếng Anh nghe/đọc nhẹ (1g/tuần).
 
-**Tải học dự kiến ban đầu:** 8--12 giờ/tuần.\
-**Ngân sách cũ dự kiến:** khoảng 5 triệu VNĐ; cần cập nhật giá thi/khóa
-học.
+### Q2/2027 (01/04--30/06) --- Thi AWS DVA-C03 (T5) & Nước rút JLPT N4 (T6)
 
-### Q2--Q3 (01/06--30/09)
+-   **Tháng 4 (12g/tuần — mùa nhẹ):** Hoàn tất kiến thức DVA-C03 Domain 3–4 + triển khai lab ứng dụng Cloud (6g/tuần), N4 bài 43–47 (3,5g/tuần), Tiếng Anh (1,5g/tuần), ghi nhận AI/Tech Lead Log (1g/tuần).
+-   **Tháng 5 (12g/tuần — mùa nhẹ):** Luyện đề mock DVA-C03 & **thi AWS DVA-C03 cuối tháng 5** (6,5g/tuần), hoàn tất N4 bài 48–50 (3,5g/tuần), Tiếng Anh (1,5g/tuần), hoàn thiện tài liệu lab Cloud (0,5g/tuần).
+-   **Tháng 6 (10g/tuần — Nước rút JLPT N4):** Sau khi xong DVA, dồn lực luyện đề & nghe/đọc JLPT N4 (7g/tuần), Tiếng Anh duy trì (2g/tuần), bảo trì lab Cloud (1g/tuần).
 
-**Trọng tâm** - Thi JLPT N4 dự kiến tháng 7/2027, tùy lịch tổ chức chính
-thức. - Tập trung tiếng Anh đủ 4 kỹ năng trong khoảng 10 tuần. - Duy trì
-thực hành cloud.
+### Q3/2027 (01/07--30/09) --- Thi JLPT N4 (đầu T7), Sprint Tiếng Anh & Cầu nối Tech Lead
 
-**Đầu ra** - Có kết quả N4. - Làm bài đánh giá tiếng Anh đầu vào và đầu
-ra. - Có bài thuyết trình kỹ thuật 5--10 phút. - Có ít nhất 2 bài viết:
-email/status report và technical explanation.
+-   **Tháng 7 (10g/tuần):** **Thi JLPT N4 (Chủ nhật đầu tháng 7)**; sau thi nghỉ ngắn 1 tuần rồi bắt đầu **Sprint Tiếng Anh B2/4 kỹ năng** (6g/tuần), duy trì đọc tài liệu Nhật công việc (2g/tuần), thực hành Cloud/AI (2g/tuần).
+-   **Tháng 8 (12g/tuần — mùa nhẹ):** Cao điểm Sprint Tiếng Anh Speaking & Writing (6g/tuần: thuyết trình kiến trúc 5–10p, email/status report), chủ động nhận 1 workstream/estimate/review ở công ty cho Tech Lead Log (3g/tuần), bắt đầu ôn nền Cloud Architecture (3g/tuần).
+-   **Tháng 9 (12g/tuần — mùa nhẹ):** Hoàn tất Sprint Tiếng Anh + test đầu ra (4g/tuần), khởi động **AWS SAA-C03** (5g/tuần), khởi động **JLPT N3** (3g/tuần).
 
-**Ngân sách cũ dự kiến:** 2,7--4,3 triệu VNĐ, cần cập nhật.
+### Q4/2027 (01/10--31/12) --- Thi AWS SAA-C03 (cuối T11) & Duy trì N3
 
-### Q4 (01/10--31/12)
+-   **Tháng 10 (12g/tuần — mùa nhẹ):** Tăng tốc **AWS SAA-C03** + viết bản thiết kế kiến trúc & ước tính chi phí (7g/tuần), JLPT N3 (3,5g/tuần), Tiếng Anh duy trì (1,5g/tuần).
+-   **Tháng 11 (10g/tuần):** Luyện đề mock & **thi AWS SAA-C03 cuối tháng 11** (nếu đạt 4 cổng chuyển pha; 6g/tuần), JLPT N3 (3g/tuần), Tiếng Anh (1g/tuần).
+-   **Tháng 12 (6g/tuần — OT cao chốt cuối năm):** Giảm tải, không thi cử. Giữ thói quen N3 (3g/tuần), Tiếng Anh (1,5g/tuần), tổng kết năm 2027 & chốt lựa chọn PM cho 2028 (1,5g/tuần).
 
-**Trọng tâm** - AWS SAA-C03 nếu DVA và lab đã vững. - Khởi động N3. - FE
-chỉ là lựa chọn phụ khi còn thời gian và có lợi ích công ty rõ ràng.
+## 2028 --- Project Management, Project Finance & JLPT N3
 
-**Đầu ra** - Thi SAA dự kiến cuối tháng 11/đầu tháng 12 nếu sẵn sàng. -
-Có bản thiết kế kiến trúc cloud và ước tính chi phí. - Duy trì N3 đều
-đặn.
+### Q1/2028 (01/01--31/03) --- Nền tảng PM (giảm tải tháng 3 OT)
 
-## 2028 --- Project Management, Project Finance và JLPT N3
+-   **Tháng 1–2 (10g/tuần):** Chọn 1 hướng (**PMI CAPM** hoặc **Google PM**), học WBS, estimation, Gantt, critical path, risk & stakeholder (5,5g/tuần); JLPT N3 (3g/tuần); Tiếng Anh công việc (1,5g/tuần).
+-   **Tháng 3 (6g/tuần — OT cao chốt FY Nhật):** Giữ nhịp PM nhẹ (3g/tuần), N3 tối thiểu 30p/ngày (2g/tuần), Tiếng Anh (1g/tuần).
 
-### Q1 (01/01--31/03)
+### Q2/2028 (01/04--30/06) --- Project Controls, EVM & Bằng lái xe
 
--   Chọn một: CAPM hoặc Google Project Management Certificate.
--   Học WBS, estimation, Gantt, critical path, risk, resource và
-    stakeholder management.
--   Tạo hồ sơ dự án giả lập phần mềm.
--   N3 duy trì nhẹ khoảng 30 phút/ngày.
--   Điều chỉnh tải học trong tháng 3 vì thường có OT cao.
+-   **Tháng 4–5 (12g/tuần — mùa nhẹ):** Hoàn thành học phần PM / thi CAPM nếu chọn chứng chỉ + thực hành Project Controls & **EVM (PV/EV/AC/CPI/SPI)** (6g/tuần); JLPT N3 (3,5g/tuần); Tiếng Anh (1,5g/tuần); bắt đầu học bằng lái xe ô tô (cuối tuần).
+-   **Tháng 6 (10g/tuần):** Hoàn thiện báo cáo Planned vs Actual cho dự án giả lập (5g/tuần), N3 (3,5g/tuần), Tiếng Anh (1,5g/tuần).
 
-### Q2 (01/04--30/06)
+### Q3/2028 (01/07--30/09) --- Tài chính dự án & Budgeting/FP&A
 
--   Thi CAPM nếu đã chọn hướng này và công ty/định hướng nghề nghiệp có
-    giá trị rõ.
--   Nếu chọn Google PM, hoàn thành các học phần cốt lõi và áp dụng vào
-    project case.
--   Học Project Controls và EVM.
--   Tạo báo cáo planned vs actual.
+-   **Tháng 7–9 (10–12g/tuần — mùa nhẹ T8–T9):** Học Accounting Fundamentals & Budgeting/Forecasting/FP&A, phân tích labor cost, effort, variance & project margin, dựng Excel dashboard theo dõi chi phí dự án (5,5g/tuần); JLPT N3 (4g/tuần); Tiếng Anh (1,5g/tuần).
 
-### Q3 (01/07--30/09)
+### Q4/2028 (01/10--31/12) --- Thi JLPT N3 (T12), Portfolio & Market Check
 
--   Học Accounting Fundamentals và Budgeting & Forecasting/FP&A.
--   Phân tích labor cost, effort, budget variance và project margin.
--   Tạo Excel dashboard theo dõi chi phí dự án.
-
-### Q4 (01/10--31/12)
-
--   Thi JLPT N3 dự kiến tháng 12.
--   Hoàn thiện bộ hồ sơ quản lý dự án giả lập.
--   Tổng kết năng lực kỹ thuật, delivery và business.
--   Đánh giá thị trường lao động và mức thu nhập cuối năm.
+-   **Tháng 10–11 (10–12g/tuần):** Nước rút **JLPT N3** (6g/tuần), hoàn thiện bộ hồ sơ Portfolio Tech Lead + Cloud + AI + PM/Finance (3g/tuần), Tiếng Anh (1,5g/tuần).
+-   **Tháng 12 (6g/tuần — OT cao):** **Thi JLPT N3 (Chủ nhật đầu tháng 12, trước đợt OT giữa tháng)**; thực hiện **Market Check** nghiêm túc về trách nhiệm, chức danh và thu nhập; chốt nhánh 2029–2031 (Solution Architect vs Delivery/Tech Manager).
 
 ## 2029--2031 --- Chọn nhánh chuyên sâu
 

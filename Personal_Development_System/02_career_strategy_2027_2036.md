@@ -15,7 +15,9 @@ Xây dựng năng lực kết hợp ba trụ cột:
 khả thi về kỹ thuật không? - Có thể giao đúng hạn, đúng nguồn lực và
 chất lượng không? - Lợi ích kinh tế có xứng đáng với chi phí không?
 
-## 2. Giai đoạn 2027--2028: Senior / Tech Lead / System Builder
+## 2. Giai đoạn 2027--2028: Tech Lead / System Builder (nâng cấp từ Senior Engineer hiện tại)
+
+> Bối cảnh xuất phát: tại 12/2026 đã ở vai trò **Senior Engineer**. Mục tiêu 2027--2028 không phải học lại để lên Senior, mà là mở rộng từ năng lực thực thi kỹ thuật cá nhân sang **dẫn dắt kỹ thuật (Tech Lead), thiết kế hệ thống Cloud/AI và làm chủ delivery/chi phí**.
 
 ### Trọng tâm
 

@@ -310,18 +310,35 @@ export interface RoadmapDecision {
 export interface RoadmapFund {
   id: string; name: string; horizon: string; current_vnd: number | null; target_vnd: number | null; note: string
 }
+export interface GanttBar {
+  start: number; end: number; label: string; intensity: 'light' | 'focus' | 'sprint' | 'exam'; note?: string
+}
+export interface GanttTrack {
+  id: string; label: string; pillar: RoadmapPillar; hub_href?: string | null; bars: GanttBar[]
+}
+export interface MonthAllocation {
+  label: string; hours: number; pillar: RoadmapPillar
+}
+export interface MonthlyPlan {
+  month: number; workload: 'light' | 'normal' | 'high'; hours_per_week: number; exam?: string | null
+  workload_reason: string; primary_focus: string; maintenance: string; deliverable: string
+  allocations: MonthAllocation[]
+}
 export interface PersonalRoadmap {
   version: number
   updated_at?: string | null
   profile: {
-    age: number; experience_years: number; environment: string; weekly_hours_target: string
+    age: number; current_role?: string; experience_years: number; environment: string; weekly_hours_target: string
     ot_high_months: number[]; ot_light_months: number[]
+    ot_explanation?: { high: string; light: string }
   }
   vision: {
     headline: string; summary: string
     pillars: { id: string; title: string; subtitle: string; desc: string }[]
-    stages: { id: string; period: string; role: string; focus: string; active: boolean }[]
+    stages: { id: string; period: string; role: string; focus: string; active: boolean; completed?: boolean }[]
   }
+  gantt_tracks?: Record<string, GanttTrack[]>
+  monthly_plans?: Record<string, MonthlyPlan[]>
   phases: RoadmapPhase[]
   milestones: RoadmapMilestone[]
   decisions: RoadmapDecision[]
