@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { ArrowRight, BookOpen, CalendarClock, Cloud, Flame, Globe, Layers, Sparkles, Target, TrendingUp } from 'lucide-react'
+import { ArrowRight, BookOpen, CalendarClock, Cloud, Compass, Flame, Globe, Layers, Sparkles, Target, TrendingUp } from 'lucide-react'
 import { api, type CertOverview, type Dashboard as JaDashboard, type EnOverview, type ProgressOverview } from '../api'
 import { ErrorBox, Loading, Panel, StartButton, StatCard, Tag, fmtDuration, jaTrack, useCertTrack, useJaLevel } from '../ui'
 import { TodayPlan } from './Plan'
@@ -82,6 +82,10 @@ export default function Today() {
           <p className="mt-1 text-sm text-slate-500">Tổng hợp thẻ SRS đến hạn, kế hoạch và tiến độ tuần của cả 3 môn tại một nơi.</p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
+          <a href="#/progress/roadmap"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700">
+            <Compass className="h-4 w-4 text-teal-600" /> Lộ trình 2027+
+          </a>
           <a href="#/progress/overview"
             className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700">
             <TrendingUp className="h-4 w-4 text-emerald-600" /> Tiến độ tuần

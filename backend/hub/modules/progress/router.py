@@ -14,7 +14,7 @@ from pydantic import BaseModel, Field
 from ... import repo
 from ...api import TrackId, get_conn
 from ...learning import profiles
-from . import logic, store
+from . import logic, roadmap, store
 
 router = APIRouter(prefix="/api/progress", tags=["progress"])
 
@@ -191,6 +191,70 @@ def put_review(week: str, body: ReviewIn, conn=Depends(get_conn)):
     store.put_review(conn, _monday(week), body.model_dump())
     conn.commit()
     return store.get_review(conn, week)
+
+
+# ---------- personal development roadmap (Personal_Development_System) ----------
+class RoadmapMilestone(BaseModel):
+    id: str = Field(min_length=1, max_length=80)
+    phase_id: str = Field(min_length=1, max_length=80)
+    title: str = Field(min_length=1, max_length=300)
+    pillar: Literal["technical", "language", "management", "business", "life"]
+    status: Literal["planned", "in_progress", "done", "blocked"] = "planned"
+    target_date: str | None = Field(None, max_length=40)
+    deliverable: str | None = Field(None, max_length=500)
+    hub_href: str | None = Field(None, max_length=200)
+    track: TrackId | None = None
+    note: str | None = Field(None, max_length=1000)
+
+
+class RoadmapDecision(BaseModel):
+    id: str = Field(min_length=1, max_length=80)
+    category: str = Field(min_length=1, max_length=80)
+    title: str = Field(min_length=1, max_length=300)
+    status: Literal["open", "decided"] = "open"
+    decision: str = Field(default="", max_length=1000)
+
+
+class RoadmapFund(BaseModel):
+    id: str = Field(min_length=1, max_length=80)
+    name: str = Field(min_length=1, max_length=150)
+    horizon: str = Field(default="", max_length=150)
+    current_vnd: int | None = Field(None, ge=0)
+    target_vnd: int | None = Field(None, ge=0)
+    note: str = Field(default="", max_length=500)
+
+
+class RoadmapIn(BaseModel):
+    version: int = 1
+    updated_at: str | None = None
+    profile: dict
+    vision: dict
+    phases: list[dict]
+    milestones: list[RoadmapMilestone]
+    decisions: list[RoadmapDecision] = Field(default_factory=list)
+    funds: list[RoadmapFund] = Field(default_factory=list)
+
+
+@router.get("/roadmap")
+def get_roadmap(conn=Depends(get_conn)):
+    return roadmap.get_roadmap(conn)
+
+
+@router.put("/roadmap")
+def put_roadmap(body: RoadmapIn, conn=Depends(get_conn)):
+    ids = [m.id for m in body.milestones]
+    if len(ids) != len(set(ids)):
+        raise HTTPException(422, "id cột mốc trong lộ trình phải khác nhau")
+    saved = roadmap.save_roadmap(conn, body.model_dump())
+    conn.commit()
+    return saved
+
+
+@router.post("/roadmap/reset")
+def reset_roadmap(conn=Depends(get_conn)):
+    data = roadmap.reset_roadmap(conn)
+    conn.commit()
+    return data
 
 
 # ---------- export (entity names of 06_personal_management_system_spec.md §5) ----------

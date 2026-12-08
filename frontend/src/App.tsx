@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState, type ComponentType, type ReactNode } from 'react'
 import {
-  BarChart3, BookA, BookMarked, BookOpen, CalendarCheck2, CheckSquare, Cloud, Database,
+  BarChart3, BookA, BookMarked, BookOpen, CalendarCheck2, CheckSquare, Cloud, Compass, Database,
   FileCheck2, FlaskConical, Globe, Hash, Headphones, Home, Languages, Layers, Library as LibraryIcon,
   Menu, MessageSquare, Mic, Moon, PanelLeftClose, PanelLeftOpen, PenLine, Search, Sun, TrendingUp, X,
 } from 'lucide-react'
@@ -32,6 +32,7 @@ import EnPlaybookPage from './modules/english/EnPlaybook'
 import EnSpeaking from './modules/english/EnSpeaking'
 import EnWriting from './modules/english/EnWriting'
 import Progress from './modules/progress/Progress'
+import Roadmap from './modules/progress/Roadmap'
 
 type Route = { id: string; label: string; el: ComponentType; icon: ReactNode; section?: string; keywords?: string }
 type AccentKey = 'indigo' | 'teal' | 'amber' | 'emerald'
@@ -109,6 +110,7 @@ const CERT_ROUTES: readonly Route[] = [
 
 const PROGRESS_ROUTES: readonly Route[] = [
   { id: 'overview', label: 'Tiến độ chung', el: Progress, icon: <TrendingUp className={ic} />, keywords: 'tien do weekly review export' },
+  { id: 'roadmap', label: 'Lộ trình & Mục tiêu', el: Roadmap, icon: <Compass className={ic} />, keywords: 'lo trinh ke hoach muc tieu roadmap career 2027 2028' },
 ]
 
 const SUBJECT_MODULES: readonly Module[] = [

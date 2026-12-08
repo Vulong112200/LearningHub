@@ -163,3 +163,36 @@ def test_sessions_labs_scores_self_explain_and_reviews(client):
     assert c.delete(f"/api/progress/sessions/{sid}").status_code == 404
     assert c.delete(f"/api/progress/labs/{lid}").status_code == 200
     assert c.delete(f"/api/progress/scores/{sc_id}").status_code == 200
+
+
+def test_personal_roadmap_get_put_validation_and_reset(client):
+    c, _ = client
+    rm = c.get("/api/progress/roadmap").json()
+    assert len(rm["phases"]) >= 7
+    assert len(rm["milestones"]) >= 10
+    assert any(f["current_vnd"] is None for f in rm["funds"])
+
+    # update milestone status + decision + fund
+    rm["milestones"][0]["status"] = "done"
+    rm["decisions"][0]["status"] = "decided"
+    rm["decisions"][0]["decision"] = "Công ty hỗ trợ 100% lệ phí AWS"
+    rm["funds"][0]["current_vnd"] = 50_000_000
+    saved = c.put("/api/progress/roadmap", json=rm).json()
+    assert saved["milestones"][0]["status"] == "done"
+    assert saved["decisions"][0]["status"] == "decided"
+    assert saved["funds"][0]["current_vnd"] == 50_000_000
+
+    # persisted on re-read
+    again = c.get("/api/progress/roadmap").json()
+    assert again["milestones"][0]["status"] == "done"
+    assert again["funds"][0]["current_vnd"] == 50_000_000
+
+    # duplicate milestone id rejected
+    bad = dict(again)
+    bad["milestones"] = [again["milestones"][0], again["milestones"][0]]
+    assert c.put("/api/progress/roadmap", json=bad).status_code == 422
+
+    # reset restores default seed
+    reset = c.post("/api/progress/roadmap/reset").json()
+    assert reset["milestones"][0]["status"] == "in_progress"
+    assert reset["funds"][0]["current_vnd"] is None

@@ -292,6 +292,42 @@ export interface StudySessionRow {
   id: number; track: TrackId; date: string; minutes: number; kind: StudyKind; note: string | null; created_at: string
 }
 
+// ---------- personal development roadmap ----------
+export type RoadmapPillar = 'technical' | 'language' | 'management' | 'business' | 'life'
+export type MilestoneStatus = 'planned' | 'in_progress' | 'done' | 'blocked'
+export interface RoadmapPhase {
+  id: string; year: string; period: string; date_range: string; title: string
+  workload_note: string; workload_level: 'light' | 'normal' | 'mixed' | 'high'; budget_note: string
+}
+export interface RoadmapMilestone {
+  id: string; phase_id: string; title: string; pillar: RoadmapPillar; status: MilestoneStatus
+  target_date?: string | null; deliverable?: string | null; hub_href?: string | null
+  track?: TrackId | null; note?: string | null
+}
+export interface RoadmapDecision {
+  id: string; category: string; title: string; status: 'open' | 'decided'; decision: string
+}
+export interface RoadmapFund {
+  id: string; name: string; horizon: string; current_vnd: number | null; target_vnd: number | null; note: string
+}
+export interface PersonalRoadmap {
+  version: number
+  updated_at?: string | null
+  profile: {
+    age: number; experience_years: number; environment: string; weekly_hours_target: string
+    ot_high_months: number[]; ot_light_months: number[]
+  }
+  vision: {
+    headline: string; summary: string
+    pillars: { id: string; title: string; subtitle: string; desc: string }[]
+    stages: { id: string; period: string; role: string; focus: string; active: boolean }[]
+  }
+  phases: RoadmapPhase[]
+  milestones: RoadmapMilestone[]
+  decisions: RoadmapDecision[]
+  funds: RoadmapFund[]
+}
+
 // ---------- certification module (ADR-038) ----------
 export interface BiText { en: string; vi: string }
 export interface CertRef { title: string; url: string }
@@ -635,6 +671,10 @@ export const api = {
   saveProgressReview: (week: string, body: Omit<WeeklyReview, 'week' | 'updated_at'>) =>
     req<WeeklyReview>(`/progress/reviews/${week}`, { method: 'PUT', body: JSON.stringify(body) }),
   progressExportUrl: (format: 'json' | 'csv', entity?: string) => `/api/progress/export?${qs({ format, entity })}`,
+  progressRoadmap: () => req<PersonalRoadmap>('/progress/roadmap'),
+  saveProgressRoadmap: (body: PersonalRoadmap) =>
+    req<PersonalRoadmap>('/progress/roadmap', { method: 'PUT', body: JSON.stringify(body) }),
+  resetProgressRoadmap: () => req<PersonalRoadmap>('/progress/roadmap/reset', { method: 'POST' }),
   // certification module (ADR-038+)
   certTracks: () => req<CertTrackSummary[]>('/cert/tracks'),
   certOverview: (track: TrackId = 'AWS_DVA_C03') => req<CertOverview>(`/cert/${track}/overview`),
