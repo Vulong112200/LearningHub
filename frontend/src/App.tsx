@@ -247,7 +247,7 @@ export default function App() {
       {/* Brand */}
       <div className={`flex h-14 items-center border-b border-slate-200/80 px-3 dark:border-slate-800 ${isCompact ? 'justify-center' : 'justify-between'}`}>
         <a href="#/today" className="flex items-center gap-2.5 font-bold tracking-tight text-slate-900 dark:text-slate-50">
-          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-indigo-600 text-xs font-bold text-white shadow-xs">LH</span>
+          <img src="/logo.png" alt="Learning Hub" className="h-8 w-8 shrink-0 rounded-lg shadow-xs" />
           {!isCompact && <span className="text-sm">Learning Hub</span>}
         </a>
         {mobileOpen && (
